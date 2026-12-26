@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-10-01"
       },
       "status": "active",
       "logic": {
@@ -55,8 +55,17 @@
       },
       "legal_basis": [
         {
-          "citation": "MI LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2004, Internet Archive copy",
           "role": "sets",
+          "url": "https://web.archive.org/web/20040825180915/http://www.ncat.org:80/liheap/tables/FY2004/POP04.htm",
+          "locator": "Michigan row, columns Heat, Crisis, Wx",
+          "quote": "State FY 2004 Percent of Poverty Guidelines for LIHEAP Components ... Michigan 2004 110 FPG 60 SMI 150 FPG",
+          "quote_sha256": "18c9c020d453afc4ce233378dc49440cd23c474c77a74ab3f03c581cf7384d38",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MI LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "role": "explains",
           "url": "https://liheapch.acf.gov/docs/2027/state-plans/MI_Plan_2027.pdf",
           "locator": "Section 2 or 4, income eligibility threshold",
           "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 110.00%",
@@ -65,7 +74,7 @@
         },
         {
           "citation": "MI LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
-          "role": "sets",
+          "role": "explains",
           "url": "https://liheapch.acf.gov/docs/2026/state-plans/MI_Plan_2026.pdf",
           "locator": "Section 2, item 2.1",
           "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 110.00%",
@@ -89,10 +98,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The rule used 60 percent of State median income. That is Michigan's weatherization limit. Heating is 110 percent of the poverty guideline."
+        "reason": "The FY 2004 table already shows this, and so does every later table. No earlier table was found."
       },
       "title": "MI LIHEAP Heating Income Test - 110% of the Federal Poverty Guidelines (MCL 206.527a)",
-      "notes": "The heating component, paid through the home heating credit. Income and guideline must cover the same period. Crisis help uses 150 percent (workbook.energy-programs.income-limit-pct.mi). Workbook source file: liheap-ccdf.rules.ts."
+      "notes": "The heating component, paid through the home heating credit. Income and guideline must cover the same period. Crisis help uses 150 percent (workbook.energy-programs.income-limit-pct.mi). Workbook source file: liheap-ccdf.rules.ts. In effect by October 1, 2003; the true start is not shown and may be earlier. This is the heating limit."
     }
   ],
   "tests": [

@@ -16,11 +16,29 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1998-10-21"
       },
       "status": "active",
       "value": 30,
       "legal_basis": [
+        {
+          "citation": "Notes under 42 U.S.C. 1437n",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap8-subchapI-sec1437n.htm",
+          "locator": "2014 and 1998 amendment notes",
+          "quote": "\"families whose incomes do not exceed 30 percent of the area median income, as determined by the Secretary with adjustments for smaller and larger families; ... 105–276, title V, §513(b), Oct. 21, 1998, 112 Stat. 2547, provided that: \"This section [amending this section] shall take effect on, and the amendments under this section are made on, and shall apply beginning upon, the date of the enactment of this Act [Oct. 21, 1998].\"",
+          "quote_sha256": "7b7c3809e55200c82747fc6fc6b967e8984301485d84a8c0d671b4f165593928",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1437a(b)(2)(C)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap8-subchapI-sec1437a.htm",
+          "locator": "(b)(2)(C)",
+          "quote": "The term extremely low-income families ³ means very low-income families whose incomes do not exceed the higher of— ... (ii) 30 percent of the median family income for the area,",
+          "quote_sha256": "d8cc061ba3489039655341f8a00c1987b25c8b920a87d6e5e4c9d3ff905a7f87",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "Section 8 (Housing Choice Voucher) federal policy constants. These are the single source of truth for Section 8 income eligibility thresholds and tenant payment calculations across the entire JAWN co",
           "role": "sets",
@@ -30,16 +48,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 30 percent group came in with the 1998 law, effective October 21, 1998. The 2014 law made the limit the higher of 30 percent and the poverty guideline."
       },
       "title": "SECTION8_EXTREMELY_LOW_AMI_PCT",
-      "notes": "Workbook source file: section8PolicyConstants.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: section8PolicyConstants.ts. The source gives the value without a unit; it is kept as written. 30 percent of the area median since October 21, 1998. Since 2014 the limit is the higher of this and the poverty guideline, so 30 percent alone can set it too low for larger families."
     }
   ],
   "origin": [

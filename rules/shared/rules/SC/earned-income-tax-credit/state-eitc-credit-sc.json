@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.sc",
-  "title": "South Carolina earned income credit for tax year 2026",
-  "statement": "The South Carolina earned income tax credit for tax year 2026, in cents: 125 percent of the federal credit. It is not refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Not refundable and for full-year residents only: the credit cannot exceed the South Carolina tax owed, which this rule does not compute.",
+  "title": "South Carolina earned income credit for tax years 2026 and later",
+  "statement": "The South Carolina earned income tax credit for tax years 2026 and later, in cents: 125 percent of the federal credit, and no more than $200. It is not refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. Not refundable and for full-year residents only: the credit cannot exceed the South Carolina tax owed, which this rule does not compute.",
   "program": "earned-income-tax-credit",
   "agency": "South Carolina Department of Revenue",
   "jurisdiction": "SC",
@@ -25,49 +25,143 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "pct",
-          "of": {
-            "fact": "federal_eitc"
-          },
-          "rate": 125,
-          "mode": "half-up"
+          "op": "min",
+          "args": [
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 125,
+              "mode": "half-up"
+            },
+            20000
+          ]
         }
       },
       "legal_basis": [
         {
-          "citation": "S.C. Code 12-6-3632 (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "citation": "S.C. Code 12-6-3632, as amended by 2026 Act No. 110, section 7",
           "role": "sets",
           "url": "https://www.scstatehouse.gov/code/t12c006.php",
           "locator": "12-6-3632",
-          "quote": "There is allowed as a nonrefundable credit against the tax imposed pursuant to Section 12-6-510 on a full-year resident individual taxpayer an amount equal to one hundred twenty-five percent of the federal earned income tax credit (EITC) allowed the taxpayer pursuant to Internal Revenue Code Section 32.",
-          "quote_sha256": "a06f6b847b3473d15dcc93cadcc7198b61a3f7cabc633580db2ecc7d0ffb34b0",
-          "retrieved_at": "2026-12-12"
+          "quote": "There is allowed as a nonrefundable credit against the tax imposed pursuant to Section 12-6-510 on a full-year resident individual taxpayer an amount equal to one hundred twenty-five percent of the federal earned income tax credit (EITC) allowed the taxpayer pursuant to Internal Revenue Code Section 32, but not to exceed two hundred dollars.",
+          "quote_sha256": "86cb209962d99d5cc577f0867363233b2260e6d58cbaf21b264ce9a55199b5f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Act No. 110, section 8, note under S.C. Code 12-6-3632",
+          "role": "sets",
+          "url": "https://www.scstatehouse.gov/code/t12c006.php",
+          "locator": "History and Effect of Amendment",
+          "quote": "This act takes effect upon approval by the Governor and first applies to tax years beginning after 2025.",
+          "quote_sha256": "3312c7fd6784006b30c4b625e5ae66063fb4f3392c781a19bb141a86df44e3f5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
-        "verified_at": "2026-12-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude, for Graham O'Neill",
-        "at": "2026-12-12",
-        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
-        "ai_drafted": {
-          "model": "claude-opus-5-5",
-          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "2026 Act 110, section 7, added \"but not to exceed two hundred dollars\", and section 8 applies it to tax years after 2025. The rule gave up to $2,500 where the law now gives at most $200."
+      },
+      "notes": "The credit is 125 percent of the federal credit, and no more than $200 from tax year 2026. It is not refundable and is for full year residents only, so it also cannot be more than the South Carolina tax owed, which this rule does not compute."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "min",
+          "args": [
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 125,
+              "mode": "half-up"
+            },
+            20000
+          ]
         }
       },
-      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Not refundable and for full-year residents only: the credit cannot exceed the South Carolina tax owed, which this rule does not compute."
+      "legal_basis": [
+        {
+          "citation": "S.C. Code 12-6-3632, as amended by 2026 Act No. 110, section 7",
+          "role": "sets",
+          "url": "https://www.scstatehouse.gov/code/t12c006.php",
+          "quote": "There is allowed as a nonrefundable credit against the tax imposed pursuant to Section 12-6-510 on a full-year resident individual taxpayer an amount equal to one hundred twenty-five percent of the federal earned income tax credit (EITC) allowed the taxpayer pursuant to Internal Revenue Code Section 32, but not to exceed two hundred dollars.",
+          "quote_sha256": "86cb209962d99d5cc577f0867363233b2260e6d58cbaf21b264ce9a55199b5f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Act No. 110, section 8, note under S.C. Code 12-6-3632",
+          "role": "sets",
+          "url": "https://www.scstatehouse.gov/code/t12c006.php",
+          "locator": "History and Effect of Amendment",
+          "quote": "This act takes effect upon approval by the Governor and first applies to tax years beginning after 2025.",
+          "quote_sha256": "3312c7fd6784006b30c4b625e5ae66063fb4f3392c781a19bb141a86df44e3f5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "Not refundable and for full year residents only, so it also cannot be more than the South Carolina tax owed, which this rule does not compute."
     }
   ],
   "tests": [
     {
-      "name": "$2,000 federal credit: $2,500 before the limit to tax owed",
+      "name": "$100 federal credit: $125",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 10000
+      },
+      "expect": 12500
+    },
+    {
+      "name": "$160 federal credit: $200, exactly the cap",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 16000
+      },
+      "expect": 20000
+    },
+    {
+      "name": "$2,000 federal credit: held to $200",
       "on": "2026-12-31",
       "facts": {
         "federal_eitc": 200000
       },
-      "expect": 250000
+      "expect": 20000
+    },
+    {
+      "name": "$100 federal credit: $125 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 10000
+      },
+      "expect": 12500
+    },
+    {
+      "name": "$2,000 federal credit: held to $200 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 20000
     }
   ],
   "origin": [

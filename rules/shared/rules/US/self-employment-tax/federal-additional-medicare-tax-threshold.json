@@ -1,0 +1,145 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.additional-medicare-tax.threshold",
+  "title": "Additional Medicare Tax: income level where it starts",
+  "statement": "The extra 0.9 percent Medicare tax starts at $250,000 on a joint return, $125,000 for a married person filing separately and $200,000 for everyone else.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "filing_status"
+                },
+                "married_filing_jointly"
+              ]
+            },
+            25000000,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "married_filing_separately"
+                  ]
+                },
+                12500000,
+                20000000
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1401(b)(2)(A)(i)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1401",
+          "quote": "in the case of a joint return, $250,000,",
+          "quote_sha256": "a473c3c852211df132ab4f5bd151f3551952936127cdbf330413a63906181849",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1401(b)(2)(A)(ii)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1401",
+          "quote": "in the case of a married taxpayer (as defined in section 7703) filing a separate return, ½ of the dollar amount determined under clause (i), and",
+          "quote_sha256": "91f5e211ca4f256e07b4d1e950d35d13d62cdf5562d4c41dcd3ee67e8cdab8a6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1401(b)(2)(A)(iii)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1401",
+          "quote": "in any other case, $200,000.",
+          "quote_sha256": "7538d6f2bb651f521f04c3fee413c440c9274885157d3b91ee72b5127eac656e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Additional Medicare Tax: income level where it starts",
+      "notes": "These amounts are set in the law and do not change with prices."
+    }
+  ],
+  "tests": [
+    {
+      "name": "married_filing_jointly",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 25000000
+    },
+    {
+      "name": "married_filing_separately",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "married_filing_separately"
+      },
+      "expect": 12500000
+    },
+    {
+      "name": "single",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "single"
+      },
+      "expect": 20000000
+    },
+    {
+      "name": "head_of_household",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "head_of_household"
+      },
+      "expect": 20000000
+    },
+    {
+      "name": "qualifying_surviving_spouse",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "qualifying_surviving_spouse"
+      },
+      "expect": 20000000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-additional-medicare-tax-threshold.json"
+    }
+  ]
+}

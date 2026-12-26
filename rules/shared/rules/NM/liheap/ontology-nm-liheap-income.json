@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-10-01"
       },
       "status": "active",
       "logic": {
@@ -60,8 +60,26 @@
       },
       "legal_basis": [
         {
-          "citation": "NM LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2004, Internet Archive copy",
           "role": "sets",
+          "url": "https://web.archive.org/web/20040825180915/http://www.ncat.org:80/liheap/tables/FY2004/POP04.htm",
+          "locator": "New Mexico row, columns Heat, Crisis, Wx",
+          "quote": "State FY 2004 Percent of Poverty Guidelines for LIHEAP Components ... New Mexico 2004 150 FPG 150 FPG 150 FPG",
+          "quote_sha256": "4149d5619b1dd757273d680fda73ff0392281af58ebeaac1b4d85e52c2777162",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |New Mexico |150 FPG |150 FPG |150 FPG |150 FPG |",
+          "quote_sha256": "61b7bda6de11f2227b1cbe3cbe198abf8e18da44471a7f1a47ce9055b307da3d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NM LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "role": "explains",
           "url": "https://liheapch.acf.gov/docs/2027/state-plans/NM_Plan_2027.pdf",
           "locator": "Section 2 or 4, income eligibility threshold",
           "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 150.00%",
@@ -70,7 +88,7 @@
         },
         {
           "citation": "NM LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
-          "role": "sets",
+          "role": "explains",
           "url": "https://liheapch.acf.gov/docs/2026/state-plans/NM_Plan_2026.pdf",
           "locator": "Section 2 or 4, income eligibility threshold",
           "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 150.00%",
@@ -85,10 +103,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The logic is right. Only the title is wrong: New Mexico uses 150 percent of the poverty guideline, and its plans have no 60 percent of State median income limit."
+        "reason": "The same limit was settled in the first list (workbook.energy-programs.income-limit-pct.nm). Only the start date changes."
       },
       "title": "New Mexico LIHEAP income limit is 150 percent of the federal poverty guidelines.",
-      "notes": "Same logic as before. Workbook source file: stateRules.ts."
+      "notes": "Same logic as before. Workbook source file: stateRules.ts. In effect by October 1, 2003; the true start is not shown and may be earlier. Every yearly table since then gives 150 percent for heating and crisis help."
     }
   ],
   "tests": [

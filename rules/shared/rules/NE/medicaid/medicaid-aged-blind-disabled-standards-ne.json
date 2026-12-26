@@ -1,0 +1,305 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ne",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Nebraska",
+  "statement": "Nebraska's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. An SSI recipient qualifies under the same rules but applies to the agency for Medicaid. The poverty level group reaches 100 percent of the poverty guideline, with resources up to $4,000, or $6,000 for a couple. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $392 a month for one person or a couple, with resources up to $4,000, or $6,000 for a couple. Also ignored, beyond the usual SSI exclusions: private health insurance costs, with some restrictions. The agency gives no dollar amount.",
+  "program": "medicaid",
+  "agency": "Nebraska Department of Health and Human Services",
+  "jurisdiction": "NE",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 400000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 39200,
+        "medically_needy_income_couple_cents": 39200,
+        "medically_needy_resource_individual_cents": 400000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Private health insurance costs, with some restrictions. The agency gives no dollar amount."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Nebraska",
+          "quote": "|Nebraska |SSI |X |",
+          "quote_sha256": "90b0ec5afdeae1e20e0031cc1441e7f52e48b970788080e8589e520ef034d1c2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "At present, the Commonwealth of the Northern Mariana Islands (NMI) and eight States are SSI Criteria States.",
+          "quote_sha256": "e43a0f77c6fb6fb768d3d38624d6e84924be9dce44855b591800addd8e76081f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "477 NAC 27-002",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/regulations/nebraska/477-Neb-Admin-Code-ch-27-SS-002",
+          "quote": "A separate application for Medicaid must be submitted before eligibility can be determined.",
+          "quote_sha256": "cd4e896e832cd765e6a1666fb04da4ca36f59259d8521b39df476eb46fc238d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "477 NAC 27-002",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/nebraska/477-Neb-Admin-Code-ch-27-SS-002",
+          "quote": "Countable income for the individual must be at or below 100% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "6eb721946dd237510a4eaa7fe11f1fb3c2688fb4faf1e8aeeee03cc045865d71",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "477 NAC 23, resources for non-MAGI programs",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Documents/477%20NAC%2023%20-%20Resources%20for%20Non-Modified%20Adjusted%20Gross%20Income%20(MAGI)%20Programs.pdf",
+          "quote": "(1) One member unit: $4,000; (2) Two member unit: $6,000;",
+          "quote_sha256": "a6ea075fdc47c8d088df2e1199f170d045facc6d4ad81a09551990514bbc7e0c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska DHHS 477-000-012, income and resource chart",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Documents/477-000-012.pdf",
+          "quote": "**1** 967 994 987 1,014 **2** 1,450 1,491 1,470 1,511",
+          "quote_sha256": "083882da846a4138aff12170131ece75ad548ad5cffe3ef5db25f87f96ec653b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01110.003, SSI resource limits",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501110003",
+          "locator": "Table of resource limits",
+          "quote": "| 1/1/89 | 2,000 | 3,000 |",
+          "quote_sha256": "858f094503195135e42a8da60a5acafd7b4f85ebc88f20332b3b306d2f32b18a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska DHHS 477-000-012, income and resource chart",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Documents/477-000-012.pdf",
+          "quote": "**1** 392 1,330 **2** 392 1,804",
+          "quote_sha256": "fbb63261db7d802fe4c6820aaea7786b8651b3ddab03228ac6130050783e5588",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska DHHS, What is Medicaid",
+          "role": "explains",
+          "url": "https://dhhs.ne.gov/DD%20Documents/What%20is%20Medicaid.pdf",
+          "quote": "Private health insurance expenses are an allowable income deduction with some restrictions.",
+          "quote_sha256": "d98fcd9bbb22daa4d665f6af94df355fe9520541701194c8eddb9fa71c5432d5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The rule at 477 NAC 27-002 covers aged, blind and disabled people. The resource limit in the chart applies to the agency's own groups; SSI recipients meet SSI's $2,000 and $3,000."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 400000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 39200,
+        "medically_needy_income_couple_cents": 39200,
+        "medically_needy_resource_individual_cents": 400000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Private health insurance costs, with some restrictions. The agency gives no dollar amount."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Nebraska",
+          "quote": "|Nebraska |SSI |X |",
+          "quote_sha256": "90b0ec5afdeae1e20e0031cc1441e7f52e48b970788080e8589e520ef034d1c2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "At present, the Commonwealth of the Northern Mariana Islands (NMI) and eight States are SSI Criteria States.",
+          "quote_sha256": "e43a0f77c6fb6fb768d3d38624d6e84924be9dce44855b591800addd8e76081f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "477 NAC 27-002",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/regulations/nebraska/477-Neb-Admin-Code-ch-27-SS-002",
+          "quote": "A separate application for Medicaid must be submitted before eligibility can be determined.",
+          "quote_sha256": "cd4e896e832cd765e6a1666fb04da4ca36f59259d8521b39df476eb46fc238d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "477 NAC 27-002",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/nebraska/477-Neb-Admin-Code-ch-27-SS-002",
+          "quote": "Countable income for the individual must be at or below 100% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "6eb721946dd237510a4eaa7fe11f1fb3c2688fb4faf1e8aeeee03cc045865d71",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "477 NAC 23, resources for non-MAGI programs",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Documents/477%20NAC%2023%20-%20Resources%20for%20Non-Modified%20Adjusted%20Gross%20Income%20(MAGI)%20Programs.pdf",
+          "quote": "(1) One member unit: $4,000; (2) Two member unit: $6,000;",
+          "quote_sha256": "a6ea075fdc47c8d088df2e1199f170d045facc6d4ad81a09551990514bbc7e0c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Individual 1,029.00",
+          "quote_sha256": "f0456a16cf8d53ecf521660078056417a8662c875691e6b4e9d39a4ea521a19b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Couple 1,544.00",
+          "quote_sha256": "465617b1c9f31d4e353fda50c90e94a7f67909d6cd882e42ce56aba73bce1638",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "quote": "States must update their standards in accordance with this information for the changes that become effective on January 1, 2027.",
+          "quote_sha256": "282aa0097e514e25888b2ba6031cb6573ef81ecb2c616a6d575340bfabb37e79",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01110.003, SSI resource limits",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501110003",
+          "locator": "Table of resource limits",
+          "quote": "| 1/1/89 | 2,000 | 3,000 |",
+          "quote_sha256": "858f094503195135e42a8da60a5acafd7b4f85ebc88f20332b3b306d2f32b18a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska DHHS 477-000-012, income and resource chart",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Documents/477-000-012.pdf",
+          "quote": "**1** 392 1,330 **2** 392 1,804",
+          "quote_sha256": "fbb63261db7d802fe4c6820aaea7786b8651b3ddab03228ac6130050783e5588",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Nebraska DHHS, What is Medicaid",
+          "role": "explains",
+          "url": "https://dhhs.ne.gov/DD%20Documents/What%20is%20Medicaid.pdf",
+          "quote": "Private health insurance expenses are an allowable income deduction with some restrictions.",
+          "quote_sha256": "d98fcd9bbb22daa4d665f6af94df355fe9520541701194c8eddb9fa71c5432d5",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The 2027 amounts are the SSI rates CMS told each agency to use from January 1, 2027. The agency's own 2027 chart was not out on December 25, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Nebraska on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 400000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 39200,
+        "medically_needy_income_couple_cents": 39200,
+        "medically_needy_resource_individual_cents": 400000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Private health insurance costs, with some restrictions. The agency gives no dollar amount."
+      }
+    },
+    {
+      "name": "Nebraska on 2027-01-01: $1,029 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 400000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 39200,
+        "medically_needy_income_couple_cents": 39200,
+        "medically_needy_resource_individual_cents": 400000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Private health insurance costs, with some restrictions. The agency gives no dollar amount."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NE/medicaid/medicaid-aged-blind-disabled-standards-ne.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

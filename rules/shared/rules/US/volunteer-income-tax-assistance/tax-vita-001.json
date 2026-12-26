@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-10-01"
       },
       "status": "active",
       "logic": {
@@ -58,6 +58,24 @@
       },
       "legal_basis": [
         {
+          "citation": "IRS, Fact Sheet for SPEC Partners: Volunteer Training for 2016 Filing Season, September 2015",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-utl/FactSheet2016PartnerTraining.pdf",
+          "locator": "Tax Law Training",
+          "quote": "All volunteers answering tax law questions, teaching tax law, preparing or correcting tax returns, and/or conducting quality reviews of completed tax returns must be IRS certified in tax law. ... Quality reviewers must certify to Basic, or higher, depending on the complexity of returns prepared at the site.",
+          "quote_sha256": "f5c1ea2a559189c09acd9745bb06c3a2c13df2d229503543f94c667d31ca0f1d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 5166, VITA/TCE Volunteer Quality Site Requirements",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-pdf/p5166.pdf",
+          "locator": "Certification",
+          "quote": "IRS tax law certified volunteer preparers can only prepare returns with tax issues that fall within their certification level. For example, if the site is preparing tax returns above the Basic certification level, the volunteer preparer must certify to the level needed to prepare these returns.",
+          "quote_sha256": "22a19adc1279050d989be38b5e25359b0fca3689a8897b993d10b93282fc3f59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "IRS Pub 1084 Sec.4.1",
           "role": "sets",
           "url": "https://www.irs.gov/pub/irs-pdf/p4961.pdf",
@@ -66,16 +84,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The IRS training sheet dated September 2015 already asks every volunteer preparer to be certified, and Publication 5166 states the present rule that the level must cover the return."
       },
       "title": "TAX_VITA_001",
-      "notes": "VITA preparer certification tier must meet or exceed the minimum tier required for the return type. IRS Pub 1084 Sec.4.1; IRC Sec. 6695(b). Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "VITA preparer certification tier must meet or exceed the minimum tier required for the return type. IRS Pub 1084 Sec.4.1; IRC Sec. 6695(b). Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by October 1, 2015. The true start is not shown and may be earlier. The numbers for the levels are this app's own way of ranking them."
     }
   ],
   "origin": [

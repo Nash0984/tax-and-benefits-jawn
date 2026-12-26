@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2018-01-01"
       },
       "status": "active",
       "logic": {
@@ -50,6 +50,15 @@
         }
       },
       "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(h)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "locator": "Subsection (h)(1)",
+          "quote": "In the case of a taxable year beginning after December 31, 2017, this section shall be applied as provided in paragraphs (2) through (7).",
+          "quote_sha256": "ba3e169e798a5ba9ed47c60fd78215632d2a144de72ede6663f6d637dd7739fd",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "26 U.S.C. 24(h)(3)",
           "role": "sets",
@@ -76,10 +85,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "$400,000 is where the credit starts to shrink on a joint return, not where it ends. For every other filer the credit starts to shrink at $200,000. The rule now says who gets the full credit."
+        "reason": "Already corrected earlier on December 25: the title and note now say it is the highest income for the full credit, and that the credit shrinks above it. Only the start date is still borrowed. These thresholds apply to tax years after 2017. fr-us-ctc-child-tax-credit-eligible-gate holds the test for who gets any credit, and federal.income-tax.ctc-parameters holds the figures for the amount. The same id is also in packages-2/child-care-and-other.json."
       },
       "title": "Child Tax Credit - highest income for the full credit: $400,000 on a joint return, $200,000 for others (IRC Sec. 24(h)(3))",
-      "notes": "Above the threshold the credit falls by $50 for each $1,000 or part of it. The full formula is in federal.income-tax.ctc-parameters. Workbook source file: federal-baseline.rules.ts."
+      "notes": "Above the threshold the credit falls by $50 for each $1,000 or part of it. The full formula is in federal.income-tax.ctc-parameters. Workbook source file: federal-baseline.rules.ts. A false answer means a smaller credit, and not no credit. Above the threshold the credit falls by $50 for each $1,000 or part of it. The figures are in federal.income-tax.ctc-parameters, and fr-us-ctc-child-tax-credit-eligible-gate says who still gets some credit. In tax year 2021 a separate lower threshold also applied to the temporary increase."
     }
   ],
   "tests": [

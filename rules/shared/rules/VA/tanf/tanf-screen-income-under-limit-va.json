@@ -1,0 +1,216 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.va",
+  "title": "Virginia TANF screening income test",
+  "statement": "True when a new applicant's monthly income passes both Virginia tests: gross income at or under the maximum income chart, then earnings less the SNAP standard deduction and 20 percent of the rest, plus unearned income, under the standard of assistance. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Virginia Department of Social Services",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "virginia_tanf_group_iii_locality",
+      "unit": "bool"
+    },
+    {
+      "fact": "snap_standard_deduction",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                },
+                {
+                  "ref": "tanf.gross-income-limit.va"
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        80,
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "tanf_monthly_gross_earned_income"
+                                },
+                                {
+                                  "fact": "snap_standard_deduction"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "tanf_monthly_unearned_income"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "ref": "tanf.payment-standard.va"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia TANF Manual 305.1",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "305.1 A",
+          "quote": "If the income of the assistance unit is equal to or less than the maximum income level, income is screened at the standard of assistance, allowing income disregards when appropriate.",
+          "quote_sha256": "010f6977969978153d91835a858c2e30bb528c57575252c57fb47927a00b86cf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "22VAC40-295-50(A)",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/admincode/title22/agency40/chapter295/section50",
+          "locator": "subsection A",
+          "quote": "The assistance unit is income eligible if the net income of the assistance unit is less than the standard of assistance.",
+          "quote_sha256": "ff71fb2a3686e7b487bd647a76883f0afdd0bb151b65a33cd7d245f3c65fb65a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "22VAC40-295-50(C)",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/admincode/title22/agency40/chapter295/section50",
+          "locator": "subsection C",
+          "quote": "C. When determining initial eligibility, or ongoing eligibility for non-VIEW participants, the following is disregarded from the monthly earned income of the assistance unit:\n1. An amount equal to the standard deduction used in the Food Stamp program; and\n2. Twenty percent of the remainder.",
+          "quote_sha256": "4c57da689decb9403460963b600ec544a908ada671f341c8e78f754d4314b064",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "snap_standard_deduction is the SNAP standard deduction for the family size on the day tested ($209 for one to three people through September 30, 2026). It comes off once for the family. The examples here use $209."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people in a Group II locality earning $811.49 a month pass",
+      "on": "2026-09-30",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 81149,
+        "tanf_monthly_unearned_income": 0,
+        "virginia_tanf_group_iii_locality": false,
+        "snap_standard_deduction": 20900
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people in a Group II locality earning $811.50 fail",
+      "on": "2026-09-30",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 81150,
+        "tanf_monthly_unearned_income": 0,
+        "virginia_tanf_group_iii_locality": false,
+        "snap_standard_deduction": 20900
+      },
+      "expect": false
+    },
+    {
+      "name": "Three people in a Group III locality earning $942.74 a month pass",
+      "on": "2026-09-30",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 94274,
+        "tanf_monthly_unearned_income": 0,
+        "virginia_tanf_group_iii_locality": true,
+        "snap_standard_deduction": 20900
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people in a Group III locality earning $942.75 fail",
+      "on": "2026-09-30",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 94275,
+        "tanf_monthly_unearned_income": 0,
+        "virginia_tanf_group_iii_locality": true,
+        "snap_standard_deduction": 20900
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VA/tanf/tanf-screen-income-under-limit-va.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

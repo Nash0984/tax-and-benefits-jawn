@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -55,6 +55,33 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: West Virginia",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... West Virginia 158% 141% 133% 300% 158% N/A 133% 133% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "bbffcd89a636f4c846713e18832fb67b23422e5deb80d89c53687a27c5ba7d14",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: West Virginia",
+          "quote": "West Virginia 14 133",
+          "quote_sha256": "6a2df43d179bf57e4907503a336956354ba20e60dcaff0e41c5dc497369114dd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "W. Va. Code Sec. 9-5-17; 42 CFR 435.603(d)(3)",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -63,16 +90,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The expansion group and its 133 percent standard, 138 with the disregard, were settled in the first list for this jurisdiction. Only the start date changes."
       },
       "title": "West Virginia Medicaid - MAGI Income Test (138% FPL; W. Va. Code Sec. 9-5-17)",
-      "notes": "West Virginia Medicaid ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults 19-64. West Virginia adopted full ACA Medicaid expansion in 2014. The 5% income disregard is folded into the 138% threshold per CMS guidance. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: wv.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "West Virginia Medicaid ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults 19-64. West Virginia adopted full ACA Medicaid expansion in 2014. The 5% income disregard is folded into the 138% threshold per CMS guidance. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: wv.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

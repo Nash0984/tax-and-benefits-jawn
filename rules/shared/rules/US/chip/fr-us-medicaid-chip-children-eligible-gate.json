@@ -41,7 +41,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -93,17 +93,48 @@
       },
       "legal_basis": [
         {
+          "citation": "42 CFR 457.315(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.315",
+          "locator": "Paragraph (a)",
+          "quote": "Effective January 1, 2014, the State must apply the financial methodologies set forth in paragraphs (b) through (i) of § 435.603 of this chapter in determining the financial eligibility of all individuals for CHIP.",
+          "quote_sha256": "f52e653868279d5b5c9f25151398f8953f9fdbc6040477c32e96015682c4af75",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 457.310(b)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.310",
+          "locator": "Paragraph (b)(2)",
+          "quote": "A targeted low-income child must not be— (i) Found eligible or potentially eligible for Medicaid",
+          "quote_sha256": "6007147d1bb9892ca767dc2641835d8f50e0f7e4c5bb683ede97332e87ac1f66",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1397jj(c)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1397jj/",
+          "locator": "Subsection (c)(1)",
+          "quote": "The term “child” means an individual under 19 years of age.",
+          "quote_sha256": "b73cecb72595b496ea62938fb7f8a1389bd3283d06301ebfac5509654b883a59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 U.S.C. § 1397aa; 42 CFR § 457.310(b)(1)-(2); 42 CFR § 435.603(d)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/part-457/section-457.310"
         }
       ],
-      "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-13",
-        "reason": "Imported fr_us_medicaid_chip_children_eligible_gate from Nash0984/JAWNmono1 and added the 42 CFR § 457.310(b)(2) no-Medicaid and no-other-creditable-coverage conditions before activation."
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
-      "notes": "Source assertion checked only age < 19 and MAGI <= chip_fpl_ceiling_pct % FPL; corrected against 42 CFR § 457.310(b)(2) to require not_medicaid_eligible and no_other_creditable_coverage."
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The age and other coverage tests are as old as CHIP, but this rule uses MAGI income, which CHIP adopted on January 1, 2014. The logic matches 42 CFR 457.310."
+      },
+      "notes": "Source assertion checked only age < 19 and MAGI <= chip_fpl_ceiling_pct % FPL; corrected against 42 CFR § 457.310(b)(2) to require not_medicaid_eligible and no_other_creditable_coverage. The rule tests income with the MAGI method, which CHIP has used since January 1, 2014. Children of some public employees and residents of institutions are left out by other rules."
     }
   ],
   "tests": [

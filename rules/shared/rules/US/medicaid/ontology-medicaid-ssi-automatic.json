@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.medicaid_ssi_automatic"
   ],
-  "title": "SSI recipients are automatically eligible for Medicaid in most states",
-  "statement": "SSI recipients are automatically eligible for Medicaid in most states",
+  "title": "SSI recipients get Medicaid, except where a jurisdiction uses stricter rules",
+  "statement": "A person who gets SSI must be given Medicaid, except in the eight jurisdictions that may use stricter tests than SSI: Connecticut, Hawaii, Illinois, Minnesota, Missouri, New Hampshire, North Dakota and Virginia. There, an SSI recipient has to meet the jurisdiction's own tests.",
   "program": "medicaid",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
@@ -14,6 +14,10 @@
   "unit": "bool",
   "period": "none",
   "inputs": [
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    },
     {
       "fact": "medicaid_ssi_eligible",
       "unit": "bool"
@@ -26,13 +30,85 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2016-08-01"
       },
       "status": "active",
       "logic": {
         "expr": {
           "op": "or",
           "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "CT"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "HI"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "IL"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "MN"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "MO"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "NH"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "ND"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "VA"
+              ]
+            },
             {
               "op": "not",
               "args": [
@@ -49,24 +125,163 @@
       },
       "legal_basis": [
         {
-          "citation": "42 CFR 435.120",
+          "citation": "Ohio Department of Medicaid, MEMTL 116",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/section-435.120",
-          "quote": "Except as allowed under Sec. 435.121, the agency must provide Medicaid to aged, blind, and disabled individuals or couples who are receiving or are deemed to be receiving SSI.",
-          "quote_sha256": "d9d3cf8ff5b76015caa83cd29a8a52737da6cf882f613913c30f599f71429195"
+          "url": "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/About%20Us/PoliciesGuidelines/MEMTL/MEMTL-116.pdf",
+          "quote": "Effective August 1, 2016, Ohio transitioned from being a 209(b) state to a 1634 state for Medicaid eligibility.",
+          "quote_sha256": "d06c3e17ffd93c9a63afa6641dba5d8ae2e10b67bba5b293432733dcc578c6a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.120",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/cfr/text/42/435.120",
+          "quote": "Except as allowed under § 435.121, the agency must provide Medicaid to aged, blind, and disabled individuals or couples who are receiving or are deemed to be receiving SSI.",
+          "quote_sha256": "bfca95fbc69eeea77da68ac815ecad32d325fb40475d2844d24c6ee38e8719f1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.121(a)(1)",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/cfr/text/42/435.121",
+          "locator": "Paragraph (a)(1)",
+          "quote": "If the agency does not provide Medicaid under § 435.120 to aged, blind, and disabled individuals who are SSI beneficiaries, the agency must provide Medicaid to aged, blind, and disabled individuals who meet eligibility requirements that are specified in this section.",
+          "quote_sha256": "b6e42c6caad32417667407ea7ebb56dc2a3f32941340ee018be7ae8a620ce93c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010, section A.1",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Table of 209(b) States: Connecticut, Hawaii, Illinois, Minnesota, Missouri, New Hampshire, North Dakota, Virginia",
+          "quote": "At present, there are eight 209(b) States.",
+          "quote_sha256": "b82f0c55c9fe0a42cb4656a2e71e3cd8ae79631dd09570e7fb926521d298f49e",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "SSA lists eight jurisdictions with stricter rules. Ohio left the list on August 1, 2016, so the list in this rule starts then."
       },
-      "title": "SSI recipients are automatically eligible for Medicaid in most states",
-      "notes": "SSI recipients are automatically eligible for Medicaid in most states Decides: medicaid_ssi_eligible. Modality: obligation; domain: disability. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "SSI recipients get Medicaid, except where a jurisdiction uses stricter rules",
+      "notes": "In Alaska, Idaho, Kansas, Nebraska, Nevada, Oklahoma, Oregon, Utah and the Northern Mariana Islands the SSI tests apply, but the person applies for Medicaid separately (POMS SI 01715.010, section A.2). Workbook source file: baseRules.ts. The link between SSI and Medicaid is much older. This list of eight jurisdictions with stricter rules dates from the day Ohio left it."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania, gets SSI, marked not eligible: wrong",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "PA",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Pennsylvania, gets SSI, marked eligible: right",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "PA",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "CT, gets SSI, marked not eligible: the rule does not decide it",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "CT",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "HI, gets SSI, marked not eligible: the rule does not decide it",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "HI",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "IL, gets SSI, marked not eligible: the rule does not decide it",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "IL",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "MN, gets SSI, marked not eligible: the rule does not decide it",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "MN",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "MO, gets SSI, marked not eligible: the rule does not decide it",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "MO",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "NH, gets SSI, marked not eligible: the rule does not decide it",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "NH",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "ND, gets SSI, marked not eligible: the rule does not decide it",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "ND",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "VA, gets SSI, marked not eligible: the rule does not decide it",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "VA",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Alaska, gets SSI, marked not eligible: wrong",
+      "on": "2026-12-01",
+      "facts": {
+        "jurisdiction_code": "AK",
+        "ssi_recipient": true,
+        "medicaid_ssi_eligible": false
+      },
+      "expect": false
     }
   ],
   "origin": [

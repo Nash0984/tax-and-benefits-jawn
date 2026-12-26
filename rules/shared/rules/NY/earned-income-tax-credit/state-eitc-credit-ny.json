@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.ny",
-  "title": "New York earned income credit for tax year 2026",
-  "statement": "The New York State earned income credit for tax year 2026, in cents: 30 percent of the federal credit, less the household credit. It is refundable (refund text not quoted here). `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. The credit is reduced by the household credit of Tax Law 606(b), which this rule does not compute, so it may overstate by that amount. New York City's own credit is separate and not covered here.",
+  "title": "New York earned income credit for tax years 2026 and later",
+  "statement": "The New York State earned income credit for tax years 2026 and later, in cents: 30 percent of the federal credit, less the household credit. It is refundable (refund text not quoted here). `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. The credit is reduced by the household credit of Tax Law 606(b), which this rule does not compute, so it may overstate by that amount. New York City's own credit is separate and not covered here.",
   "program": "earned-income-tax-credit",
   "agency": "New York State Department of Taxation and Finance",
   "jurisdiction": "NY",
@@ -67,12 +67,64 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. The credit is reduced by the household credit of Tax Law 606(b), which this rule does not compute, so it may overstate by that amount. New York City's own credit is separate and not covered here."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 30,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 606(d)(1) (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "quote": "(d) Earned income credit. (1) General. A taxpayer shall be allowed a credit as provided herein equal to (i) the applicable percentage of the earned income credit allowed under section thirty-two of the internal revenue code for the same taxable year, (ii) reduced by the credit permitted under subsection (b) of this section.",
+          "quote_sha256": "14279760bdee2bd9c4a8a9230b0c88f598fe6526618791017c5c05986be1a9a8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 606(d)(1) (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "quote": "(vii) thirty percent for taxable years beginning in two thousand three and thereafter.",
+          "quote_sha256": "61bd28a4731b64941004036a9e7980e409b9044a0426c27584b076c39245481c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "The credit is reduced by the household credit of Tax Law 606(b), which this rule does not compute, so it may overstate by that amount."
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $600 before the household credit",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 60000
+    },
+    {
+      "name": "$2,000 federal credit: $600 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

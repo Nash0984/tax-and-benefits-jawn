@@ -1,0 +1,247 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.nh",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, New Hampshire",
+  "statement": "New Hampshire's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. Some tests are stricter than SSI's, so an SSI recipient applies to the agency for Medicaid. The SSI related limit is $1,008 a month, or $1,492 for a couple, with resources up to $1,500 for one person or a couple. A person with more income can spend down to $939 a month, or $1,093 for a couple, with resources up to $2,500, or $4,000 for a couple. Also ignored, beyond the usual SSI exclusions: $13 a month for one person, or $20 for a person and spouse, in place of SSI's $20.",
+  "program": "medicaid",
+  "agency": "New Hampshire Department of Health and Human Services",
+  "jurisdiction": "NH",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 100800,
+        "ssi_related_income_couple_cents": 149200,
+        "ssi_related_resource_individual_cents": 150000,
+        "ssi_related_resource_couple_cents": 150000,
+        "medically_needy_income_individual_cents": 93900,
+        "medically_needy_income_couple_cents": 109300,
+        "medically_needy_resource_individual_cents": 250000,
+        "medically_needy_resource_couple_cents": 400000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$13 a month for one person, or $20 for a person and spouse, in place of SSI's $20."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: New Hampshire",
+          "quote": "|New Hampshire |209(b) |X |",
+          "quote_sha256": "2605c452ec9a6810b8d27d65c9b2722633eac6d74bbdf29910c6ed1678b584b2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "At present, there are eight 209(b) States.",
+          "quote_sha256": "b82f0c55c9fe0a42cb4656a2e71e3cd8ae79631dd09570e7fb926521d298f49e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Hampshire Medical Assistance Manual, Table A, SR 26-01, dated 01/26",
+          "role": "sets",
+          "url": "https://dhhs.nh.gov/mam_htm/html/601_table_a_income_limits_mam.htm",
+          "quote": "$1,008 $1,492 |**(PIL)** $939 $1,093",
+          "quote_sha256": "34e951d2bcba21ecab55be064ccecbcfc20c9e27403b56a37258975199bbf43e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Admin. Rules He-W 800",
+          "role": "sets",
+          "url": "https://gc.nh.gov/rules/state_agencies/he-w800.html",
+          "quote": "The resource limit for adult categorically-needy medical assistance shall be $1,500",
+          "quote_sha256": "08ad3749b6003b8927ac9fc4571a201d942e7a3360abd0e3f8ea6b3971c8b8a5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Admin. Rules He-W 800",
+          "role": "sets",
+          "url": "https://gc.nh.gov/rules/state_agencies/he-w800.html",
+          "quote": "(1) For a single individual, $2,500; (2) For 2 individuals, $4,000;",
+          "quote_sha256": "802048b9b8604efb07f806b11cd91c0b6726b7d7fd6d25af0c4c74ada62e695c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Admin. Rules He-W 854.16",
+          "role": "sets",
+          "url": "https://gc.nh.gov/rules/state_agencies/he-w800.html",
+          "quote": "(1) The standard disregard for one individual shall be $13.00;",
+          "quote_sha256": "c2b3b0b8739a09885dfd71d45da8747337954fd31e1a58842ff254e1080c55c4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Admin. Rules He-W 854.16",
+          "role": "sets",
+          "url": "https://gc.nh.gov/rules/state_agencies/he-w800.html",
+          "quote": "(2) The standard disregard shall be $20.00 for an individual and applicant or nonapplicant spouse",
+          "quote_sha256": "09384986f9256f75cd2b38b9f0acd769b84932c92014ba5d2a09aa176be2a200",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The SSI related amounts are the standard of need for a person or couple living independently. The medically needy level is the agency's protected income level. KFF's 2026 survey shows older amounts: $926 and $1,073 for the medically needy level, and $994 and $1,471 for the SSI related limit. MACPAC's 71 and 76 percent agree with the agency's Table A. New Hampshire has no poverty level group."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 104300,
+        "ssi_related_resource_individual_cents": 150000,
+        "ssi_related_resource_couple_cents": 150000,
+        "medically_needy_resource_individual_cents": 250000,
+        "medically_needy_resource_couple_cents": 400000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$13 a month for one person, or $20 for a person and spouse, in place of SSI's $20."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: New Hampshire",
+          "quote": "|New Hampshire |209(b) |X |",
+          "quote_sha256": "2605c452ec9a6810b8d27d65c9b2722633eac6d74bbdf29910c6ed1678b584b2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "At present, there are eight 209(b) States.",
+          "quote_sha256": "b82f0c55c9fe0a42cb4656a2e71e3cd8ae79631dd09570e7fb926521d298f49e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Hampshire Bureau of Developmental Services, standard of need memo",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/documents2/bdsstandardofneed.pdf",
+          "quote": "**$1,043 per month** formerly $1,008",
+          "quote_sha256": "c3edd0a1896d030edbcc45f25a31d38dfca8c67014098cc0e125dba060267039",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Admin. Rules He-W 800",
+          "role": "sets",
+          "url": "https://gc.nh.gov/rules/state_agencies/he-w800.html",
+          "quote": "The resource limit for adult categorically-needy medical assistance shall be $1,500",
+          "quote_sha256": "08ad3749b6003b8927ac9fc4571a201d942e7a3360abd0e3f8ea6b3971c8b8a5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Admin. Rules He-W 800",
+          "role": "sets",
+          "url": "https://gc.nh.gov/rules/state_agencies/he-w800.html",
+          "quote": "(1) For a single individual, $2,500; (2) For 2 individuals, $4,000;",
+          "quote_sha256": "802048b9b8604efb07f806b11cd91c0b6726b7d7fd6d25af0c4c74ada62e695c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Admin. Rules He-W 854.16",
+          "role": "sets",
+          "url": "https://gc.nh.gov/rules/state_agencies/he-w800.html",
+          "quote": "(1) The standard disregard for one individual shall be $13.00;",
+          "quote_sha256": "c2b3b0b8739a09885dfd71d45da8747337954fd31e1a58842ff254e1080c55c4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Admin. Rules He-W 854.16",
+          "role": "sets",
+          "url": "https://gc.nh.gov/rules/state_agencies/he-w800.html",
+          "quote": "(2) The standard disregard shall be $20.00 for an individual and applicant or nonapplicant spouse",
+          "quote_sha256": "09384986f9256f75cd2b38b9f0acd769b84932c92014ba5d2a09aa176be2a200",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The agency published only the 2027 amount for one person. The 2027 couple amount and the 2027 medically needy income levels are left out. The same memo says the protected income level stays at $916, which conflicts with the $939 in Table A. New Hampshire has no poverty level group."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Hampshire on 2026-12-25: $1,008 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 100800,
+        "ssi_related_income_couple_cents": 149200,
+        "ssi_related_resource_individual_cents": 150000,
+        "ssi_related_resource_couple_cents": 150000,
+        "medically_needy_income_individual_cents": 93900,
+        "medically_needy_income_couple_cents": 109300,
+        "medically_needy_resource_individual_cents": 250000,
+        "medically_needy_resource_couple_cents": 400000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$13 a month for one person, or $20 for a person and spouse, in place of SSI's $20."
+      }
+    },
+    {
+      "name": "New Hampshire on 2027-01-01: $1,043 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 104300,
+        "ssi_related_resource_individual_cents": 150000,
+        "ssi_related_resource_couple_cents": 150000,
+        "medically_needy_resource_individual_cents": 250000,
+        "medically_needy_resource_couple_cents": 400000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "$13 a month for one person, or $20 for a person and spouse, in place of SSI's $20."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NH/medicaid/medicaid-aged-blind-disabled-standards-nh.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

@@ -37,7 +37,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1999-10-01"
       },
       "status": "active",
       "logic": {
@@ -96,24 +96,51 @@
       },
       "legal_basis": [
         {
-          "citation": "Fla. Admin. Code Sec. 65A-4.205; 42 USC 607",
+          "citation": "Florida TANF annual report 2024-2025, on Fla. Stat. 445.024",
           "role": "sets",
           "url": "https://www.myflfamilies.com/documents/TANF%20Report%20for%202024-2025.pdf",
           "quote": "Participants must participate in work activities for not less than the minimum number of hours required under federal law in 42 USC s. 607(c), SSA, as amended by the Personal Responsibility and Work Opportunity Reconciliation Act (PRWORA).",
-          "quote_sha256": "54875f894c4e60ee44695cf53c27c3e1be94964e1cf24d7cb6e5b05757644b4b"
+          "quote_sha256": "54875f894c4e60ee44695cf53c27c3e1be94964e1cf24d7cb6e5b05757644b4b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fla. Stat. 414.065(2) (1998)",
+          "role": "sets",
+          "url": "https://www.flsenate.gov/Laws/statutes/1998/414.065",
+          "quote": "no participant be required to work more than 40 hours per week or less than the minimum number of hours required by federal law",
+          "quote_sha256": "b6e6bb7c293b2bed6c43db2b567cbb74fbc35cbdde20a88ce0e03682238c346b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 607(c)(1)(A)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec607.htm",
+          "locator": "(c)(1)(A) table",
+          "quote": "| 2000 or thereafter | 30. |",
+          "quote_sha256": "3969370f7b6db9760a29cdcd691d2d65e711b4885db5da903b02b02e4a98bbb4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 607(c)(1)(B)(i)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec607.htm",
+          "locator": "(c)(1)(B)(i)",
+          "quote": "the individual and the other parent in the family are participating in work activities for a total of at least 35 hours per week during the month",
+          "quote_sha256": "854ad105a1e8936ea048d0f1c9f378bf063e16c392a9e98ee50081783d52e942",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Florida has required at least the federal minimum hours since 1996, and the federal minimum became 30 hours in fiscal year 2000, so the 30 and 35 hour pair starts October 1, 1999."
       },
       "title": "Florida Work Program requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week",
-      "notes": "Florida Work Program requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week Decides: tanf_fl_work_requirement_met. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Florida Work Program requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week Decides: tanf_fl_work_requirement_met. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Florida law ties its hours to the federal minimum, which reached 30 hours for one parent on October 1, 1999."
     }
   ],
   "origin": [

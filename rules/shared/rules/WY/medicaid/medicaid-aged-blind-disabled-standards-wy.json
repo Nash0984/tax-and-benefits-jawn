@@ -1,0 +1,275 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.wy",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Wyoming",
+  "statement": "Wyoming's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA decides Medicaid along with SSI, so an SSI recipient does not apply separately. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple.",
+  "program": "medicaid",
+  "agency": "Wyoming Department of Health",
+  "jurisdiction": "WY",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Wyoming",
+          "quote": "|Wyoming |1634 | |",
+          "quote_sha256": "72728c49f9c0a6f085fc02c734ad05d812809fcc8b0b356cfac0f4e41a3c5e96",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming Medicaid Rules, Chapter 18",
+          "role": "sets",
+          "url": "https://health.wyo.gov/wp-content/uploads/2025/12/Chapter-18-1.pdf",
+          "quote": "Any individual who has been determined eligible by the Social Security Administration (SSA) for Supplemental Security Income (SSI) is not required to complete an application.",
+          "quote_sha256": "a8f09953f667f689197d0635209e4cac994bb51cb52c08db1fee23b35f6b6012",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming Medicaid manual M1005F",
+          "role": "explains",
+          "url": "https://ecom.wyo.gov/m1000-aged-blind-or-disabled-program/m1005-ssi-and-ssi-related/m1005f-ssi-eligible",
+          "quote": "Benefits will automatically authorize in WES through the SDX.",
+          "quote_sha256": "2d5e48c9c5a810b25a57c8ceb1fdbb912c6e58589a5713e3f4647cbc84d99ac1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming Medicaid manual, Table 1A",
+          "role": "sets",
+          "url": "https://sites.google.com/wyo.gov/ecom/tables/table1a",
+          "quote": "Monthly SSI Payment Standard: 1. Single $ 994 2. Couple $1, 491",
+          "quote_sha256": "629924e53fcd1c8744accf9cfd09145ed94c5746b6bec0c0ccd44e6a836a0ad6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming Medicaid manual, Table 7, October 1, 2026",
+          "role": "sets",
+          "url": "https://sites.google.com/wyo.gov/ecom/tables/table7",
+          "locator": "Table shown as a picture. This row reads Individual $2,000, Married Couple $3,000.",
+          "quote": "DAC, PICKLE, Widow/Widowers, TB, and Retroactive SSI",
+          "quote_sha256": "004d3f2583b56d6d9db597f9f72aa16be5a704c72513235df78d4ef7cc4e32e3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01110.003, SSI resource limits",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501110003",
+          "locator": "Table of resource limits",
+          "quote": "| 1/1/89 | 2,000 | 3,000 |",
+          "quote_sha256": "858f094503195135e42a8da60a5acafd7b4f85ebc88f20332b3b306d2f32b18a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Table 7 gives a $4,000 couple limit for nursing home and waiver care only. The agency gave notice on September 25, 2026 of a plan amendment that would ignore a further $1,000 for couples; it was not in the table. Wyoming has no poverty level group and no medically needy program. The sources read show no disregard beyond SSI's."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Wyoming",
+          "quote": "|Wyoming |1634 | |",
+          "quote_sha256": "72728c49f9c0a6f085fc02c734ad05d812809fcc8b0b356cfac0f4e41a3c5e96",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming Medicaid Rules, Chapter 18",
+          "role": "sets",
+          "url": "https://health.wyo.gov/wp-content/uploads/2025/12/Chapter-18-1.pdf",
+          "quote": "Any individual who has been determined eligible by the Social Security Administration (SSA) for Supplemental Security Income (SSI) is not required to complete an application.",
+          "quote_sha256": "a8f09953f667f689197d0635209e4cac994bb51cb52c08db1fee23b35f6b6012",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming Medicaid manual M1005F",
+          "role": "explains",
+          "url": "https://ecom.wyo.gov/m1000-aged-blind-or-disabled-program/m1005-ssi-and-ssi-related/m1005f-ssi-eligible",
+          "quote": "Benefits will automatically authorize in WES through the SDX.",
+          "quote_sha256": "2d5e48c9c5a810b25a57c8ceb1fdbb912c6e58589a5713e3f4647cbc84d99ac1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Individual 1,029.00",
+          "quote_sha256": "f0456a16cf8d53ecf521660078056417a8662c875691e6b4e9d39a4ea521a19b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Couple 1,544.00",
+          "quote_sha256": "465617b1c9f31d4e353fda50c90e94a7f67909d6cd882e42ce56aba73bce1638",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "quote": "States must update their standards in accordance with this information for the changes that become effective on January 1, 2027.",
+          "quote_sha256": "282aa0097e514e25888b2ba6031cb6573ef81ecb2c616a6d575340bfabb37e79",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming Medicaid manual, Table 7, October 1, 2026",
+          "role": "sets",
+          "url": "https://sites.google.com/wyo.gov/ecom/tables/table7",
+          "locator": "Table shown as a picture. This row reads Individual $2,000, Married Couple $3,000.",
+          "quote": "DAC, PICKLE, Widow/Widowers, TB, and Retroactive SSI",
+          "quote_sha256": "004d3f2583b56d6d9db597f9f72aa16be5a704c72513235df78d4ef7cc4e32e3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01110.003, SSI resource limits",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501110003",
+          "locator": "Table of resource limits",
+          "quote": "| 1/1/89 | 2,000 | 3,000 |",
+          "quote_sha256": "858f094503195135e42a8da60a5acafd7b4f85ebc88f20332b3b306d2f32b18a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The 2027 amounts are the SSI rates CMS told each agency to use from January 1, 2027. Wyoming has no poverty level group and no medically needy program. The sources read show no disregard beyond SSI's."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wyoming on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Wyoming on 2027-01-01: $1,029 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WY/medicaid/medicaid-aged-blind-disabled-standards-wy.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

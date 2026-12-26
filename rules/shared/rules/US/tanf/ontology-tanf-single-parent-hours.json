@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1999-10-01"
       },
       "status": "active",
       "logic": {
@@ -101,6 +101,33 @@
       },
       "legal_basis": [
         {
+          "citation": "42 U.S.C. 607(c)(1)(A)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec607.htm",
+          "locator": "(c)(1)(A)",
+          "quote": "a recipient is engaged in work for a month in a fiscal year if the recipient is participating in work activities for at least the minimum average number of hours per week specified in the following table during the month",
+          "quote_sha256": "40f91b22fdb6e7c5a01e4ec327852bbb92b84b19092ec680ed1a23cd01ba6bf3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 607(c)(1)(A)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec607.htm",
+          "locator": "(c)(1)(A) table",
+          "quote": "| 2000 or thereafter | 30. |",
+          "quote_sha256": "3969370f7b6db9760a29cdcd691d2d65e711b4885db5da903b02b02e4a98bbb4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 607(c)(2)(B)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec607.htm",
+          "locator": "(c)(2)(B)",
+          "quote": "a recipient who is the only parent or caretaker relative in the family of a child who has not attained 6 years of age is deemed to be engaged in work for a month if the recipient is engaged in work for an average of at least 20 hours\nper week during the month.",
+          "quote_sha256": "2e5b5718cba8d98fb4874e44a904c005b0cabd4e98949aaa868d20d81113e65c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "45 CFR 261.31",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-45/section-261.35",
@@ -109,16 +136,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Both halves of the rule were in force together from October 1, 1999, when the general figure reached 30 hours."
       },
       "title": "A single custodial parent must participate in work activities for at least 30 hours per week, or 20 hours per week if the parent has a child under age 6",
-      "notes": "A single custodial parent must participate in work activities for at least 30 hours per week, or 20 hours per week if the parent has a child under age 6 Decides: tanf_single_parent_work_met. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "A single custodial parent must participate in work activities for at least 30 hours per week, or 20 hours per week if the parent has a child under age 6 Decides: tanf_single_parent_work_met. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The hours table sets 30 hours for fiscal year 2000 and after, and fiscal year 2000 began October 1, 1999. The 20 hour rule for a parent of a child under 6 is older."
     }
   ],
   "origin": [

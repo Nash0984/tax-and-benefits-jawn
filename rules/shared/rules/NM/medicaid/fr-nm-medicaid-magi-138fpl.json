@@ -4,27 +4,28 @@
   "former_ids": [
     "fr_nm_medicaid_magi_138fpl"
   ],
-  "title": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.200.400.11)",
-  "statement": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.200.400.11)",
+  "title": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.296.400.9)",
+  "statement": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.296.400.9)",
   "program": "medicaid",
   "jurisdiction": "NM",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2020-02-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -36,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magiIncome"
+                  "fact": "magi_income"
                 }
               ]
             },
@@ -45,7 +46,7 @@
               "args": [
                 138,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -53,6 +54,22 @@
         }
       },
       "legal_basis": [
+        {
+          "citation": "8.296.400 NMAC (Other Adults), recipient requirements",
+          "role": "sets",
+          "url": "https://www.hca.nm.gov/wp-content/uploads/8_296_400.pdf",
+          "quote": "CHAPTER 296 MEDICAID ELIGIBILITY - OTHER ADULTS PART 400 RECIPIENT REQUIREMENTS ... [8.296.400.1 NMAC - Rp, 8.296.400.1 NMAC, 1/1/2014] ... has household income that is at or below one hundred thirty-three percent of the federal poverty\nlevel (FPL) for the applicable family size.",
+          "quote_sha256": "09ce0afcfefa2d165856357827d8c8fd49683ae400fc5a1c4336bab51b67d276",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Mexico Human Services Department, presentation to the Legislative Finance Committee, October 2017",
+          "role": "explains",
+          "url": "https://www.hca.nm.gov/wp-content/uploads/FileLinks/1597c7b0bb8046178dff827685b0108c/LFC_Presentation_Final_10.25.17_1.pdf",
+          "quote": "January 2014 also launched adult expansion of Medicaid",
+          "quote_sha256": "ece6375b921b93bd46def70c8dc29e1f5db274ec675fc4d97fb9a221f88846fe",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "NMAC 8.296.400.9; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
           "role": "sets",
@@ -76,17 +93,16 @@
         }
       ],
       "evidence": {
-        "tier": 0,
-        "verified_by": "Verified against New Mexico HCA Medicaid guidance and the current NMAC amendment history",
-        "verified_at": "2026-12-16"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Verified against New Mexico HCA Medicaid guidance and the current NMAC amendment history",
-        "at": "2026-12-16",
-        "reason": "Corrected the unsupported fiscal-year placeholder to the current other-adult rule amendment date and verified the active 133% FPL standard."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The start was the date of a later amendment. New Mexico has covered adults up to 133 percent of poverty, 138 with the federal 5 point disregard, since January 1, 2014."
       },
       "title": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.296.400.9)",
-      "notes": "New Mexico's current Other Adults rule covers adults ages 19-64 at or below 133% FPL, with the federal 5-point disregard. The current NMAC amendment history lists the applicable rule text as amended February 1, 2020."
+      "notes": "Other Adults, ages 19 to 64. The February 1, 2020 date in the section history is a later amendment."
     }
   ],
   "origin": [

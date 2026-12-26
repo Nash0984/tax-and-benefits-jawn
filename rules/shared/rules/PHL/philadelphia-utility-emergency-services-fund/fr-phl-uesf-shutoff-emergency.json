@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-08-15"
       },
       "status": "active",
       "logic": {
@@ -101,8 +101,24 @@
       },
       "legal_basis": [
         {
-          "citation": "UESF, Utility Grant Program",
+          "citation": "UESF, Utility Grant Program, Internet Archive copy of August 15, 2026",
           "role": "sets",
+          "url": "https://web.archive.org/web/20260815005401/https://uesfacts.org/our-programs/utility-grant-program/",
+          "quote": "your total household income must be at or below 150% percent for Peco assistance and 300% percent of the current federal poverty guidelines for PWD assistance. ... Have a notice of termination or be behind $75 or more.",
+          "quote_sha256": "54b214cad06283adb8cd53602b3a86c8755fc1dea29a8c6b3e580edb104a700d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "UESF, Utility Grant Program, Internet Archive copy of April 18, 2026",
+          "role": "explains",
+          "url": "https://web.archive.org/web/20260418164704/https://uesfacts.org/our-programs/utility-grant-program/",
+          "quote": "notice of termination or be off service for PECO or PWD",
+          "quote_sha256": "018d72a7357a97ee296ff4c36ec99d6229b2bbdd08a67ed3d48a13c4e550a7d3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "UESF, Utility Grant Program",
+          "role": "explains",
           "url": "https://uesfacts.org/our-programs/utility-grant-program/",
           "locator": "Eligibility list",
           "quote": "* Have a notice of termination or be off service for PECO. * Have a notice of termination or be behind $75 or more.",
@@ -117,16 +133,16 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored rule left out the water rule. UESF accepts a termination notice or service already off for PECO, and a termination notice or a balance of $75 or more for water."
+        "reason": "The page kept by the Internet Archive on August 15, 2026 is the first found with the present terms. On April 18, 2026 it still gave one income limit and one shutoff test for both utilities, so October 2025 was too early."
       },
       "title": "PHL UESF utility grant - shutoff or past-due condition for PECO and water",
-      "notes": "UESF is the nonprofit that runs the grant; its own page is the source. PECO is the electric and gas company, PWD the city water department. The page does not name water in the second line; the first line covers PECO. Workbook source file: phl.rules.ts."
+      "notes": "UESF is the nonprofit that runs the grant; its own page is the source. PECO is the electric and gas company, PWD the city water department. The page does not name water in the second line; the first line covers PECO. Workbook source file: phl.rules.ts. In effect by August 15, 2026; the true start is not shown and may be earlier. The page of April 18, 2026 still had other terms."
     }
   ],
   "tests": [
     {
       "name": "water, $75 behind, no notice",
-      "on": "2026-06-01",
+      "on": "2026-09-01",
       "facts": {
         "utility_provider": "PWD",
         "has_shutoff_notice": false,
@@ -137,7 +153,7 @@
     },
     {
       "name": "water, $74 behind, no notice",
-      "on": "2026-06-01",
+      "on": "2026-09-01",
       "facts": {
         "utility_provider": "PWD",
         "has_shutoff_notice": false,
@@ -148,7 +164,7 @@
     },
     {
       "name": "PECO, $75 behind, no notice",
-      "on": "2026-06-01",
+      "on": "2026-09-01",
       "facts": {
         "utility_provider": "PECO",
         "has_shutoff_notice": false,

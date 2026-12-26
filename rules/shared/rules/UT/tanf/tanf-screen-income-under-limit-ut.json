@@ -1,0 +1,453 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.ut",
+  "title": "Utah FEP (TANF) screening income test",
+  "statement": "True when a new applicant's monthly income passes both Utah tests: gross income at or under the gross limit, then earnings less $100 for each worker, plus unearned income, under the standard needs budget. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Utah Department of Workforce Services",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    },
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                },
+                {
+                  "ref": "tanf.gross-income-limit.ut"
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "tanf_monthly_gross_earned_income"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                10000,
+                                {
+                                  "fact": "tanf_employed_members"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "ref": "workbook.tanf-need-standard.1.monthly.ut"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            2
+                          ]
+                        },
+                        {
+                          "ref": "workbook.tanf-need-standard.2.monthly.ut"
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                3
+                              ]
+                            },
+                            {
+                              "ref": "workbook.tanf-need-standard.3.monthly.ut"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    4
+                                  ]
+                                },
+                                {
+                                  "ref": "workbook.tanf-need-standard.4.monthly.ut"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        5
+                                      ]
+                                    },
+                                    {
+                                      "ref": "workbook.tanf-need-standard.5.monthly.ut"
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            6
+                                          ]
+                                        },
+                                        {
+                                          "ref": "workbook.tanf-need-standard.6.monthly.ut"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                7
+                                              ]
+                                            },
+                                            {
+                                              "ref": "workbook.tanf-need-standard.7.monthly.ut"
+                                            },
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    8
+                                                  ]
+                                                },
+                                                {
+                                                  "ref": "workbook.tanf-need-standard.8.monthly.ut"
+                                                },
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        9
+                                                      ]
+                                                    },
+                                                    95700,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            10
+                                                          ]
+                                                        },
+                                                        99700,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                11
+                                                              ]
+                                                            },
+                                                            103800,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "tanf_budget_group_size"
+                                                                    },
+                                                                    12
+                                                                  ]
+                                                                },
+                                                                107900,
+                                                                {
+                                                                  "op": "if",
+                                                                  "args": [
+                                                                    {
+                                                                      "op": "le",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "tanf_budget_group_size"
+                                                                        },
+                                                                        13
+                                                                      ]
+                                                                    },
+                                                                    112000,
+                                                                    {
+                                                                      "op": "if",
+                                                                      "args": [
+                                                                        {
+                                                                          "op": "le",
+                                                                          "args": [
+                                                                            {
+                                                                              "fact": "tanf_budget_group_size"
+                                                                            },
+                                                                            14
+                                                                          ]
+                                                                        },
+                                                                        116100,
+                                                                        {
+                                                                          "op": "if",
+                                                                          "args": [
+                                                                            {
+                                                                              "op": "le",
+                                                                              "args": [
+                                                                                {
+                                                                                  "fact": "tanf_budget_group_size"
+                                                                                },
+                                                                                15
+                                                                              ]
+                                                                            },
+                                                                            120300,
+                                                                            124400
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin. Code R986-200-239(1)(a)",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined",
+          "locator": "(1)(a)",
+          "quote": "To be eligible for financial assistance, the household's gross countable income must be less than or equal to 185% of the Standard Needs Budget for the size of the household.",
+          "quote_sha256": "a6cd9ce7c4155883f2ba199d9a1fb3fbd49d1139e8fea95eb0156893e15a8d8b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R986-200-239(2)(a) and (b)",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined",
+          "locator": "(2)(a) and (b)",
+          "quote": "(a) a work expense allowance of $100 for each person in the household unit who is employed;\n(b) fifty percent of the remaining earned income after deducting the work expense allowance as provided in Subsection R986-200-239(2)(a), if the individual has received a financial assistance payment from the Department for one or more of the immediately preceding four months; and",
+          "quote_sha256": "1132e817202ea687d11ce7da526fb73aac5a12ec82e53a59c4a01d95f3719fdf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R986-200-239(4)(b)",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined",
+          "locator": "(4)(b)",
+          "quote": "(b) If the net income is equal to or greater than the SNB, the household is not eligible.",
+          "quote_sha256": "f112c21bf059bae9c2cefcfa2934d49e8856543c1019b88bfd0594469f99aa5a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Department of Workforce Services, Eligibility Manual, Table 1",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_1_-_Financial_Monthly_Income_Limits_and_Assistance_Amounts.htm",
+          "locator": "Net Test (Test 2) SNB column",
+          "quote": "| 1 | 608 | 329 | 383 | 287 |\n| 2 | 843 | 456 | 531 | 398 |\n| 3 | 1050 | 568 | 662 |  |\n| 4 | 1230 | 665 | 775 |  |\n| 5 | 1400 | 757 | 882 |  |\n| 6 | 1542 | 834 | 972 |  |\n| 7 | 1615 | 873 | 1017 |  |\n| 8 | 1690 | 914 | 1065 |  |\n| 9 | 1770 | 957 | 1116 |  |\n| 10 | 1844 | 997 | 1162 |  |\n| 11 | 1920 | 1038 | 1210 |  |\n| 12 | 1996 | 1079 | 1258 |  |\n| 13 | 2072 | 1120 | 1306 |  |\n| 14 | 2147 | 1161 | 1354 |  |\n| 15 | 2225 | 1203 | 1403 |  |\n| 16 | 2301 | 1244 | 1450 |  |",
+          "quote_sha256": "a781198a80cd8b6a77f737862fc5d598d05ae5e51da4087a331a5086cd73b1d4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Department of Workforce Services, Eligibility Manual, Table 1",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_1_-_Financial_Monthly_Income_Limits_and_Assistance_Amounts.htm",
+          "locator": "heading",
+          "quote": "able Effective:  October 1, 2022",
+          "quote_sha256": "1a7cfb120045910feee4209516992c0be088820fe790d077e7a3ceb83b183249",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "Reads the standard needs budgets already held for 1 to 8 people (workbook.tanf-need-standard) and adds 9 to 16. A family that got aid in the last 4 months also has half of the rest of its pay left out of the second test."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $667.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 66799,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $668.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 66800,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and eight children earning $1,056.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 9,
+        "tanf_monthly_gross_earned_income": 105699,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and eight children earning $1,057.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 9,
+        "tanf_monthly_gross_earned_income": 105700,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/UT/tanf/tanf-screen-income-under-limit-ut.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

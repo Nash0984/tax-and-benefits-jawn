@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.oh",
-  "title": "Ohio earned income credit for tax year 2026",
-  "statement": "The Ohio earned income tax credit for tax year 2026, in cents: 30 percent of the federal credit. It is not refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Not refundable: the credit cannot exceed the Ohio tax owed, which this rule does not compute.",
+  "title": "Ohio earned income credit for tax years 2026 and later",
+  "statement": "The Ohio earned income tax credit for tax years 2026 and later, in cents: 30 percent of the federal credit. It is not refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. Not refundable: the credit cannot exceed the Ohio tax owed, which this rule does not compute.",
   "program": "earned-income-tax-credit",
   "agency": "Ohio Department of Taxation",
   "jurisdiction": "OH",
@@ -58,12 +58,64 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Not refundable: the credit cannot exceed the Ohio tax owed, which this rule does not compute."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 30,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio Rev. Code 5747.71",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.71",
+          "quote": "The credit shall equal thirty per cent of the federal credit allowed for the taxable year.",
+          "quote_sha256": "536655686ac6ed22994041eb59e660ea1b5ef69daf5ba3157ece68239577c654",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Rev. Code 5747.71 (link markup removed)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.71",
+          "quote": "There is hereby allowed a nonrefundable credit against a taxpayer's aggregate tax liability under section 5747.02 of the Revised Code",
+          "quote_sha256": "eb51c217a9fb25ce9542ea0dad80fbe1489a9b5ba24cec0cd6ebef28ccad0412",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "Not refundable: the credit cannot exceed the Ohio tax owed, which this rule does not compute."
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $600 before the limit to tax owed",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 60000
+    },
+    {
+      "name": "$2,000 federal credit: $600 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

@@ -1,0 +1,263 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.family-wage-level.mn",
+  "title": "Minnesota MFIP family wage level",
+  "statement": "The monthly family wage level that countable income must be under, in cents: $1,617 for three people from October 1, 2026. It is 110 percent of the MFIP transitional standard, which joins cash and food aid.",
+  "program": "tanf",
+  "agency": "Minnesota Department of Children, Youth, and Families",
+  "jurisdiction": "MN",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tanf_budget_group_size"
+                },
+                1
+              ]
+            },
+            76700,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    2
+                  ]
+                },
+                126000,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        3
+                      ]
+                    },
+                    161700,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            4
+                          ]
+                        },
+                        193900,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                5
+                              ]
+                            },
+                            224100,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    6
+                                  ]
+                                },
+                                260000,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        7
+                                      ]
+                                    },
+                                    282900,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            8
+                                          ]
+                                        },
+                                        312300,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                9
+                                              ]
+                                            },
+                                            341300,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    10
+                                                  ]
+                                                },
+                                                369600,
+                                                {
+                                                  "op": "add",
+                                                  "args": [
+                                                    369600,
+                                                    {
+                                                      "op": "mul",
+                                                      "args": [
+                                                        28200,
+                                                        {
+                                                          "op": "sub",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            10
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Minnesota Combined Manual 0020.09, MFIP Assistance Standards (10/2026)",
+          "role": "sets",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-087592.pdf",
+          "locator": "Family Wage Level column (first figure in each row)",
+          "quote": "1 $767 $697 $443 $254\n\n2 $1,260 $1,145 $679 $466\n\n3 $1,617 $1,470 $799 $671\n\n4 $1,939 $1,763 $910 $853\n\n5 $2,241 $2,037 $1,006 $1,031\n\n6 $2,600 $2,364 $1,102 $1,262\n\n7 $2,829 $2,572 $1,199 $1,373\n\n8 $3,123 $2,839 $1,283 $1,556\n\n9 $3,413 $3,103 $1,363 $1,740\n\n10 $3,360 $3,360 $1,434 $1,926\n\nEach add'l person $282 $256 $68 $188",
+          "quote_sha256": "43bbf5414795c27e3c6e1ff7ac065a3723208a6cebc5563ada8660688f63090e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 142G.17, subd. 7",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/cite/142G.17",
+          "locator": "subdivision 7",
+          "quote": "The family wage level is 110 percent of the transitional standard under subdivision 5.",
+          "quote_sha256": "b13240efb949e5d6a70b91fa7ef8225a5383704449cb798c4eb82108724843d4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "The manual prints $3,360 for ten people, the same as the transitional standard and less than the $3,413 for nine. That is a misprint: 110 percent of $3,360 is $3,696, which is used here under the statute. The federal year 2026 level was $1,573 for three."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people: $1,617",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3
+      },
+      "expect": 161700
+    },
+    {
+      "name": "Ten people: 110 percent of $3,360 is $3,696",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 10
+      },
+      "expect": 369600
+    },
+    {
+      "name": "Twelve people: $3,696 plus 2 times $282",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 12
+      },
+      "expect": 426000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MN/tanf/tanf-family-wage-level-mn.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

@@ -4,8 +4,8 @@
   "former_ids": [
     "drive.fact_register.part_b_income_related_adjustment_2026_first_bracket.us"
   ],
-  "title": "Part B income-related adjustment, 2026 first bracket",
-  "statement": "Part B income-related adjustment, 2026 first bracket",
+  "title": "Part B income-related adjustment, first bracket, 2026 and 2027",
+  "statement": "Part B income-related adjustment, first bracket, 2026 and 2027",
   "program": "medicare-eligibility-and-enrollment",
   "jurisdiction": "US",
   "kind": "parameter",
@@ -40,6 +40,44 @@
       },
       "title": "Part B income-related adjustment, 2026 first bracket",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": "Individual MAGI above $112,000, joint above $224,000: total premium $293.10; top bracket $711.80 at $500,000 individual or $750,000 joint",
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1395r(i); CMS Fact Sheet: 2027 Medicare Parts A & B Premiums and Deductibles",
+          "role": "sets",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+          "locator": "Medicare Part B Income-Related Monthly Adjustment Amounts, full coverage table",
+          "quote": "Greater than $112,000 and less than or equal to $141,000 | Greater than $224,000 and less than or equal to $282,000 | $83.70 | $293.10 ... Greater than or equal to $500,000 | Greater than or equal to $750,000 | $502.40 | $711.80",
+          "quote_sha256": "cfc631cd64612c5a0aca7f0b55f5cbf66770a4a1e4ed53c51db3a77163ff4926",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS published the 2027 table in November 2026."
+      },
+      "title": "Part B income-related adjustment, 2027 first bracket",
+      "notes": "The Federal Register notice (FR Doc. 2026-23601) prints this table as a picture, so the quote is from the CMS fact sheet. The id keeps \"2026\" because ids never change; the version date says which year it covers."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "Individual MAGI above $112,000, joint above $224,000: total premium $293.10; top bracket $711.80 at $500,000 individual or $750,000 joint"
     }
   ],
   "origin": [

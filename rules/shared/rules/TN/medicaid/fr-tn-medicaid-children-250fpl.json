@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -103,8 +103,17 @@
       },
       "legal_basis": [
         {
-          "citation": "TennCare, Eligibility Categories, Children",
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
           "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Tennessee",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... Tennessee 195% 142% 133% 250% 195% N/A 106% 0% N ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "4525377e964c06825788e6479faabba55f9f6a3693fa1ea88f892b5dcc3f31f6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "TennCare, Eligibility Categories, Children",
+          "role": "explains",
           "url": "https://www.tn.gov/tenncare/members-applicants/eligibility/categories.html",
           "locator": "Children",
           "quote": "Age 0 up to 1 (195% FPL) ... Ages 1 up to 6 (142% FPL) ... Ages 6 up to 19 (133% FPL)",
@@ -128,10 +137,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The 250 percent limit belongs to CoverKids, the separate CHIP program, which fr-tn-chip-income-250fpl already tests. TennCare Medicaid covers children up to 195 percent under age 1, 142 percent at ages 1 to 5 and 133 percent at ages 6 to 18."
+        "reason": "CMS lists the three percents for Tennessee in its table of standards effective January 1, 2014. Only the start date changes."
       },
       "title": "Tennessee TennCare - Children Income Test (195% FPL under age 1, 142% ages 1-5, 133% ages 6-18)",
-      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4); compare income after any deduction the child gets. Uninsured children who lose TennCare Medicaid can stay in TennCare Standard at up to 211 percent, which this rule does not test. Workbook source file: tn.rules.ts."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4); compare income after any deduction the child gets. Uninsured children who lose TennCare Medicaid can stay in TennCare Standard at up to 211 percent, which this rule does not test. Workbook source file: tn.rules.ts. Medicaid limits: 195 percent under age 1, 142 percent for ages 1 to 5 and 133 percent for ages 6 to 18. The percents do not include the 5 point disregard."
     }
   ],
   "tests": [

@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.in",
-  "title": "Indiana earned income credit for tax year 2026",
-  "statement": "The Indiana earned income tax credit for tax year 2026, in cents: 10 percent of the federal credit, figured under the Internal Revenue Code as of January 1, 2023. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Indiana figures the federal credit under the Internal Revenue Code as in effect on January 1, 2023, with later cost-of-living changes (6-3.1-21-6(e)); this rule uses the federal credit the app passes, which may differ where federal law changed after that day.",
+  "title": "Indiana earned income credit for tax years 2026 and later",
+  "statement": "The Indiana earned income tax credit for tax years 2026 and later, in cents: 10 percent of the federal credit, figured under the Internal Revenue Code as of January 1, 2023. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. Indiana figures the federal credit under the Internal Revenue Code as in effect on January 1, 2023, with later cost-of-living changes (6-3.1-21-6(e)); this rule uses the federal credit the app passes, which may differ where federal law changed after that day.",
   "program": "earned-income-tax-credit",
   "agency": "Indiana Department of Revenue",
   "jurisdiction": "IN",
@@ -65,12 +65,63 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Indiana figures the federal credit under the Internal Revenue Code as in effect on January 1, 2023, with later cost-of-living changes (6-3.1-21-6(e)); this rule uses the federal credit the app passes, which may differ where federal law changed after that day."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 10,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IC 6-3.1-21-6(a), Indiana Code 2026 (line breaks joined)",
+          "role": "sets",
+          "url": "https://iga.in.gov/ic/2026/Title_6/Article_3.1.pdf",
+          "quote": "an individual who is eligible for an earned income tax credit under Section 32 of the Internal Revenue Code as in effect on January 1, 2023, is eligible for a credit under this chapter equal to ten percent (10%) of the amount of the federal earned income tax credit",
+          "quote_sha256": "9187826e6b38e271792c8c44cecd2cc6d17d27773c4b82153fb54290a78dcb10",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IC 6-3.1-21-6(c), Indiana Code 2026 (line breaks joined)",
+          "role": "sets",
+          "url": "https://iga.in.gov/ic/2026/Title_6/Article_3.1.pdf",
+          "quote": "(c) If the credit amount exceeds the taxpayer's adjusted gross income tax liability for the taxable year, the excess shall be refunded to the taxpayer.",
+          "quote_sha256": "c917f26a42b1630895a9ca5de7296ae39ae27c446fd04b544900c1167590c8bd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      }
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $200",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 20000
+    },
+    {
+      "name": "$2,000 federal credit: $200 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

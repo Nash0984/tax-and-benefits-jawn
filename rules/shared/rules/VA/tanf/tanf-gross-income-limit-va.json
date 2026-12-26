@@ -1,0 +1,467 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.gross-income-limit.va",
+  "title": "Virginia TANF maximum income chart",
+  "statement": "The monthly gross income a family may not go over, in cents: $966 for three people in most localities (Group II), $1,175 in the higher cost Group III localities.",
+  "program": "tanf",
+  "agency": "Virginia Department of Social Services",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "virginia_tanf_group_iii_locality",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "virginia_tanf_group_iii_locality"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                73000,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    97400,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        117500,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            136100,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                162200,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    177300,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        196000,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            215800,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                232600,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    250900,
+                                                    {
+                                                      "op": "add",
+                                                      "args": [
+                                                        250900,
+                                                        {
+                                                          "op": "mul",
+                                                          "args": [
+                                                            18900,
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                10
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                52400,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    76700,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        96600,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            115200,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                136100,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    152200,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        170300,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            190100,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                206800,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    225300,
+                                                    {
+                                                      "op": "add",
+                                                      "args": [
+                                                        225300,
+                                                        {
+                                                          "op": "mul",
+                                                          "args": [
+                                                            18900,
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                10
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia TANF Manual 305, Appendix 1, Maximum Income Chart (7/22)",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "Size, Group II, Group III",
+          "quote": "1 **$524 $730**\n2 **767 974**\n3\n**966**\n**1,175**\n4\n**1,152**\n**1,361**\n5\n**1,361**\n**1,622**\n6\n**1,522**\n**1,773**\n7\n**1,703**\n**1,960**\n8\n**1,901**\n**2,158**\n9\n**2,068**\n**2,326**\n10\n**2,253**\n**2,509**\nEach person above 10\n**$189**\n**$189**",
+          "quote_sha256": "28a29b022d84a52713eab105b7d873d031727fdfc2170c467e7da8238883f09c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia 2022 Special Session I budget, HB 30, Item 341",
+          "role": "sets",
+          "url": "https://budget.lis.virginia.gov/item/2022/2/HB30/Chapter/1/341/",
+          "locator": "Item 341",
+          "quote": "shall increase the Temporary Assistance for Needy Families (TANF) cash benefits and income eligibility threshold by five percent effective July 1, 2022.",
+          "quote_sha256": "c1ad3cf00af42f5fdc4eb3abad8d0357eb1971707260ebdaacff9b5d4614a544",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 304, Appendix 1, Grouping of Localities",
+          "role": "explains",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "last name in each row is a Group III county",
+          "quote": "Accomack Lancaster Bristol **Albemarle**\nAlleghany Lee Buena Vista Arlington\nAmelia Loudoun Chesapeake Augusta\nAmherst Louisa Clifton Forge Caroline\nAppomattox Lunenburg Covington **Fairfax**\nBath Madison Danville Fauquier\nBedford Mathews Emporia James City\nBland Mecklenburg Franklin King George\nBotetourt Middlesex Galax Montgomery\nBrunswick Nelson Harrisonburg Prince William\nBuchanan New Kent Hopewell Spotsylvania\nBuckingham Northampton Lexington Stafford\nCampbell Northumberland Lynchburg York",
+          "quote_sha256": "96f664be0d6a304838e479f50294287e01d5f23b303b73c346f53b2c302ca884",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual 304, Appendix 1, Grouping of Localities",
+          "role": "explains",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
+          "locator": "last name in each row is a Group III city",
+          "quote": "Clarke Pittsylvania Portsmouth Charlottesville\nCraig Powhatan Radford Colonial Heights\nCulpeper Prince Edward Richmond **Fairfax**\nCumberland Prince George Roanoke Falls Church\nDickenson Pulaski Salem Fredericksburg\nDinwiddie Rappahannock Suffolk Hampton\nEssex Richmond County Virginia Beach Manassas\nFloyd Roanoke Williamsburg Manassas Park\nFluvanna Rockingham Winchester Newport News\nFranklin Rockbridge Poquoson\nFrederick Russell Staunton\nGiles Scott Waynesboro",
+          "quote_sha256": "dbc1b8d7c458b46acb2b8af544b63e9abb6771a661acf390106636297b3d57c9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "virginia_tanf_group_iii_locality is true in the counties of Albemarle, Arlington, Augusta, Caroline, Fairfax, Fauquier, James City, King George, Montgomery, Prince William, Spotsylvania, Stafford and York and the cities of Alexandria, Charlottesville, Colonial Heights, Fairfax, Falls Church, Fredericksburg, Hampton, Manassas, Manassas Park, Newport News, Poquoson, Staunton and Waynesboro."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people in a Group II locality: $966",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "virginia_tanf_group_iii_locality": false
+      },
+      "expect": 96600
+    },
+    {
+      "name": "Three people in a Group III locality: $1,175",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "virginia_tanf_group_iii_locality": true
+      },
+      "expect": 117500
+    },
+    {
+      "name": "Eleven people in Group II: $2,253 plus $189",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 11,
+        "virginia_tanf_group_iii_locality": false
+      },
+      "expect": 244200
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VA/tanf/tanf-gross-income-limit-va.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

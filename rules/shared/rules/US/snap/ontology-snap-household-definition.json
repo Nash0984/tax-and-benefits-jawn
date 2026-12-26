@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1979-03-01"
       },
       "status": "active",
       "logic": {
@@ -61,6 +61,22 @@
       },
       "legal_basis": [
         {
+          "citation": "43 FR 47846 (Oct. 17, 1978), Implementation of the Food Stamp Act of 1977",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1978-10-17/pdf/FR-1978-10-17.pdf",
+          "quote": "States must begin implementing the new eligibility and benefit ... mination rules no later than March 1, 1979. ... for whom food is customarily purchased in common and for whom meals are prepared together for home consumption",
+          "quote_sha256": "3762986d1c3c724e61a9ddbe990bbe85ff38b169af458342469390be026a7e57",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.1(a)(3)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.1",
+          "quote": "A group of individuals who live together and customarily purchase food and prepare meals together for home consumption.",
+          "quote_sha256": "b1f8f11e7c1dbc26380227a4dab9544b1183a38454066c9e94a1f384cbaeb691",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 273.1(a)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.1#p-273.1(a)(3)",
@@ -69,16 +85,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1978 rules already treated people who live together, buy food together and make meals together as one household. The wording was updated later."
       },
       "title": "A household shall be composed of individuals who live together and customarily purchase food and prepare meals together for home consumption",
-      "notes": "A household shall be composed of individuals who live together and customarily purchase food and prepare meals together for home consumption Decides: snap_same_household. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "A household shall be composed of individuals who live together and customarily purchase food and prepare meals together for home consumption Decides: snap_same_household. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by March 1, 1979; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

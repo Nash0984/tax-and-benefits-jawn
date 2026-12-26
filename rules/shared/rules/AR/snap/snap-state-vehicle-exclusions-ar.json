@@ -1,0 +1,81 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.vehicle-exclusions.ar",
+  "title": "Arkansas SNAP asset test: which vehicles count",
+  "statement": "Arkansas leaves out one vehicle for each household, whatever it is worth. For each other vehicle, the first $4,650 of its fair market value is left out. One of those vehicles for each adult counts only by that test. The rest count by that test or by the owner's equity, whichever is more. Vehicles left out because of how they are used, such as to earn income or to carry a member with a disability, do not count (7 CFR 273.8(e)(3)). allVehiclesExcluded means no vehicle counts. transportationVehiclesExcluded means vehicles the household uses to get around do not count. vehiclesExcludedPerHousehold and vehiclesExcludedPerAdult are how many vehicles are left out whatever they are worth. firstVehicleValueExemptCents and otherVehicleValueExemptCents apply to a vehicle that does count: the part of its fair market value left out, in cents. They are absent where the agency sets no such amount.",
+  "program": "snap",
+  "agency": "Arkansas Department of Human Services",
+  "jurisdiction": "AR",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2007-01-01"
+      },
+      "status": "active",
+      "value": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": false,
+        "vehiclesExcludedPerHousehold": 1,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 465000,
+        "otherVehicleValueExemptCents": 465000
+      },
+      "legal_basis": [
+        {
+          "citation": "Arkansas DHS, SNAP Policy Manual (July 1, 2026), section 4840",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Policy-Manual-07.01.2026.pdf",
+          "locator": "4840 Excluded Vehicles",
+          "quote": "Each SNAP household may exclude at least one vehicle, licensed or unlicensed. If a household owns only one vehicle, that vehicle will be excluded.",
+          "quote_sha256": "00d16d0eb239c569a6acd85b6e23dfda10a9bf5831bcfd300e06c786410a2813",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arkansas DHS, SNAP Policy Manual (July 1, 2026), section 4850",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Policy-Manual-07.01.2026.pdf",
+          "locator": "4850 Determining the Countable Resource Value of Licensed Vehicles",
+          "quote": "Fair market value less $4,650 will be assigned to: • One non-excluded licensed vehicle per adult (age 18 or older) household member.",
+          "quote_sha256": "e495f584946e69f1eb647ea06721731ddd3c9265524b06bf9e273a71e6790c77",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Arkansas SNAP asset test: which vehicles count",
+      "notes": "Both sections are dated January 1, 2007 in the manual. The Navigator says one vehicle is left out for each adult. The manual leaves out one for each household."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One vehicle for each household is left out",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": false,
+        "vehiclesExcludedPerHousehold": 1,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 465000,
+        "otherVehicleValueExemptCents": 465000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AR/snap/snap-state-vehicle-exclusions-ar.json"
+    }
+  ]
+}

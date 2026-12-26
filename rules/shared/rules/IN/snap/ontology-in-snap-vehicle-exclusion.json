@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.in_snap_vehicle_exclusion"
   ],
-  "title": "Indiana excludes all vehicles from SNAP asset calculations for BBCE-eligible households; non-BBCE households have fair market value exclusion up to $4,650",
-  "statement": "Indiana excludes all vehicles from SNAP asset calculations for BBCE-eligible households; non-BBCE households have fair market value exclusion up to $4,650",
+  "title": "Indiana does not count vehicles used for household transportation as a SNAP asset",
+  "statement": "Indiana does not count vehicles used for household transportation as a SNAP asset",
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "test",
@@ -14,11 +14,15 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "bbce_eligible",
+      "fact": "vehicle_used_for_household_transportation",
       "unit": "bool"
     },
     {
       "fact": "snap_in_all_vehicles_excluded",
+      "unit": "bool"
+    },
+    {
+      "fact": "bbce_eligible",
       "unit": "bool"
     }
   ],
@@ -74,6 +78,87 @@
       },
       "title": "Indiana excludes all vehicles from SNAP asset calculations for BBCE-eligible households; non-BBCE households have fair market value exclusion up to $4,650",
       "notes": "Ended June 30, 2026. Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "vehicle_used_for_household_transportation"
+                }
+              ]
+            },
+            {
+              "fact": "snap_in_all_vehicles_excluded"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Indiana FSSA, Quarterly Financial Review, SFY26 Q4",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/files/FSSA4Q26QFR.pdf",
+          "quote": "Effective July 1, 2026: the law restores federal asset limits for SNAP applicants by ending ... expanded categorical eligibility.",
+          "quote_sha256": "33fa19c8586e1547631dae4cf228bbcd49b2262c42ced1bad660211f95b07e35",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, SNAP/TANF Program Policy Manual 2615.60.10",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/ICES_Program_Policy_Manual.pdf",
+          "quote": "All vehicles are basically considered as exempt if used for or intended to be used for household transportation.",
+          "quote_sha256": "b6d946619e0804c850e61432315ced7ca4b1ef5cb8d00e571aa4e4b6f3baccaa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, SNAP questions and answers",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/snap-food-assistance/about-snap",
+          "quote": "Only recreational vehicles or those not used for household transportation will have the equity value counted in the resource determination.",
+          "quote_sha256": "ad3d0390f8f5a1fb5633640a3e713b890cc0f41eaa3452b7d74d716a099ee122",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Indiana ended broad-based categorical eligibility on July 1, 2026, so assets count again. Its manual still leaves out every vehicle used for household transportation, for all SNAP households. The $4,650 in the old title applies only to a licensed vehicle that is not exempt."
+      },
+      "title": "Indiana does not count vehicles used for household transportation as a SNAP asset",
+      "notes": "Workbook source file: stateRules.ts. The fact vehicle_used_for_household_transportation is new."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Family car left out",
+      "on": "2026-12-01",
+      "facts": {
+        "vehicle_used_for_household_transportation": true,
+        "snap_in_all_vehicles_excluded": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Family car counted",
+      "on": "2026-12-01",
+      "facts": {
+        "vehicle_used_for_household_transportation": true,
+        "snap_in_all_vehicles_excluded": false
+      },
+      "expect": false
     }
   ],
   "origin": [

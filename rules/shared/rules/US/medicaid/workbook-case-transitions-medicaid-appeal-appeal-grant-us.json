@@ -16,30 +16,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1979-03-23"
       },
       "status": "active",
       "value": "appeal -> APPEAL_GRANT -> active",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 96 (no citation in the source row)",
+          "citation": "42 CFR 431.246, as published at 44 FR 17934",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-431/subpart-E/section-431.246",
-          "quote": "The agency must promptly make corrective payments, retroactive to the date an incorrect action was taken, and, if appropriate, provide for admission or readmission of an individual to a facility if - (a) The hearing decision is favorable to the applicant or beneficiary",
-          "quote_sha256": "b4731a8c4b925823f8720aa71171186caf924bc446e58124dfc159793c686f94"
+          "url": "https://www.govinfo.gov/content/pkg/FR-1979-03-23/pdf/FR-1979-03-23.pdf",
+          "locator": "431.246",
+          "quote": "The agency must promptly make corrective payments, retroactive to the date an incorrect action was taken, if— (a) The hearing decision is favorable to the applicant or recipient;",
+          "quote_sha256": "184f6a87772a0f157628ee48cfcd43b60ed74c6e4b7afc2c9115331020608153",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "44 FR 17926, March 23, 1979, Medicaid rules moved into 42 CFR",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1979-03-23/pdf/FR-1979-03-23.pdf",
+          "locator": "SUMMARY and EFFECTIVE",
+          "quote": "These regulations redesignate and clarify, without substantive change, policies contained in 45 CFR Parts 205, 206, and 208 as they apply to the Medicaid program ... EFFECTIVE: March 23, 1979.",
+          "quote_sha256": "d944a8d528026946a35b2450c4251e771cfa4917fdd09d1c985c30e8c41c3601",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Medicaid rule was published March 23, 1979 and effective that day. It moved an older rule from 45 CFR into 42 CFR without substantive change, so the rule itself is older. The eCFR source note prints the publication date as March 29, 1979, but the page is in the March 23 issue."
       },
       "title": "Case moves from appeal to active on APPEAL_GRANT",
-      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. In effect by March 23, 1979; the true start is not shown and may be earlier. The step names are the app's own. The law behind the step is the duty to correct the case after a favorable hearing decision."
     }
   ],
   "origin": [

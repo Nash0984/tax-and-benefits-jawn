@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.heating_cooling_allowance.nd"
   ],
-  "title": "North Dakota SNAP heatingCoolingCents",
-  "statement": "North Dakota SNAP heatingCoolingCents",
+  "title": "North Dakota SNAP heating and cooling allowance, monthly",
+  "statement": "North Dakota SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "ND",
   "kind": "parameter",
@@ -15,30 +15,102 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-03-31"
       },
       "status": "active",
       "value": 77200,
       "legal_basis": [
         {
-          "citation": "N.D. Admin. Code 75-02-04.1; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset\nNorth Dakota | 772 | 286 | 126 | 126 | 126 | 126 | 126 | 35 | 7",
-          "quote_sha256": "96c60629a2a041c5de14f721bc1d815087b15ec52eb0a95dc4a4346846199887"
+          "locator": "North Dakota",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... North Dakota | 772 | 286 | 126 | 126 | 126 | 126 | 126 | 35 | 7",
+          "quote_sha256": "648788cbc10bb4f0129edd31cd9c8a8aeb6dd8bc1de90f6d9e18e5fa8d6b415d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Dakota HHS, SNAP Release 26.3, effective April 1, 2026",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/SNAP/Content/Policy%20Update%20Documentation/2026/SNAP%20Release%2026.3%20Effective%204.1.2026.pdf",
+          "locator": "Overview",
+          "quote": "Standard Utility Allowance will increase from $772 to $775, effective 4/1/2026 with new applications and reviews.",
+          "quote_sha256": "fdde2c0230ef278e610e70c921cb24a586b1ce48ea34fb4456419d0b6a65946a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $772 is right from October 1, 2025 to March 31, 2026. North Dakota raised it to $775 on April 1, 2026 and to $802 on October 1, 2026."
       },
-      "title": "North Dakota SNAP heatingCoolingCents",
-      "notes": "notes: North Dakota uses standard federal SNAP rules without Broad-Based Cat-El. HC reflects high northern heating costs. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "North Dakota SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. North Dakota raised this amount on April 1, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-04-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 77500,
+      "legal_basis": [
+        {
+          "citation": "North Dakota HHS, SNAP Release 26.3, effective April 1, 2026",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/SNAP/Content/Policy%20Update%20Documentation/2026/SNAP%20Release%2026.3%20Effective%204.1.2026.pdf",
+          "locator": "Overview",
+          "quote": "Standard Utility Allowance will increase from $772 to $775, effective 4/1/2026 with new applications and reviews.",
+          "quote_sha256": "fdde2c0230ef278e610e70c921cb24a586b1ce48ea34fb4456419d0b6a65946a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $772 is right from October 1, 2025 to March 31, 2026. North Dakota raised it to $775 on April 1, 2026 and to $802 on October 1, 2026."
+      },
+      "title": "North Dakota SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. North Dakota raised the amount in the middle of the year."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 80200,
+      "legal_basis": [
+        {
+          "citation": "North Dakota HHS, SNAP Manual Appendix B, Table of Standards",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/SNAP/Content/Appendix%20B%20-%20Table%20of%20Standards.htm",
+          "locator": "Shelter/Utility Allowance Deduction Table",
+          "quote": "Release 26.7 — Effective October 1, 2026. ... October 1, 2026, to September 30, 2027. ... | Standard Utility Allowance (SUA) | $802 |",
+          "quote_sha256": "8a5c4861fa95fb35d19140b548feb45c1e91923b8c82d98fceb0b5793afbaf66",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $772 is right from October 1, 2025 to March 31, 2026. North Dakota raised it to $775 on April 1, 2026 and to $802 on October 1, 2026."
+      },
+      "title": "North Dakota SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. New amount for the federal year that began October 1, 2026."
     }
   ],
   "origin": [

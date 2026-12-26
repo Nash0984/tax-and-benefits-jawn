@@ -1,0 +1,152 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.ar",
+  "title": "Arkansas TANF screening income test",
+  "statement": "True when a new applicant's monthly income passes Arkansas's test: gross earnings less 20 percent, plus unearned income, at or under $513. The limit is the same for every family size. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Arkansas Department of Human Services",
+  "jurisdiction": "AR",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    80,
+                    {
+                      "fact": "tanf_monthly_gross_earned_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                100,
+                51300
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CAR 502-515(c) (TEA Policy Manual 2351)",
+          "role": "sets",
+          "url": "https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=186&levelType=section&partID=792&sectionID=52677&subChapterID=230&subPartID=7993&titleID=20",
+          "locator": "subsection (c)",
+          "quote": "(c) The income eligibility standard is five hundred thirteen dollars ($513) per month.",
+          "quote_sha256": "8c86158b40734c2db543256a676161af6195e2d2067a60b84e71db2cf5b03ce7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arkansas TEA Policy Manual 2352",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/TEA-ELIGIBILITY-MANUAL-4.1.2026.pdf",
+          "locator": "2352",
+          "quote": "1. Work-Related Deduction (20%) - This deduction is to account for withholding\ntaxes and other mandatory work-related withholdings from gross earnings. Applicants receive only this deduction.",
+          "quote_sha256": "391b376a32361711c7e06d16fa6ea8db54eeb15ec4d912e326a8a87101a64d35",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arkansas TEA Policy Manual 2353.1",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/TEA-ELIGIBILITY-MANUAL-4.1.2026.pdf",
+          "locator": "2353.1",
+          "quote": "**2353.1 Applicant Income Eligibility Budget** 01/01/2023\n1. Compute the family’s countable unearned income. 2. Compute the family’s monthly countable gross earned income. 3. From the monthly gross earnings, deduct 20% of the gross amount to arrive at\nthe monthly net earnings.",
+          "quote_sha256": "ab82c07ee30455deaa17178304c798541b091737365e98ce2c6bc00241c429c8",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "The highest pay that passes with no other income is $641.25. This rule works from gross pay; fr-ar-tanf-income-eligibility-standard holds the same limit for countable income. People already on aid also get 60 percent of the rest off."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $641.25 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_monthly_gross_earned_income": 64125,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $641.26 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_monthly_gross_earned_income": 64126,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and one child earning $516.25 a month and $100.00 unearned pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_monthly_gross_earned_income": 51625,
+        "tanf_monthly_unearned_income": 10000
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and one child earning $516.26 and $100.00 unearned fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_monthly_gross_earned_income": 51626,
+        "tanf_monthly_unearned_income": 10000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AR/tanf/tanf-screen-income-under-limit-ar.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

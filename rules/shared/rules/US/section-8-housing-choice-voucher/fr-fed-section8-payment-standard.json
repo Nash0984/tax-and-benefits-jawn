@@ -34,7 +34,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1999-10-01"
       },
       "status": "active",
       "logic": {
@@ -74,8 +74,25 @@
       },
       "legal_basis": [
         {
-          "citation": "24 CFR 982.505(b)",
+          "citation": "64 FR 26632 (May 14, 1999), 24 CFR 982.505(b)",
           "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1999-05-14/html/99-12082.htm",
+          "locator": "982.505(b)",
+          "quote": "(1) The payment standard minus the total tenant payment; or ... (2) The gross rent minus the total tenant payment.",
+          "quote_sha256": "4ceadb1dcbff7914a586b2ffed5a2eeb709e1077a297bb6d3164fe46fc8f1161",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "64 FR 56894 (October 21, 1999)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1999-10-21/html/99-27519.htm",
+          "quote": "On August 11, 1999, HUD published a notice changing the effective date of the interim rule to October 1, 1999.",
+          "quote_sha256": "f07f880879aa26cac4ca3e5ebde75b4a15c56907ceffaeb772693792f541eba5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "24 CFR 982.505(b)",
+          "role": "explains",
           "url": "https://www.ecfr.gov/current/title-24/section-982.505",
           "locator": "Paragraph (b)",
           "quote": "The PHA shall pay a monthly housing assistance payment on behalf of the family that is equal to the lower of: (1) The payment standard for the family minus the total tenant payment; or (2) The gross rent minus the total tenant payment.",
@@ -99,10 +116,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored formula left out the family's share. The payment is the lower of the payment standard or the gross rent, less the family's required share."
+        "reason": "The May 14, 1999 rule wrote this formula for the merged voucher program, and HUD moved its effective date to October 1, 1999."
       },
       "title": "Section 8 HCV monthly housing assistance payment (24 CFR 982.505(b))",
-      "notes": "actualRent means gross rent, which includes utilities. household_rent_contribution is a new fact for the family's required monthly share (24 CFR 5.628). Workbook source file: section8Rules.seed.ts."
+      "notes": "actualRent means gross rent, which includes utilities. household_rent_contribution is a new fact for the family's required monthly share (24 CFR 5.628). Workbook source file: section8Rules.seed.ts. The agency pays the lower of the two amounts."
     }
   ],
   "tests": [

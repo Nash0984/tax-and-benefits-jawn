@@ -68,6 +68,49 @@
       },
       "title": "New York State Earned Income Credit: amount or percent",
       "notes": "Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/earned_income_credit.htm)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": "30% of federal EITC (less household credit)",
+      "legal_basis": [
+        {
+          "citation": "N.Y. Tax Law 606(d)(1) (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "quote": "(d) Earned income credit. (1) General. A taxpayer shall be allowed a credit as provided herein equal to (i) the applicable percentage of the earned income credit allowed under section thirty-two of the internal revenue code for the same taxable year, (ii) reduced by the credit permitted under subsection (b) of this section.",
+          "quote_sha256": "14279760bdee2bd9c4a8a9230b0c88f598fe6526618791017c5c05986be1a9a8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law 606(d)(1) (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "quote": "(vii) thirty percent for taxable years beginning in two thousand three and thereafter.",
+          "quote_sha256": "61bd28a4731b64941004036a9e7980e409b9044a0426c27584b076c39245481c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "title": "New York State Earned Income Credit: amount or percent"
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "30% of federal EITC (less household credit)"
     }
   ],
   "origin": [

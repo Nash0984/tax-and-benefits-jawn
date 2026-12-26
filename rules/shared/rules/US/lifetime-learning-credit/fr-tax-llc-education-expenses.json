@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1998-07-01"
       },
       "status": "active",
       "logic": {
@@ -37,6 +37,24 @@
       },
       "legal_basis": [
         {
+          "citation": "Pub. L. 105-34, sec. 201(f)(2), note under 26 U.S.C. 25A",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+          "locator": "Effective Date",
+          "quote": "\"(2) Lifetime learning credit .—Section 25A(a)(2) of the Internal Revenue Code of 1986 shall apply to expenses paid after June 30, 1998 (in taxable years ending after such date), for education furnished in academic periods beginning after such dates.\"",
+          "quote_sha256": "aede04abcc7ce81c7202ecec42585fcc124cf0beda0041251f07e04cd95dbd28",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 25A(c)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+          "locator": "(c)(1)",
+          "quote": "an amount equal to 20 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year",
+          "quote_sha256": "3a34b22dbf19fe548887627aba1aa434a23baaf8fb3617cdc287c86a25db32b6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "IRC Sec. 25A(c)(1)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
@@ -45,16 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Lifetime Learning Credit applies to expenses paid after June 30, 1998."
       },
       "title": "Lifetime Learning Credit Qualified Education Expenses > 0 (IRC Sec. 25A(c)(1))",
-      "notes": "Lifetime Learning Credit: the filer must have paid at least $1 in qualified tuition and related expenses at an eligible educational institution during the tax year. Unlike the AOC, the LLC applies to any year of post-secondary education and to courses taken to acquire or improve job skills (IRC Sec. 25A(c)(1)). Variable: qualifiedEducationExpenses (cents integer, lowercased from QualifiedEducationExpenses predicate asserted by createTaxAssertions). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Lifetime Learning Credit: the filer must have paid at least $1 in qualified tuition and related expenses at an eligible educational institution during the tax year. Unlike the AOC, the LLC applies to any year of post-secondary education and to courses taken to acquire or improve job skills (IRC Sec. 25A(c)(1)). Variable: qualifiedEducationExpenses (cents integer, lowercased from QualifiedEducationExpenses predicate asserted by createTaxAssertions). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The credit has been a percent of qualified expenses paid after June 30, 1998, so some expense is needed."
     }
   ],
   "origin": [

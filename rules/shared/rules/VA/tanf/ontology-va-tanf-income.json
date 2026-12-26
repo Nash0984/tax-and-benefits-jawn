@@ -37,7 +37,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2006-07-01"
       },
       "status": "active",
       "logic": {
@@ -103,11 +103,20 @@
         },
         {
           "citation": "Virginia TANF Manual 305, Appendix 1, Maximum Income Chart",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-300---Need-and-Amount-of-Assistance.pdf",
           "locator": "305 Appendix 1",
           "quote": "3 **966** **1,175**",
           "quote_sha256": "019600e7cde48561b3b8bd62ee6bf5acd7881b32b53a00b473d4e23551395435",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2006, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2006.pdf",
+          "locator": "Table I.E.1",
+          "quote": "All, except VIEW Gross income 185% of Standard of Need ... Net income 100% of Standard of Assistance",
+          "quote_sha256": "b09bc457312437602a4be82084206b7dbde6012af10a10a4ed767ee05ec59b43",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -118,10 +127,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The gross limit is the Maximum Income Chart, not the payment standard. A second test follows: net income must be less than the standard of assistance."
+        "reason": "HHS shows a gross test and then a net test on July 1, 2006."
       },
       "title": "Virginia TANF income test: gross income at or below the Maximum Income Chart, then net income below the standard of assistance",
-      "notes": "va_tanf_income_limit is the Maximum Income Chart amount for the unit size and locality group ($966 in Group II or $1,175 in Group III for three people). tanfPaymentStandard is the standard of assistance ($482 or $587). People in VIEW are screened at 100 percent of the poverty level, or 150 percent in two-parent TANF-UP cases. Workbook source file: stateRules.ts."
+      "notes": "va_tanf_income_limit is the Maximum Income Chart amount for the unit size and locality group ($966 in Group II or $1,175 in Group III for three people). tanfPaymentStandard is the standard of assistance ($482 or $587). People in VIEW are screened at 100 percent of the poverty level, or 150 percent in two-parent TANF-UP cases. Workbook source file: stateRules.ts. In effect by July 1, 2006; the true start is not shown and may be earlier. The gross limit for families already on aid was raised by July 2020."
     }
   ],
   "tests": [

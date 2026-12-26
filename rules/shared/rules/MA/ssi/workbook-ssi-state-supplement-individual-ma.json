@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.ssi_state_supplement.individual.ma"
   ],
-  "title": "MA SSI state supplement, individual (monthly)",
-  "statement": "MA SSI state supplement, individual (monthly)",
+  "title": "Massachusetts SSI State supplement, disabled individual, full cost of living",
+  "statement": "Massachusetts SSI State supplement, disabled individual, full cost of living",
   "program": "ssi",
   "jurisdiction": "MA",
   "kind": "parameter",
@@ -15,11 +15,27 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2004-01-01"
       },
       "status": "active",
       "value": 11439,
       "legal_basis": [
+        {
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/ma.html",
+          "quote": "|Disabled | |678.39 |1,026.06 |114.39 |180.06 |",
+          "quote_sha256": "8cc2250ecde4b004c7b9ff613c13b433607689237bba355b1e40ae58f93062d6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts State Supplement, Calendar Year 2026 Payment Levels",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download",
+          "quote": "Individual $994.00 $114.39 $1,108.39",
+          "quote_sha256": "012b41e3706f2cf8351d93bdf018c1e4f9f5321a4994b98fa133ffc841dbd329",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "MGL c. 118A (Massachusetts SSP)",
           "role": "sets",
@@ -29,16 +45,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "$114.39 is the amount for a disabled person living independently. SSA showed the same amount in January 2004 and the 2026 table still shows it. Aged and blind people get other amounts, so the title now says disabled."
       },
-      "title": "MA SSI state supplement, individual (monthly)",
-      "notes": "Workbook source file: regulatory.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Massachusetts SSI State supplement, disabled individual, full cost of living",
+      "notes": "Workbook source file: regulatory.ts. In effect by January 1, 2004; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

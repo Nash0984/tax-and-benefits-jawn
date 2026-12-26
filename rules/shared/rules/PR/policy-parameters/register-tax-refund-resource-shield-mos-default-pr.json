@@ -68,6 +68,41 @@
       },
       "title": "PR tax_refund_resource_shield_mos (default)",
       "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t26/s6409/."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 12,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6409, laws in effect through Public Law 119-149",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6409/",
+          "quote": "shall not be taken into account as income, and shall not be taken into account as resources for a period of 12 months from receipt",
+          "quote_sha256": "ee472a9935cb271b6127ad11fa0b76d7c48a581e7c3cb519ff6c2613a65c0301",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The federal law sets 12 months with no end date."
+      },
+      "title": "PR tax_refund_resource_shield_mos (default)"
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 12
     }
   ],
   "origin": [

@@ -15,30 +15,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2011-01-01"
       },
       "status": "active",
       "value": "4%-34%",
       "legal_basis": [
         {
-          "citation": "Wis. Stat. Sec.71.07(9e)",
+          "citation": "Wis. Stat. 71.07(9e)(aj)",
           "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/71.07(9e)",
+          "locator": "(9e)(aj)",
+          "quote": "(aj) For taxable years beginning after December 31, 2010, an individual may credit against the tax imposed under s. 71.02 an amount equal to one of the following percentages of the federal basic earned income credit",
+          "quote_sha256": "3d3e86a70b3f252e4f9538779e888dbdc3a6e7dbd8a364b28dcd5906363b140f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS, States and local governments with Earned Income Tax Credit",
+          "role": "explains",
           "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit",
+          "locator": "Wisconsin row",
           "quote": "|Wisconsin |Earned Income Tax Credit |TY 2025 |0 percent - No QC 4 percent - One QC 11 percent - Two QC 34 percent - Three QC |N/A Yes Yes Yes |",
-          "quote_sha256": "95815f33c4622b5e2bf01e3a3244723ec941077a829ad9bedfc7fa74885b59b9"
+          "quote_sha256": "95815f33c4622b5e2bf01e3a3244723ec941077a829ad9bedfc7fa74885b59b9",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The present scale of 4, 11 and 34 percent applies to taxable years beginning after December 31, 2010. The stored note is wrong: there is no credit without a child, 4 percent is for one child, 11 for two and 34 for three or more."
       },
       "title": "Wisconsin EITC (% of federal)",
-      "notes": "Varies: 4% (no children), 11% (1 child), 34% (2+). Own scale. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Varies: 4% (no children), 11% (1 child), 34% (2+). Own scale. 4 percent for one child, 11 percent for two and 34 percent for three or more, for taxable years beginning after December 31, 2010; no credit without a child."
     }
   ],
   "origin": [

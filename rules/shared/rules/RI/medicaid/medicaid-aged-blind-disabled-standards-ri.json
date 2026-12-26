@@ -1,0 +1,267 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ri",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Rhode Island",
+  "statement": "Rhode Island's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA decides Medicaid along with SSI, so an SSI recipient does not apply separately. The poverty level group reaches 100 percent of the poverty guideline, with resources up to $4,000, or $6,000 for a couple. The SSI related limit is $1,033.92 a month, or $1,570.38 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $1,200 a month, or $1,242 for a couple, with resources up to $4,000, or $6,000 for a couple.",
+  "program": "medicaid",
+  "agency": "Rhode Island Executive Office of Health and Human Services",
+  "jurisdiction": "RI",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 400000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 103392,
+        "ssi_related_income_couple_cents": 157038,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 120000,
+        "medically_needy_income_couple_cents": 124200,
+        "medically_needy_resource_individual_cents": 400000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Rhode Island",
+          "quote": "|Rhode Island |1634 |X |",
+          "quote_sha256": "3d8a40df32ab730026b24e96df7ba56fc89a90c8451a68764f7fe8e63229db7c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "210-RICR-40-05-1",
+          "role": "sets",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-10/Final%20Rule_210-RICR-40-05-1.pdf",
+          "quote": "The SSA determines eligibility for SSI and notifies the State of the SSI recipient’s eligibility through an electronic data exchange under § 1634 of the Social Security Act, 42 U.S.C. § 1383c.",
+          "quote_sha256": "d16832535fb2035101f4ff497141099ba6f38629d0beda643d5a7a2905018bd7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "210-RICR-40-00-3",
+          "role": "explains",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-01/210-RICR-40-00-3_1.5.26.pdf",
+          "quote": "All Supplemental Security Income (SSI) recipients are automatically eligible for Medicaid.",
+          "quote_sha256": "8dd6028c89bd97b724302158d439488d0f57bee3725edc3a6e735292eb5f339e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "210-RICR-40-05-1",
+          "role": "sets",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-10/Final%20Rule_210-RICR-40-05-1.pdf",
+          "quote": "with income up to and inclusive of one hundred percent (100%) of the federal poverty level (FPL).",
+          "quote_sha256": "1104ed1a52dfe8e43a1bd58a7eb031ef1b7bf7cb95f9e7232a3f6b40fd438eb8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "210-RICR-40-00-3",
+          "role": "sets",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-01/210-RICR-40-00-3_1.5.26.pdf",
+          "quote": "Community Medicaid – EAD and MN $4,000.00 (I) $6,000.00 (C)",
+          "quote_sha256": "60d429aab5a283e9ebbe202a047f274b7c916529a4a9d35b6f0907d823f9030c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA, SSI in Rhode Island, publication 05-11164",
+          "role": "sets",
+          "url": "https://www.ssa.gov/pubs/EN-05-11164.pdf",
+          "quote": "Eligible person $1,033.92 Eligible couple $1,570.38",
+          "quote_sha256": "5a1e0ae1749484f34a43d4cc6c48403972d58969feaa3646100b1d7e1ec8f945",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01110.003, SSI resource limits",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501110003",
+          "locator": "Table of resource limits",
+          "quote": "| 1/1/89 | 2,000 | 3,000 |",
+          "quote_sha256": "858f094503195135e42a8da60a5acafd7b4f85ebc88f20332b3b306d2f32b18a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "210-RICR-40-00-3, medically needy income limit",
+          "role": "sets",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-01/210-RICR-40-00-3_1.5.26.pdf",
+          "quote": "1 $14,400 $1,200.00 2 $14,900 $1,242.00",
+          "quote_sha256": "32ca7562e4e68e3a3c0b8ba98e54069b1e9d4f628e6e086c4ea713ad1762a70a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The SSI related amount is the federal rate plus the Rhode Island supplement for a person living in their own household. Rhode Island law raises the poverty level and medically needy resource limits on January 1, 2027. The sources read show no disregard beyond SSI's."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 800000,
+        "poverty_level_group_resource_limit_couple_cents": 1200000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 106892,
+        "ssi_related_income_couple_cents": 162338,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_resource_individual_cents": 800000,
+        "medically_needy_resource_couple_cents": 1200000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Rhode Island",
+          "quote": "|Rhode Island |1634 |X |",
+          "quote_sha256": "3d8a40df32ab730026b24e96df7ba56fc89a90c8451a68764f7fe8e63229db7c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "210-RICR-40-05-1",
+          "role": "sets",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-10/Final%20Rule_210-RICR-40-05-1.pdf",
+          "quote": "The SSA determines eligibility for SSI and notifies the State of the SSI recipient’s eligibility through an electronic data exchange under § 1634 of the Social Security Act, 42 U.S.C. § 1383c.",
+          "quote_sha256": "d16832535fb2035101f4ff497141099ba6f38629d0beda643d5a7a2905018bd7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "210-RICR-40-00-3",
+          "role": "explains",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-01/210-RICR-40-00-3_1.5.26.pdf",
+          "quote": "All Supplemental Security Income (SSI) recipients are automatically eligible for Medicaid.",
+          "quote_sha256": "8dd6028c89bd97b724302158d439488d0f57bee3725edc3a6e735292eb5f339e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "210-RICR-40-05-1",
+          "role": "sets",
+          "url": "https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-10/Final%20Rule_210-RICR-40-05-1.pdf",
+          "quote": "with income up to and inclusive of one hundred percent (100%) of the federal poverty level (FPL).",
+          "quote_sha256": "1104ed1a52dfe8e43a1bd58a7eb031ef1b7bf7cb95f9e7232a3f6b40fd438eb8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-8.5-1, as amended by P.L. 2026, ch. 84, art. 8, sec. 4",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-8.5/40-8.5-1.htm",
+          "quote": "whose resources do not exceed eight thousand dollars ($8,000) per individual, or twelve thousand dollars ($12,000) per couple.",
+          "quote_sha256": "4fb1376bdf9505b83f9675f83b4d864451ea7f04c777b6437900aecb75586f6a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rhode Island EOHHS, fiscal year 2027 budget initiatives",
+          "role": "explains",
+          "url": "https://eohhs.ri.gov/initiatives/medicaid-initiatives/fy27-budget-initiatives",
+          "quote": "Effective January 1, 2027, Rhode Island will increase the Medicaid asset limit for several eligibility groups from $4,000 to $8,000 for an individual and from $6,000 to $12,000 for a couple.",
+          "quote_sha256": "8c49963b34080480195e05adb9f581c178e7e75ee5cf3a74eef1833d9ee4b5f9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rhode Island DHS, 2027 SSI and supplement levels",
+          "role": "sets",
+          "url": "https://dhs.ri.gov/media/12721/download?language=en",
+          "quote": "Category A Living in Own Household $1068.92 $1,623.38",
+          "quote_sha256": "740453e5d4db4bc654a7a10d63455d037b45922ac15ff1314cebb2fea53fff04",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01110.003, SSI resource limits",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501110003",
+          "locator": "Table of resource limits",
+          "quote": "| 1/1/89 | 2,000 | 3,000 |",
+          "quote_sha256": "858f094503195135e42a8da60a5acafd7b4f85ebc88f20332b3b306d2f32b18a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Rhode Island law raises the poverty level and medically needy resource limits to $8,000 and $12,000 on January 1, 2027. Federal approval of plan amendment RI-27-0001 was still pending on December 25, 2026. The agency updates the medically needy income limit each January 1 and had not published the 2027 amount, so it is left out. The sources read show no disregard beyond SSI's."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Rhode Island on 2026-12-25: $1,033.92 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 400000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 103392,
+        "ssi_related_income_couple_cents": 157038,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 120000,
+        "medically_needy_income_couple_cents": 124200,
+        "medically_needy_resource_individual_cents": 400000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Rhode Island on 2027-01-01: $1,068.92 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 800000,
+        "poverty_level_group_resource_limit_couple_cents": 1200000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 106892,
+        "ssi_related_income_couple_cents": 162338,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_resource_individual_cents": 800000,
+        "medically_needy_resource_couple_cents": 1200000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/RI/medicaid/medicaid-aged-blind-disabled-standards-ri.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-07-01"
       },
       "status": "active",
       "logic": {
@@ -53,7 +53,7 @@
         },
         {
           "citation": "Minn. Stat. 142G.17, subd. 7",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.revisor.mn.gov/statutes/cite/142G.17",
           "locator": "Subdivision 7",
           "quote": "The family wage level is 110 percent of the transitional standard under subdivision 5.",
@@ -62,11 +62,20 @@
         },
         {
           "citation": "Minnesota Combined Manual 0020.09 (10/2026)",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-087592.pdf",
           "locator": "Family Wage Level column",
           "quote": "3 $1,617 $1,470 $799 $671",
           "quote_sha256": "5b7480d9ac541206157abec4509882a4195a34a6d86f4709ec83ba37246c7549",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Minnesota Net income 100% of Family Wage Level",
+          "quote_sha256": "2fe27d39001b5d5bc689110baf6f491d5c6397ebd1ae6646a3f8d66b1ebcb4ab",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -77,10 +86,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Minnesota has no 74 percent of poverty screen. Minn. Stat. 142G.16 (formerly 256J.21) requires countable income after disregards to be below the family wage level, which for 3 is $1,573 from October 2025 and $1,617 from October 2026."
+        "reason": "HHS shows the test against the family wage level on July 1, 2019."
       },
       "title": "Minnesota MFIP initial income test: countable income after disregards must be below the family wage level (Minn. Stat. 142G.16)",
-      "notes": "New fact mfip_family_wage_level: the dollar amount for the unit size in Combined Manual 0020.09. countable_income is after the disregards in Minn. Stat. 256P.03. Workbook source file: mn.rules.ts."
+      "notes": "New fact mfip_family_wage_level: the dollar amount for the unit size in Combined Manual 0020.09. countable_income is after the disregards in Minn. Stat. 256P.03. Workbook source file: mn.rules.ts. In effect by July 1, 2019; the true start is not shown and may be earlier. In July 2010 the test used the transitional standard, not the family wage level."
     }
   ],
   "tests": [

@@ -47,27 +47,42 @@
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": 4811000,
+      "value": 5008000,
       "legal_basis": [
         {
-          "citation": "72 P.S. Sec. 4751-1304 & PA-1000 Instruction Booklet",
+          "citation": "56 Pa.B. 4456 (July 25, 2026), Pa.B. Doc. No. 26-1061",
           "role": "sets",
-          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf",
-          "quote": "Your total eligible annual household income, including the income that your spouse earned and received while residing with you, was $48,110 or less in 2025.",
-          "quote_sha256": "6e96a1def8ca6e1773223a059d775a1afd8240d1e5b1b7593b066b29bb8737b2"
+          "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-30/1061.html",
+          "quote": "the percentage increase in the household income limits for 2026 Property Tax and Rent Rebate claims is 4.10%",
+          "quote_sha256": "a14e5d8b02dd7f8cb2072ab8497e89bc6442cb7a34297bd3ea3044c4d8be5294",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "verified_at": "2026-11-30"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "at": "2026-11-30",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule repeated the 2025 limit, $48,110, for 2026."
       },
       "title": "PA pa1000_income_limit_cents (default)",
-      "notes": "Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf."
+      "notes": "Claim year 2026: rent or property tax paid in 2026, claimed in 2027. The table in the notice gives $20,031 to $50,080 as the last band. Applications filed in 2026 are for claim year 2025, with the $48,110 limit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Claim year 2025: $48,110",
+      "on": "2025-12-31",
+      "facts": {},
+      "expect": 4811000
+    },
+    {
+      "name": "Claim year 2026: $50,080",
+      "on": "2026-12-31",
+      "facts": {},
+      "expect": 5008000
     }
   ],
   "origin": [

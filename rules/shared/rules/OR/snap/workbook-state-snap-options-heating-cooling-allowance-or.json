@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.heating_cooling_allowance.or"
   ],
-  "title": "Oregon SNAP heatingCoolingCents",
-  "statement": "Oregon SNAP heatingCoolingCents",
+  "title": "Oregon SNAP heating and cooling allowance, monthly",
+  "statement": "Oregon SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "OR",
   "kind": "parameter",
@@ -15,30 +15,63 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 51500,
       "legal_basis": [
         {
-          "citation": "OAR 461-160-0420; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset\nOregon | 515 | 404 | 65 | 65 | 65 | 65 | 65 | 81 | 0",
-          "quote_sha256": "ca4b3c40c5d2032114ccc2ac05c252749afdae79c912fec18122c1152c4d6c0c"
+          "locator": "Oregon",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Oregon | 515 | 404 | 65 | 65 | 65 | 65 | 65 | 81 | 0",
+          "quote_sha256": "e8b0bc6b62f56db7df2fccc751cccf09fe8b6120dc0ab75b5c40e20799084c65",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $515 is right from October 1, 2025 to September 30, 2026. The amount changed to $533 on October 1, 2026."
       },
-      "title": "Oregon SNAP heatingCoolingCents",
-      "notes": "notes: Oregon uses Broad-Based Cat-El at 185% FPL. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Oregon SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 53300,
+      "legal_basis": [
+        {
+          "citation": "Oregon ODHS, policy transmittal OEP-PT-26-033",
+          "role": "sets",
+          "url": "https://www.oregon.gov/odhs/transmittals/oeptransmittals/pt26033.pdf",
+          "locator": "Utility Allowances",
+          "quote": "The new Cost-of-Living Adjustments (COLA) and Standard Utility Allowances (SUA) used in the SNAP program effective Federal Fiscal Year (FFY) 2027 (10/1/2026 through 9/30/2027) have been released by the Food and Nutrition Administration (FNA). ... Full Utility Allowance (FUA) $533",
+          "quote_sha256": "6db1710c1d4635ef6d09097a26b279c2d2929be3805b80a17361cdf63ce327f0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $515 is right from October 1, 2025 to September 30, 2026. The amount changed to $533 on October 1, 2026."
+      },
+      "title": "Oregon SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. New amount for the federal year that began October 1, 2026."
     }
   ],
   "origin": [

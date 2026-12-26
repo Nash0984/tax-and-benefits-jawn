@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.nh_snap_net_income_100fpl"
   ],
-  "title": "New Hampshire SNAP net monthly income must not exceed 100% FPL even under BBCE.",
-  "statement": "New Hampshire SNAP net monthly income must not exceed 100% FPL even under BBCE.",
+  "title": "New Hampshire SNAP net monthly income (after all deductions) must not exceed 100% of the Federal Poverty Level for households that are not categorically eligible.",
+  "statement": "New Hampshire SNAP net monthly income (after all deductions) must not exceed 100% of the Federal Poverty Level for households that are not categorically eligible.",
   "program": "snap",
   "jurisdiction": "NH",
   "kind": "test",
@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1982-09-08"
       },
       "status": "active",
       "logic": {
@@ -60,6 +60,22 @@
       },
       "legal_basis": [
         {
+          "citation": "7 U.S.C. 2014, notes on Pub. L. 97-253 secs. 145(c), 146(a) and effective date",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2014.htm",
+          "quote": "substituted provisions that the income standards of eligibility shall render a household ineligible for food stamps if the household's income, after certain exclusions and deductions, exceeds the poverty line ... Amendment by Pub. L. 97–253 effective Sept. 8, 1982, see section 193(a) of Pub. L. 97–253",
+          "quote_sha256": "ce1fa275213f3dc71346077fb4c7edc805c07e938d189535168d26674c17239d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.9(a)(2)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "quote": "The income eligibility standards for the 48 contiguous States and the District of Columbia, Guam and the Virgin Islands shall be the Federal income poverty levels for the 48 contiguous States and the District of Columbia.",
+          "quote_sha256": "acd4f21eb1c232647ed71ef530e19c0d07b2ec24301a1657be966834e9b5e4be",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 273.9(a)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)",
@@ -75,10 +91,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Checked against the source again; the value did not change. The rule says that a household under the net limit meets the net income test, and that is right."
+        "reason": "The net income test at 100 percent of poverty has applied to every household that is not categorically eligible since September 8, 1982. The title said the limit applies even under broad-based categorical eligibility; 7 CFR 273.9(a) says it does not."
       },
-      "title": "New Hampshire SNAP net monthly income must not exceed 100% FPL even under BBCE.",
-      "notes": "The value was checked again on 2026-12-25 and is right. A categorically eligible household does not have to meet the net limit (7 CFR 273.9(a)). Workbook source file: stateRules.ts."
+      "title": "New Hampshire SNAP net monthly income (after all deductions) must not exceed 100% of the Federal Poverty Level for households that are not categorically eligible.",
+      "notes": "The value was checked again on 2026-12-25 and is right. A categorically eligible household does not have to meet the net limit (7 CFR 273.9(a)). Workbook source file: stateRules.ts. Categorically eligible households do not have to meet this test. A net test also existed before October 1981."
     }
   ],
   "origin": [

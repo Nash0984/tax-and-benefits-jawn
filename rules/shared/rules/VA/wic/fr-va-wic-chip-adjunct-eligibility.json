@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-03-15"
       },
       "status": "active",
       "logic": {
@@ -60,8 +60,17 @@
       },
       "legal_basis": [
         {
-          "citation": "12VAC5-195-70(A)",
+          "citation": "Virginia WIC Policy CRT 05.1",
           "role": "sets",
+          "url": "https://www.vdh.virginia.gov/content/uploads/sites/42/2019/03/CRT-05.1-C.pdf",
+          "locator": "Header and section I",
+          "quote": "March 15, 2019 ... enrolled in the Family Access to Medical Insurance Security Plan (FAMIS) and has a $2.00 co-pay level",
+          "quote_sha256": "8a2d893a29040351ee69562093a623fcff5bf03b9cb775bcc2e89a0064ffd788",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "12VAC5-195-70(A)",
+          "role": "explains",
           "url": "https://law.lis.virginia.gov/admincode/title12/agency5/chapter195/section70/",
           "locator": "subsection A",
           "quote": "The state agency also allows Family Access to Medical Insurance Security Plan (FAMIS) and a $2.00 co-pay level to be used in determining adjunctive financial eligibility.",
@@ -94,10 +103,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Not every FAMIS child qualifies. The regulation counts only FAMIS members at the $2.00 co-pay level, and those with no co-pay go through the income test. Virginia ended all FAMIS co-pays in 2022, so in practice FAMIS alone no longer makes anyone income eligible."
+        "reason": "The policy effective March 15, 2019 has this rule."
       },
       "title": "Virginia WIC CHIP Adjunct Eligibility - FAMIS at the $2.00 Co-pay Level Bypasses Income Test",
-      "notes": "The policy dated March 15, 2019 is still the one listed in the Virginia WIC manual, and the regulation still names the $2.00 level. Set famis_two_dollar_copay_level true only where a $2.00 co-pay is documented. Workbook source file: wicRules.seed.ts."
+      "notes": "The policy dated March 15, 2019 is still the one listed in the Virginia WIC manual, and the regulation still names the $2.00 level. Set famis_two_dollar_copay_level true only where a $2.00 co-pay is documented. Workbook source file: wicRules.seed.ts. In effect by March 15, 2019; the true start is not shown and may be earlier. The policy replaced one dated April 1, 2018. FAMIS has charged no copayments since April 1, 2022."
     }
   ],
   "tests": [

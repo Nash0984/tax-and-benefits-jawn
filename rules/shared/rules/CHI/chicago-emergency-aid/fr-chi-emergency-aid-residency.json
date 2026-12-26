@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2016-08-22"
       },
       "status": "active",
       "logic": {
@@ -37,24 +37,35 @@
       },
       "legal_basis": [
         {
-          "citation": "MCC Sec. 2-50-040",
+          "citation": "City of Chicago, Emergency Rental Assistance Program (Rev 05/16)",
+          "role": "sets",
+          "url": "https://www.chicago.gov/content/dam/city/depts/fss/supp_info/Homeless/RentalAssistanceInfo082216.pdf",
+          "locator": "First paragraph",
+          "quote": "The Emergency Rental Assistance Program provides financial assistance to Chicago residents, directly related to the prevention of homelessness,",
+          "quote_sha256": "5d718e0def1e341e8029552537f44dffc90c3766edf86805d95316d6375ef3f0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Chicago, Rental Assistance Program (RAP)",
           "role": "sets",
           "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html",
+          "locator": "You May Be Eligible If",
           "quote": "You live in the City of Chicago",
-          "quote_sha256": "9b7a8e497cd8e99220a4caff164ef9fa3bf0766b1880cbcac527d4dc982644d0"
+          "quote_sha256": "9b7a8e497cd8e99220a4caff164ef9fa3bf0766b1880cbcac527d4dc982644d0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A city flyer dated August 22, 2016 already limits the help to Chicago residents, and the present page says the same. Section 2-50-040 of the city code was not found to state it."
       },
       "title": "CHI Emergency Aid - Chicago Residency Requirement (MCC Sec. 2-50-040)",
-      "notes": "DFSS Emergency Assistance: the applicant must be a current City of Chicago resident (isChicagoResident = true). Emergency funds are city-appropriated and restricted to Chicago residents experiencing an acute crisis. Administered under the Commissioner Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "DFSS Emergency Assistance: the applicant must be a current City of Chicago resident (isChicagoResident = true). Emergency funds are city-appropriated and restricted to Chicago residents experiencing an acute crisis. Administered under the Commissioner Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by August 22, 2016. The true start is not shown and may be earlier. The city calls the program the Rental Assistance Program now."
     }
   ],
   "origin": [

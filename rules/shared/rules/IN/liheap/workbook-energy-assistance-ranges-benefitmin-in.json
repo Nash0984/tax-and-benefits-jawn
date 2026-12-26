@@ -15,30 +15,59 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-10-01"
       },
       "status": "active",
       "value": 10000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges, row 11, column value (no citation in the source row)",
+          "citation": "IN LIHEAP Model Plan, FFY 2025 (10/01/2024 to 09/30/2025), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/tables/benefits.htm",
-          "quote": "| Indiana | $100 | $625 | $0 | $0 | $800 | $0 | $0 |",
-          "quote_sha256": "a93e19ced2868948bacfdab894b25ec10a589b89b0dfc4fbd7dc01ec1485d003"
+          "url": "https://liheapch.acf.gov/docs/2025/state-plans/IN_Plan_2025.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2024 to 09/30/2025 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $100 Maximum Benefit $675",
+          "quote_sha256": "cbdad1d45738c3083f54a886244099f5f4b92ef7f2161438a2615d9be6d1206c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IN LIHEAP Model Plan, FFY 2024 (10/01/2023 to 09/30/2024), revision 1, as filed with HHS",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/docs/2024/state-plans/IN_Plan_2024.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2023 to 09/30/2024 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $250 Maximum Benefit $800",
+          "quote_sha256": "4dc10f0e48dc4a1776472e7beb0357cb4bf9494c57d1dc3c6c105d4913b4e1d4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IN LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), revision 1, as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/IN_Plan_2026.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2025 to 09/30/2026 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $100 Maximum Benefit $625",
+          "quote_sha256": "ae143c83b2050ece59c6480352200bb70dc7582eb3b268415096cb19b1d50df7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana Housing and Community Development Authority, LIHEAP Detailed Model Plan, 10/01/2026 to 09/30/2027, accepted by HHS",
+          "role": "sets",
+          "url": "https://in.gov/ihcda/files/DETAILED%20MODEL%20PLAN%20(LIHEAP)_10_01_2026%20-%20Final.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2026 to 09/30/2027 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $100 Maximum Benefit $625",
+          "quote_sha256": "f2ec67e2ec2a7a9b8a217263063fbaeb9e3317685cb5e1e31e644f7346dd3891",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FFY 2025 plan is the first with $100. The FFY 2026 and FFY 2027 plans keep it."
       },
       "title": "IN energy assistance benefitMin",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The smallest regular benefit was $250 the year before."
     }
   ],
   "origin": [

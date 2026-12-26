@@ -118,6 +118,88 @@
         }
       },
       "notes": "qualifying_person_lived_in_home_over_half_year means a qualifying child, or a dependent relative, lived with the filer more than half the year (federal.dependents.qualifying-child or federal.dependents.qualifying-relative). Leaves out \"considered unmarried\" for spouses who lived apart the last 6 months (7703(b))."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "married_at_year_end"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "surviving_spouse"
+                }
+              ]
+            },
+            {
+              "fact": "paid_over_half_cost_of_home"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "qualifying_person_lived_in_home_over_half_year"
+                },
+                {
+                  "fact": "parent_dependent_in_home_filer_pays_for"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 2(b)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s2",
+          "locator": "2(b)(1)",
+          "quote": "an individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either",
+          "quote_sha256": "354abeda95449bf0ed1380b9e7fbc8ac931e9537e9c367fa92c78f72878ef917",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 2(b)(1)(B)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s2",
+          "locator": "2(b)(1)(B)",
+          "quote": "maintains a household which constitutes for such taxable year the principal place of abode of the father or mother of the taxpayer",
+          "quote_sha256": "f0359d384a1b30f164ccc1a80dbc10f376dbe27c1758a7103e5ca37f2214622b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 2(b)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s2",
+          "locator": "2(b)(1), last sentence",
+          "quote": "an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual.",
+          "quote_sha256": "15569a1047943d0d20a0dc33de62936bbbfb7145d133c5f442e7ae85cefbc19c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute has no yearly figure and no end date. The test is the same in 2027 and after."
+      },
+      "notes": "No end date because the law has none. qualifying_person_lived_in_home_over_half_year means a qualifying child, or a dependent relative, lived with the filer more than half the year (federal.dependents.qualifying-child or federal.dependents.qualifying-relative). Leaves out \"considered unmarried\" for spouses who lived apart the last 6 months (7703(b))."
     }
   ],
   "tests": [
@@ -164,6 +246,30 @@
         "married_at_year_end": false,
         "surviving_spouse": false,
         "paid_over_half_cost_of_home": false,
+        "qualifying_person_lived_in_home_over_half_year": true,
+        "parent_dependent_in_home_filer_pays_for": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Hand-worked, tax year 2027: a single parent who pays for the home where the child lives",
+      "on": "2027-12-31",
+      "facts": {
+        "married_at_year_end": false,
+        "surviving_spouse": false,
+        "paid_over_half_cost_of_home": true,
+        "qualifying_person_lived_in_home_over_half_year": true,
+        "parent_dependent_in_home_filer_pays_for": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Hand-worked, tax year 2027: married at the end of the year",
+      "on": "2027-12-31",
+      "facts": {
+        "married_at_year_end": true,
+        "surviving_spouse": false,
+        "paid_over_half_cost_of_home": true,
         "qualifying_person_lived_in_home_over_half_year": true,
         "parent_dependent_in_home_filer_pays_for": false
       },

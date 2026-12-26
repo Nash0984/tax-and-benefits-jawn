@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -65,11 +65,20 @@
         },
         {
           "citation": "Missouri DSS Temporary Assistance Manual 0210.010.05",
-          "role": "explains",
+          "role": "sets",
           "url": "https://dssmanuals.mo.gov/temporary-assistance-case-management/0210-010-05-185/",
           "locator": "Example",
           "quote": "$846 (standard for 3) x 185 percent = $1,565.",
           "quote_sha256": "b014553113a8a3ec6a3060ac7e50df054cca88d280e3f5d42e1457df5c8bd175",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Missouri Gross Income 185% of Need Standard",
+          "quote_sha256": "f70bb6505814125d80f7038f10c40d431755f1c3f528382f9cf8a241565b6ec9",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -80,10 +89,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Missouri has no 45 percent of poverty screen. 13 CSR 40-2.310 requires gross income below 185 percent of the Standard of Need ($1,565 for 3), then two net income tests."
+        "reason": "HHS shows this test on July 1, 2000."
       },
       "title": "Missouri Temporary Assistance gross income test: gross income must be less than 185% of the Standard of Need (13 CSR 40-2.310)",
-      "notes": "This is the first of three tests. Net income must also be below the Standard of Need and below 34.526 percent of it. New fact tanf_standard_of_need: $393, $678, $846, $990, $1,123, $1,247, $1,372, $1,489 for sizes 1 to 8. Workbook source file: mo.rules.ts."
+      "notes": "This is the first of three tests. Net income must also be below the Standard of Need and below 34.526 percent of it. New fact tanf_standard_of_need: $393, $678, $846, $990, $1,123, $1,247, $1,372, $1,489 for sizes 1 to 8. Workbook source file: mo.rules.ts. In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

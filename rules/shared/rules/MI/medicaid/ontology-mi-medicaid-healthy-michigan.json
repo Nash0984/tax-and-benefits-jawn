@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-04-01"
       },
       "status": "active",
       "logic": {
@@ -87,6 +87,33 @@
       },
       "legal_basis": [
         {
+          "citation": "Michigan Department of Community Health, Bulletin MSA 14-03",
+          "role": "sets",
+          "url": "https://www.michigan.gov/-/media/Project/Websites/mdhhs/Folder2/Folder82/Folder1/Folder182/blank_page_A.pdf?rev=5968af8cbab845de96b0e43b9c5bbb44",
+          "locator": "Page 1",
+          "quote": "Effective April 1, 2014, Michigan will implement the Healthy Michigan Plan. ... Are age 19-64 years ... Have income at or below 133% of the federal poverty level under the Modified Adjusted Gross Income methodology",
+          "quote_sha256": "9ee8e47cabf565761697ef55da398bf4b2ee837a72ad890fad3add1055e73e0f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Michigan",
+          "quote": "Michigan 54 133",
+          "quote_sha256": "fe7960c2c3c08565185143a8b512c37b6360c083e71e2fc74b63bec9c90f385a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Mich Admin Code R 400.3401; 42 USC 1396a(a)(10)(A)(i)(VIII)",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -95,16 +122,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Michigan bulletin starts the Healthy Michigan Plan on April 1, 2014 at 133 percent. MACPAC shows the 133 percent standard for 2026."
       },
       "title": "Healthy Michigan Plan provides coverage to adults 19-64 with income up to 138% FPL",
-      "notes": "Healthy Michigan Plan provides coverage to adults 19-64 with income up to 138% FPL Decides: medicaid_mi_healthy_michigan_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Healthy Michigan Plan provides coverage to adults 19-64 with income up to 138% FPL Decides: medicaid_mi_healthy_michigan_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

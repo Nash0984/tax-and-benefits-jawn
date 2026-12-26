@@ -15,30 +15,59 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2018-06-01"
       },
       "status": "active",
       "value": 200,
       "legal_basis": [
         {
-          "citation": "9 CCR 2503-6; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "10 CCR 2506-1, Section 4.206, emergency rule, tracking number 2018-00203",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Colorado | All households are eligible (notice on application) | No limit on assets | 200%",
-          "quote_sha256": "0038ab35375e8fc0888c5975f4ae21739a591f9e31e136e8f095bf3e98124f0b"
+          "url": "https://coloradosos.gov/CCR/Upload/AGORequestEmergency/BasisAndPurposeAttachment2018-00203.pdf",
+          "locator": "4.206, Expanded Categorical Eligibility",
+          "quote": "Households with a combined gross income at or below two hundred percent (200%) of the federal poverty level.",
+          "quote_sha256": "27aab88532dee16219d7ef8aed34ac9bd44900e2a1d66f49110d5ba74824e00d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado Secretary of State, eDocket 2018-00203",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/eDocketDetails.do?trackingNum=2018-00203",
+          "locator": "Adopted rule",
+          "quote": "Effective Date |06/01/2018",
+          "quote_sha256": "33acd19d8c16c6e17b5397326ad31ffe20bd8b72a5067fb659f41ecdb9e42596",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, Characteristics of SNAP Households: Fiscal Year 2018",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/Characteristics2018.pdf",
+          "locator": "Program changes since the previous fiscal year",
+          "quote": "Colorado and West Virginia both increased the gross income limit for their BBCE policies, effective June 2018, from 130 percent of the Federal poverty guidelines to 200 percent of the Federal poverty guidelines.",
+          "quote_sha256": "fc2231b4c780ba7129a37387c233c912b593e6083f5c0809b5207129340355fe",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Colorado",
+          "quote": "|Colorado |All households are eligible (notice on application) |No limit on assets |200% |",
+          "quote_sha256": "c367e572d0d1fd7d164c8c1e4f9544bb0b55bb07d30bac0ae4d3571c8cbd2818",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Colorado SNAP bbceGrossLimitPct",
-      "notes": "notes: Colorado uses Broad-Based Cat-El at 200% FPL. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "notes: Colorado uses Broad-Based Cat-El at 200% FPL. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. Before this the limit was 130 percent for most households. The words come from the USDA chart. The imported record cited 9 CCR 2503-6; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

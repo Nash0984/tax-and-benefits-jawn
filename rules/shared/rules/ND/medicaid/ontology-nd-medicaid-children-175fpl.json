@@ -37,7 +37,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01"
       },
       "status": "active",
       "logic": {
@@ -145,8 +145,43 @@
       },
       "legal_basis": [
         {
-          "citation": "North Dakota Medicaid Release 26.3, income levels effective April 1, 2026",
+          "citation": "CMS approval of North Dakota CHIP SPA ND-24-0101",
           "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/ND-24-0101.pdf",
+          "locator": "Approval letter, June 4, 2024",
+          "quote": "The effective date for the SPA is January 1, 2024. ... Through this SPA, the state increases the upper income standards for the state’s title XXI funded Medicaid expansion from 170 to 200 percent of the federal poverty level.",
+          "quote_sha256": "c55a0263191878375534b58a09cb63833e405da6d933e230c21716158abae3d8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: North Dakota",
+          "quote": "North Dakota 147 147–200 147 147–200 133 111–200 – – 170",
+          "quote_sha256": "ef830473b5641037751540e83777819c59c7dc38b88c8801c26cee637d7fe0e8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS approval of North Dakota SPA ND-24-0007",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/ND-24-0007.pdf",
+          "quote": "This State Plan Amendment increases the income standard for targeted low-income children to 200% FPL",
+          "quote_sha256": "c1255ed4af0805008942d86ab0e83223869acac14d4f396504ae9b335cdb7b6d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "explains",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: North Dakota",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... North Dakota 147% 147% 133% 170% 147% N/A 133% 133% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "aa890d5329fb52a24bdc2719df1939a9a3ab6772f4fe7858ae2d5e1dc9996ef6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Dakota Medicaid Release 26.3, income levels effective April 1, 2026",
+          "role": "explains",
           "url": "https://www.nd.gov/dhs/policymanuals/40029/MLs/Medicaid%20Release%2026.3%20Effective%204.1.2026.pdf",
           "locator": "Item 7",
           "quote": "Optional Targeted Low-Income Children (CHIP) - 200% + 5% Disregard or 205%.",
@@ -161,15 +196,6 @@
           "quote": "152% Federal Poverty Level |138% Federal Poverty Level",
           "quote_sha256": "9d0757d2f6c0e04d77518b57722f472806c4b4fe3a5f0e0cec1fdd3f5192b120",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), Medicaid and CHIP income eligibility levels for children and pregnant women, 2026",
-          "role": "explains",
-          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
-          "locator": "Row: North Dakota",
-          "quote": "North Dakota 147 147–200 147 147–200 133 111–200 – – 170",
-          "quote_sha256": "ef830473b5641037751540e83777819c59c7dc38b88c8801c26cee637d7fe0e8",
-          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -179,10 +205,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit was 175 percent for every child. North Dakota covers uninsured children under 19 up to 200 percent through CHIP, and any child up to 147 percent under age 6 or 133 percent from age 6. The CMS table shows 170 percent because it dates from December 1, 2023."
+        "reason": "CMS approved the rise from 170 to 200 percent for uninsured children effective January 1, 2024."
       },
       "title": "North Dakota CHIP covers uninsured children under 19 at up to 200% of the Federal Poverty Level; Medicaid covers any child up to 147% under age 6 and 133% from age 6.",
-      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (205, 152 and 138 percent with it). The agency web page applies the higher Medicaid limit through age 5; the policy manual heading says ages 0 through 6. Workbook source file: stateRules.ts."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (205, 152 and 138 percent with it). The agency web page applies the higher Medicaid limit through age 5; the policy manual heading says ages 0 through 6. Workbook source file: stateRules.ts. Uninsured children stopped at 170 percent before this date. The 147 and 133 percent limits for other children date from January 1, 2014. The percents do not include the 5 point disregard."
     }
   ],
   "tests": [

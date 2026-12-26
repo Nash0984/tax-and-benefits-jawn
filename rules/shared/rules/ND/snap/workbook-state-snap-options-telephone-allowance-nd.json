@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.telephone_allowance.nd"
   ],
-  "title": "North Dakota SNAP phoneCents",
-  "statement": "North Dakota SNAP phoneCents",
+  "title": "North Dakota SNAP telephone allowance, monthly",
+  "statement": "North Dakota SNAP telephone allowance, monthly",
   "program": "snap",
   "jurisdiction": "ND",
   "kind": "parameter",
@@ -15,30 +15,63 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 3500,
       "legal_basis": [
         {
-          "citation": "N.D. Admin. Code 75-02-04.1; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset\nNorth Dakota | 772 | 286 | 126 | 126 | 126 | 126 | 126 | 35 | 7",
-          "quote_sha256": "96c60629a2a041c5de14f721bc1d815087b15ec52eb0a95dc4a4346846199887"
+          "locator": "North Dakota",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... North Dakota | 772 | 286 | 126 | 126 | 126 | 126 | 126 | 35 | 7",
+          "quote_sha256": "648788cbc10bb4f0129edd31cd9c8a8aeb6dd8bc1de90f6d9e18e5fa8d6b415d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $35 is right from October 1, 2025 to September 30, 2026. The amount changed to $36 on October 1, 2026."
       },
-      "title": "North Dakota SNAP phoneCents",
-      "notes": "notes: North Dakota uses standard federal SNAP rules without Broad-Based Cat-El. HC reflects high northern heating costs. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "North Dakota SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 3600,
+      "legal_basis": [
+        {
+          "citation": "North Dakota HHS, SNAP Manual Appendix B, Table of Standards",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/SNAP/Content/Appendix%20B%20-%20Table%20of%20Standards.htm",
+          "locator": "Shelter/Utility Allowance Deduction Table",
+          "quote": "Release 26.7 — Effective October 1, 2026. ... October 1, 2026, to September 30, 2027. ... | Telephone Standard | $36 |",
+          "quote_sha256": "5bcab09d2c4e41b5fb2b8ff848e34c3dc4e7a8f57b6f2e75eb1514156100cdba",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $35 is right from October 1, 2025 to September 30, 2026. The amount changed to $36 on October 1, 2026."
+      },
+      "title": "North Dakota SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. New amount for the federal year that began October 1, 2026."
     }
   ],
   "origin": [

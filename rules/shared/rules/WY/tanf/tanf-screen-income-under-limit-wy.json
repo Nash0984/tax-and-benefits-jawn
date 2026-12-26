@@ -1,0 +1,181 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.wy",
+  "title": "Wyoming POWER (TANF) screening income test",
+  "statement": "True when an applicant's monthly income passes Wyoming's test: gross earnings less $600, or $1,200 for a married couple with a child in common, plus unearned income, under the maximum payment. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Wyoming Department of Family Services",
+  "jurisdiction": "WY",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "two_parent_family",
+      "unit": "bool"
+    },
+    {
+      "fact": "tanf_lower_housing_standard_applies",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "tanf_monthly_gross_earned_income"
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "fact": "two_parent_family"
+                            },
+                            120000,
+                            60000
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "fact": "tanf_monthly_unearned_income"
+                }
+              ]
+            },
+            {
+              "ref": "tanf.payment-standard.wy"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Wyoming DFS, SNAP and POWER Policy Manual 906.B",
+          "role": "sets",
+          "url": "https://dfs.wyo.gov/accordions/snap-and-power-policy-manual-900-extended-menu",
+          "locator": "906.B",
+          "quote": "1. Disregard a flat amount of $600 from the gross earned income of a stepparent, each eligible working applicant or recipient in a two (2) parent assistance unit, single parent assistance unit or caretaker relative included in the performance payment;\n2. Disregard a flat amount of $1200 from the gross earned income of an eligible married couple applying for or receiving POWER with a child in common regardless of the number of employed individuals; and",
+          "quote_sha256": "2be8a1d8e49925ea1fcfc0708069ed2948bcb7539710ccaa9b28c171ae1de5dc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS POWER rules, maximum payment test",
+          "role": "sets",
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "locator": "(V)",
+          "quote": "(V) The balance is c ompared against the maximum payment for the number of eligible individuals.",
+          "quote_sha256": "b3ec3a60591db2bb736d08fe86b1ef600bc461204d3e634948004cf71ea0896c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wyoming DFS POWER rules, maximum payment test",
+          "role": "sets",
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "locator": "(VI)",
+          "quote": "(VI) The case shall be eligible when the balance in (V) is less than the maximum payment.",
+          "quote_sha256": "aaece3115bc1c5282ef4fd94f98b2cc51c55c5da01ec1da75dee66b83a72ef9b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "two_parent_family here means a married couple with a child in common. Two parents who are not married get $600 for each one who works. The agency's printed earnings limits are the payment plus $600 or $1,200; this rule follows the regulation, which needs income to be less than the payment."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $1,538.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 153899,
+        "tanf_monthly_unearned_income": 0,
+        "two_parent_family": false,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $1,539.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 153900,
+        "tanf_monthly_unearned_income": 0,
+        "two_parent_family": false,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A married couple and a child in subsidized housing earning $1,845.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 184599,
+        "tanf_monthly_unearned_income": 0,
+        "two_parent_family": true,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A married couple and a child in subsidized housing earning $1,846.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 184600,
+        "tanf_monthly_unearned_income": 0,
+        "two_parent_family": true,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WY/tanf/tanf-screen-income-under-limit-wy.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

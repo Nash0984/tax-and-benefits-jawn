@@ -1,0 +1,935 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.mi",
+  "title": "Michigan FIP (TANF) screening income test",
+  "statement": "True when a new applicant's monthly income passes both Michigan tests. First, earnings less $200 and 20 percent of the rest for each worker, plus unearned income, must be at least $1 under the payment standard. Then the same with 50 percent in place of 20 percent must be at least $10 under it. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Michigan Department of Health and Human Services",
+  "jurisdiction": "MI",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "caretaker_included_in_unit",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-12-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        80,
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "tanf_monthly_gross_earned_income"
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    20000,
+                                    {
+                                      "fact": "tanf_employed_members"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "tanf_monthly_unearned_income"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "fact": "caretaker_included_in_unit"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    1
+                                  ]
+                                },
+                                {
+                                  "ref": "workbook.tanf-need-standard.1.monthly.mi"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        2
+                                      ]
+                                    },
+                                    {
+                                      "ref": "workbook.tanf-need-standard.2.monthly.mi"
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            3
+                                          ]
+                                        },
+                                        {
+                                          "ref": "workbook.tanf-need-standard.3.monthly.mi"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                4
+                                              ]
+                                            },
+                                            {
+                                              "ref": "workbook.tanf-need-standard.4.monthly.mi"
+                                            },
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    5
+                                                  ]
+                                                },
+                                                {
+                                                  "ref": "workbook.tanf-need-standard.5.monthly.mi"
+                                                },
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        6
+                                                      ]
+                                                    },
+                                                    {
+                                                      "ref": "workbook.tanf-need-standard.6.monthly.mi"
+                                                    },
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            7
+                                                          ]
+                                                        },
+                                                        {
+                                                          "ref": "workbook.tanf-need-standard.7.monthly.mi"
+                                                        },
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                8
+                                                              ]
+                                                            },
+                                                            {
+                                                              "ref": "workbook.tanf-need-standard.8.monthly.mi"
+                                                            },
+                                                            {
+                                                              "op": "add",
+                                                              "args": [
+                                                                {
+                                                                  "ref": "workbook.tanf-need-standard.8.monthly.mi"
+                                                                },
+                                                                {
+                                                                  "op": "mul",
+                                                                  "args": [
+                                                                    9500,
+                                                                    {
+                                                                      "op": "sub",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "tanf_budget_group_size"
+                                                                        },
+                                                                        8
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    1
+                                  ]
+                                },
+                                18700,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        2
+                                      ]
+                                    },
+                                    32500,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            3
+                                          ]
+                                        },
+                                        49800,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                4
+                                              ]
+                                            },
+                                            66000,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    5
+                                                  ]
+                                                },
+                                                {
+                                                  "ref": "workbook.tanf-need-standard.5.monthly.mi"
+                                                },
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        6
+                                                      ]
+                                                    },
+                                                    {
+                                                      "ref": "workbook.tanf-need-standard.6.monthly.mi"
+                                                    },
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            7
+                                                          ]
+                                                        },
+                                                        {
+                                                          "ref": "workbook.tanf-need-standard.7.monthly.mi"
+                                                        },
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                8
+                                                              ]
+                                                            },
+                                                            {
+                                                              "ref": "workbook.tanf-need-standard.8.monthly.mi"
+                                                            },
+                                                            {
+                                                              "op": "add",
+                                                              "args": [
+                                                                {
+                                                                  "ref": "workbook.tanf-need-standard.8.monthly.mi"
+                                                                },
+                                                                {
+                                                                  "op": "mul",
+                                                                  "args": [
+                                                                    9500,
+                                                                    {
+                                                                      "op": "sub",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "tanf_budget_group_size"
+                                                                        },
+                                                                        8
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        100
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        50,
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "tanf_monthly_gross_earned_income"
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    20000,
+                                    {
+                                      "fact": "tanf_employed_members"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "tanf_monthly_unearned_income"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "fact": "caretaker_included_in_unit"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    1
+                                  ]
+                                },
+                                {
+                                  "ref": "workbook.tanf-need-standard.1.monthly.mi"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        2
+                                      ]
+                                    },
+                                    {
+                                      "ref": "workbook.tanf-need-standard.2.monthly.mi"
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            3
+                                          ]
+                                        },
+                                        {
+                                          "ref": "workbook.tanf-need-standard.3.monthly.mi"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                4
+                                              ]
+                                            },
+                                            {
+                                              "ref": "workbook.tanf-need-standard.4.monthly.mi"
+                                            },
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    5
+                                                  ]
+                                                },
+                                                {
+                                                  "ref": "workbook.tanf-need-standard.5.monthly.mi"
+                                                },
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        6
+                                                      ]
+                                                    },
+                                                    {
+                                                      "ref": "workbook.tanf-need-standard.6.monthly.mi"
+                                                    },
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            7
+                                                          ]
+                                                        },
+                                                        {
+                                                          "ref": "workbook.tanf-need-standard.7.monthly.mi"
+                                                        },
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                8
+                                                              ]
+                                                            },
+                                                            {
+                                                              "ref": "workbook.tanf-need-standard.8.monthly.mi"
+                                                            },
+                                                            {
+                                                              "op": "add",
+                                                              "args": [
+                                                                {
+                                                                  "ref": "workbook.tanf-need-standard.8.monthly.mi"
+                                                                },
+                                                                {
+                                                                  "op": "mul",
+                                                                  "args": [
+                                                                    9500,
+                                                                    {
+                                                                      "op": "sub",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "tanf_budget_group_size"
+                                                                        },
+                                                                        8
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    1
+                                  ]
+                                },
+                                18700,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        2
+                                      ]
+                                    },
+                                    32500,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            3
+                                          ]
+                                        },
+                                        49800,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                4
+                                              ]
+                                            },
+                                            66000,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    5
+                                                  ]
+                                                },
+                                                {
+                                                  "ref": "workbook.tanf-need-standard.5.monthly.mi"
+                                                },
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        6
+                                                      ]
+                                                    },
+                                                    {
+                                                      "ref": "workbook.tanf-need-standard.6.monthly.mi"
+                                                    },
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            7
+                                                          ]
+                                                        },
+                                                        {
+                                                          "ref": "workbook.tanf-need-standard.7.monthly.mi"
+                                                        },
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                8
+                                                              ]
+                                                            },
+                                                            {
+                                                              "ref": "workbook.tanf-need-standard.8.monthly.mi"
+                                                            },
+                                                            {
+                                                              "op": "add",
+                                                              "args": [
+                                                                {
+                                                                  "ref": "workbook.tanf-need-standard.8.monthly.mi"
+                                                                },
+                                                                {
+                                                                  "op": "mul",
+                                                                  "args": [
+                                                                    9500,
+                                                                    {
+                                                                      "op": "sub",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "tanf_budget_group_size"
+                                                                        },
+                                                                        8
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        1000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Michigan RFT 210, FIP Monthly Assistance Payment Standard",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/210.pdf",
+          "locator": "(Effective 12/1/2024)",
+          "quote": "**Group Size Eligible Grantee**\n**Ineligible Grantee**\nONE $363 $187\nTWO 478 325\nTHREE 583 498\nFOUR 707 660\nFIVE 822 822\nSIX 981 981\nSEVEN 1072 1072\nEIGHT or more\n**Add $95 for each additional person**",
+          "quote_sha256": "74a18c8f74f895b60779d1039db5600de45537849a7175ee228aec791fddcd6c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan BEM 518, Qualifying Earned Income Disregard",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/518.pdf",
+          "locator": "Qualifying Earned Income Disregard",
+          "quote": "At application, deduct $200 from each person’s countable earnings. Then deduct an additional 20 percent of each person’s remaining earnings.",
+          "quote_sha256": "8cca5745c31be44dae178ff705cf2668eb4cb8361d133ec7fbc210e3f654f535",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan BEM 518, Financial Need",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/518.pdf",
+          "locator": "Financial Need, FIP Only, exception",
+          "quote": "At application, the certified group must have a deficit of at least $1 in the qualifying deficit test to be eligible for FIP.",
+          "quote_sha256": "b49dbfd4efaaac008cc7f224daf80c23cd79bd716defac98cbf739e6db68fb91",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan BEM 518, Issuance Deficit Test",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/518.pdf",
+          "locator": "Issuance Deficit Test",
+          "quote": "The group is ineligible for the benefit month if no deficit exists or the group has a deficit less than $10.",
+          "quote_sha256": "c3ed89ac99b8cfc75739fe7c97bd5def69f451f64b0309e18394222e0535ee80",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "Reads the payment standards already held (workbook.tanf-need-standard). When the grantee is not in the group, sizes 1 to 4 use the lower ineligible grantee column. The tests in BEM 518 are dated July 1, 2023 and older; this record starts with the present standards."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $927.50 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 92750,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $927.51 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 92751,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and seven children earning $1,657.50 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 8,
+        "tanf_monthly_gross_earned_income": 165750,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and seven children earning $1,657.51 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 8,
+        "tanf_monthly_gross_earned_income": 165751,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and one child earning $216.00 a month and $460.00 unearned pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 21600,
+        "tanf_monthly_unearned_income": 46000,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and one child earning $216.01 and $460.00 unearned fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 21601,
+        "tanf_monthly_unearned_income": 46000,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MI/tanf/tanf-screen-income-under-limit-mi.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

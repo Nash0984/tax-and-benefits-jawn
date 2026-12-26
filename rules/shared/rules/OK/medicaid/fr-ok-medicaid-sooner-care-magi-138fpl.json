@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2021-07-01"
       },
       "status": "active",
       "logic": {
@@ -55,6 +55,42 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS, Oklahoma SPA 21-0001 (listing)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid-spa/2020-12-04/104311",
+          "locator": "OK-21-0001",
+          "quote": "will be added to the state plan, effective July 1, 2021.",
+          "quote_sha256": "a142e831dd4425e4db7a1b9189aba38304a29b60b1b04455b857e802f2c86237",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oklahoma Health Care Authority, Medicaid Expansion",
+          "role": "sets",
+          "url": "https://oklahoma.gov/ohca/about/medicaid-expansion/expansion.html",
+          "locator": "Overview; Frequently Asked Questions",
+          "quote": "expand Medicaid eligibility to adults ages 19-64 whose income is 138% (133% with a 5% disregard) of the federal poverty level or lower. ... Benefits for those eligible adults will go into effect on July 1, 2021.",
+          "quote_sha256": "6e8abae7fd87abd82c2cf43dea213e50dd378586a00c3f389d101d25ffb56fe2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Oklahoma",
+          "quote": "Oklahoma 31 6 133 4",
+          "quote_sha256": "e436d5b8766e2b99b8bd75a4de83e07f62872f132c65f11279cf194292f1368b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "63 O.S. Sec. 5008.1; OAC 317:30; SQ 802; 42 CFR 435.603(d)(3); 42 U.S.C. Sec. 1396a",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -63,16 +99,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The expansion group and its 133 percent standard, 138 with the disregard, were settled in the first list for this jurisdiction. Only the start date changes."
       },
       "title": "Oklahoma SoonerCare - MAGI Income Test (138% FPL; ACA Expansion eff. Jul 2021; 63 O.S. Sec. 5008.1)",
-      "notes": "Oklahoma Medicaid (SoonerCare) ACA expansion, effective July 1, 2021 (State Question 802, June 2020 ballot; codified at 63 O.S. Sec. 5008.1): adults 19-64 are eligible at <=138% FPL MAGI. Oklahoma Health Care Authority (OHCA) administers SoonerCare. The 5% income disregard is folded into the 138% threshold per CMS guidance (42 CFR 435.603(d)(4)). SoonerCare Plus (comprehensive managed care) and traditional Medicaid (fee-for-service) are both available. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: ok.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Oklahoma Medicaid (SoonerCare) ACA expansion, effective July 1, 2021 (State Question 802, June 2020 ballot; codified at 63 O.S. Sec. 5008.1): adults 19-64 are eligible at <=138% FPL MAGI. Oklahoma Health Care Authority (OHCA) administers SoonerCare. The 5% income disregard is folded into the 138% threshold per CMS guidance (42 CFR 435.603(d)(4)). SoonerCare Plus (comprehensive managed care) and traditional Medicaid (fee-for-service) are both available. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: ok.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

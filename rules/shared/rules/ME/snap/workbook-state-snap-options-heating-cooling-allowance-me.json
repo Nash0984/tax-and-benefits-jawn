@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.heating_cooling_allowance.me"
   ],
-  "title": "Maine SNAP heatingCoolingCents",
-  "statement": "Maine SNAP heatingCoolingCents",
+  "title": "Maine SNAP heating and cooling allowance, monthly",
+  "statement": "Maine SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "ME",
   "kind": "parameter",
@@ -15,30 +15,71 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 109600,
       "legal_basis": [
         {
-          "citation": "10-144 C.M.R. Ch. 301; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "Maine | 1096 | 598 | 0 | 0 | 0 | 0 | 0 | 0 | 114",
-          "quote_sha256": "34f68eb3193b7e1159ac7e62d1b1a7cd5a7ab1d19a22651ab13eb89f03f48522"
+          "locator": "Maine",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Maine | 1096 | 598 | 0 | 0 | 0 | 0 | 0 | 0 | 114",
+          "quote_sha256": "6d3ce2a4b6acdddc0d942c5193ad8ea2f856d8cf3465d155e1444ff11dc83875",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $1,096 is right from October 1, 2025 to September 30, 2026. The amount changed to $1,183 on October 1, 2026."
       },
-      "title": "Maine SNAP heatingCoolingCents",
-      "notes": "notes: Maine uses Broad-Based Cat-El at 185% FPL. HC reflects high northern heating costs ($1096 FY2026). SUA/HC updated to FY2026 (snapscreener, @2026-07-15); phone not separately published (prior value retained).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Maine SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "draft",
+      "value": 118300,
+      "legal_basis": [
+        {
+          "citation": "Maine DHHS, SNAP Rule 248P (proposed), 10-144 CMR ch. 301, section 999-3, Chart 8",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+          "locator": "Chart 8",
+          "quote": "Chart 8 ... Shelter deductions and allowances ... FFY 2026 10/1/25 - 9/30/26 $744 $1,096 $598 $114 $198.99 ... FFY 2027 10/1/26 - $769 $1,183 $646 $123 $205.66",
+          "quote_sha256": "96dec1917b4078c2b863075c8899260fe21cbe4b609a930dbcc835984ce1533d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, SNAP Rule 248P, notice of rulemaking",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/about/rulemaking/snap-rule-248p-ffy-2027-budgeting-figures-and-fpls-2026-09-30",
+          "locator": "Notice",
+          "quote": "Maine proposed new standard utility allowances based on increases in the Consumer Price Index and as approved by F.N.A. The Department proposes to make these changes effective October 1, 2026.",
+          "quote_sha256": "0ce5c6e3381a978d8b84aeb191beccff55d4cd9c4cdf957d4bd91adb057d8c57",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Set to draft, like snap.state.hcsua.me, until Maine adopts the rule."
+      },
+      "title": "Maine SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. The rule that sets this amount was still a proposal when read. It says the change takes effect October 1, 2026 and that USDA approved the allowances. Check that it was adopted. Draft: the amount is in proposed Rule #248P, posted September 30, 2026, and not adopted yet."
     }
   ],
   "origin": [

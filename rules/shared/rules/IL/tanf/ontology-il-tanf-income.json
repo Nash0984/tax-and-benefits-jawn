@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.il_tanf_income"
   ],
-  "title": "Illinois TANF income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending IDHS verification)",
-  "statement": "Illinois TANF income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending IDHS verification)",
+  "title": "Illinois TANF countable income must be below the payment level for the family size.",
+  "statement": "Illinois TANF countable income must be below the payment level for the family size.",
   "program": "tanf",
   "jurisdiction": "IL",
   "kind": "test",
@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -40,7 +40,7 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "lt",
                   "args": [
                     {
                       "fact": "gross_income"
@@ -60,24 +60,65 @@
       },
       "legal_basis": [
         {
-          "citation": "89 Ill. Adm. Code Sec. 112.64 (IDHS); 42 USC 602",
+          "citation": "Illinois DHS Cash, SNAP, and Medical Manual, PM 10-01-02, Minimum Payment",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=15820",
+          "locator": "PM 10-01-02",
+          "quote": "If nonexempt income is equal to or greater than the Payment Level, eligibility for cash benefits under the TANF program does not exist.",
+          "quote_sha256": "7f98cf3680d25723e022243c8976e2041df57441d8f93139d605f7b60a511f82",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois TANF State Plan, January 1, 2026",
           "role": "sets",
           "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=175579",
           "quote": "In order to receive cash payments under the Illinois TANF Program, a family's countable income must be below the applicable Assistance Payment Level. An earnings disregard will be applied at application in the amount of the difference between the Assistance Payment Level and 50% of the Federal Poverty Level (FPL) for the applicable family size.",
-          "quote_sha256": "e4a3d48f15f9a0c51a4e0cfe27f6a5a8a446397b5e6276796317c556ffd4cecb"
+          "quote_sha256": "e4a3d48f15f9a0c51a4e0cfe27f6a5a8a446397b5e6276796317c556ffd4cecb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Illinois Net Income 100% of Payment Standard",
+          "quote_sha256": "91e479ba7ee458f6a51a8b68347d94dbdb6e4b3765796cc8ab3705c0c0042ecb",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule passed a family whose income equals the payment level. The agency manual says eligibility does not exist at that point."
       },
-      "title": "Illinois TANF income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending IDHS verification)",
-      "notes": "Illinois TANF income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending IDHS verification) Decides: tanf_il_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Illinois TANF countable income must be below the payment level for the family size.",
+      "notes": "Workbook source file: stateRules.ts. In effect by July 1, 2000; the true start is not shown and may be earlier. The income compared is countable income after deductions, and it must be at least $1 under the payment level. The payment level is held as a fact."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income one cent under the payment level but marked not eligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 79699,
+        "il_tanf_income_limit": 79700,
+        "tanf_il_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income equal to the payment level and marked not eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 79700,
+        "il_tanf_income_limit": 79700,
+        "tanf_il_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1994-01-01"
       },
       "status": "active",
       "logic": {
@@ -37,24 +37,34 @@
       },
       "legal_basis": [
         {
-          "citation": "35 ILCS 200/15-172",
+          "citation": "35 ILCS 200/15-172(c)",
           "role": "sets",
           "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+          "locator": "(c)",
+          "quote": "(c) Beginning in taxable year 1994, a low-income senior citizens assessment freeze homestead exemption is granted for real property that is improved with a permanent structure that is occupied as a residence by an applicant who (i) is 65 years of age or older during the taxable year,",
+          "quote_sha256": "678d67234bddffc08b6c9475c73fe23964d582ae59ce301d013d375d160c45c8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "35 ILCS 200/15-172",
+          "role": "explains",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
           "quote": "(c) Beginning in taxable year 1994, a low-income senior citizens assessment freeze homestead exemption is granted for real property that is improved with a permanent structure that is occupied as a residence by an applicant who (i) is 65 years of age or older during the taxable year, (ii) has a household income that does not exceed the maximum income limitation, (iii) is liable for paying real property taxes on the property...",
-          "quote_sha256": "f1e86d38552047e675435ad0ab2a7560de6deae98d718eaefebe3e60f4d800d7"
+          "quote_sha256": "f1e86d38552047e675435ad0ab2a7560de6deae98d718eaefebe3e60f4d800d7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same rule was settled in the first list (fr-chi-cook-senior-freeze-age). Only the start date changes."
       },
       "title": "Cook County Senior Freeze - Age 65+ Requirement (35 ILCS 200/15-172)",
-      "notes": "Cook County Senior Freeze Exemption freezes the EAV of a primary residence to prevent property tax increases for qualifying low-income seniors. Age requirement: applicant must be at least 65 years old as of January 1 of the tax year. Both this age axiom (fr_cook_senior_freeze_age_65) and the income cap axiom (fr_cook_senior_freeze_income_cap) must be simultaneously satisfied (SAT). Additional requirements (primary residency, minimum one-year ownership) are verified at the application layer before Z3 invocation. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Cook County Senior Freeze Exemption freezes the EAV of a primary residence to prevent property tax increases for qualifying low-income seniors. Age requirement: applicant must be at least 65 years old as of January 1 of the tax year. Both this age axiom (fr_cook_senior_freeze_age_65) and the income cap axiom (fr_cook_senior_freeze_income_cap) must be simultaneously satisfied (SAT). Additional requirements (primary residency, minimum one-year ownership) are verified at the application layer before Z3 invocation. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Age 65 during the taxable year has been needed since the freeze began with taxable year 1994."
     }
   ],
   "origin": [

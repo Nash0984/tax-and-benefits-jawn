@@ -41,6 +41,52 @@
       },
       "title": "FUTA maximum credit for state contributions",
       "notes": "Net 0.6 percent is arithmetic from 6.0 minus 5.4. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 26 U.S.C. 3302; eCFR 606.2."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": "5.4 percent (net federal rate 0.6 percent)",
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 3302(c)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s3302",
+          "locator": "3302(c)(1)",
+          "quote": "The total credits allowed to a taxpayer under this section shall not exceed 90 percent of the tax against which such credits are allowable.",
+          "quote_sha256": "8d097078f31596d57e40c2785b17b335284603762619d4e32af7ad8d2cacac55",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 3301",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t26/s3301",
+          "locator": "3301",
+          "quote": "equal to 6 percent of the total wages",
+          "quote_sha256": "5c2571b0808b9f9887786fcc7f2efa70878dda04ff68a74514738f7052256267",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+      },
+      "title": "FUTA maximum credit for state contributions",
+      "notes": "90 percent of the 6 percent tax is 5.4 percent. The credit is smaller in a jurisdiction that owes the federal government for unemployment advances (3302(c)(2)). No end date because the law has none."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "5.4 percent (net federal rate 0.6 percent)"
     }
   ],
   "origin": [

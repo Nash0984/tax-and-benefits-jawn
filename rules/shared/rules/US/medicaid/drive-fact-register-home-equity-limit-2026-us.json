@@ -4,8 +4,8 @@
   "former_ids": [
     "drive.fact_register.home_equity_limit_2026.us"
   ],
-  "title": "Home equity limit, 2026",
-  "statement": "Home equity limit, 2026",
+  "title": "Home equity limit, 2026 and 2027",
+  "statement": "Home equity limit, 2026 and 2027",
   "program": "medicaid",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
@@ -41,6 +41,44 @@
       },
       "title": "Home equity limit, 2026",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMCS Informational Bulletin, December 9, 2025: 2026 SSI, Spousal Impoverishment, and Medicare Savings Program Resource Standards."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": "Minimum $780,000; maximum $1,172,000 (each jurisdiction sets its limit between the two)",
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1396p(f)(1); CMCS Informational Bulletin, 2027 SSI and Spousal Impoverishment Standards (November 24, 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "2027 SSI and Spousal Impoverishment Standards chart",
+          "quote": "Home Equity Limits: Minimum: 780,000.00 Maximum: 1,172,000.00",
+          "quote_sha256": "b5922a660744457692e120f679de60b23e061baa3b3e79717b71e213d10a370e",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS published the 2027 limits on November 24, 2026."
+      },
+      "title": "Home equity limit, 2027",
+      "notes": "The id keeps \"2026\" because ids never change; the version date says which year it covers. The limits change again in 2028 under Public Law 119-21, section 71108."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "Minimum $780,000; maximum $1,172,000 (each jurisdiction sets its limit between the two)"
     }
   ],
   "origin": [

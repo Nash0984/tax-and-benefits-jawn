@@ -15,30 +15,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-12-01"
       },
       "status": "active",
       "value": false,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Config Detail, row 15, column assetTest (no citation in the source row)",
+          "citation": "USDA FNS, Characteristics of SNAP Households: Fiscal Year 2020",
           "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/Characteristics2020.pdf",
+          "locator": "State policy changes",
+          "quote": "Effective December 1, 2019, Maine removed the higher $5,000 asset limit from its BBCE policy",
+          "quote_sha256": "866f81acfc12dc05991a645a13d11a64a659578ff70cc3f58533d1067298f839",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Maine | All households are eligible (resource guide) | No limit on assets | 200%",
-          "quote_sha256": "1a77a041afd7e8e24ffdcf132a15256dc26b6aa5d9fe54e05d2cb58dd71c8167"
+          "locator": "States chart, row Maine",
+          "quote": "|Maine |All households are eligible (resource guide) |No limit on assets |200% |",
+          "quote_sha256": "ec91af4aa2ebb447c3a2cc409427d8cd54f2c1e5ee8ae97acbc8d0324d52ce29",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Maine dropped the asset test for these households on December 1, 2019. The start moves from October 1, 2025."
       },
       "title": "ME SNAP asset test applies",
-      "notes": "Workbook source file: seedTier2Jurisdictions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedTier2Jurisdictions.ts. A $5,000 asset limit applied before this. Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
     }
   ],
   "origin": [

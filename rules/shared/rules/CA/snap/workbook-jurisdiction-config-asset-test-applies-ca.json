@@ -15,30 +15,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2011-04-01"
       },
       "status": "active",
       "value": false,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Config Detail, row 7, column assetTest (no citation in the source row)",
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
           "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, California, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date April 01, 2011 Eligibility Criteria Households with gross income less than or equal to 130 percent of the FPL.",
+          "quote_sha256": "d49daff924b99bd9515f938d7ce0ad41424740a6ece51200652e704451012cbb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "California Department of Social Services, All County Letter 14-56 (August 22, 2014)",
+          "role": "explains",
+          "url": "https://www.cdss.ca.gov/lettersnotices/entres/getinfo/acl/2014/14-56.pdf",
+          "locator": "Conferring MCE",
+          "quote": "receipt of the PUB 275 exempts all resources in the determination of eligibility for households who meet all other CalFresh eligibility requirements.",
+          "quote_sha256": "078c3bf439179bc63ebcc9e940f049c162dd96bba6a85a52e06a14b75984619e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "California | All households are eligible (pamphlet) | No limit on assets | 200%",
-          "quote_sha256": "b664f0e73bb61e59d32d1709194a98a132a497bbdf34520ed4c49644dc4e4b6a"
+          "locator": "States chart, row California",
+          "quote": "|California |All households are eligible (pamphlet) |No limit on assets |200% |",
+          "quote_sha256": "f118a6f10c703376d6b3f3988a78c2e3b4b5d5968f89f41b30f3ea5cb02f4b9f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "California dropped the asset test for these households on April 1, 2011. The start moves from October 1, 2025."
       },
       "title": "CA SNAP asset test applies",
-      "notes": "Workbook source file: seedTier2Jurisdictions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedTier2Jurisdictions.ts. From July 1, 2009 it covered only households with a child under 18. Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
     }
   ],
   "origin": [

@@ -41,6 +41,52 @@
       },
       "title": "American Opportunity credit identification rule",
       "notes": "Effective for taxable years beginning after Dec. 31, 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": "Student SSN and institution EIN required",
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 25A(g)(1)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s25A",
+          "locator": "25A(g)(1)(A)",
+          "quote": "No credit shall be allowed under subsection (a) to an individual unless the individual includes on the return of tax for the taxable year",
+          "quote_sha256": "0e50cea2e2d297921640044ecbfeb558cc98999292ea0242a16bdd4660cef9ec",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 25A(g)(1)(B)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s25A",
+          "locator": "25A(g)(1)(B)",
+          "quote": "No American Opportunity Tax Credit shall be allowed under this section unless the taxpayer includes the employer identification number of any institution to which the taxpayer paid qualified tuition and related expenses taken into account under this section on the return of tax for the taxable year.",
+          "quote_sha256": "56c07cdbe6c29a4dc07207ea9845503f6516d72425ebaff3687a77d1b46f8cbe",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+      },
+      "title": "American Opportunity credit identification rule",
+      "notes": "The law also needs the filer's own Social Security number. No end date because the law has none."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "Student SSN and institution EIN required"
     }
   ],
   "origin": [

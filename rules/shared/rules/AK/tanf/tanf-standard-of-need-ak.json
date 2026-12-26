@@ -1,0 +1,1249 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.standard-of-need.ak",
+  "title": "Alaska TANF need standard",
+  "statement": "The monthly need standard that countable income may not go over, in cents, for an assistance unit of this size: $2,226 for a caretaker and two children from January 1, 2027. It goes up each January with the SSI increase.",
+  "program": "tanf",
+  "agency": "Alaska Division of Public Assistance",
+  "jurisdiction": "AK",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "caretaker_included_in_unit",
+      "unit": "bool"
+    },
+    {
+      "fact": "tanf_both_parents_able_to_work",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "caretaker_included_in_unit"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "fact": "tanf_both_parents_able_to_work"
+                            },
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    1
+                  ]
+                },
+                119200,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "fact": "tanf_both_parents_able_to_work"
+                                },
+                                1,
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        2
+                      ]
+                    },
+                    190800,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_both_parents_able_to_work"
+                                    },
+                                    1,
+                                    0
+                                  ]
+                                }
+                              ]
+                            },
+                            3
+                          ]
+                        },
+                        214900,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_both_parents_able_to_work"
+                                        },
+                                        1,
+                                        0
+                                      ]
+                                    }
+                                  ]
+                                },
+                                4
+                              ]
+                            },
+                            238800,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_both_parents_able_to_work"
+                                            },
+                                            1,
+                                            0
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    5
+                                  ]
+                                },
+                                262900,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "op": "sub",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_both_parents_able_to_work"
+                                                },
+                                                1,
+                                                0
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    287000,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "op": "sub",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_both_parents_able_to_work"
+                                                    },
+                                                    1,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        310800,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "op": "sub",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_both_parents_able_to_work"
+                                                        },
+                                                        1,
+                                                        0
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            335100,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "op": "sub",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_both_parents_able_to_work"
+                                                            },
+                                                            1,
+                                                            0
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                359200,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "op": "sub",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_both_parents_able_to_work"
+                                                                },
+                                                                1,
+                                                                0
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    383300,
+                                                    {
+                                                      "op": "add",
+                                                      "args": [
+                                                        383300,
+                                                        {
+                                                          "op": "mul",
+                                                          "args": [
+                                                            24200,
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "op": "sub",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "tanf_budget_group_size"
+                                                                    },
+                                                                    {
+                                                                      "op": "if",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "tanf_both_parents_able_to_work"
+                                                                        },
+                                                                        1,
+                                                                        0
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                10
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                104800,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    128600,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        152500,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            176700,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                200500,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    224600,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        248600,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            272600,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                296800,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    320900,
+                                                    {
+                                                      "op": "add",
+                                                      "args": [
+                                                        320900,
+                                                        {
+                                                          "op": "mul",
+                                                          "args": [
+                                                            24200,
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                10
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Alaska Division of Public Assistance, 2027 Temporary Assistance Need and Maximum Payment Standards (revised 12/26)",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/rp2nrykh/ta-standards.pdf",
+          "locator": "Adult Included, 1/1/2026, NEED STD column",
+          "quote": "43.13% Ratable Reduction – 1/1/2026\nFamily Size 185% STD NEED STD MAX SHELTER MAX PAYMENT\n2 $3,529 $1,908 $572 $821\n3 $3,975 $2,149 $644 $923\n4 $4,417 $2,388 $716 $1,025\n5 $4,863 $2,629 $788 $1,127\n6 $5,309 $2,870 $861 $1,229\n7 $5,749 $3,108 $932 $1,331\n8 $6,199 $3,351 $1,005 $1,433\n9 $6,645 $3,592 $1,077 $1,535\n10 $7,091 $3,833 $1,149 $1,637\nEach Additional $447 $242 $72 $102",
+          "quote_sha256": "ae5179437f12c07d58d09d9ed198a904ee2e7161629015db10b4f1a48cd66299",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Division of Public Assistance, 2027 Temporary Assistance Need and Maximum Payment Standards (revised 12/26)",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/rp2nrykh/ta-standards.pdf",
+          "locator": "Child Only, 1/1/2026, NEED STD column",
+          "quote": "43.13% Ratable Reduction – 1/1/2026\nFamily Size 185% STD NEED STD MAX SHELTER MAX PAYMENT\n1 $1,938 $1,048 N/A $452\n2 $2,379 $1,286 N/A $554\n3 $2,821 $1,525 N/A $656\n4 $3,268 $1,767 N/A $758\n5 $3,709 $2,005 N/A $860\n6 $4,155 $2,246 N/A $962\n7 $4,599 $2,486 N/A $1,064\n8 $5,043 $2,726 N/A $1,166\n9 $5,490 $2,968 N/A $1,268\n10 $5,936 $3,209 N/A $1,370\nEach Additional $447 $242 N/A $102",
+          "quote_sha256": "8f0b1913757089605b487b15b138effadb760e5233f501d0b0301b1fdbd2197a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Division of Public Assistance, 2027 Temporary Assistance Need and Maximum Payment Standards (revised 12/26)",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/rp2nrykh/ta-standards.pdf",
+          "locator": "Pregnant Woman, 1/1/2026, NEED STD column",
+          "quote": "43.13% Ratable Reduction – 1/1/2026\nFamily Size 185% STD NEED STD MAX SHELTER MAX PAYMENT\n- $2,205 $1,192 $357 $514",
+          "quote_sha256": "86a357684942c64838b8a72a3b0c848510751f7f4da9a7c412e4e1d0a7f6804e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.520(b)",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.520&secStart=7.45.520",
+          "locator": "subsection (b)",
+          "quote": "(b) The standards set out in (a) of this section are adjusted each year by a percentage increase equal to the cost-of-living percentage increase in SSI benefits for that year.",
+          "quote_sha256": "1438a7a83737d70fe9518b9ba2608619d2d0b77c74241f48b0dad19f677ec85c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Division of Public Assistance, 2027 Temporary Assistance Need and Maximum Payment Standards (revised 12/26)",
+          "role": "explains",
+          "url": "https://health.alaska.gov/media/rp2nrykh/ta-standards.pdf",
+          "locator": "Adult Included, opening words",
+          "quote": "The Adult Included standards also apply to two-parent in which both parents are able to work. In such cases, do not include the family size.",
+          "quote_sha256": "7770a4fffca55d21f45a3736d7faf5e2ec28abd0e2b8b5355850519781a6ae7b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "A family with two parents who can both work uses the figure for one person fewer, as Addendum 2 of the ATAP manual shows. The child only figures apply when no parent or caretaker relative is on the grant. One person with a caretaker is the pregnant woman standard."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "caretaker_included_in_unit"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "fact": "tanf_both_parents_able_to_work"
+                            },
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    1
+                  ]
+                },
+                123400,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "fact": "tanf_both_parents_able_to_work"
+                                },
+                                1,
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        2
+                      ]
+                    },
+                    197600,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_both_parents_able_to_work"
+                                    },
+                                    1,
+                                    0
+                                  ]
+                                }
+                              ]
+                            },
+                            3
+                          ]
+                        },
+                        222600,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_both_parents_able_to_work"
+                                        },
+                                        1,
+                                        0
+                                      ]
+                                    }
+                                  ]
+                                },
+                                4
+                              ]
+                            },
+                            247300,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_both_parents_able_to_work"
+                                            },
+                                            1,
+                                            0
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    5
+                                  ]
+                                },
+                                272300,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "op": "sub",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_both_parents_able_to_work"
+                                                },
+                                                1,
+                                                0
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    297300,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "op": "sub",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_both_parents_able_to_work"
+                                                    },
+                                                    1,
+                                                    0
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        321900,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "op": "sub",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_both_parents_able_to_work"
+                                                        },
+                                                        1,
+                                                        0
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            347100,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "op": "sub",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_both_parents_able_to_work"
+                                                            },
+                                                            1,
+                                                            0
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                372100,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "op": "sub",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_both_parents_able_to_work"
+                                                                },
+                                                                1,
+                                                                0
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    397000,
+                                                    {
+                                                      "op": "add",
+                                                      "args": [
+                                                        397000,
+                                                        {
+                                                          "op": "mul",
+                                                          "args": [
+                                                            25100,
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "op": "sub",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "tanf_budget_group_size"
+                                                                    },
+                                                                    {
+                                                                      "op": "if",
+                                                                      "args": [
+                                                                        {
+                                                                          "fact": "tanf_both_parents_able_to_work"
+                                                                        },
+                                                                        1,
+                                                                        0
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                10
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                108500,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    133200,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        157900,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            183000,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                207700,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    232600,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        257500,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            282400,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                307400,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    332400,
+                                                    {
+                                                      "op": "add",
+                                                      "args": [
+                                                        332400,
+                                                        {
+                                                          "op": "mul",
+                                                          "args": [
+                                                            25100,
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                10
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Alaska Division of Public Assistance, 2027 Temporary Assistance Need and Maximum Payment Standards (revised 12/26)",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/rp2nrykh/ta-standards.pdf",
+          "locator": "Adult Included, 1/1/2027, NEED STD column",
+          "quote": "41.66% Ratable Reduction – 1/1/2027\nFamily Size 185% STD NEED STD MAX SHELTER MAX PAYMENT\n2 $3,655 $1,976 $592 $821\n3 $4,118 $2,226 $667 $923\n4 $4,575 $2,473 $741 $1,025\n5 $5,037 $2,723 $816 $1,127\n6 $5,500 $2,973 $891 $1,229\n7 $5,955 $3,219 $965 $1,331\n8 $6,421 $3,471 $1,041 $1,433\n9 $6,883 $3,721 $1,116 $1,535\n10 $7,344 $3,970 $1,191 $1,637\nEach Additional $464 $251 $75 $102",
+          "quote_sha256": "d570397f407edd389c18f911ab4433790cc67b9cf1a307ea380b778747c8c00d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Division of Public Assistance, 2027 Temporary Assistance Need and Maximum Payment Standards (revised 12/26)",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/rp2nrykh/ta-standards.pdf",
+          "locator": "Child Only, 1/1/2027, NEED STD column",
+          "quote": "41.66% Ratable Reduction – 1/1/2027\nFamily Size 185% STD NEED STD MAX SHELTER MAX PAYMENT\n1 $2,007 $1,085 N/A $452\n2 $2,464 $1,332 N/A $554\n3 $2,921 $1,579 N/A $656\n4 $3,385 $1,830 N/A $758\n5 $3,842 $2,077 N/A $860\n6 $4,303 $2,326 N/A $962\n7 $4,763 $2,575 N/A $1,064\n8 $5,224 $2,824 N/A $1,166\n9 $5,686 $3,074 N/A $1,268\n10 $6,149 $3,324 N/A $1,370\nEach Additional $464 $251 N/A $102",
+          "quote_sha256": "363d8bed1168bf5d20ff9a139f10d05c03ad7bb159a35996685faa8588f4b10b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Division of Public Assistance, 2027 Temporary Assistance Need and Maximum Payment Standards (revised 12/26)",
+          "role": "sets",
+          "url": "https://health.alaska.gov/media/rp2nrykh/ta-standards.pdf",
+          "locator": "Pregnant Woman, 1/1/2027, NEED STD column",
+          "quote": "41.66% Ratable Reduction – 1/1/2027\nFamily Size 185% STD NEED STD MAX SHELTER MAX PAYMENT\n- $2,282 $1,234 $370 $514",
+          "quote_sha256": "f97a533e405dc8e978235ab4447cad48a056d6396894b0353234f45be5be392d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 AAC 45.520(b)",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/aac.asp?media=print&secEnd=7.45.520&secStart=7.45.520",
+          "locator": "subsection (b)",
+          "quote": "(b) The standards set out in (a) of this section are adjusted each year by a percentage increase equal to the cost-of-living percentage increase in SSI benefits for that year.",
+          "quote_sha256": "1438a7a83737d70fe9518b9ba2608619d2d0b77c74241f48b0dad19f677ec85c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Division of Public Assistance, 2027 Temporary Assistance Need and Maximum Payment Standards (revised 12/26)",
+          "role": "explains",
+          "url": "https://health.alaska.gov/media/rp2nrykh/ta-standards.pdf",
+          "locator": "Adult Included, opening words",
+          "quote": "The Adult Included standards also apply to two-parent in which both parents are able to work. In such cases, do not include the family size.",
+          "quote_sha256": "7770a4fffca55d21f45a3736d7faf5e2ec28abd0e2b8b5355850519781a6ae7b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "A family with two parents who can both work uses the figure for one person fewer, as Addendum 2 of the ATAP manual shows. The child only figures apply when no parent or caretaker relative is on the grant. One person with a caretaker is the pregnant woman standard."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One caretaker and two children in 2026: $2,149",
+      "on": "2026-12-31",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "caretaker_included_in_unit": true,
+        "tanf_both_parents_able_to_work": false
+      },
+      "expect": 214900
+    },
+    {
+      "name": "One caretaker and two children in 2027: $2,226",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "caretaker_included_in_unit": true,
+        "tanf_both_parents_able_to_work": false
+      },
+      "expect": 222600
+    },
+    {
+      "name": "Two parents who can both work and two children in 2027: the figure for 3, $2,226",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 4,
+        "caretaker_included_in_unit": true,
+        "tanf_both_parents_able_to_work": true
+      },
+      "expect": 222600
+    },
+    {
+      "name": "Two children with no caretaker on the grant in 2027: $1,332",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "caretaker_included_in_unit": false,
+        "tanf_both_parents_able_to_work": false
+      },
+      "expect": 133200
+    },
+    {
+      "name": "Eleven people in 2027: $3,970 plus $251",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 11,
+        "caretaker_included_in_unit": true,
+        "tanf_both_parents_able_to_work": false
+      },
+      "expect": 422100
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AK/tanf/tanf-standard-of-need-ak.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

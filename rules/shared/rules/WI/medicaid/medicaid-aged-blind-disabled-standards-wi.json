@@ -1,0 +1,264 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.wi",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Wisconsin",
+  "statement": "Wisconsin's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA decides Medicaid along with SSI, so an SSI recipient does not apply separately. The SSI related limit is $1,086.16 a month, or $1,636.26 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $1,330 a month, or $1,803.33 for a couple, with resources up to $2,000, or $3,000 for a couple. Also ignored, beyond the usual SSI exclusions: special exempt income, such as support payments to others, court ordered attorney and guardian fees, and costs in a self support plan.",
+  "program": "medicaid",
+  "agency": "Wisconsin Department of Health Services",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-05-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 108616,
+        "ssi_related_income_couple_cents": 163626,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180333,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Special exempt income, such as support payments to others, court ordered attorney and guardian fees, and costs in a self support plan."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Wisconsin",
+          "quote": "|Wisconsin |1634 |X |",
+          "quote_sha256": "b167adb2d1c88883e99439821cb9e2326037b8f37c88108b0304edd5344e348e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Medicaid Eligibility Handbook 39.4",
+          "role": "sets",
+          "url": "https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/39/39.4.htm",
+          "locator": "SSI related categorically needy",
+          "quote": "| |Income |$1,086.16 |$1,636.26 |5/1/2026 |Yes |",
+          "quote_sha256": "3a02dd9f4123e96b293f037c479f85a8176197f5884679448ab98c22e76099ee",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Medicaid Eligibility Handbook 39.4",
+          "role": "sets",
+          "url": "https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/39/39.4.htm",
+          "quote": "|SSI-Related Categorically Needy |Asset |$2,000.00 |$3,000.00 |1/1/1989 |No |",
+          "quote_sha256": "1cfbcc252b6aa619b7539587cf057c0607459e3b678559d5f12b44e3441f2982",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Medicaid Eligibility Handbook 39.4",
+          "role": "sets",
+          "url": "https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/39/39.4.htm",
+          "locator": "SSI related medically needy",
+          "quote": "| |Income |$1,330.00 |$1,803.33 |2/1/2026 |Yes |",
+          "quote_sha256": "de8e620eba93e3dc3320f976e2a70f1f402dd6f014d87086e762ee31fe37a4c6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Medicaid Eligibility Handbook 39.4",
+          "role": "sets",
+          "url": "https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/39/39.4.htm",
+          "quote": "|SSI-Related Medically Needy |Asset |$2,000.00 |$3,000.00 |1/1/1989 |No |",
+          "quote_sha256": "1cbae8dd67312e16c94f7d89fb424e3234928ea81ed5dd54a97db53029b6949f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Medicaid Eligibility Handbook 15.7",
+          "role": "explains",
+          "url": "https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/15/15.7.htm",
+          "quote": "Special exempt income includes: * Income used for supporting others",
+          "quote_sha256": "8b54d62b46710ec34d66222f6d0780ef6aa12bc602552ddcc9bbfd2794540241",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Wisconsin has no poverty level group under 42 U.S.C. 1396a(m). MACPAC's 82 percent is the SSI rate plus the Wisconsin supplement, $1,086.16, as a share of the poverty guideline. KFF lists $1,330 and $1,803, which is the medically needy level."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 112116,
+        "ssi_related_income_couple_cents": 168926,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180333,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Special exempt income, such as support payments to others, court ordered attorney and guardian fees, and costs in a self support plan."
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Wisconsin",
+          "quote": "|Wisconsin |1634 |X |",
+          "quote_sha256": "b167adb2d1c88883e99439821cb9e2326037b8f37c88108b0304edd5344e348e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin DMS Operations Memo 26-35",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-35.pdf",
+          "quote": "SSI-Related Medicaid Categorically Needy $1,121.16 $1,689.26",
+          "quote_sha256": "3f5e09f59266226b7af8a6c6a8c101bb7778b8bbf8530e201a162f3442bef9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Medicaid Eligibility Handbook 39.4",
+          "role": "sets",
+          "url": "https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/39/39.4.htm",
+          "quote": "|SSI-Related Categorically Needy |Asset |$2,000.00 |$3,000.00 |1/1/1989 |No |",
+          "quote_sha256": "1cfbcc252b6aa619b7539587cf057c0607459e3b678559d5f12b44e3441f2982",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Medicaid Eligibility Handbook 39.4",
+          "role": "sets",
+          "url": "https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/39/39.4.htm",
+          "locator": "SSI related medically needy",
+          "quote": "| |Income |$1,330.00 |$1,803.33 |2/1/2026 |Yes |",
+          "quote_sha256": "de8e620eba93e3dc3320f976e2a70f1f402dd6f014d87086e762ee31fe37a4c6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin DMS Operations Memo 26-35",
+          "role": "explains",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-35.pdf",
+          "quote": "are based on the federal poverty level (FPL) and are updated effective February 1, after the new FPL guidelines are published.",
+          "quote_sha256": "53387774b3bc6425adf599f4a76052f4a3de1b6938d5b9a02fd9351be36b5507",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Medicaid Eligibility Handbook 39.4",
+          "role": "sets",
+          "url": "https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/39/39.4.htm",
+          "quote": "|SSI-Related Medically Needy |Asset |$2,000.00 |$3,000.00 |1/1/1989 |No |",
+          "quote_sha256": "1cbae8dd67312e16c94f7d89fb424e3234928ea81ed5dd54a97db53029b6949f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin Medicaid Eligibility Handbook 15.7",
+          "role": "explains",
+          "url": "https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/15/15.7.htm",
+          "quote": "Special exempt income includes: * Income used for supporting others",
+          "quote_sha256": "8b54d62b46710ec34d66222f6d0780ef6aa12bc602552ddcc9bbfd2794540241",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The medically needy level stays at the February 2026 amount until February 1, 2027. Wisconsin has no poverty level group under 42 U.S.C. 1396a(m)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wisconsin on 2026-12-25: $1,086.16 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 108616,
+        "ssi_related_income_couple_cents": 163626,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180333,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Special exempt income, such as support payments to others, court ordered attorney and guardian fees, and costs in a self support plan."
+      }
+    },
+    {
+      "name": "Wisconsin on 2027-01-01: $1,121.16 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 112116,
+        "ssi_related_income_couple_cents": 168926,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180333,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Special exempt income, such as support payments to others, court ordered attorney and guardian fees, and costs in a self support plan."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WI/medicaid/medicaid-aged-blind-disabled-standards-wi.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

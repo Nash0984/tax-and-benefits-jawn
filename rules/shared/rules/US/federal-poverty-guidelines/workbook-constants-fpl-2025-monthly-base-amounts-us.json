@@ -16,14 +16,42 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-15",
+        "to": "2026-01-12"
       },
       "status": "active",
       "value": "[ 1305, // 1 person (15,650 / 12, rounded up) 1763, // 2 persons (21,150 / 12, rounded up) 2221, // 3 persons (26,650 / 12, rounded up) 2680, // 4 persons (32,150 / 12, rounded up) 3138, // 5 persons (37,650 / 12, rounded up) 3596, // 6 persons (43,150 / 12, rounded up) 4055, // 7 persons (48,650 / 12, rounded up) 4513, // 8 persons (54,150 / 12, rounded up) ]",
       "legal_basis": [
         {
-          "citation": "HHS, Annual Update of the HHS Poverty Guidelines, 90 FR 5917 (Jan. 17, 2025)",
+          "citation": "90 FR 5917 (Jan. 17, 2025)",
           "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
+          "locator": "2025 table",
+          "quote": "2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... $15,650 ... 21,150 ... 26,650 ... 32,150 ... 37,650 ... 43,150 ... 48,650 ... 54,150",
+          "quote_sha256": "471acdcde97e36d764f38feb14f7d0c33172078cb38661f1fcdd9dc8a7b4da97",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "90 FR 5917 (Jan. 17, 2025)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+          "locator": "DATES",
+          "quote": "January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+          "quote_sha256": "08dd2ff82d7868f46aa7b8412d3626f33a475bdfeccb89f01ebd63857f7940ac",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA, WIC 2025 to 2026 Income Eligibility Guidelines, Federal Register, March 10, 2025 (monthly poverty guideline column)",
+          "role": "explains",
+          "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03576/special-supplemental-nutrition-program-for-women-infants-and-children-wic-2025-2026-income",
+          "locator": "48 contiguous States table, Federal poverty guidelines, Annual and Monthly",
+          "quote": "|1 |$15,650 |$1,305 | ... |2 |21,150 |1,763 | ... |3 |26,650 |2,221 | ... |4 |32,150 |2,680 | ... |5 |37,650 |3,138 | ... |6 |43,150 |3,596 | ... |7 |48,650 |4,055 | ... |8 |54,150 |4,513 |",
+          "quote_sha256": "f5c8676fc71a8569af1fb7d77653f3331ad07c3782850a1a5e0269020504f81b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS, Annual Update of the HHS Poverty Guidelines, 90 FR 5917 (Jan. 17, 2025)",
+          "role": "explains",
           "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
           "quote": "2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150",
           "quote_sha256": "4f1123f59096275e0a295970041463167447f3dd7f3e06086ebb6e727bfa4bdc",
@@ -37,10 +65,57 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Checked against the source again; the value did not change. The value matches the 2025 HHS guideline. Only the note saying that the source differs was out of date."
+        "reason": "The 2025 guidelines took effect January 15, 2025 and ended when the 2026 guidelines took effect on January 13, 2026. The 2026 figure is added. A program may use a later date of its own."
       },
       "title": "FPL_2025_MONTHLY_BASE_AMOUNTS",
-      "notes": "The value was checked again on 2026-12-25 and is right. Rounded up to the dollar, as SNAP does. Workbook source file: regulatory.ts."
+      "notes": "Workbook source file: regulatory.ts. Each amount is the yearly guideline divided by 12 and rounded up. In effect from January 15, 2025, until the 2026 guidelines took over on January 13, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-01-13"
+      },
+      "status": "active",
+      "value": "[ 1330, // 1 person (15,960 / 12, rounded up) 1804, // 2 persons (21,640 / 12, rounded up) 2277, // 3 persons (27,320 / 12, rounded up) 2750, // 4 persons (33,000 / 12, rounded up) 3224, // 5 persons (38,680 / 12, rounded up) 3697, // 6 persons (44,360 / 12, rounded up) 4170, // 7 persons (50,040 / 12, rounded up) 4644, // 8 persons (55,720 / 12, rounded up) ]",
+      "legal_basis": [
+        {
+          "citation": "91 FR 1797 (Jan. 15, 2026)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
+          "locator": "2026 table",
+          "quote": "2026 Poverty Guidelines for the 48 Contiguous States and the District of Columbia | Persons in family/household | Poverty guideline | | 1 | $15,960 | | 2 | 21,640 | | 3 | 27,320 | | 4 | 33,000 | | 5 | 38,680 | | 6 | 44,360 | | 7 | 50,040 | | 8 | 55,720 |",
+          "quote_sha256": "2016daa6bb7ae41b774cc4b3290139e5010cc48022dad12bf7932023c44e784d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "91 FR 1797 (Jan. 15, 2026)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm",
+          "locator": "DATES",
+          "quote": "DATES: Effective Date: January 13, 2026 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+          "quote_sha256": "ee55d00a13084508cfa0508e0388975f0890d448aad4ae8743318283235fe3f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, WIC Income Eligibility Guidelines 2026 to 2027 (monthly poverty guideline column)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/wic/fr-042926",
+          "locator": "48 contiguous States table, Federal poverty guidelines, Annual and Monthly",
+          "quote": "|1 |$15,960 |$1,330 | ... |2 |21,640 |1,804 | ... |3 |27,320 |2,277 | ... |4 |33,000 |2,750 | ... |5 |38,680 |3,224 | ... |6 |44,360 |3,697 | ... |7 |50,040 |4,170 | ... |8 |55,720 |4,644 |",
+          "quote_sha256": "12ec75a53251d02942b45d7a0eb1d4bd0fd8485013f67f4878a604524d517a14",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2025 guidelines took effect January 15, 2025 and ended when the 2026 guidelines took effect on January 13, 2026. The 2026 figure is added. A program may use a later date of its own."
+      },
+      "title": "FPL_2025_MONTHLY_BASE_AMOUNTS",
+      "notes": "Workbook source file: regulatory.ts. Each amount is the yearly guideline divided by 12 and rounded up. In effect from January 13, 2026, until the 2027 guidelines are published, usually in January."
     }
   ],
   "origin": [

@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.va",
-  "title": "Virginia earned income credit for tax year 2026",
-  "statement": "The Virginia refundable earned income credit for tax year 2026, in cents: 20 percent of the federal credit (refundable, tax years 2025 and 2026). It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Virginia's 20 percent refundable credit ends with tax year 2026; from 2027 the statute read here leaves the 20 percent nonrefundable credit and the $300-a-person low-income credit.",
+  "title": "Virginia earned income credit, tax years 2026 to 2029",
+  "statement": "The Virginia refundable earned income credit in cents: 20 percent of the federal credit (refundable, tax years 2025 to 2029). It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Virginia's 20 percent refundable credit ends with tax year 2026; from 2027 the statute read here leaves the 20 percent nonrefundable credit and the $300-a-person low-income credit.",
   "program": "earned-income-tax-credit",
   "agency": "Virginia Department of Taxation",
   "jurisdiction": "VA",
@@ -20,7 +20,7 @@
     {
       "effective": {
         "from": "2026-01-01",
-        "to": "2026-12-31"
+        "to": "2029-12-31"
       },
       "status": "active",
       "logic": {
@@ -35,29 +35,35 @@
       },
       "legal_basis": [
         {
+          "citation": "Virginia Department of Taxation, 2026 Legislative Summary, Credit for Low-income Taxpayers Extended",
+          "role": "sets",
+          "url": "https://www.tax.virginia.gov/sites/default/files/inline-files/2026-legislative-summary.pdf",
+          "locator": "Credit for Low-income Taxpayers Extended",
+          "quote": "The third enactment clause of the 2026 Appropriation Act (House Bill 30, Special Session I, Chapter 1) extends Virginia’s refundable earned income tax credit (“EITC”), equal to 20 percent of the federal EITC, through Taxable Year 2029. Under prior law, Virginia’s refundable EITC was scheduled to expire after Taxable Year 2026. Virginia’s refundable EITC is now scheduled to expire for taxable years beginning on and after January 1, 2030.",
+          "quote_sha256": "f28d57f9bbf38c9ad032e42e4de378dd9db2c8ae6c3f6fc38e343fc30c88edb2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Va. Code 58.1-339.8 B 3 b (text read 2026-12-12 in DingDuff's copy of the State code; amended by 2026, c. 7)",
           "role": "sets",
           "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-339.8/",
           "locator": "58.1-339.8 B 3 b",
           "quote": "b. For taxable years beginning on and after January 1, 2025 but before January 1, 2027, any individual or married individuals filing jointly may, for the taxable year, in lieu of the credit authorized under subdivision 1 or 2, claim a refundable credit against the tax imposed pursuant to § 58.1-320 in an amount equal to 20 percent of the credit claimed by the individual or married individuals for federal individual income taxes pursuant to § 32 of the Internal Revenue Code for the taxable year.",
           "quote_sha256": "0f1f1070af56813328d5efd7834868afdab0b1d52b7ca32ca56bc5e95535f9ca",
-          "retrieved_at": "2026-12-12"
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
-        "verified_at": "2026-12-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude, for Graham O'Neill",
-        "at": "2026-12-12",
-        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
-        "ai_drafted": {
-          "model": "claude-opus-5-5",
-          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
-        }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Extra row found while fixing the fact register row: it stops at 2026 and its text says the refundable credit ends then. The 2026 budget act extended it through tax year 2029."
       },
-      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Virginia's 20 percent refundable credit ends with tax year 2026; from 2027 the statute read here leaves the 20 percent nonrefundable credit and the $300-a-person low-income credit."
+      "title": "Virginia earned income credit, tax years 2026 to 2029",
+      "notes": "The 20 percent refundable credit runs through tax year 2029. From 2030 the 20 percent nonrefundable credit remains unless the law changes first."
     }
   ],
   "tests": [

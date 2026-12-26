@@ -15,11 +15,38 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-09-01"
       },
       "status": "active",
       "value": 138,
       "legal_basis": [
+        {
+          "citation": "CMS approval of Alaska SPA 15-0006-MM1",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/AK/AK-15-0006.pdf",
+          "locator": "Approval letter; page S32",
+          "quote": "In this SPA, Alaska elects to cover the adult eligibility group under the Medicaid State Plan in accordance with section 1902(a)(10)(A)(i)(VIII) of the Affordable Care Act. ... This SPA is approved effective September 1, 2015. ... Have household income at or below 133% FPL.",
+          "quote_sha256": "82bc93bafdfeccb4853dcc9a0afb583cefa2c392cc7a526121aac0b5612d04de",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Alaska",
+          "quote": "Alaska 128 133%",
+          "quote_sha256": "335652e0d9343a86ab01d5a007bbc12d73d736dda644d1962fac861f7ddf170f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII); 42 CFR 435.119",
           "role": "sets",
@@ -27,15 +54,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS approved the Alaska adult group effective September 1, 2015. MACPAC shows the 133 percent standard for 2026."
       },
       "title": "MEDICAID income_limit_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Alaska (ACA expansion). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"Alaska | 203% | 203% | 203% | N/A | 200% | N/A | 130%($) | 133%\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Alaska (ACA expansion). Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"Alaska | 203% | 203% | 203% | N/A | 200% | N/A | 130%($) | 133%\"; the quote does not show the stored figure, so the rule keeps its evidence tier. Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

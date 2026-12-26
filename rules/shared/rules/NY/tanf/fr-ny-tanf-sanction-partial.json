@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -59,20 +59,30 @@
           "role": "sets",
           "url": "https://www.nysenate.gov/legislation/laws/SOS/342",
           "quote": "In the case of an applicant for or recipient of public assistance who is a parent or caretaker of a dependent child the public assistance benefits otherwise available to the household of which such individual is a member shall be reduced pro-rata: (a) for the first instance of failure to comply without good cause with the requirement of this article until the individual is willing to comply;",
-          "quote_sha256": "56309d9a63905ea73a504f59aa1f4347c15e154c44dd68a7700b3d6982a9e8eb"
+          "quote_sha256": "56309d9a63905ea73a504f59aa1f4347c15e154c44dd68a7700b3d6982a9e8eb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table III.B.3",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table III.B.3",
+          "quote": "New York Adult Portion of Benefit",
+          "quote_sha256": "81021ae05b138e8aaa2419d93b89e80896a9a89c8c929e2f46ac30215fff03f4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS shows a sanction of one share of the benefit on July 1, 2000."
       },
       "title": "New York Family Assistance - Partial Grant Reduction Sanction (NY SSL Sec. 342)",
-      "notes": "New York Family Assistance removes the non-compliant adult from the assistance unit when work requirements are violated without good cause (NY SSL Sec. 342). A child-only grant continues for any children in the household. Z3 encodes: nyFaSanctionApplied = 1 -> nyFaAdultShareCents must be 0. When nyFaSanctionApplied = 0 the adult share may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "New York Family Assistance removes the non-compliant adult from the assistance unit when work requirements are violated without good cause (NY SSL Sec. 342). A child-only grant continues for any children in the household. Z3 encodes: nyFaSanctionApplied = 1 -> nyFaAdultShareCents must be 0. When nyFaSanctionApplied = 0 the adult share may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

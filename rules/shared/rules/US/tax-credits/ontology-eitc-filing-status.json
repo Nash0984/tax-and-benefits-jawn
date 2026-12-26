@@ -38,7 +38,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2021-01-01"
       },
       "status": "active",
       "logic": {
@@ -90,8 +90,17 @@
       },
       "legal_basis": [
         {
-          "citation": "26 U.S.C. 32(d)(1)",
+          "citation": "Pub. L. 117-2, sec. 9623",
           "role": "sets",
+          "url": "https://www.congress.gov/117/plaws/publ2/PLAW-117publ2.htm",
+          "locator": "Section 9623",
+          "quote": "SEC. 9623. CREDIT ALLOWED IN CASE OF CERTAIN SEPARATED SPOUSES. ... shall apply to taxable years beginning after December 31, 2020.",
+          "quote_sha256": "19dad84aa6f1608f23002973583439e3bd2db64c1281a288b926fbd2a959bb85",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 32(d)(1)",
+          "role": "explains",
           "url": "https://uscode.house.gov/us/usc/t26/s32",
           "locator": "Subsection (d)(1)",
           "quote": "In the case of an individual who is married, this section shall apply only if a joint return is filed for the taxable year under section 6013.",
@@ -100,7 +109,7 @@
         },
         {
           "citation": "26 U.S.C. 32(d)(2)(B)",
-          "role": "sets",
+          "role": "explains",
           "url": "https://uscode.house.gov/us/usc/t26/s32",
           "locator": "Subsection (d)(2)(B)",
           "quote": "(ii) resides with a qualifying child of the individual for more than one-half of such taxable year, and (iii) (I) during the last 6 months of such taxable year, does not have the same principal place of abode as the individual’s spouse, or (II) has a decree, instrument, or agreement (other than a decree of divorce) described in section 121(d)(3)(C) with respect to the individual’s spouse and is not a member of the same household with the individual’s spouse by the end of the taxable year.",
@@ -115,10 +124,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored rule left out separated spouses. A married person who files separately can get the credit if a qualifying child lived with them more than half the year and they lived apart from their spouse for the last 6 months, or were legally separated and in another household at year end."
+        "reason": "Section 9623 of the American Rescue Plan Act added the separated spouse rule for taxable years beginning after December 31, 2020."
       },
       "title": "The EITC is not available to a married person who files separately unless they meet the separated spouse rule",
-      "notes": "Workbook source file: baseRules.ts."
+      "notes": "Workbook source file: baseRules.ts. The joint return rule is older. The exception for separated spouses starts here."
     }
   ],
   "tests": [

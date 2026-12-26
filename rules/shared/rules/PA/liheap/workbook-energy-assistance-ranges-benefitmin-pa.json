@@ -15,30 +15,59 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-10-01"
       },
       "status": "active",
       "value": 20000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges, row 2, column value (no citation in the source row)",
+          "citation": "PA LIHEAP Model Plan, FFY 2025 (10/01/2024 to 09/30/2025), as filed with HHS",
           "role": "sets",
-          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
-          "quote": "Minimum benefit amount of $200; − Maximum benefit amount of $1,000",
-          "quote_sha256": "44cd7dec5dcb6c8bd51a0a4e46bb46028e6f09429d9b9ef2ccd353c7d7e1c879"
+          "url": "https://liheapch.acf.gov/docs/2025/state-plans/PA_Plan_2025.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2024 to 09/30/2025 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $200 Maximum Benefit $1,000",
+          "quote_sha256": "f748599cc6d73d9519b3b79594f07b96ca7f036e852b3bd288ccffc64bbb7d3c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PA LIHEAP Model Plan, FFY 2024 (10/01/2023 to 09/30/2024), revision 1, as filed with HHS",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/docs/2024/state-plans/PA_Plan_2024_rev1.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2023 to 09/30/2024 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $300 Maximum Benefit $1,000",
+          "quote_sha256": "72436d9d222136f97813183e41c6535f2e3208cd1895498935bc76fafc5a1f12",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PA LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/PA_Plan_2026.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2025 to 09/30/2026 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $200 Maximum Benefit $1,000",
+          "quote_sha256": "e3341895ce6fcc200aff4653d3fccd43425b1ba3b29abdd80cb34327fb18521b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PA LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), revision 1, as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/PA_Plan_2027.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2026 to 09/30/2027 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $200 Maximum Benefit $1,000",
+          "quote_sha256": "4fe5bc54473a01aafad99084e16cbaebe811b0df2a358ad7482922ab31e05bfd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
-        "verified_at": "2026-12-19"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FFY 2025 plan lowers the minimum from $300 to $200. The FFY 2026 and FFY 2027 plans keep it."
       },
       "title": "PA energy assistance benefitMin",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Source link is now the 2026-2027 plan; the 2025-2026 plan file is gone."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. Source link is now the 2026-2027 plan; the 2025-2026 plan file is gone. The smallest cash benefit was $300 the year before."
     }
   ],
   "origin": [

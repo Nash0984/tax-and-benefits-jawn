@@ -41,6 +41,43 @@
       },
       "title": "FUTA gross tax rate",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 26 U.S.C. 3301 LII text."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": "6.0 percent",
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 3301",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s3301",
+          "locator": "3301",
+          "quote": "equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year with respect to employment (as defined in section 3306(c)).",
+          "quote_sha256": "c8f8e064bf49b46271d97342f04ea207ae628c6f0a8b8065ec3e9d7aca79a757",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+      },
+      "title": "FUTA gross tax rate",
+      "notes": "No end date because the law has none."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "6.0 percent"
     }
   ],
   "origin": [

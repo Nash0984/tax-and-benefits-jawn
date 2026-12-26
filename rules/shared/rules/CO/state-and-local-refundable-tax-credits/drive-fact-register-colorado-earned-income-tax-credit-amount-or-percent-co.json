@@ -68,6 +68,59 @@
       },
       "title": "Colorado Earned Income Tax Credit: amount or percent",
       "notes": "Page notice says the credit is reduced in TY2026. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": "25% of federal EITC",
+      "legal_basis": [
+        {
+          "citation": "C.R.S. 39-22-123.5(2)(d)(II)(C), as enacted by HB24-1134 (small capitals and line breaks joined)",
+          "role": "sets",
+          "url": "https://leg.colorado.gov/laws/session-laws/1188/download",
+          "quote": "(C) FOR INCOME TAX YEARS COMMENCING ON OR AFTER JANUARY 1, 2026, TWENTY-FIVE PERCENT OF THE FEDERAL CREDIT THAT THE RESIDENT INDIVIDUAL CLAIMED ON THE RESIDENT INDIVIDUAL'S FEDERAL TAX RETURN FOR THE SAME TAX YEAR.",
+          "quote_sha256": "f6cf73d9347b248a25d772f34d843ff19bfb0e32fd0af4a177b82a74e421206d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado Legislative Council Staff, December 2026 Economic and Revenue Forecast, on the expanded earned income credit and the family affordability credit",
+          "role": "explains",
+          "url": "https://content.leg.colorado.gov/sites/default/files/dec2026-forecast-for-web-accessible_1.pdf",
+          "quote": "Based on the December 2026 OSPB forecast, both credits will be unavailable for tax year 2027. The same result would occur if the availability of the credits depended on this December 2026 LCS forecast instead.",
+          "quote_sha256": "6ffa36b2a799b3e3d9ce23c9a9338519aa3ac9a2f125a3172ea2513db2fb4976",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado Department of Revenue, Income Tax Topics: Earned Income Tax Credit, credit percentages",
+          "role": "explains",
+          "url": "https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit",
+          "quote": "| 2026 and later | 25% |",
+          "quote_sha256": "420d8ad3dd6fba6bc5087cd0c1685c1ced9ffded1b0e62f8f57a59378812a41b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The December 2026 forecast keeps the 25 percent for tax year 2027."
+      },
+      "title": "Colorado Earned Income Tax Credit: amount or percent",
+      "notes": "The percent can rise in a later year if the December revenue forecast is strong enough."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "25% of federal EITC"
     }
   ],
   "origin": [

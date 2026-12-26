@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2016-08-22"
       },
       "status": "active",
       "logic": {
@@ -31,24 +31,33 @@
       },
       "legal_basis": [
         {
-          "citation": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
+          "citation": "City of Chicago DFSS, Rental Assistance Information (August 22, 2016)",
           "role": "sets",
+          "url": "https://www.chicago.gov/content/dam/city/depts/fss/supp_info/Homeless/RentalAssistanceInfo082216.pdf",
+          "quote": "Interested parties must complete an Emergency Rental Assistance Application, have a documented crisis or emergency, and proof of income.",
+          "quote_sha256": "063e7c474b3d1125b38c5f0a9d1b660ca0613726b6da46240582b17791ee94b7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
+          "role": "explains",
           "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html",
           "quote": "Proof of loss of income or proof of another qualifying emergency that led to the inability to pay rent",
-          "quote_sha256": "c6a0a3bb7e83ba0d2d00e516afe5c46534488b0a9c576d437ce90fddfc738601"
+          "quote_sha256": "c6a0a3bb7e83ba0d2d00e516afe5c46534488b0a9c576d437ce90fddfc738601",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A city sheet dated August 22, 2016 already asks for a documented crisis or emergency, and the present page still asks for proof."
       },
       "title": "CHI DFSS Emergency Aid - Documented Emergency Required (MCC Sec. 2-200-010)",
-      "notes": "Chicago DFSS Emergency Assistance requires documentation of an acute emergency condition (risk of eviction, imminent utility shutoff, or inability to meet basic needs). The boolean flag documentedEmergency must be true. Screener collects emergency type and supporting documentation before the Z3 solver is invoked. This axiom enforces the documented-emergency precondition as a formal boolean constraint alongside the income test (fr_chi_emergency_aid_income_200fpl). Both axioms must be simultaneously satisfied (SAT) for eligibility. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Chicago DFSS Emergency Assistance requires documentation of an acute emergency condition (risk of eviction, imminent utility shutoff, or inability to meet basic needs). The boolean flag documentedEmergency must be true. Screener collects emergency type and supporting documentation before the Z3 solver is invoked. This axiom enforces the documented-emergency precondition as a formal boolean constraint alongside the income test (fr_chi_emergency_aid_income_200fpl). Both axioms must be simultaneously satisfied (SAT) for eligibility. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by August 22, 2016; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

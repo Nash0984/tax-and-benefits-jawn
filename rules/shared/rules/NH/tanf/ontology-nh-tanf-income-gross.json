@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -70,7 +70,7 @@
         },
         {
           "citation": "RSA 167:77-g",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.gc.nh.gov/rsa/html/xii/167/167-mrg.htm",
           "locator": "RSA 167:77-g",
           "quote": "The maximum monthly cash benefit under this subdivision shall be equal to 60 percent of the federal poverty guidelines",
@@ -79,11 +79,20 @@
         },
         {
           "citation": "New Hampshire Family Assistance Manual 611.01",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.dhhs.nh.gov/fam_htm/html/611_01_computing_eligibility_fam.htm",
           "locator": "Computing Eligibility",
           "quote": "If net income is less than the payment standard, the AG is income-eligible for FANF financial assistance",
           "quote_sha256": "7597c74fb5bf387cf621855e43302df3d20c8c1eb3b6dfb174420491742b7199",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "New Hampshire Net Income 100% of Payment Standard",
+          "quote_sha256": "3c2f058b40bf71979421ef7dbf494521eee432a4459cc0f76586a07285f497d2",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -94,10 +103,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New Hampshire tests net income, not gross, and net income must be less than the payment standard, so an equal amount fails. The payment standard is 60 percent of the poverty guidelines, not about 39 percent."
+        "reason": "HHS shows this test on July 1, 2000."
       },
       "title": "New Hampshire FANF: an assistance group with net income below the payment standard for its size meets the income test.",
-      "notes": "countable_income is net income after the earned income disregard (20 percent for applicants, 50 percent for recipients) and deductions. Workbook source file: stateRules.ts."
+      "notes": "countable_income is net income after the earned income disregard (20 percent for applicants, 50 percent for recipients) and deductions. Workbook source file: stateRules.ts. In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

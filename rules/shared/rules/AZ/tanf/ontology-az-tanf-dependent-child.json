@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.az_tanf_dependent_child"
   ],
-  "title": "Arizona EMPOWER TANF requires the household to include a dependent child under 18 or a pregnant woman.",
-  "statement": "Arizona EMPOWER TANF requires the household to include a dependent child under 18 or a pregnant woman.",
+  "title": "Arizona Cash Assistance requires a dependent child in the household; pregnancy alone does not qualify.",
+  "statement": "Arizona Cash Assistance requires a dependent child in the household; pregnancy alone does not qualify.",
   "program": "tanf",
   "jurisdiction": "AZ",
   "kind": "test",
@@ -18,10 +18,6 @@
       "unit": "count"
     },
     {
-      "fact": "is_pregnant",
-      "unit": "bool"
-    },
-    {
       "fact": "tanf_az_categorical_eligible",
       "unit": "bool"
     }
@@ -29,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2010-06-15"
       },
       "status": "active",
       "logic": {
@@ -40,20 +36,12 @@
               "op": "not",
               "args": [
                 {
-                  "op": "or",
+                  "op": "gt",
                   "args": [
                     {
-                      "op": "gt",
-                      "args": [
-                        {
-                          "fact": "childrenUnder18"
-                        },
-                        0
-                      ]
+                      "fact": "childrenUnder18"
                     },
-                    {
-                      "fact": "is_pregnant"
-                    }
+                    0
                   ]
                 }
               ]
@@ -66,23 +54,62 @@
       },
       "legal_basis": [
         {
-          "citation": "A.R.S. Sec. 46-292; 42 U.S.C. Sec. 608(a)(1)",
+          "citation": "A.R.S. 46-292(A)",
           "role": "sets",
+          "url": "https://www.azleg.gov/ars/46/00292.htm",
           "quote": "A. A family without a dependent child in the household may not receive cash assistance.",
-          "quote_sha256": "8b3ab661d7364da4af965f559d2a83b5e0d2f3441e52dfa73869c16ddd93b708"
+          "quote_sha256": "8b3ab661d7364da4af965f559d2a83b5e0d2f3441e52dfa73869c16ddd93b708",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arizona DES, five year review report on 6 A.A.C. 12",
+          "role": "explains",
+          "url": "https://des.az.gov/sites/default/files/dl/6AAC12.pdf",
+          "quote": "Effective\n\nJune 15, 2010, pregnant women in their third trimester who had no eligible\n\ndependent children residing with them were no longer eligible for CA.",
+          "quote_sha256": "5b95075414d19d153f0d8aa2fee01581cc55a33a5360e755ec76c097026c14ef",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Arizona stopped paying pregnant women with no other child on June 15, 2010, so the pregnancy half of the stored rule was wrong. The child half stays."
       },
-      "title": "Arizona EMPOWER TANF requires the household to include a dependent child under 18 or a pregnant woman.",
-      "notes": "Arizona EMPOWER TANF requires the household to include a dependent child under 18 or a pregnant woman. Decides: tanf_az_categorical_eligible. Modality: obligation; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Arizona Cash Assistance requires a dependent child in the household; pregnancy alone does not qualify.",
+      "notes": "Workbook source file: stateRules.ts. Since June 15, 2010 pregnancy alone does not qualify."
+    }
+  ],
+  "tests": [
+    {
+      "name": "one child and marked eligible is consistent",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder18": 1,
+        "tanf_az_categorical_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "one child but marked not eligible is not consistent",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder18": 1,
+        "tanf_az_categorical_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "no child places no duty",
+      "on": "2026-03-01",
+      "facts": {
+        "childrenUnder18": 0,
+        "tanf_az_categorical_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

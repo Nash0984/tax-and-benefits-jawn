@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.in_medicaid_hip_link"
   ],
-  "title": "HIP Link allows eligible members with employer-sponsored insurance to receive HIP contributions toward their employer plan premiums instead of direct Medicaid coverage",
-  "statement": "HIP Link allows eligible members with employer-sponsored insurance to receive HIP contributions toward their employer plan premiums instead of direct Medicaid coverage",
+  "title": "HIP Link (ended December 31, 2017) let eligible Healthy Indiana Plan members with employer insurance use HIP contributions toward their employer plan",
+  "statement": "HIP Link (ended December 31, 2017) let eligible Healthy Indiana Plan members with employer insurance use HIP contributions toward their employer plan",
   "program": "medicaid",
   "jurisdiction": "IN",
   "kind": "test",
@@ -33,7 +33,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-06-01",
+        "to": "2017-12-31"
       },
       "status": "active",
       "logic": {
@@ -72,24 +73,35 @@
       },
       "legal_basis": [
         {
-          "citation": "405 IAC 5-21.2-8; 42 USC 1396a Section 1115 Waiver",
+          "citation": "Indiana HIP 2.0 Section 1115 Annual Report, Demonstration Year 3 (April 30, 2018)",
           "role": "sets",
-          "url": "https://www.in.gov/fssa/ompp/files/HIP_Employer_Link_Presentation-MAC.pdf",
-          "quote": "HIP Employer Link members contribute 2% of their annual household income towards the costs of coverage",
-          "quote_sha256": "cf1f893f7eb7801981f0ce10a73a5eeeff4b6e69acb68d186643f68731b90922"
+          "url": "https://www.medicaid.gov/Medicaid-CHIP-Program-Information/By-Topics/Waivers/1115/downloads/in/Healthy-Indiana-Plan-2/in-healthy-indiana-plan-support-20-annl-rpt-feb-jan-2018-043018.pdf",
+          "locator": "HIP Employer Link",
+          "quote": "the full program timeframe, June 1, 2015 – December 31, 2017. ... The program was phased-out on December 31, 2017 and all members were directly opened in HIP Plus as of January 1, 2018.",
+          "quote_sha256": "731dfe365034f98bbb37f297a9d9cfbe8ff803e17bb1b9a78c309f73d7f6ef62",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, 2018 HIP Waiver Renewal (February 16, 2018)",
+          "role": "explains",
+          "url": "https://www.in.gov/fssa/hip/files/HIP-Navigator-and-Stakeholder-Presentation-2.16.18.pdf",
+          "locator": "HIP Employer Link",
+          "quote": "Program ended December 31, 2017.",
+          "quote_sha256": "e241ea809b4a3874094ebc7d24cd38addf65261346371cf13adcae6d4172f16a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
-        "verified_at": "2026-12-19"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HIP Link ended December 31, 2017, so the rule must not be active today. The Indiana report to CMS gives the program dates as June 1, 2015 to December 31, 2017."
       },
-      "title": "HIP Link allows eligible members with employer-sponsored insurance to receive HIP contributions toward their employer plan premiums instead of direct Medicaid coverage",
-      "notes": "HIP Link allows eligible members with employer-sponsored insurance to receive HIP contributions toward their employer plan premiums instead of direct Medicaid coverage Decides: medicaid_in_hip_link_eligible. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Source link is now the FSSA HIP Employer Link overview presentation; the overview PDF is gone. Search results suggest HIP Link did not continue past the 2017 waiver amendment; not confirmed, so check its status before relying on this rule."
+      "title": "HIP Link (ended December 31, 2017) let eligible Healthy Indiana Plan members with employer insurance use HIP contributions toward their employer plan",
+      "notes": "Workbook source file: stateRules.ts. The program closed and nothing replaced it. It stopped taking new members in July 2017."
     }
   ],
   "origin": [

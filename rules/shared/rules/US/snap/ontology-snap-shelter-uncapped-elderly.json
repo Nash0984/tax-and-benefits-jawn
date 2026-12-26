@@ -34,7 +34,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1980-01-01"
       },
       "status": "active",
       "logic": {
@@ -101,24 +101,33 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.9(d)(6)(iii)",
+          "citation": "Pub. L. 96-58 secs. 2 and 10, 93 Stat. 390, 392 (Aug. 14, 1979)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(e)(1)(i)(I)",
+          "url": "https://www.govinfo.gov/app/details/STATUTE-93/STATUTE-93-Pg389",
+          "quote": "an excess shelter expense deduction to the extent that the monthly amount expended by a household for shelter exceeds an amount equal to 50 per centum of monthly household income after all other applicable deductions have been allowed. ... The provisions of sections 2 and 3 of this Act shall be implemented in all States by January 1, 1980",
+          "quote_sha256": "bc389c644b242f7312b186f69bfc504f0a44174b741efddf60ee517778cd0de1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.10(e)(1)(i)(I)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.10",
           "quote": "Households not subject to a capped shelter expense shall have the full amount exceeding 50 percent of their net income subtracted.",
-          "quote_sha256": "13d5d4dd00f5871a849e315d54674dfcfa4740e1d8fc9dbc00299d8cb495c26a"
+          "quote_sha256": "13d5d4dd00f5871a849e315d54674dfcfa4740e1d8fc9dbc00299d8cb495c26a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1979 law took the cap off the shelter deduction for households with a member who is 60 or older or gets disability benefits, for use everywhere by January 1, 1980."
       },
       "title": "Households containing an elderly or disabled member shall not have a cap on the excess shelter cost deduction",
-      "notes": "Households containing an elderly or disabled member shall not have a cap on the excess shelter cost deduction Decides: snap_shelter_deduction_uncapped. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Households containing an elderly or disabled member shall not have a cap on the excess shelter cost deduction Decides: snap_shelter_deduction_uncapped. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The first law covered people aged 60 or older and people getting SSI or Social Security disability benefits. Later laws widened who counts as disabled."
     }
   ],
   "origin": [

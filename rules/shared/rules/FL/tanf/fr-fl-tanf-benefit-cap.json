@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-10-01"
       },
       "status": "active",
       "logic": {
@@ -43,6 +43,24 @@
       },
       "legal_basis": [
         {
+          "citation": "Chapter 96-175, Laws of Florida, creating Fla. Stat. 414.095(13)(a)",
+          "role": "sets",
+          "url": "https://sb.flleg.gov/nxt/gateway.dll/Laws/lf1996/chapters%2096-151%20-%2096-175/ch_96-175.htm?f=templates$fn=document-frameset.htm$3.0",
+          "locator": "Section 13",
+          "quote": "The resulting monthly net income amount shall be subtracted from the applicable payment standard to determine the monthly benefit amount.",
+          "quote_sha256": "9a166499bd6fdfaacb600b519b895a3d674b43484295ba1ee12e771a5e5cbb97",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS Administration for Children and Families, TANF-ACF-PI-1997-07, Attachment 3, TANF Implementation Dates",
+          "role": "explains",
+          "url": "https://acf.gov/archive/ofa/policy-guidance/tanf-acf-pi-1997-07-approved-form-acf-196-financial-reporting-form",
+          "locator": "Attachment 3",
+          "quote": "|Florida |10/1/96 |",
+          "quote_sha256": "629ad662a7d81a3761d5b2f266a605e41e6aa3f3cc778ea743dc0b6593bc6b35",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Fla. Admin. Code Sec. 65A-4.201; Fla. Stat. Sec. 414.105; 42 USC 608(a)(1); 45 CFR 260.30",
           "role": "sets",
           "quote": "(a) Temporary cash assistance shall be calculated based on average monthly gross family income, earned and unearned, less any applicable disregards. The resulting monthly net income amount shall be subtracted from the applicable payment standard to determine the monthly amount of temporary cash assistance.",
@@ -50,13 +68,13 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law that created the program, which began October 1, 1996, sets the grant as the payment standard less net income."
       },
       "title": "Florida TCA - Monthly Benefit Cap: Amount Must Not Exceed Payment Standard (Fla. Admin. Code Sec. 65A-4.201)",
       "notes": "Florida Temporary Cash Assistance monthly benefit (tanfMonthlyCents) must not exceed the DCF payment standard for the household size (tanfMaxBenefitCents). The payment standard is derived from the FY1996-frozen DCF schedule. Z3 encodes: tanfMonthlyCents <= tanfMaxBenefitCents. Values stored in cents per ADR-006. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."

@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.telephone_allowance.wv"
   ],
-  "title": "West Virginia SNAP telephone allowance, monthly",
-  "statement": "West Virginia SNAP telephone allowance, monthly",
+  "title": "West Virginia SNAP allowance for a household whose only utility cost is a telephone (One Utility Standard), monthly",
+  "statement": "West Virginia SNAP allowance for a household whose only utility cost is a telephone (One Utility Standard), monthly",
   "program": "snap",
   "jurisdiction": "WV",
   "kind": "parameter",
@@ -15,18 +15,37 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 0,
+      "value": 8800,
       "legal_basis": [
         {
-          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
+          "citation": "West Virginia DoHS, Income Maintenance Manual chapter 4, section 4.4.2.C.1",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "locator": "West Virginia",
-          "quote": "West Virginia | 518 | 330 | 88 | 88 | 88 | 88 | 88 | 0 | 0",
-          "quote_sha256": "c7ee91bb1c148cc7fe6d3842c9ecfbe92e56d044e0e756abb1e4507f89a2f28e",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "Section 4.4.2.C.1",
+          "quote": "The basic rate for one telephone, either landline or cellular service, but not both. ... AGs that do not qualify for the HCS or the NHCS, but incur one utility expense, are eligible for the OUS if the AG meets the following criteria:",
+          "quote_sha256": "55cf002437213a9fcac2caa065ea9082a34e6460a2a6455a7f3d8769f4fbb09d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia DoHS, Income Maintenance Manual chapter 4, Appendix B",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "Chapter 4, Appendix B",
+          "quote": "APPENDIX B: STANDARD DEDUCTIONS AND ALLOWANCES FOR SNAP ... 10/25 ... HCS = $518 NHCS = $330 OUS = $88 ... 10/26 ... HCS = $536 NHCS = $342 OUS = $91",
+          "quote_sha256": "de4c66d88e6a5669f8eb0281d6fcb9fbe0fa2fab48cf14e9b866182bd4d095c4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia Board of Review, hearing decision 25-BOR-3129 (November 7, 2025)",
+          "role": "explains",
+          "url": "https://oig.wv.gov/media/39420/download?inline",
+          "locator": "Page 8",
+          "quote": "If the phone bill is considered a utility, then the Appellant’s SNAP benefit amount shall be recalculated with the utility standard deduction applied.",
+          "quote_sha256": "c2f9ff6df056ab4a2456c6b8b501d3454590ebbfa883ba6643c536ac42cb72c2",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -37,10 +56,48 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored $40 does not match any published amount for this period."
+        "reason": "West Virginia has no separate phone amount, so the USDA table shows 0. But its manual counts a telephone as a utility and gives a household with one utility cost the One Utility Standard: $88 from October 1, 2025 and $91 from October 1, 2026."
       },
-      "title": "West Virginia SNAP telephone allowance, monthly",
-      "notes": "West Virginia has no telephone allowance. Workbook source file: federalBenefitTables.ts."
+      "title": "West Virginia SNAP allowance for a household whose only utility cost is a telephone (One Utility Standard), monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts. A household whose only utility cost is a phone gets the One Utility Standard. A prepaid cell phone does not count."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 9100,
+      "legal_basis": [
+        {
+          "citation": "West Virginia DoHS, Income Maintenance Manual chapter 4, section 4.4.2.C.1",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "Section 4.4.2.C.1",
+          "quote": "The basic rate for one telephone, either landline or cellular service, but not both. ... AGs that do not qualify for the HCS or the NHCS, but incur one utility expense, are eligible for the OUS if the AG meets the following criteria:",
+          "quote_sha256": "55cf002437213a9fcac2caa065ea9082a34e6460a2a6455a7f3d8769f4fbb09d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia DoHS, Income Maintenance Manual chapter 4, Appendix B",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "locator": "Chapter 4, Appendix B",
+          "quote": "APPENDIX B: STANDARD DEDUCTIONS AND ALLOWANCES FOR SNAP ... 10/25 ... HCS = $518 NHCS = $330 OUS = $88 ... 10/26 ... HCS = $536 NHCS = $342 OUS = $91",
+          "quote_sha256": "de4c66d88e6a5669f8eb0281d6fcb9fbe0fa2fab48cf14e9b866182bd4d095c4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "West Virginia has no separate phone amount, so the USDA table shows 0. But its manual counts a telephone as a utility and gives a household with one utility cost the One Utility Standard: $88 from October 1, 2025 and $91 from October 1, 2026."
+      },
+      "title": "West Virginia SNAP allowance for a household whose only utility cost is a telephone (One Utility Standard), monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts. A household whose only utility cost is a phone gets the One Utility Standard. A prepaid cell phone does not count."
     }
   ],
   "origin": [

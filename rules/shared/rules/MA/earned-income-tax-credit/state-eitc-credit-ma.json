@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.ma",
-  "title": "Massachusetts earned income credit for tax year 2026",
-  "statement": "The Massachusetts earned income credit for tax year 2026, in cents: 40 percent of the federal credit. It is refundable (refund text not quoted here). `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. The refund sentence of section 6(h) did not come through in the text read; the Department of Revenue treats the credit as refundable.",
+  "title": "Massachusetts earned income credit for tax years 2026 and later",
+  "statement": "The Massachusetts earned income credit for tax years 2026 and later, in cents: 40 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Massachusetts Department of Revenue",
   "jurisdiction": "MA",
@@ -58,12 +58,63 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. The refund sentence of section 6(h) did not come through in the text read; the Department of Revenue treats the credit as refundable."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 40,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 62, sec. 6(h)(1)",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/mass-general-laws-c-62-ss-6",
+          "quote": "The credit allowed by this subsection shall equal 40 per cent of the federal credit received by the taxpayer for the taxable year.",
+          "quote_sha256": "9e1f2eb6beaf2b512cc2bb910bcea937a8adf6e194a5fe84a8493504bff80239",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "M.G.L. c. 62, sec. 6(h)(1)",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/mass-general-laws-c-62-ss-6",
+          "quote": "If the amount of the credit allowed under this subsection exceeds the taxpayer's liability, the commissioner shall treat the excess as an overpayment and shall pay the taxpayer the amount of the excess without interest.",
+          "quote_sha256": "9259bffbadca8da87bd4a5fb9d23e7763acad363e9c45bccd8cf3a5bcc425777",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      }
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $800",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 80000
+    },
+    {
+      "name": "$2,000 federal credit: $800 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

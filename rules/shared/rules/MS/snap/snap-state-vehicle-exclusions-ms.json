@@ -1,0 +1,81 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.vehicle-exclusions.ms",
+  "title": "Mississippi SNAP asset test: which vehicles count",
+  "statement": "Mississippi leaves out every car, truck, van and motorcycle used for regular travel on the road, licensed or not. Recreational vehicles that are not the family home, all terrain vehicles, and other off road and industrial vehicles that earn no income do count, by fair market value over $4,650 or by that amount or equity, whichever is more. Vehicles left out because of how they are used, such as to earn income or to carry a member with a disability, do not count (7 CFR 273.8(e)(3)). allVehiclesExcluded means no vehicle counts. transportationVehiclesExcluded means vehicles the household uses to get around do not count. vehiclesExcludedPerHousehold and vehiclesExcludedPerAdult are how many vehicles are left out whatever they are worth. firstVehicleValueExemptCents and otherVehicleValueExemptCents apply to a vehicle that does count: the part of its fair market value left out, in cents. They are absent where the agency sets no such amount.",
+  "program": "snap",
+  "agency": "Mississippi Department of Human Services",
+  "jurisdiction": "MS",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-03-01"
+      },
+      "status": "active",
+      "value": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": true,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 465000,
+        "otherVehicleValueExemptCents": 465000
+      },
+      "legal_basis": [
+        {
+          "citation": "Mississippi DHS, SNAP Policy Manual, 18 Miss. Admin. Code Pt. 14, Rule 16.4",
+          "role": "sets",
+          "url": "https://www.mdhs.ms.gov/wp-content/uploads/2026/07/SNAP-Policy-Manual-May-2026-1.pdf",
+          "locator": "Rule 16.4 Excluded Resources",
+          "quote": "H. Most vehicles; 1. Licensed or unlicensed vehicles used for regular, on-road transportation such as: a) Cars; b) Trucks; c) Vans; or d) Motorcycles.",
+          "quote_sha256": "c4a8f97e061c880212802fd512cd04576a96126213046fedd079d5b8cb7370da",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi DHS, SNAP Policy Manual, 18 Miss. Admin. Code Pt. 14, Rule 16.5",
+          "role": "sets",
+          "url": "https://www.mdhs.ms.gov/wp-content/uploads/2026/07/SNAP-Policy-Manual-May-2026-1.pdf",
+          "locator": "Rule 16.5 Value of Non-excluded Recreational Vehicles",
+          "quote": "A recreational vehicle may be: 1. Counted according to its excess fair market value over $4,650; 2. Counted according to its excess fair market value over $4,650 or its equity value, which is higher.",
+          "quote_sha256": "a2802485137a1cd2bfb1570cbc36f5497eaa84f175a5df45709ed2f8b45f0da0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Mississippi SNAP asset test: which vehicles count",
+      "notes": "In effect by March 2022, the revision month printed on the rules; the true start is not shown and may be earlier. The Navigator says one vehicle is left out for each adult. The manual sets no number."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Vehicles used on the road are left out",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": true,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 465000,
+        "otherVehicleValueExemptCents": 465000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MS/snap/snap-state-vehicle-exclusions-ms.json"
+    }
+  ]
+}

@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -61,15 +61,56 @@
       },
       "legal_basis": [
         {
+          "citation": "42 CFR 457.310(b)(1)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
+          "locator": "457.310(b)(1)(i)",
+          "quote": "at or below 200 percent of the Federal poverty level for a family of the size involved;",
+          "quote_sha256": "65b9239fef7eb6e6088d51e95f235892030f59bfcfb6b8c1d27b3a316a72b404",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "77 FR 17144, March 23, 2012, 457.310(b)(1)(i)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2012/03/23/2012-6560/medicaid-program-eligiblity-changes-under-the-affordable-care-act-of-2010",
+          "locator": "457.310(b)(1)(i)",
+          "quote": "Has a household income, as determined in accordance with § 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+          "quote_sha256": "f8cdb59e0abc3698e3bdccf30472479d838edd05982f216fad2415259ef9e599",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.1200(e)(1), as published at 77 FR 17144",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2012/03/23/2012-6560/medicaid-program-eligiblity-changes-under-the-affordable-care-act-of-2010",
+          "locator": "435.1200(e)(1)",
+          "quote": "whom the agency determines is not eligible for Medicaid, the agency must, promptly and without undue delay",
+          "quote_sha256": "9e29a2f2ab3db603107366cf74d1e3886138818ac04094a4111e7aa0692bb42e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "77 FR 17144, March 23, 2012",
+          "role": "explains",
+          "url": "https://www.federalregister.gov/documents/2012/03/23/2012-6560/medicaid-program-eligiblity-changes-under-the-affordable-care-act-of-2010",
+          "locator": "DATES",
+          "quote": "These regulations are effective on January 1, 2014.",
+          "quote_sha256": "f6edf6fa4c50e4573f3f786bff148db030424e2d222c81ef94ce773a2e9d4c2a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 U.S.C. § 1397bb(b)(1)(A); 42 U.S.C. § 1397bb(b)(1)(B)(i); 42 CFR § 435.1200",
           "role": "sets"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-13",
-        "reason": "Imported missing cross-enrollment gate fr_fed_cross_chip_eligible_gate from Nash0984/JAWNmono1 seedZ3FormalRules.ts."
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The test uses income counted the tax way and the duty to pass a family on to the next program. The CHIP income rule in this form took effect January 1, 2014. CHIP itself, with children under 19, began October 1, 1997."
+      },
+      "notes": "This is a referral test, not a final decision. A child who can get Medicaid, or who has other coverage, is not eligible for separate CHIP. The income limit must be the jurisdiction's own."
     }
   ],
   "tests": [

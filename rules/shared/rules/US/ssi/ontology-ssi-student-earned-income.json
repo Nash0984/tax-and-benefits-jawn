@@ -420,6 +420,17 @@
         "student_exclusion": 250000
       },
       "expect": true
+    },
+    {
+      "name": "2026: a $2,000 exclusion with no earnings fails",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 20,
+        "regularly_attending_school": true,
+        "earned_income": 0,
+        "student_exclusion": 200000
+      },
+      "expect": false
     }
   ],
   "origin": [

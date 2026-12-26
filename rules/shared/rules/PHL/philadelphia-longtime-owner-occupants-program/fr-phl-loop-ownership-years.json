@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -37,6 +37,24 @@
       },
       "legal_basis": [
         {
+          "citation": "Philadelphia Code 19-3902(1)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300532",
+          "locator": "19-3902(1)",
+          "quote": "(1) Longtime owner-occupant. Any person who, as of July 1 of the year immediately preceding the tax year has owned and occupied the same dwelling as a principal residence and domicile within the City of Philadelphia for at least ten continuous years,",
+          "quote_sha256": "777aa4ebdeaef552fb2da42be7651417cbbcf04ce494d3e729db3d54ff01059b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "City of Philadelphia, Comprehensive Annual Financial Report, Fiscal Year 2014",
+          "role": "explains",
+          "url": "https://www.phila.gov/media/20201008153325/comp-annual-financial-report-FY2014.pdf",
+          "locator": "Real property tax levies, note 2",
+          "quote": "For 2014, adjustment include the Longtime Owner Occupants Program (LOOP), since the program was implemented after the initial bills were sent.",
+          "quote_sha256": "2fe9561ee82ca89c812965f154fb5428d5bb52c98ae35fa773181478e97e8bdc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Philadelphia Code Sec. 19-1303.8(2)(a)(i)",
           "role": "sets",
           "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300532",
@@ -45,16 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The ten year rule is in the ordinance that created the program (Bill No. 120340-AAAA), and the city's financial report shows the program first applied to 2014 tax bills. Used alone this rule would turn away the five year group."
       },
       "title": "PHL LOOP - Ownership Duration Test (Philadelphia Code Sec. 19-1303.8)",
-      "notes": "Longtime Owner Occupants Program (LOOP): the applicant must have owned and occupied the property as a primary residence for at least 10 consecutive years (yearsOwned >= 10). Philadelphia Code Sec. 19-1303.8(2)(a)(i). Integer-math: yearsOwned is a whole-number count; no monetary comparison in this axiom. This is the duration pre-condition for LOOP; assessment-increase, primary-residence, and value-cap tests are separate axioms. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Longtime Owner Occupants Program (LOOP): the applicant must have owned and occupied the property as a primary residence for at least 10 consecutive years (yearsOwned >= 10). Philadelphia Code Sec. 19-1303.8(2)(a)(i). Integer-math: yearsOwned is a whole-number count; no monetary comparison in this axiom. This is the duration pre-condition for LOOP; assessment-increase, primary-residence, and value-cap tests are separate axioms. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Ten years as owner and occupant has been needed since the program's first tax year, 2014. Five years is enough for a buyer who got help from a government or nonprofit housing program; this rule does not test that."
     }
   ],
   "origin": [

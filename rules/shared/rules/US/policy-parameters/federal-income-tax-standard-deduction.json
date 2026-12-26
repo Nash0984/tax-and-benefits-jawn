@@ -1,9 +1,9 @@
 {
   "format": "rule-record/1",
   "id": "federal.income-tax.standard-deduction",
-  "title": "Federal basic standard deduction by filing status, tax year 2026",
-  "description": "Picks the basic standard deduction for the filer's filing status from the 2026 figures.",
-  "statement": "The basic standard deduction is $32,200 for a joint return or a qualifying surviving spouse, $24,150 for a head of household, and $16,100 for a single filer or a married person filing separately.",
+  "title": "Federal basic standard deduction by filing status, tax years 2026 and 2027",
+  "description": "Picks the basic standard deduction for the filer's filing status from the figures for the tax year.",
+  "statement": "The basic standard deduction is $32,200 in 2026 and $33,200 in 2027 for a joint return or a qualifying surviving spouse, $24,150 in 2026 and $24,925 in 2027 for a head of household, and $16,100 in 2026 and $16,600 in 2027 for a single filer or a married person filing separately.",
   "program": "policy-parameters",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
@@ -102,6 +102,114 @@
         }
       },
       "notes": "filing_status is one of single, married_filing_jointly, married_filing_separately, head_of_household or qualifying_surviving_spouse. Single and married filing separately share the $16,100 figure, so the last branch covers both. Written as one expression so rules that read it can be checked by Z3. Leaves out the additional amounts for age 65 or blindness (63(f)) and the dependent limit (63(c)(5))."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "married_filing_jointly"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "qualifying_surviving_spouse"
+                  ]
+                }
+              ]
+            },
+            {
+              "ref": "register.fed-standard-deduction-cents.mfj.us"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "head_of_household"
+                  ]
+                },
+                {
+                  "ref": "register.fed-standard-deduction-cents.hoh.us"
+                },
+                {
+                  "ref": "register.fed-standard-deduction-cents.single.us"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 63(c)(2); Rev. Proc. 2026-35, section 3.15(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.15(1)",
+          "quote": "For taxable years beginning in 2027, the standard deduction amounts under § 63(c)(2) are as follows: ... Married Individuals Filing Joint Returns and Surviving Spouses (§ 1(j)(2)(A)) $33,200",
+          "quote_sha256": "292b595f1bade5bb9cff271eda318b51ac2bf1ed3589a221dcae8ca9f97c3de2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 63(c)(2); Rev. Proc. 2026-35, section 3.15(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.15(1)",
+          "quote": "For taxable years beginning in 2027, the standard deduction amounts under § 63(c)(2) are as follows: ... Heads of Households (§ 1(j)(2)(B)) $24,925",
+          "quote_sha256": "2878017f14c6ca31ea131a776eb88196ce0e88c70f2fdf735b901ab7a2515b85",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 63(c)(2); Rev. Proc. 2026-35, section 3.15(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.15(1)",
+          "quote": "For taxable years beginning in 2027, the standard deduction amounts under § 63(c)(2) are as follows: ... Unmarried Individuals (other than Surviving Spouses and Heads of Households) (§ 1(j)(2)(C)) $16,600",
+          "quote_sha256": "204fe5e75df60f442c4b45a492190be806e630359b3f1bdd1d7d2004136012be",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 63(c)(2); Rev. Proc. 2026-35, section 3.15(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.15(1)",
+          "quote": "For taxable years beginning in 2027, the standard deduction amounts under § 63(c)(2) are as follows: ... Married Individuals Filing Separate Returns (§ 1(j)(2)(D)) $16,600",
+          "quote_sha256": "a195750d6d20289505750d58a9ea486ff52cf0db6af2842f39dc7de3cc878b98",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula is the same in 2027 and reads the 2027 amounts."
+      },
+      "notes": "Tax year 2027. Leaves out the additional amounts for age 65 or blindness (63(f)) and the dependent limit (63(c)(5))."
     }
   ],
   "tests": [
@@ -136,6 +244,30 @@
         "filing_status": "married_filing_separately"
       },
       "expect": 1610000
+    },
+    {
+      "name": "Hand-worked, tax year 2027: head_of_household gets $24,925",
+      "on": "2027-12-31",
+      "facts": {
+        "filing_status": "head_of_household"
+      },
+      "expect": 2492500
+    },
+    {
+      "name": "Hand-worked, tax year 2027: married_filing_jointly gets $33,200",
+      "on": "2027-12-31",
+      "facts": {
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 3320000
+    },
+    {
+      "name": "Hand-worked, tax year 2027: married_filing_separately gets $16,600",
+      "on": "2027-12-31",
+      "facts": {
+        "filing_status": "married_filing_separately"
+      },
+      "expect": 1660000
     }
   ],
   "origin": [

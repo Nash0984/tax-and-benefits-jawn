@@ -9,16 +9,17 @@
   "program": "medicaid",
   "jurisdiction": "DC",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magiIncome"
+                  "fact": "magi_income"
                 }
               ]
             },
@@ -45,7 +46,7 @@
               "args": [
                 138,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -62,14 +63,13 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Verified against DC DHCF Medicaid Director Letter 25-02",
         "verified_at": "2026-12-16"
       },
       "change": {
-        "by": "Verified against DC DHCF Medicaid Director Letter 25-02",
-        "at": "2026-12-16",
-        "reason": "Corrected the prior unsupported date to the official January 1, 2026 effective date for the current 138% adult income limit."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Carries over a correction held in tax-and-benefits-jawn (2026-12-16): first effective day changes from 2025-10-01 to 2026-01-01. Corrected the prior unsupported date to the official January 1, 2026 effective date for the current 138% adult income limit."
       },
       "title": "District of Columbia Medicaid - MAGI Income Test (138% FPL; DCMR 29 Sec. 4013)",
       "notes": "For current parent/caretaker relatives and childless adults, MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome <= 138 * federalPovertyLevel. The District's Medicaid Director Letter 25-02 makes this limit effective January 1, 2026."

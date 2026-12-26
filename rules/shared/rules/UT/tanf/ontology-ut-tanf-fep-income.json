@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -60,6 +60,23 @@
       },
       "legal_basis": [
         {
+          "citation": "Utah Admin. Code R986-200-239(1)(a)",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined",
+          "quote": "(1)(a) To be eligible for financial assistance, the household's gross countable income must be less than or equal to 185% of the Standard Needs Budget for the size of the household.",
+          "quote_sha256": "f8674d38324330b87501508e5237eaadf9ccec26982b2e097f131970695e46eb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Utah Gross Income 185% of Adjusted Standard Needs Budget",
+          "quote_sha256": "167d81a3b2f5563c81cb17214856fb8715c8b92143bdea2d49cf1a4908ee4b7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Utah Admin Code R986-200; 42 USC 602",
           "role": "sets",
           "url": "https://jobs.utah.gov/customereducation/services/financialhelp/family/qualify.html",
@@ -68,16 +85,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS lists the same test, gross income against 185 percent of the needs budget, for Utah in July 2000, and the regulation has held it since October 2, 2000. The dollar limits by size are held as a fact and have changed."
       },
       "title": "Utah Family Employment Program (FEP) income limit varies by household size",
-      "notes": "Utah Family Employment Program (FEP) income limit varies by household size Decides: tanf_ut_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Utah Family Employment Program (FEP) income limit varies by household size Decides: tanf_ut_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

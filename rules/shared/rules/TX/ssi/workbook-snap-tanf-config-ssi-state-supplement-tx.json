@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.tx"
   ],
-  "title": "Texas ssi state supplement",
-  "statement": "Texas ssi state supplement",
+  "title": "Texas SSI State supplement, individual living independently",
+  "statement": "Texas SSI State supplement, individual living independently",
   "program": "ssi",
   "jurisdiction": "TX",
   "kind": "parameter",
@@ -15,26 +15,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2004-01-01"
       },
       "status": "active",
       "value": 0,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 11, column stateSupplementSSI (no citation in the source row)",
-          "role": "sets"
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/tx.html",
+          "quote": "Optional state supplement provided to all SSI recipients residing in nursing or intermediate care facilities",
+          "quote_sha256": "02b730622300362a6775aab84fbf18081fa918e1ef4b45e625d62fcd7820ca62",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA, Understanding SSI, 2026 edition",
+          "role": "explains",
+          "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm",
+          "quote": "The following States pay and administer their own supplemental payments",
+          "quote_sha256": "959ba20ec34fe45cc948a121f766130f197e4e3941a4955e772da7fbd48655ab",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Texas does pay a supplement, but only to people in Medicaid facilities. A person living independently gets $0 from it, so the title now says so."
       },
-      "title": "Texas ssi state supplement",
-      "notes": "Texas does not use Broad-Based Cat-El. HHSC administers SNAP (Lone Star Card). TX TANF benefit levels are among the lowest nationally (17% FPL income limit per 1 Tex. Admin. Code Sec. 372.303). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Texas SSI State supplement, individual living independently",
+      "notes": "Texas does not use Broad-Based Cat-El. HHSC administers SNAP (Lone Star Card). TX TANF benefit levels are among the lowest nationally (17% FPL income limit per 1 Tex. Admin. Code Sec. 372.303). Workbook source file: federalBenefitTables.ts. In effect by January 1, 2004; the true start is not shown and may be earlier. Texas pays a supplement to people in Medicaid facilities."
     }
   ],
   "origin": [

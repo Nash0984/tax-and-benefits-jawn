@@ -1,0 +1,225 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.standard-of-need.ms",
+  "title": "Mississippi TANF need standard",
+  "statement": "The monthly need standard that income after deductions must be under, in cents: $581 for three people.",
+  "program": "tanf",
+  "agency": "Mississippi Department of Human Services",
+  "jurisdiction": "MS",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-12-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tanf_budget_group_size"
+                },
+                1
+              ]
+            },
+            33900,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    2
+                  ]
+                },
+                46000,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        3
+                      ]
+                    },
+                    58100,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            4
+                          ]
+                        },
+                        70200,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                5
+                              ]
+                            },
+                            82300,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    6
+                                  ]
+                                },
+                                94400,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        7
+                                      ]
+                                    },
+                                    106500,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            8
+                                          ]
+                                        },
+                                        118600,
+                                        {
+                                          "op": "add",
+                                          "args": [
+                                            118600,
+                                            {
+                                              "op": "mul",
+                                              "args": [
+                                                12100,
+                                                {
+                                                  "op": "sub",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    8
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mississippi TANF Policy Manual, 18 Miss. Admin. Code Part 13, Chapter 15, Table I",
+          "role": "sets",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Table I, Monthly Net Income Maximum",
+          "quote": "Number of Persons*\n(Included in the budget)\nMonthly Gross\nIncome Maximum\n(54% of FPL)\nMonthly Net\nIncome Maximum\n(185% of FPL)\n1 627 339\n2 851 460\n3 1074 581\n4 1298 702\n5 1522 823\n6 1746 944\n7 1970 1065\n8 2194 1186\n* If more than 8 individuals in the budget, add $121 to the net income maximum for each person additional person and compute 185% of that figure, rounding down to the nearest dollar, for the gross income test.",
+          "quote_sha256": "f48389303cb8b16786cf844d069e15ae4347cbaaf144fef1edbb23837cf954f0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi TANF Policy Manual, Chapter 15",
+          "role": "explains",
+          "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000330c.pdf",
+          "locator": "Chapter 15 page date",
+          "quote": "Revised 12-01-24",
+          "quote_sha256": "a42240b9212a4e1881c37c1e54e841b420bce14f359c92b4c785824e5b398e30",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "In effect by December 1, 2024, the date on the tables; the true start is not shown and may be earlier. The column headings in the manual swap the two percents: the lower column is the need standard and the higher one is 185 percent of it, as the note under the table says."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people: $581",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3
+      },
+      "expect": 58100
+    },
+    {
+      "name": "Ten people: $1,186 plus 2 times $121",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 10
+      },
+      "expect": 142800
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MS/tanf/tanf-standard-of-need-ms.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

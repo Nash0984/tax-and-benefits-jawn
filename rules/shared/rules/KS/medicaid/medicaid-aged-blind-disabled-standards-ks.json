@@ -1,0 +1,275 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ks",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Kansas",
+  "statement": "Kansas' Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. An SSI recipient qualifies, but applies to the agency for Medicaid. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. Also ignored, beyond the usual SSI exclusions: interest of $50 a month or less, for the medically needy group.",
+  "program": "medicaid",
+  "agency": "Kansas Department of Health and Environment",
+  "jurisdiction": "KS",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 99400,
+        "medically_needy_income_couple_cents": 149100,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Interest of $50 a month or less, for the medically needy group."
+      },
+      "legal_basis": [
+        {
+          "citation": "Kansas Medical Assistance Manual (KEESM) 2630",
+          "role": "sets",
+          "url": "https://khap.kdhe.ks.gov/KEESM/July_2026_Output/2000/2600/2630-SSI-Recipients.htm",
+          "quote": "SSI recipients, persons determined by the Social Security Administration to be eligible for an SSI payment, and persons who qualify for continuing SSI recipient status are eligible for medical assistance if the requirements specified below are met.",
+          "quote_sha256": "201975194392467e8fdfbd5fc5aeed7cc819285e60dd87c4a4b3a61142f42a00",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, 2026 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12092025.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-26",
+          "quote": "Individual 994.00 2,000.00 2,982.00 2,073.00 1,014.00 Couple 1,491.00 3,000.00",
+          "quote_sha256": "51c8309353bd62896355baeeabfb63b68aca04ae9c16135dd46f012a36903199",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas Medical Assistance Manual (KEESM) 5130",
+          "role": "sets",
+          "url": "https://khap.kdhe.ks.gov/KEESM/July_2026_Output/5000/5000-Resources.htm",
+          "quote": "The maximum allowable nonexempt resources of all members of the assistance family group shall not exceed two thousand dollars ($2,000) for one person and three thousand dollars ($3,000) for two or more persons who are in the family group (excluding SSI recipients).",
+          "quote_sha256": "7329403b546e72a23b6fedb344c35d136a6ff9a60fa3f79aad9e2c5e9c894c70",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas State Plan Amendment KS-25-0019",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/KS-25-0019.pdf",
+          "quote": "the Medically Needy Protected Income Level (PIL) is set at an amount equal to 100% of federal supplemental security income.",
+          "quote_sha256": "845f2b0422ed9c34c15f81ecbc4ef4fce77257fd24ca41ff6d6633532736b322",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas State Plan Amendment KS-25-0019",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/KS-25-0019.pdf",
+          "quote": "Interest income which does not exceed $50.00 a month is exempt.",
+          "quote_sha256": "26e6113c14ba9bb088922d355ba799460b4a4341881cb31bb98de62c19edd189",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas Medical Assistance Manual (KEESM) 2610",
+          "role": "sets",
+          "url": "https://khap.kdhe.ks.gov/KEESM/July_2026_Output/2000/2600/2610-General-Program-Information.htm",
+          "locator": "Medically Needy",
+          "quote": "Persons 65 years of age and older 4. Persons who are disabled or blind under SSA standards.",
+          "quote_sha256": "2add00ef019c32ed46a5fc6a2e5969c45314c7fc9280753cd7bfb5f5830fab61",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Kansas",
+          "quote": "|Kansas |SSI |X |",
+          "quote_sha256": "4b553f4ef2d01172d5ca0c15d6fd80218059569cafb00693b69a0e907f523f67",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "States known as SSI Criteria States make their own determinations for SSI recipients.",
+          "quote_sha256": "f4c834d1d4a8256e21ceef6560a5b5301b16a693e72e6ffee60ffc520c5b268f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Kansas raised the medically needy level from $475 to the SSI rate on July 1, 2025, so it now moves with SSI. An SSI recipient's Medicaid is decided by the agency, not by SSA. The agency's own standards chart (form F-8) could not be opened: the site refused the request. So the dollar amounts are the SSI rate that the state plan names, from CMS. Kansas has no poverty level group for full Medicaid."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 102900,
+        "medically_needy_income_couple_cents": 154400,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Interest of $50 a month or less, for the medically needy group."
+      },
+      "legal_basis": [
+        {
+          "citation": "Kansas Medical Assistance Manual (KEESM) 2630",
+          "role": "sets",
+          "url": "https://khap.kdhe.ks.gov/KEESM/July_2026_Output/2000/2600/2630-SSI-Recipients.htm",
+          "quote": "SSI recipients, persons determined by the Social Security Administration to be eligible for an SSI payment, and persons who qualify for continuing SSI recipient status are eligible for medical assistance if the requirements specified below are met.",
+          "quote_sha256": "201975194392467e8fdfbd5fc5aeed7cc819285e60dd87c4a4b3a61142f42a00",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas Medical Assistance Manual (KEESM) 5130",
+          "role": "sets",
+          "url": "https://khap.kdhe.ks.gov/KEESM/July_2026_Output/5000/5000-Resources.htm",
+          "quote": "The maximum allowable nonexempt resources of all members of the assistance family group shall not exceed two thousand dollars ($2,000) for one person and three thousand dollars ($3,000) for two or more persons who are in the family group (excluding SSI recipients).",
+          "quote_sha256": "7329403b546e72a23b6fedb344c35d136a6ff9a60fa3f79aad9e2c5e9c894c70",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas State Plan Amendment KS-25-0019",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/KS-25-0019.pdf",
+          "quote": "the Medically Needy Protected Income Level (PIL) is set at an amount equal to 100% of federal supplemental security income.",
+          "quote_sha256": "845f2b0422ed9c34c15f81ecbc4ef4fce77257fd24ca41ff6d6633532736b322",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas State Plan Amendment KS-25-0019",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/KS-25-0019.pdf",
+          "quote": "Interest income which does not exceed $50.00 a month is exempt.",
+          "quote_sha256": "26e6113c14ba9bb088922d355ba799460b4a4341881cb31bb98de62c19edd189",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas Medical Assistance Manual (KEESM) 2610",
+          "role": "sets",
+          "url": "https://khap.kdhe.ks.gov/KEESM/July_2026_Output/2000/2600/2610-General-Program-Information.htm",
+          "locator": "Medically Needy",
+          "quote": "Persons 65 years of age and older 4. Persons who are disabled or blind under SSA standards.",
+          "quote_sha256": "2add00ef019c32ed46a5fc6a2e5969c45314c7fc9280753cd7bfb5f5830fab61",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Kansas",
+          "quote": "|Kansas |SSI |X |",
+          "quote_sha256": "4b553f4ef2d01172d5ca0c15d6fd80218059569cafb00693b69a0e907f523f67",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "States known as SSI Criteria States make their own determinations for SSI recipients.",
+          "quote_sha256": "f4c834d1d4a8256e21ceef6560a5b5301b16a693e72e6ffee60ffc520c5b268f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "Kansas raised the medically needy level from $475 to the SSI rate on July 1, 2025, so it now moves with SSI. An SSI recipient's Medicaid is decided by the agency, not by SSA. The agency's own standards chart (form F-8) could not be opened: the site refused the request. So the dollar amounts are the SSI rate that the state plan names, from CMS. Kansas has no poverty level group for full Medicaid. The 2027 SSI rate is the amount CMS published on November 24, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Kansas on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 99400,
+        "medically_needy_income_couple_cents": 149100,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Interest of $50 a month or less, for the medically needy group."
+      }
+    },
+    {
+      "name": "Kansas on 2027-01-05: $1,029 a month for one person",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 102900,
+        "medically_needy_income_couple_cents": 154400,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": "Interest of $50 a month or less, for the medically needy group."
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/KS/medicaid/medicaid-aged-blind-disabled-standards-ks.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

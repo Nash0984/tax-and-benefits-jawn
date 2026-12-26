@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.ccdf_config.income_limit_basis.va"
   ],
-  "title": "VA Child care assistance (CCDF) income limit basis",
-  "statement": "VA Child care assistance (CCDF) income limit basis",
+  "title": "VA Child care assistance (CCDF) income limit basis, families with a child aged 5 or younger not yet in kindergarten",
+  "statement": "VA Child care assistance (CCDF) income limit basis, families with a child aged 5 or younger not yet in kindergarten",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "VA",
   "kind": "parameter",
@@ -15,11 +15,27 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-08-05"
       },
       "status": "active",
       "value": "SMI",
       "legal_basis": [
+        {
+          "citation": "Virginia Department of Education, Child Care Subsidy Program Guidance Manual (Aug. 5, 2025), sec. 3.4",
+          "role": "sets",
+          "url": "https://townhall.virginia.gov/L/GetFile.cfm?File=C:/TownHall/docroot/GuidanceDocs_Proposed/201/GDoc_DOE_8298_20250805.pdf",
+          "quote": "families that have at least one child who is five years of age or younger and has not yet started kindergarten are financially eligible if their incomes do not exceed 85 percent of the state median income",
+          "quote_sha256": "93d9c489b86e36b0da96619481cb5b610ecb2b73eee4499b956693a9544d0cd7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia 2021 Acts of Assembly, Special Session I, ch. 171",
+          "role": "explains",
+          "url": "https://law.lis.virginia.gov/uncodifiedacts/2021/session2/chapter171",
+          "quote": "the family's income does not exceed 85 percent of the state median income",
+          "quote_sha256": "caf1419aa15a4e97323d4c3c535a5b17ed004118a867882bec317cc2fee645bf",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "22 VAC 40-880; VA DSS CCDF State Plan FY2024-2025; 45 CFR 98.20",
           "role": "sets",
@@ -29,16 +45,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 85 percent limit is for families with a child aged 5 or younger who has not started kindergarten. Other families have limits set as a percent of the poverty level by locality, so the title now says who this covers. A 2021 law first used 85 percent for applications before August 1, 2021; the manual dated August 5, 2025 shows it in use."
       },
-      "title": "VA Child care assistance (CCDF) income limit basis",
-      "notes": "notes: Virginia CCDF uses 85% SMI (federal ceiling). Activity requirement: employment, job search, education, or training.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "VA Child care assistance (CCDF) income limit basis, families with a child aged 5 or younger not yet in kindergarten",
+      "notes": "notes: Virginia CCDF uses 85% SMI (federal ceiling). Activity requirement: employment, job search, education, or training.. annotation: @verified. Workbook source file: federalBenefitTables.ts. In effect by August 5, 2025; the true start is not shown and may be earlier. It was also in use for applications from March 18, 2021 to July 31, 2021."
     }
   ],
   "origin": [

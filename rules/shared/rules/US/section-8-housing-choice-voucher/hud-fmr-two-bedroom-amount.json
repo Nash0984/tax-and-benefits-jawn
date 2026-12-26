@@ -41,24 +41,49 @@
           "levels": [
             "zip",
             "county_fips",
-            "metro_area",
-            "state",
-            "US"
+            "metro_area"
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "24 CFR § 888.113; 42 U.S.C. § 1437f(c)(1)",
-          "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-VIII/part-888/subpart-A/section-888.113",
-          "role": "implements"
+          "citation": "HUD, Fair Market Rents",
+          "role": "explains",
+          "url": "https://www.huduser.gov/portal/datasets/fmr.html",
+          "locator": "Overview",
+          "quote": "42 USC 1437f requires FMRs be posted at least 30 days before they are effective and that they are effective at the start of the federal fiscal year (generally October 1).",
+          "quote_sha256": "f59afc39b656c22383c7e2cb99af280ce7b51b4d71599cb3541dd4af29bd43f5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HUD, FY 2025 FMR, Philadelphia metro area",
+          "role": "sets",
+          "url": "https://www.huduser.gov/portal/datasets/fmr/fmrs/FY2025_code/2025summary.odn?&year=2025&fmrtype=Final&cbsasub=METRO37980M37980&dallas_sa_override=TRUE",
+          "locator": "FMRs for All Bedroom Sizes",
+          "quote": "| FY 2025 FMR | $1,372 | $1,512 | $1,802 | $2,171 | $2,468 |",
+          "quote_sha256": "5f13a438454c5164f32afab2d33d232b068c1d06dce2f811f9cfd210311fdb71",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HUD, FY 2025 Small Area FMR, ZIP 19104",
+          "role": "sets",
+          "url": "https://www.huduser.gov/portal/datasets/fmr/fmrs/FY2025_code/2025zip_code_calc.odn?zcta=19104&metro_code=METRO37980M37980&year=2025",
+          "locator": "All Bedroom Sizes in ZIP Code 19104",
+          "quote": "| $1,260 | $1,380 | $1,650 | $1,990 | $2,260 |",
+          "quote_sha256": "97f670a693c16d456734b3ceb10cba28900d675dceea65a345d3206c2fd16104",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "rules-jawn",
-        "at": "2026-12-18",
-        "reason": "Wire HUD 2-bedroom FMR resolution across ZIP -> county -> metro -> state -> US"
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The lookup starts with the first year of the table it reads. It fell back to state and national rents that HUD does not publish, so those two steps are removed; a place not in the table now gets no answer instead of a wrong one."
+      },
+      "notes": "Looks up the rent by ZIP code, then county, then metro area, from the first year of the table."
     }
   ],
   "tests": [
@@ -70,7 +95,7 @@
         "county_fips": "42101",
         "state": "PA"
       },
-      "expect": 182000
+      "expect": 180000
     },
     {
       "name": "Unlisted Philadelphia ZIP falls back to county FIPS 42101",
@@ -80,7 +105,7 @@
         "county_fips": "42101",
         "state": "PA"
       },
-      "expect": 175600
+      "expect": 181000
     },
     {
       "name": "Suburban metro household without county match falls back to HUD metro area",
@@ -91,17 +116,7 @@
         "metro_area": "METRO16980M16980",
         "state": "IL"
       },
-      "expect": 182900
-    },
-    {
-      "name": "Non-metro PA household falls back to PA state baseline",
-      "on": "2026-01-15",
-      "facts": {
-        "zip_code": "16801",
-        "county_fips": "42027",
-        "state": "PA"
-      },
-      "expect": 124500
+      "expect": 178100
     }
   ],
   "origin": [

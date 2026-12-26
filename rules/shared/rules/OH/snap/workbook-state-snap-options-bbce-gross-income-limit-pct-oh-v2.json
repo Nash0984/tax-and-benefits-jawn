@@ -15,30 +15,80 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2008-10-01",
+        "to": "2024-09-30"
       },
       "status": "active",
       "value": 130,
       "legal_basis": [
         {
-          "citation": "Ohio Admin. Code Sec. 5101:4-2-07",
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Ohio | All households are eligible (Ohio Benefit Bank info on approval notice) | No limit on assets | 130%",
-          "quote_sha256": "2e802a6e7894739b6d79b53cab1b32a526ceea3c25754e8e527b7b57c2601c08"
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Ohio, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date October 01, 2008 Eligibility Criteria Households with gross income less than or equal to 130 percent of the FPL. Households with an elderly or disabled member and with gross income less than or equal to 200 percent of the FPL.",
+          "quote_sha256": "a7727588d7eac80deec8393e49861c0fb77d9f9d34330bd08d8f794140cbe5c3",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Ohio raised the limit from 130 to 200 percent on October 1, 2024. The rule with that date and the agency's release both say so."
       },
       "title": "OH SNAP bbce gross income limit pct",
-      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Households with an older or disabled member had 200 percent."
+    },
+    {
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "Ohio Adm. Code 5101:4-2-02, effective October 1, 2024",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20241001.pdf",
+          "locator": "Effective line; (B)(1)",
+          "quote": "Effective: October 1, 2024 ... An assistance group with gross income at or below two hundred per cent of the federal poverty level",
+          "quote_sha256": "6f8647be7bf2763115cfb0d8076c97435642c8d2c811ee27b064247f3b0af30b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Department of Job and Family Services, SNAP changes help recipients transition off food assistance (October 1, 2024)",
+          "role": "explains",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/RELEASES/SNAPChangeAnnouncement09302024.pdf",
+          "locator": "Paragraphs 2 and 5",
+          "quote": "Previously, SNAP was only available to those earning 130% of the federal poverty level (FPL). Beginning today, ODJFS is adding tiered eligibility for those with income above the 130% threshold.",
+          "quote_sha256": "2ed63abdf7753c8b466379841c2d03d8dec88e4b76b9a2840dc0ad067fb1c7d4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Adm. Code 5101:4-2-02, effective November 1, 2026",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20261101.pdf",
+          "locator": "(B)(1)",
+          "quote": "An AG with gross income at or below two hundred per cent of the federal poverty level according to their AG size",
+          "quote_sha256": "eae9a3623bcbfcab8bc494e59cdaf358a85481a3c2c900ecf2c4d001d6647dbf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Ohio raised the limit from 130 to 200 percent on October 1, 2024. The rule with that date and the agency's release both say so."
+      },
+      "title": "OH SNAP bbce gross income limit pct",
+      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. The USDA chart of November 18, 2026 still shows 130 percent; the Ohio rule in force sets 200 percent. Benefits shrink as income nears 200 percent."
     }
   ],
   "origin": [

@@ -6,7 +6,7 @@
     "tax_pa40.phl_wage_tax_resident_rate_pct"
   ],
   "title": "Philadelphia Wage Tax Resident Rate",
-  "statement": "Philadelphia resident wage tax rate in percent for fiscal years 2025 and 2026.",
+  "statement": "Philadelphia resident wage tax rate in percent, by the city's fiscal year (July 1 to June 30).",
   "program": "tax-pa40",
   "agency": "City of Philadelphia Department of Revenue",
   "jurisdiction": "PHL",
@@ -54,6 +54,50 @@
         "at": "2026-12-13",
         "reason": "Imported Philadelphia resident wage tax rate from Nash0984/jawnarch."
       }
+    },
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": 3.735,
+      "legal_basis": [
+        {
+          "citation": "City of Philadelphia Department of Revenue, Wage Tax rates",
+          "role": "sets",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+          "locator": "Tax rates table",
+          "quote": "July 1, 2026 3.735% 3.425%",
+          "quote_sha256": "b4f78670c39b9ee86b910815ed9357ca146f8211bbb326016dbf13e5c060bd73",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rate that began July 1, 2026 was missing."
+      },
+      "title": "Philadelphia Wage Tax Resident Rate",
+      "notes": "Fiscal year 2027."
+    }
+  ],
+  "tests": [
+    {
+      "name": "June 30, 2026: the old rate",
+      "on": "2026-06-30",
+      "facts": {},
+      "expect": 3.74
+    },
+    {
+      "name": "July 1, 2026: the new rate",
+      "on": "2026-07-01",
+      "facts": {},
+      "expect": 3.735
     }
   ],
   "origin": [

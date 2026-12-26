@@ -1,0 +1,134 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.vi",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, U.S. Virgin Islands",
+  "statement": "The U.S. Virgin Islands' Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSI is not paid here. The cash aid related limit is $1,736.08 a month, or $2,337.80 for a couple, with resources up to $10,000, or $10,100 for a couple.",
+  "program": "medicaid",
+  "agency": "U.S. Virgin Islands Department of Human Services",
+  "jurisdiction": "VI",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-07-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": null,
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 173608,
+        "ssi_related_income_couple_cents": 233780,
+        "ssi_related_resource_individual_cents": 1000000,
+        "ssi_related_resource_couple_cents": 1010000,
+        "medically_needy_resource_individual_cents": 1000000,
+        "medically_needy_resource_couple_cents": 1010000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "U.S. Virgin Islands Department of Human Services, Office of Medicaid",
+          "role": "sets",
+          "url": "https://dhs.vi.gov/office-of-medicaid",
+          "quote": "For Aged, Blind or Disabled, for a family of one the standard income level is $20,833.",
+          "quote_sha256": "caadae893c71190f15b5a78e54747883721e22b1181e14a232f70ce716b92036",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virgin Islands State Plan Amendment 14-0004, Supplement 5 to Attachment 2.6-A",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/VI/VI-14-0004.pdf",
+          "quote": "the single state agency will disregard all income between the cash eligibility income standard after the application of all other existing income disregards standards and 177% of the Virgin Islands Poverty Level (VIPL)",
+          "quote_sha256": "7ced0cf4c02f1e2817ae4943fd22c9999dfc83bc2a1d3bcc9fb8e660596200bf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virgin Islands State Plan Amendment 17-0001, Local Poverty Level",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/VI/VI-17-0001.pdf",
+          "locator": "Household size 2, monthly",
+          "quote": "2 | $1,320.79",
+          "quote_sha256": "1491ce4800b82a5d247c44a6263a8f40a4dbc969b1ab4265d8279681a6776c22",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virgin Islands State Plan Amendment VI-22-0001",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/VI-22-0001.pdf",
+          "quote": "This amendment increases the ABD resource limit for ABD and Medically Needy populations from $1,500 per person to $10,000.",
+          "quote_sha256": "bdf0a885cb0c9cc1051648a0005e1f2ecb68ffeef3c06e65633e89638d329414",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virgin Islands State Plan Amendment VI-22-0001, Supplement 3 to Attachment 2.6-A",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/VI-22-0001.pdf",
+          "quote": "Family Size Resource Level 1 $10,000 2 $10,100",
+          "quote_sha256": "d58081043240f12b57b6943584e37048ad71662c7ab06f951b834d04cdd497af",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virgin Islands State Plan Amendment 14-0004",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/VI/VI-14-0004.pdf",
+          "quote": "The mandatory resource test for the Aged, Blind and Disabled will continue to be the same as the resource test applied to the Medically Needy population.",
+          "quote_sha256": "5218ffb1f843de0b24fc18f0c631c5c0402f078a7bf4c33f49676452de60e69d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA, Congressional Statistics, December 2025, Guam",
+          "role": "explains",
+          "url": "https://www.ssa.gov/policy/docs/factsheets/cong_stats/2025/gu.html",
+          "quote": "is a federal cash assistance program that provides monthly payments to low-income aged, blind, or disabled persons in the 50 States, the District of Columbia, and the Northern Mariana Islands.",
+          "quote_sha256": "ed0a836d4850be00c6671fbe09ec6e2abef5a3ccb66ce46ec9aef2f9782b0d4f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "SSI is not paid in the Virgin Islands, so there is no SSI method. The SSI related entries hold the limit for people who are 65 or older, blind or disabled and do not get cash aid: 177 percent of the islands' own poverty level, in force since April 1, 2017. The agency prints it as $20,833 a year for one person, which is $1,736.08 a month. The couple amount is 177 percent of the $1,320.79 level for two. It is not a percent of the federal guideline, so the poverty level entries are empty. The resource limits started July 1, 2022. The medically needy income level is left out because no source showing it could be read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "U.S. Virgin Islands on 2026-12-25: $1,736.08 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": null,
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 173608,
+        "ssi_related_income_couple_cents": 233780,
+        "ssi_related_resource_individual_cents": 1000000,
+        "ssi_related_resource_couple_cents": 1010000,
+        "medically_needy_resource_individual_cents": 1000000,
+        "medically_needy_resource_couple_cents": 1010000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/VI/medicaid/medicaid-aged-blind-disabled-standards-vi.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

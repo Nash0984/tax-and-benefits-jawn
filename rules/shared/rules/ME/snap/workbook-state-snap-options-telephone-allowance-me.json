@@ -15,18 +15,28 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
-      "value": 0,
+      "value": 11400,
       "legal_basis": [
         {
-          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
+          "citation": "Maine DHHS, SNAP Rule 248P (proposed), 10-144 CMR ch. 301, section 999-3, Chart 8",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "locator": "Maine",
-          "quote": "Maine | 1096 | 598 | 0 | 0 | 0 | 0 | 0 | 0 | 114",
-          "quote_sha256": "34f68eb3193b7e1159ac7e62d1b1a7cd5a7ab1d19a22651ab13eb89f03f48522",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+          "locator": "Chart 8, column Phone Only Utility Allowance (PhUA)",
+          "quote": "Phone Only ... Utility ... Allowance ... (PhUA) ... FFY 2026 10/1/25 - 9/30/26 ... $744 $1,096 $598 $114 $198.99",
+          "quote_sha256": "b3c1830e6f14255c8d2dc851dc213cecdbeb5c41b2a564129403663e815008a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, SNAP Rule 244, notice of adopted rule, effective May 17, 2026",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/about/rulemaking/snap-rule-244-ffy-budgeting-figures-and-fpl-updates-2026-05-13",
+          "locator": "Notice",
+          "quote": "The utility allowances are adopted in this rule and are based on current typical utility expenses for low-income Mainers and were approved by F.N.S. ... on April 21, 2026. The Department retroactively adopts these figures effective October 1, 2025.",
+          "quote_sha256": "e4de83f53a70e98d0c590dc8b3e92bf6ae7de3b852d5596c8f634e733bf03cae",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -37,10 +47,48 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored $57 does not match any published amount for this period."
+        "reason": "Maine does have a phone only allowance: $114 from October 1, 2025 and $123 from October 1, 2026. The stored 0 came from the USDA table, which prints 114 for Maine in the next column."
       },
       "title": "Maine SNAP telephone allowance, monthly",
-      "notes": "Maine has no telephone allowance. Workbook source file: seedStateSnapOptions.ts."
+      "notes": "Workbook source file: seedStateSnapOptions.ts. For a household whose only utility cost is a phone. It was $60 a month before."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "draft",
+      "value": 12300,
+      "legal_basis": [
+        {
+          "citation": "Maine DHHS, SNAP Rule 248P (proposed), 10-144 CMR ch. 301, section 999-3, Chart 8",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2026-09/SNAP%20248%20Rule%20Pages%20%28TC%29.pdf",
+          "locator": "Chart 8, column Phone Only Utility Allowance (PhUA)",
+          "quote": "Phone Only ... Utility ... Allowance ... (PhUA) ... FFY 2027 10/1/26 - $769 $1,183 $646 $123 $205.66",
+          "quote_sha256": "909526591a6599cef3ba00ba59394179849da221b47ab48873ec6ed8ca36a5ec",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine DHHS, SNAP Rule 248P, notice of rulemaking",
+          "role": "explains",
+          "url": "https://www.maine.gov/dhhs/about/rulemaking/snap-rule-248p-ffy-2027-budgeting-figures-and-fpls-2026-09-30",
+          "locator": "Notice",
+          "quote": "Maine proposed new standard utility allowances based on increases in the Consumer Price Index and as approved by F.N.A. The Department proposes to make these changes effective October 1, 2026.",
+          "quote_sha256": "0ce5c6e3381a978d8b84aeb191beccff55d4cd9c4cdf957d4bd91adb057d8c57",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Set to draft, like snap.state.hcsua.me, until Maine adopts the rule."
+      },
+      "title": "Maine SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. The rule that sets this amount was still a proposal when read. It says the change takes effect October 1, 2026 and that USDA approved the allowances. Check that it was adopted. Draft: the amount is in proposed Rule #248P, posted September 30, 2026, and not adopted yet."
     }
   ],
   "origin": [

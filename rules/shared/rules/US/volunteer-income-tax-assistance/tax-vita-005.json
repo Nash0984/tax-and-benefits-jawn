@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-10-01"
       },
       "status": "active",
       "logic": {
@@ -46,45 +46,51 @@
               ]
             },
             {
-              "op": "or",
-              "args": [
-                {
-                  "fact": "cert_is_foreign_student"
-                },
-                {
-                  "op": "ge",
-                  "args": [
-                    {
-                      "fact": "cert_tier_level"
-                    },
-                    4
-                  ]
-                }
-              ]
+              "fact": "cert_is_foreign_student"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "IRS Pub 519",
+          "citation": "IRS, Fact Sheet for SPEC Partners: Volunteer Training for 2016 Filing Season, September 2015",
           "role": "sets",
-          "url": "https://www.irs.gov/pub/irs-pdf/p4011.pdf",
-          "quote": "The scope of the Foreign Student and Scholar Volunteer Income Tax Assistance Program is limited to only those areas of tax law specifically addressed in your Link and Learn training. ... As a volunteer you are only covered for liability while preparing returns within your IRS certification level.",
-          "quote_sha256": "745c295e2c47644ca7de5f56ef0070598c11bd4c4a913ed36c9a4432661c67ff"
+          "url": "https://www.irs.gov/pub/irs-utl/FactSheet2016PartnerTraining.pdf",
+          "locator": "Tax Law Training",
+          "quote": "VITA/TCE volunteers can certify to the: ... Foreign Student tax law certification level.",
+          "quote_sha256": "6b987273d8274f367a450968fa32fef9d312c81a79f39a8afe35a4444e378718",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 5166, VITA/TCE Volunteer Quality Site Requirements",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-pdf/p5166.pdf",
+          "locator": "Form 13614-NR",
+          "quote": "Volunteers are required to be certified in Foreign Student and Scholar to use this form to prepare Form 1040-NR, US Nonresident Alien Income Tax Return.",
+          "quote_sha256": "5336cab092d8d21e12001e0bf2b0374c1f5878c47f41909acf73762facccd35e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 5166, VITA/TCE Volunteer Quality Site Requirements",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-pdf/p5166.pdf",
+          "locator": "Certification",
+          "quote": "IRS tax law certified volunteer preparers can only prepare returns with tax issues that fall within their certification level. For example, if the site is preparing tax returns above the Basic certification level, the volunteer preparer must certify to the level needed to prepare these returns.",
+          "quote_sha256": "22a19adc1279050d989be38b5e25359b0fca3689a8897b993d10b93282fc3f59",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The old logic also let a volunteer with a level of 4 or more prepare Form 1040-NR without the Foreign Student certification. Publication 5166 requires that certification, so that way in is removed. The September 2015 training sheet already lists it."
       },
       "title": "TAX_VITA_005",
-      "notes": "Returns for nonresident aliens and foreign students (Form 1040-NR) require Foreign Student certification. IRS Pub 519. Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedVitaCertZ3Rules.ts. In effect by October 1, 2015. The true start is not shown and may be earlier. No other level stands in for this certification."
     }
   ],
   "origin": [

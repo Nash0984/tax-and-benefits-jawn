@@ -13,8 +13,16 @@
   "period": "none",
   "inputs": [
     {
+      "fact": "alaska_allotment_area",
+      "unit": "code"
+    },
+    {
       "fact": "initial",
       "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
     }
   ],
   "versions": [
@@ -83,14 +91,14 @@
                           "ref": "snap.l34-calc"
                         },
                         {
-                          "ref": "snap.param.min-benefit"
+                          "ref": "snap.minimum-allotment"
                         }
                       ]
                     }
                   ]
                 },
                 {
-                  "ref": "snap.param.min-benefit"
+                  "ref": "snap.minimum-allotment"
                 },
                 {
                   "ref": "snap.l34-calc"
@@ -137,13 +145,14 @@
         "verified_at": "2026-10-12"
       },
       "change": {
-        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
-        "at": "2026-12-12",
-        "reason": "Start moved from 2000-01-01, a placeholder from the qc_platform import, to 2025-10-01, the first day this repository holds every yearly FNS figure the logic reads. The law behind this test is older; earlier fiscal years can be added once their FNS figures are stored."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Uses the amounts for Alaska, Hawaii, Guam and the U.S. Virgin Islands when the household lives there. The 48-State figures are unchanged."
       },
       "title": "Line 34: allotment"
     }
   ],
+  "tests": [],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

@@ -1,0 +1,80 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.vehicle-exclusions.sd",
+  "title": "South Dakota SNAP asset test: which vehicles count",
+  "statement": "South Dakota leaves out one main vehicle for each household. For each other vehicle, the first $4,650 of its fair market value is left out. Vehicles beyond one for each adult count by equity if that is more. Vehicles left out because of how they are used, such as to earn income or to carry a member with a disability, do not count (7 CFR 273.8(e)(3)). allVehiclesExcluded means no vehicle counts. transportationVehiclesExcluded means vehicles the household uses to get around do not count. vehiclesExcludedPerHousehold and vehiclesExcludedPerAdult are how many vehicles are left out whatever they are worth. firstVehicleValueExemptCents and otherVehicleValueExemptCents apply to a vehicle that does count: the part of its fair market value left out, in cents. They are absent where the agency sets no such amount.",
+  "program": "snap",
+  "agency": "South Dakota Department of Social Services",
+  "jurisdiction": "SD",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2001-07-18"
+      },
+      "status": "active",
+      "value": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": false,
+        "vehiclesExcludedPerHousehold": 1,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 465000,
+        "otherVehicleValueExemptCents": 465000
+      },
+      "legal_basis": [
+        {
+          "citation": "ARSD 67:13:03:20",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/api/Rules/Rule/67:13:03:20.html?all=true",
+          "quote": "When determining supplemental nutrition assistance eligibility, the department shall exclude one primary vehicle for the household. If the household has more than one vehicle, the exclusion of the remaining vehicles must follow the requirements of 7 C.F.R. § 273.8(e)(3), as amended to January 1, 2009. Source: 28 SDR 1, effective July 18, 2001; 36 SDR 103, effective December 21, 2009.",
+          "quote_sha256": "f94cf473881575373ee34fbf589c40e59981527a7e49f4df35e303f707a8352f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "South Dakota DSS, SNAP Policy and Procedure Manual (December 2026), section 9510",
+          "role": "implements",
+          "url": "https://dss.sd.gov/docs/economicassistance/snap/snapmanual.pdf",
+          "locator": "9510 Licensed vehicles, B",
+          "quote": "The fair market value of each of these vehicles in excess of $4650 must be considered a resource to the household, regardless of any encumbrances (debt owed) on the vehicle or the household's investment in the vehicle.",
+          "quote_sha256": "384aa2dda8e9fd5a9165ebae3828f43ccf178c32212dbc32591a09bb6f767259",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "South Dakota SNAP asset test: which vehicles count",
+      "notes": "The $4,650 is the federal amount since October 1, 1996, repeated in the current manual."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One main vehicle for each household is left out",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "allVehiclesExcluded": false,
+        "transportationVehiclesExcluded": false,
+        "vehiclesExcludedPerHousehold": 1,
+        "vehiclesExcludedPerAdult": 0,
+        "firstVehicleValueExemptCents": 465000,
+        "otherVehicleValueExemptCents": 465000
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/SD/snap/snap-state-vehicle-exclusions-sd.json"
+    }
+  ]
+}

@@ -22,7 +22,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-07-01"
       },
       "status": "active",
       "logic": {
@@ -38,24 +38,61 @@
       },
       "legal_basis": [
         {
+          "citation": "42 U.S.C. 608(a)(7)(A)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec608.htm",
+          "locator": "(a)(7)(A)",
+          "quote": "A State to which a grant is made under section 603 of this title shall not use any part of the grant to provide assistance to a family that includes an adult who has received assistance under any State program funded under this part attributable to funds provided by the Federal Government, for 60 months (whether or not consecutive) after the date the State program funded under this part commences, subject to this paragraph.",
+          "quote_sha256": "7ca8e0f0470cc3248e08a5432925b10fba88c7c336f1197cc17ab461647794e3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 104-193, section 116(a)(1), note under 42 U.S.C. 601",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec601.htm",
+          "locator": "Effective Date note",
+          "quote": "Except as otherwise provided in this title [see Tables for classification], this title and the amendments made by this title shall take effect on July 1, 1997.",
+          "quote_sha256": "e48931ec92eae74637a54016a06f151d1e946e291c94766a9789476e72a35080",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "45 CFR 264.0; 42 U.S.C. Sec. 608(a)(7)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-45/section-264.1#p-264.1(a)(1)",
           "quote": "(a)(1) Subject to the exceptions in this section, no State may use any of its Federal TANF funds to provide assistance (as defined in Sec. 260.31 of this chapter) to a family that includes an adult head-of-household or a spouse of the head-of-household who has received Federal assistance for a total of five years (i.e., 60 cumulative months, whether or not consecutive).",
-          "quote_sha256": "ce4d5c0b7c85802ccafdd59b96f4c59d1713e40db15415cf1675e8b53ec7abdc"
+          "quote_sha256": "ce4d5c0b7c85802ccafdd59b96f4c59d1713e40db15415cf1675e8b53ec7abdc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The logic is right only because the fact includes the month being tested, but the stored note says 60 or more countable months fails, which contradicts it. The note is replaced and tests are added. The logic must stay \"at most 60\", because 33 other rules read the same fact the same way."
       },
       "title": "TANF 60-Month Federal Lifetime Limit",
-      "notes": "Federal funds may not be used to provide TANF assistance to a family that includes an adult who has received TANF assistance for 60 or more countable months. States may impose shorter limits. Hardship exemptions may extend assistance for up to 20% of caseload. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: federal-baseline.rules.ts. tanf_countable_months includes the month being tested. An adult who has already received 60 months is testing month 61 and does not pass; one who has received 59 is testing month 60 and passes. A jurisdiction may set a shorter limit, and may exempt up to 20 percent of its caseload for hardship. A jurisdiction that filed its plan earlier was covered from that earlier date."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Month 60, 59 already received: within the limit",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Month 61, 60 already received: over the limit",
+      "on": "2026-06-01",
+      "facts": {
+        "tanf_countable_months": 61
+      },
+      "expect": false
     }
   ],
   "origin": [

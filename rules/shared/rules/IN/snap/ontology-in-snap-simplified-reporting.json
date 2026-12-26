@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-10-01"
       },
       "status": "active",
       "logic": {
@@ -77,6 +77,22 @@
       },
       "legal_basis": [
         {
+          "citation": "USDA FNS, Food Stamp Program State Options Report, 3rd edition",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/snap/3-State_Options.pdf",
+          "quote": "This report catalogs choices in effect as of October 2003. ... ARIZONA ARKANSAS COLORADO CONNECTICUT DELAWARE DISTRICT OF COLUMBIA FLORIDA GEORGIA INDIANA IOWA KANSAS KENTUCKY",
+          "quote_sha256": "e05721daef80cf9736402e00f253daafecfe5a39f78e99a1af2ae14ad53d146e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, SNAP/TANF Program Policy Manual 2015",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/ICES_Program_Policy_Manual.pdf",
+          "quote": "SNAP AGs are subject to simplified reporting requirements and must only report whenever the AGs monthly income exceeds the gross monthly income limit for the AG size.",
+          "quote_sha256": "7e97cec7f0b03ae2668df9fe00e5ff976325597a4248d2db85e76729eed9cfc1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "470 IAC 6.3-6-2; 7 CFR 273.12(a)(5)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.12#p-273.12(a)(5)(v)",
@@ -85,16 +101,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "USDA lists Indiana with simplified reporting as of October 2003, and it was not on the list in the May 2003 report. Households with earnings also file an interim report at 6 months."
       },
       "title": "Indiana uses simplified reporting for SNAP: households report changes only at recertification unless gross income exceeds 130% FPL mid-certification period",
-      "notes": "Indiana uses simplified reporting for SNAP: households report changes only at recertification unless gross income exceeds 130% FPL mid-certification period Decides: snap_in_simplified_reporting. Modality: permission; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Indiana uses simplified reporting for SNAP: households report changes only at recertification unless gross income exceeds 130% FPL mid-certification period Decides: snap_in_simplified_reporting. Modality: permission; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by October 1, 2003; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

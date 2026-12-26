@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2011-10-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,52 @@
       },
       "legal_basis": [
         {
-          "citation": "AZ DES LIHEAP State Plan CY2025; A.R.S. Sec. 46-802; 42 U.S.C. Sec. 8624(b)(2)",
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2012, Internet Archive copy",
           "role": "sets",
+          "url": "https://web.archive.org/web/20120608072035/http://liheap.ncat.org:80/tables/FY2012/POP12.htm",
+          "locator": "Arizona row, columns Heat, Crisis, Wx",
+          "quote": "|Arizona |60 SMI |60 SMI |60 SMI | | ... Source: FY 2012 State LIHEAP Plans",
+          "quote_sha256": "e1af271711bf82cae80c06223a7324f0294e886409e9b31bd33010ddf84a5985",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2011, Internet Archive copy",
+          "role": "explains",
+          "url": "https://web.archive.org/web/20110601000000/http://liheap.ncat.org/tables/FY2011/POP11.htm",
+          "locator": "Arizona row, columns Heat, Crisis, Wx",
+          "quote": "|Arizona |200 FPG |200 FPG |200 FPG | | ... Source: FY 2011 State LIHEAP Plans",
+          "quote_sha256": "e28b0644d24a57343f7fff5a1bd0b1a78fd69ce0619efdab00303af48d560f22",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Arizona i |60 SMI |60 SMI |60 SMI |200 FPG |",
+          "quote_sha256": "0163ed3bc4f105c0a4e10423ada5ed932f64cc5890264e492e4730f7fe8f312f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AZ DES LIHEAP State Plan CY2025; A.R.S. Sec. 46-802; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "explains",
           "url": "https://liheapch.acf.gov/profiles/Arizona.htm",
           "quote": "LIHEAP Income Eligibility Level Heating, Cooling, Crisis: 60% State Median Income; (150% Federal Poverty Level for households with 10 or more members)",
-          "quote_sha256": "f3434431bd9baa809b44535e88985a2ec8de2f277745c982aa9f92cc30b42992"
+          "quote_sha256": "f3434431bd9baa809b44535e88985a2ec8de2f277745c982aa9f92cc30b42992",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same limit was settled in the first list (workbook.liheap-config.income-limit-pct.az). Only the start date changes."
       },
       "title": "AZ LIHEAP Income Test - 60% State Median Income (AZ DES LIHEAP State Plan CY2025; A.R.S. Sec. 46-802)",
-      "notes": "Arizona Weatherization and Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Arizona State Median Income (SMI) for the household size. AZ DES adopted the 60% SMI alternative per AZ DES LIHEAP State Plan CY2025 and A.R.S. Sec. 46-802, consistent with 42 U.S.C. Sec. 8624(b)(2). Cooling assistance is particularly important due to the desert climate. Both heating and cooling components available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Arizona Weatherization and Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Arizona State Median Income (SMI) for the household size. AZ DES adopted the 60% SMI alternative per AZ DES LIHEAP State Plan CY2025 and A.R.S. Sec. 46-802, consistent with 42 U.S.C. Sec. 8624(b)(2). Cooling assistance is particularly important due to the desert climate. Both heating and cooling components available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by October 1, 2011; the true start is not shown and may be earlier. The FY 2011 table gives 200 percent of the poverty guideline. The largest households use 150 percent of the poverty guideline instead (10 or more people in FY 2026)."
     }
   ],
   "origin": [

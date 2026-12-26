@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.telephone_allowance.md"
   ],
-  "title": "Maryland telephone allowance",
-  "statement": "Maryland telephone allowance",
+  "title": "Maryland SNAP telephone allowance, monthly",
+  "statement": "Maryland SNAP telephone allowance, monthly",
   "program": "snap",
   "jurisdiction": "MD",
   "kind": "parameter",
@@ -15,30 +15,62 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 4000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 2, column phoneAllowance (no citation in the source row)",
+          "citation": "Maryland DHS, Action Transmittal 26-05",
           "role": "sets",
           "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2026/26-05%20AT%20SNAP%20Mass%20Changes%20for%20October%202025.pdf",
-          "quote": "Effective October 1, 2025: ... Utility Allowance Deduction Amount Standard Utility Allowance (SUA) $572 Limited Utility Allowance (LUA) $350 Telephone Allowance $40",
-          "quote_sha256": "9e0dd58514ee2246e99db717189b6babec30e4de1e7e1c579087ba5476a5b2a4"
+          "locator": "Utility Allowances",
+          "quote": "Effective October 1, 2025: ... Utility Allowance Deduction Amount ... Telephone Allowance $40",
+          "quote_sha256": "1a6f6387e116aff608784de57c9d0e2344308cb703c9799678f69f57caeda218",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount is right from October 1, 2025 by Maryland's transmittal, but it ended when a new amount started October 1, 2026. The twin record workbook.state-snap-options.telephone-allowance.md holds $41 from January 1, 2026, from the USDA table; the two sources disagree."
       },
-      "title": "Maryland telephone allowance",
-      "notes": "Maryland uses Broad-Based Categorical Eligibility (200% FPL gross test). SUA updated annually by DHS. MD SSP varies by living arrangement. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Maryland SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts. Maryland's own transmittal starts $40 on October 1, 2025. USDA's table lists $41 and says Maryland's allowances start January 1."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 4200,
+      "legal_basis": [
+        {
+          "citation": "Maryland DHS, Action Transmittal 27-06",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2027/27-%2006%20AT%20SNAP%20Mass%20Changes%20for%20October%202026.pdf",
+          "locator": "Utility Allowances",
+          "quote": "Effective October 1, 2026, the updated standard monthly utility allowance deductions are set as follows: ... Utility Allowance Deduction Amount ... Telephone Allowance $42",
+          "quote_sha256": "c7f3e5a4be304e1bd993b81bc60ac7204b17237ddb6912c9d68edf694edd40d3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored amount is right from October 1, 2025 by Maryland's transmittal, but it ended when a new amount started October 1, 2026. The twin record workbook.state-snap-options.telephone-allowance.md holds $41 from January 1, 2026, from the USDA table; the two sources disagree."
+      },
+      "title": "Maryland SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: federalBenefitTables.ts. New amount for the federal year that began October 1, 2026."
     }
   ],
   "origin": [

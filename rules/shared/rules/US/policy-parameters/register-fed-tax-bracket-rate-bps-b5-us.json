@@ -68,6 +68,53 @@
       },
       "title": "US fed_tax_bracket_rate_bps (b5)",
       "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/pub/irs-prior/fw4s--2026.pdf."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 32,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1(j)(2)(C)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s1",
+          "locator": "Table in 1(j)(2)(C)",
+          "quote": "$32,089.50, plus 32% of the excess over $157,500.",
+          "quote_sha256": "004bd57b84eeae95cee8cb2772c55af92380a0cee8c2b49273d5bc7ee4931fa7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1(j)(1)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t26/s1",
+          "locator": "1(j)(1)",
+          "quote": "In the case of a taxable year beginning after December 31, 2017",
+          "quote_sha256": "8b311aa383fe875ec79234454b50f9e1b7ca420efa82922e81cadb77260c9f3b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rev. Proc. 2026-35, section 3.01, Table 3",
+          "role": "implements",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.01, Table 3",
+          "quote": "Over $208,325 but not over $264,550 $42,357.00 plus 32% of the excess over $208,325",
+          "quote_sha256": "ab918d6b3130b8114ef89e4e84f73250e3f9fd12adfde2c2cd54b6c12af04110",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rate is set by statute with no end date since Public Law 119-21. Only the dollar brackets move each year. The IRS tables for 2027 use the same rate."
+      },
+      "title": "US fed_tax_bracket_rate_bps (b5)",
+      "notes": "The value is a percent, despite \"bps\" in the id. The dollar amounts in the statute quote are the 2018 brackets. No end date because the law has none."
     }
   ],
   "origin": [

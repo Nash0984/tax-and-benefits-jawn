@@ -1,0 +1,171 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.ma",
+  "title": "Massachusetts TAFDC (TANF) screening income test",
+  "statement": "True when a new applicant's monthly income passes the Massachusetts test: gross earnings less $200 for each worker, plus unearned income, at or under the need standard for the family and its housing. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Massachusetts Department of Transitional Assistance",
+  "jurisdiction": "MA",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_lower_housing_standard_applies",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-04-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "tanf_monthly_gross_earned_income"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            20000,
+                            {
+                              "fact": "tanf_employed_members"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "fact": "tanf_monthly_unearned_income"
+                }
+              ]
+            },
+            {
+              "ref": "tanf.standard-of-need.ma"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "106 CMR 704.270(A)",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download",
+          "locator": "704.270(A)",
+          "quote": "(A) Requirements. An employed applicant is entitled to a $200 monthly work-related-expense deduction from gross wages in determining eligibility.",
+          "quote_sha256": "62e35895e5bb95cad9f5f3c58a3e5c8f262bf9b410191ddbff985d7987adb447",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "106 CMR 704.260(B)(2)",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download",
+          "locator": "704.260(B)(2)",
+          "quote": "(2) If the filing unit's income is over the appropriate Need Standard, the assistance unit is ineligible. If the filing unit's income is equal to or is less than the appropriate Need Standard, the assistance unit is eligible.",
+          "quote_sha256": "42c6ee41db7edc55160cad6711dda3df97d53e342d0019b7f11e1d9b2fc76843",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "A family that got TAFDC in the last 4 months also gets half of the rest of its pay off. Once approved, pay is left out for up to 6 months while income stays at or under 200 percent of the poverty level."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people in private housing earning $1,101.00 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 110100,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people in private housing earning $1,101.01 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 110101,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Three people in subsidized housing earning $1,061.00 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 106100,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people in subsidized housing earning $1,061.01 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 106101,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MA/tanf/tanf-screen-income-under-limit-ma.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

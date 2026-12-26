@@ -21,24 +21,44 @@
       "value": 80000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges, row 9, column value (no citation in the source row)",
+          "citation": "UT LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/tables/benefits.htm",
-          "quote": "| Utah | $140 | $800 | $140 | $800 | $0 | $0 | $1,500 |",
-          "quote_sha256": "cac2819ba2fbdd19d419eaf4a8b6453e64f555dc41751e44bf8f3324f519af4e"
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/UT_Plan_2026.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2025 to 09/30/2026 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $140 Maximum Benefit $800",
+          "quote_sha256": "6646216ff7bf084029a9172a06a91c2b655982edfc5d6ca04983a879222643ce",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "UT LIHEAP Model Plan, FFY 2025 (10/01/2024 to 09/30/2025), revision 1, as filed with HHS",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/docs/2025/state-plans/UT_Plan_2025.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2024 to 09/30/2025 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $190 Maximum Benefit $850",
+          "quote_sha256": "44d861004db64f6ae80df3813b0c1b40bf11bdd4afdd796d6641f15f5a260562",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "UT LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), revision 1, as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/UT_Plan_2027.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2026 to 09/30/2027 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $140 Maximum Benefit $800",
+          "quote_sha256": "8a5625dcdb303ea89b420cf90e2f2a031e4807341a7ec556d35049d45a058616",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "October 1, 2025 is the real start: the FFY 2025 plan gives $850 and the FFY 2026 plan $800. The FFY 2027 plan keeps $800."
       },
       "title": "UT energy assistance benefitMax",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The largest heating benefit was $850 the year before."
     }
   ],
   "origin": [

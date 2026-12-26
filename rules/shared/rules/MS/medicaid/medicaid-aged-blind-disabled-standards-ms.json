@@ -1,0 +1,259 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ms",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Mississippi",
+  "statement": "Mississippi's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. There is no spend down for this group.",
+  "program": "medicaid",
+  "agency": "Mississippi Division of Medicaid",
+  "jurisdiction": "MS",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Mississippi Medicaid eligibility guide for SSI recipients, 2026",
+          "role": "sets",
+          "url": "https://www.medicaid.ms.gov/sites/dom/files/Eligibility/SSI%20and%20Former%20SSI%20(DAC%2C%20COL%2C%20Widower)%20Pamphlet.revised%2001.2026.pdf",
+          "quote": "Someone who receives Supplemental Security Income (SSI) is automatically eligible for Medicaid.",
+          "quote_sha256": "10eb21cd977e2ba982c99b3b6476250055d7121402b25bf31a3e8f17863f32b7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Eligibility Manual, Appendix A-1, 1/1/2026",
+          "role": "sets",
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2026/02/Appendix-A-1-Chart-of-ABD-At-Home-Need-Standards-012010-to-present.pdf",
+          "locator": "The individual rate on the same chart is $994.00",
+          "quote": "SSI Couple FBR Own Household (LA-A) $1,491.00",
+          "quote_sha256": "d53ebdd8c38c0b3fd4544b43ad3b555fcbdb7ab3eb47de72168991d67aba5962",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Eligibility Manual, Appendix A-1, 1/1/2026",
+          "role": "sets",
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2026/02/Appendix-A-1-Chart-of-ABD-At-Home-Need-Standards-012010-to-present.pdf",
+          "quote": "SSI RESOURCE LIMITS Individual $2,000.00 N/A Couple $3,000.00",
+          "quote_sha256": "76705026c2331fc80b1993921df346f40b2bf084848f5ecec59d1f1dffa7c026",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "23 Miss. Admin. Code, Healthier Mississippi Waiver",
+          "role": "explains",
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2026/07/Entire-AdminstrativeCode-eff.-8.1.26-1.pdf",
+          "quote": "Countable income cannot exceed one hundred and thirty-five percent (135%) of the federal poverty level for an individual or couple. Resources cannot exceed four thousand dollars ($4,000) for an individual or six thousand dollars ($6,000) for a couple.",
+          "quote_sha256": "0d93901d03900d88a292283b03c282bf0cda3011f0e83b91b89a65c27bf5d69a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, 2026 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12092025.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-26",
+          "quote": "Individual 994.00 2,000.00 2,982.00 2,073.00 1,014.00 Couple 1,491.00 3,000.00",
+          "quote_sha256": "51c8309353bd62896355baeeabfb63b68aca04ae9c16135dd46f012a36903199",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Mississippi",
+          "quote": "|Mississippi |1634 | |",
+          "quote_sha256": "2d211596952f35618513374373e0c6b36b4c5130262ef7cef3fb315a10b6a67c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Mississippi has no poverty level group in its state plan and no medically needy group. It does have the Healthier Mississippi Waiver, for people 65 or older or disabled who do not have Medicare. That waiver goes up to 135 percent of poverty, with resources up to $4,000 for one person and $6,000 for a couple, and excludes $50 a month in place of the $20."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Mississippi Medicaid eligibility guide for SSI recipients, 2026",
+          "role": "sets",
+          "url": "https://www.medicaid.ms.gov/sites/dom/files/Eligibility/SSI%20and%20Former%20SSI%20(DAC%2C%20COL%2C%20Widower)%20Pamphlet.revised%2001.2026.pdf",
+          "quote": "Someone who receives Supplemental Security Income (SSI) is automatically eligible for Medicaid.",
+          "quote_sha256": "10eb21cd977e2ba982c99b3b6476250055d7121402b25bf31a3e8f17863f32b7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Eligibility Manual, Appendix A-1, 1/1/2026",
+          "role": "sets",
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2026/02/Appendix-A-1-Chart-of-ABD-At-Home-Need-Standards-012010-to-present.pdf",
+          "locator": "The individual rate on the same chart is $994.00",
+          "quote": "SSI Couple FBR Own Household (LA-A) $1,491.00",
+          "quote_sha256": "d53ebdd8c38c0b3fd4544b43ad3b555fcbdb7ab3eb47de72168991d67aba5962",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Eligibility Manual, Appendix A-1, 1/1/2026",
+          "role": "sets",
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2026/02/Appendix-A-1-Chart-of-ABD-At-Home-Need-Standards-012010-to-present.pdf",
+          "quote": "SSI RESOURCE LIMITS Individual $2,000.00 N/A Couple $3,000.00",
+          "quote_sha256": "76705026c2331fc80b1993921df346f40b2bf084848f5ecec59d1f1dffa7c026",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "23 Miss. Admin. Code, Healthier Mississippi Waiver",
+          "role": "explains",
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2026/07/Entire-AdminstrativeCode-eff.-8.1.26-1.pdf",
+          "quote": "Countable income cannot exceed one hundred and thirty-five percent (135%) of the federal poverty level for an individual or couple. Resources cannot exceed four thousand dollars ($4,000) for an individual or six thousand dollars ($6,000) for a couple.",
+          "quote_sha256": "0d93901d03900d88a292283b03c282bf0cda3011f0e83b91b89a65c27bf5d69a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Mississippi",
+          "quote": "|Mississippi |1634 | |",
+          "quote_sha256": "2d211596952f35618513374373e0c6b36b4c5130262ef7cef3fb315a10b6a67c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "Mississippi has no poverty level group in its state plan and no medically needy group. It does have the Healthier Mississippi Waiver, for people 65 or older or disabled who do not have Medicare. That waiver goes up to 135 percent of poverty, with resources up to $4,000 for one person and $6,000 for a couple, and excludes $50 a month in place of the $20. The 2027 SSI rate is the amount CMS published on November 24, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Mississippi on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Mississippi on 2027-01-05: $1,029 a month for one person",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MS/medicaid/medicaid-aged-blind-disabled-standards-ms.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

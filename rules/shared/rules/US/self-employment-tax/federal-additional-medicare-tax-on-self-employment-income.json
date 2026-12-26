@@ -1,0 +1,170 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.additional-medicare-tax.on-self-employment-income",
+  "title": "Additional Medicare Tax on self-employment income",
+  "statement": "0.9 percent of the self-employment income on the return that is over the starting level, after the level is lowered by Medicare wages, but not below zero.",
+  "program": "self-employment-tax",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    },
+    {
+      "fact": "medicare_wages_on_return",
+      "unit": "cents"
+    },
+    {
+      "fact": "self_employment_income_on_return",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "fact": "self_employment_income_on_return"
+                  },
+                  {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "ref": "federal.additional-medicare-tax.threshold"
+                          },
+                          {
+                            "fact": "medicare_wages_on_return"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "rate": 0.9,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1401(b)(2)(A)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1401",
+          "quote": "a tax equal to 0.9 percent of the self-employment income for such taxable year which is in excess of—",
+          "quote_sha256": "9da47c8878725ed4f0f3bc8abc7607bfa3955014b0b2ce6dd26486e9436ebd1e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1401(b)(2)(B)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/1401",
+          "quote": "shall be reduced (but not below zero) by the amount of wages taken into account in determining the tax imposed under section 3121(b)(2) with respect to the taxpayer.",
+          "quote_sha256": "4808ab56eded43d31252a1ec9977567ce09dbd8d66b0b879c1c54423fe206af6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. Self-employment tax was missing from the shared rules."
+      },
+      "title": "Additional Medicare Tax on self-employment income",
+      "notes": "Kept apart from self-employment tax because it depends on filing status, joins both spouses on a joint return, and is left out of the half deduction. On a joint return, add both spouses' amounts from federal.self-employment-tax.self-employment-income. The 0.9 percent tax on wages is not included."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Single, exactly $200,000: nothing",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "single",
+        "self_employment_income_on_return": 20000000,
+        "medicare_wages_on_return": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "Single, $201,000: 0.9 percent of $1,000",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "single",
+        "self_employment_income_on_return": 20100000,
+        "medicare_wages_on_return": 0
+      },
+      "expect": 900
+    },
+    {
+      "name": "Joint, exactly $250,000: nothing",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "married_filing_jointly",
+        "self_employment_income_on_return": 25000000,
+        "medicare_wages_on_return": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "Joint, $130,000 of wages and $145,000 of self-employment income: $25,000 is over",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "married_filing_jointly",
+        "self_employment_income_on_return": 14500000,
+        "medicare_wages_on_return": 13000000
+      },
+      "expect": 22500
+    },
+    {
+      "name": "Married filing separately, $126,000: $1,000 is over",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "married_filing_separately",
+        "self_employment_income_on_return": 12600000,
+        "medicare_wages_on_return": 0
+      },
+      "expect": 900
+    },
+    {
+      "name": "Single, wages already over $200,000: all of it is taxed",
+      "on": "2026-06-30",
+      "facts": {
+        "filing_status": "single",
+        "self_employment_income_on_return": 1000000,
+        "medicare_wages_on_return": 30000000
+      },
+      "expect": 9000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/self-employment-tax/federal-additional-medicare-tax-on-self-employment-income.json"
+    }
+  ]
+}

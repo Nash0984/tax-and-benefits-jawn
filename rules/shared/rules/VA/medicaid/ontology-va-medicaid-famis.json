@@ -37,7 +37,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -120,8 +120,35 @@
       },
       "legal_basis": [
         {
-          "citation": "12VAC30-141-100",
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
           "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Virginia",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... Virginia 143% 143% 143% 200% 143% N/A 49% 0% N ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "8631c6ab35be466a4b45a2ea46145b3bda335c72ed41834d79883b11d3f91708",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Virginia",
+          "quote": "Virginia 143 – 143 – 143 109–143 200 200 143; 200",
+          "quote_sha256": "594dc71fa2fee898af5b985b488d7dd8d34ff4dcb0e06d99a97b3fd99f3919f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "12VAC30-141-100",
+          "role": "explains",
           "url": "https://law.lis.virginia.gov/admincode/title12/agency30/chapter141/section100",
           "locator": "Financial requirements",
           "quote": "Children from birth to age 19 years who have income above the Medicaid-eligible limit at or below 200% of the federal poverty level, with a 5% income disregard, shall be income eligible to participate in FAMIS.",
@@ -145,10 +172,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The 200 percent top limit was right, but the rule also marked children with Medicaid-level income as FAMIS children, and its title put the Medicaid limit at 138 percent. FAMIS starts above the Medicaid limit of 143 percent, or 148 percent with the 5-point disregard."
+        "reason": "CMS lists 143 percent for Medicaid and 200 percent for CHIP in Virginia in its table of standards effective January 1, 2014. Only the start date changes."
       },
       "title": "Virginia FAMIS (CHIP) covers uninsured children under 19 with family income above 143% and up to 200% FPL; children at or below 143% qualify for full Medicaid",
-      "notes": "The percents do not include the 5-point disregard (148 and 205 percent with it). A child up to 5 points above 143 percent can still get Medicaid instead of FAMIS. medicaid.magi-income-standards.va holds the same standards. Workbook source file: stateRules.ts."
+      "notes": "The percents do not include the 5-point disregard (148 and 205 percent with it). A child up to 5 points above 143 percent can still get Medicaid instead of FAMIS. medicaid.magi-income-standards.va holds the same standards. Workbook source file: stateRules.ts. FAMIS covers uninsured children above the 143 percent Medicaid limit and up to 200 percent. The percents do not include the 5 point disregard."
     }
   ],
   "tests": [

@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-12-29"
       },
       "status": "active",
       "logic": {
@@ -56,6 +56,33 @@
       },
       "legal_basis": [
         {
+          "citation": "7 CFR 292.5(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-292.5",
+          "locator": "(a)",
+          "quote": "(a) Summer EBT eligibility is based on the eligibility standards for the NSLP/SBP, which includes children who are income eligible for free or reduced-price school meals based on the Income Eligibility Guidelines published by the Department by notice in the Federal Register",
+          "quote_sha256": "aa6bf6ac1b67910cbba857ac927ce1dd1b3702ef83a788ee6c53cb85f752ca06",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1758(b)(1)(B)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1758.htm",
+          "locator": "(b)(1)(B)",
+          "quote": "The income guidelines for determining eligibility for reduced price lunches for any school year shall be 185 percent of the applicable family size income levels",
+          "quote_sha256": "0271585bf89da3589f2cdb488dd7abf936bc78d747a0621bc9bdbf0e7d4082b1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "88 FR 90230 (Dec. 29, 2023)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2023/12/29/2023-28488/establishing-the-summer-ebt-program-and-rural-non-congregate-option-in-the-summer-meal-programs",
+          "locator": "DATES",
+          "quote": "Effective date: This rule is effective December 29, 2023.",
+          "quote_sha256": "37526846296e89fc36fe1a000b8494f6d1451c5033cdeaed50fe227ce066b8a5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 U.S.C. Sec. 1762; Pub. L. 117-328 Sec. 502(c); 7 CFR 246.7(d)(1)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-292.5",
@@ -64,16 +91,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Summer EBT rule took effect December 29, 2023 and uses the school meal income limits."
       },
       "title": "Summer EBT (SUN Bucks) Income Test - 185% FPL",
-      "notes": "Summer Electronic Benefits Transfer: household gross income must not exceed 185% FPL OR household participates in SNAP, Medicaid, or TANF (categorical eligibility). Benefit: $40/child per summer month (June-August). Eligibility includes school-age children ages 6-18 enrolled in NSLP-participating schools. Pub. L. 117-328 Sec. 502(c) (Consolidated Appropriations Act, 2023) made SEBT permanent; 42 U.S.C. Sec. 1762. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Summer Electronic Benefits Transfer: household gross income must not exceed 185% FPL OR household participates in SNAP, Medicaid, or TANF (categorical eligibility). Benefit: $40/child per summer month (June-August). Eligibility includes school-age children ages 6-18 enrolled in NSLP-participating schools. Pub. L. 117-328 Sec. 502(c) (Consolidated Appropriations Act, 2023) made SEBT permanent; 42 U.S.C. Sec. 1762. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit is the reduced price school meal limit, 185 percent of poverty; the program's rule took effect December 29, 2023."
     }
   ],
   "origin": [

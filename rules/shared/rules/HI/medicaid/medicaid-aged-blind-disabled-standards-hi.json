@@ -1,0 +1,250 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.hi",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Hawaii",
+  "statement": "Hawaii's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. Some tests are stricter than SSI's, so an SSI recipient applies to the agency for Medicaid. People who are 65 or older, or disabled qualify with countable income up to 100 percent of the poverty guideline and resources up to $2,000, or $3,000 for a couple. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $469 a month, or $632 for a couple, with resources up to $2,000, or $3,000 for a couple.",
+  "program": "medicaid",
+  "agency": "Hawaii Department of Human Services, Med-QUEST Division",
+  "jurisdiction": "HI",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-13",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 46900,
+        "medically_needy_income_couple_cents": 63200,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Haw. Admin. Rules 17-1719-11.1(a)(3)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2016/12/HAR-17-1719-AGED-BLIND-AND-DISABLED-GROUP-Final-10-31-16-1.pdf",
+          "quote": "for an individual who is sixty-five years of age or older or whose eligibility is being determined on the basis of being disabled, and the standard of assistance shall be equal to one hundred per cent of the federal poverty level for a household of applicable",
+          "quote_sha256": "6819dfc373fadf351cbe8adfed985822e645f2532e74accced698bf56a1d084b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Med-QUEST 2026 MAGI-Excepted Income Standards, effective 01/13/2026",
+          "role": "sets",
+          "url": "https://medquest.hawaii.gov/api/media/file/2026%20PPDO%20MAGI%20and%20MAGI-Excepted%20Income%20Standards%20CHART.pdf",
+          "locator": "Columns: medically needy level, SSI income standard, 100 percent of poverty",
+          "quote": "1 $469 $994 $1,530 $1,836 $2,066 $3,060 $4,590 2 $632 $1,491 $2,075 $2,490 $2,801 $4,149 $6,223",
+          "quote_sha256": "ed5e365987164224c40868db10ed2d5d1d5b197e2d4d6cd64e8681dd9e7f6a90",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Med-QUEST 2026 MAGI-Excepted Asset Limits",
+          "role": "sets",
+          "url": "https://medquest.hawaii.gov/api/media/file/2026%20PPDO%20MAGI%20and%20MAGI-Excepted%20Income%20Standards%20CHART.pdf",
+          "quote": "COVERAGE GROUP AGED, BLIND OR DISABLED, SPENDDOWN QDWI QMB, SLMB, QI-1 HH-1 $2,000 $4,000 $9,950 HH-2 $3,000 $6,000 $14,910",
+          "quote_sha256": "fe6290807680765f1c9026efd90f4c9cb19dc74456c7df0a728fe0a124878c83",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Haw. Admin. Rules 17-1719-11.1(a)(2)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2016/12/HAR-17-1719-AGED-BLIND-AND-DISABLED-GROUP-Final-10-31-16-1.pdf",
+          "quote": "but whose income is insufficient to meet medical expenses, and the standard of assistance shall be equal to fifty per cent of the 2006 federal poverty level for a household of applicable size.",
+          "quote_sha256": "7cdbb455523b37b1c135906e0054ac895f4a4e6337f4d4d8c44f0914c395ffc8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Hawaii",
+          "quote": "|Hawaii |209(b) |X |",
+          "quote_sha256": "c53427f16eb188d1eb6be54de377a6c23cdfde15309d57deef4a26216a2b526b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "The 209(b) states use at least one eligibility criterion more restrictive than the SSI program.",
+          "quote_sha256": "989d1400d7ac7d6ebc910a612eb835182664de22ce0fb8a2b67f70822f9148b0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The percent is of Hawaii's own, higher, poverty guideline. The rule sets the medically needy level at half of the 2006 guideline, so it does not rise. The rule sets the SSI group's standard equal to the SSI rate. The three groups share the $2,000 and $3,000 resource limits. A limit stated as a percent of the poverty guideline has no yearly version."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 46900,
+        "medically_needy_income_couple_cents": 63200,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Haw. Admin. Rules 17-1719-11.1(a)(3)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2016/12/HAR-17-1719-AGED-BLIND-AND-DISABLED-GROUP-Final-10-31-16-1.pdf",
+          "quote": "for an individual who is sixty-five years of age or older or whose eligibility is being determined on the basis of being disabled, and the standard of assistance shall be equal to one hundred per cent of the federal poverty level for a household of applicable",
+          "quote_sha256": "6819dfc373fadf351cbe8adfed985822e645f2532e74accced698bf56a1d084b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Med-QUEST 2026 MAGI-Excepted Income Standards, effective 01/13/2026",
+          "role": "sets",
+          "url": "https://medquest.hawaii.gov/api/media/file/2026%20PPDO%20MAGI%20and%20MAGI-Excepted%20Income%20Standards%20CHART.pdf",
+          "locator": "Columns: medically needy level, SSI income standard, 100 percent of poverty",
+          "quote": "1 $469 $994 $1,530 $1,836 $2,066 $3,060 $4,590 2 $632 $1,491 $2,075 $2,490 $2,801 $4,149 $6,223",
+          "quote_sha256": "ed5e365987164224c40868db10ed2d5d1d5b197e2d4d6cd64e8681dd9e7f6a90",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Med-QUEST 2026 MAGI-Excepted Asset Limits",
+          "role": "sets",
+          "url": "https://medquest.hawaii.gov/api/media/file/2026%20PPDO%20MAGI%20and%20MAGI-Excepted%20Income%20Standards%20CHART.pdf",
+          "quote": "COVERAGE GROUP AGED, BLIND OR DISABLED, SPENDDOWN QDWI QMB, SLMB, QI-1 HH-1 $2,000 $4,000 $9,950 HH-2 $3,000 $6,000 $14,910",
+          "quote_sha256": "fe6290807680765f1c9026efd90f4c9cb19dc74456c7df0a728fe0a124878c83",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Haw. Admin. Rules 17-1719-11.1(a)(2)",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2016/12/HAR-17-1719-AGED-BLIND-AND-DISABLED-GROUP-Final-10-31-16-1.pdf",
+          "quote": "but whose income is insufficient to meet medical expenses, and the standard of assistance shall be equal to fifty per cent of the 2006 federal poverty level for a household of applicable size.",
+          "quote_sha256": "7cdbb455523b37b1c135906e0054ac895f4a4e6337f4d4d8c44f0914c395ffc8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Hawaii",
+          "quote": "|Hawaii |209(b) |X |",
+          "quote_sha256": "c53427f16eb188d1eb6be54de377a6c23cdfde15309d57deef4a26216a2b526b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "The 209(b) states use at least one eligibility criterion more restrictive than the SSI program.",
+          "quote_sha256": "989d1400d7ac7d6ebc910a612eb835182664de22ce0fb8a2b67f70822f9148b0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "The percent is of Hawaii's own, higher, poverty guideline. The rule sets the medically needy level at half of the 2006 guideline, so it does not rise. The rule sets the SSI group's standard equal to the SSI rate. The three groups share the $2,000 and $3,000 resource limits. A limit stated as a percent of the poverty guideline has no yearly version. The 2027 SSI rate is the amount CMS published on November 24, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Hawaii on 2026-12-25: 100 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 46900,
+        "medically_needy_income_couple_cents": 63200,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Hawaii on 2027-01-05: 100 percent of poverty",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 200000,
+        "poverty_level_group_resource_limit_couple_cents": 300000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 46900,
+        "medically_needy_income_couple_cents": 63200,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/HI/medicaid/medicaid-aged-blind-disabled-standards-hi.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

@@ -38,7 +38,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-01-01"
       },
       "status": "active",
       "logic": {
@@ -96,24 +96,34 @@
       },
       "legal_basis": [
         {
-          "citation": "26 U.S.C. Sec. 32(c)(1)(A)(ii); Rev. Proc. 2023-34",
+          "citation": "Pub. L. 117-2, sec. 9621, 26 U.S.C. 32(n)",
           "role": "sets",
+          "url": "https://www.congress.gov/117/plaws/publ2/PLAW-117publ2.htm",
+          "locator": "Section 9621",
+          "quote": "In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022--",
+          "quote_sha256": "e93c5c805810fd9d1d708d9a4d22a2afae4e0e8260fe3d6255431c0ce07aee9b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. Sec. 32(c)(1)(A)(ii); Rev. Proc. 2023-34",
+          "role": "explains",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
           "quote": "...such individual (or, if the individual is married, either the individual or the individual's spouse) has attained age 25 but not attained age 65 before the close of the taxable year...",
-          "quote_sha256": "e2842a8ef28f6798f258a44bfa129028ad2d64a07c88c7c3388b109d5fd05410"
+          "quote_sha256": "e2842a8ef28f6798f258a44bfa129028ad2d64a07c88c7c3388b109d5fd05410",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A 2021 law used other ages for tax year 2021 alone, so ages 25 to 64 have applied again since January 1, 2022."
       },
       "title": "EITC Childless Eligible Workers Gate (26 U.S.C. Sec. 32(c)(1)(A)(ii))",
-      "notes": "Federal EITC eligibility for childless workers: a taxpayer without qualifying children is EITC-eligible when they are between ages 25 and 64 (inclusive) per pre-H.R.1 rules (26 U.S.C. Sec. 32(c)(1)(A)(ii)), have earned income, and meet the AGI phaseout limits (TY2024: single $18,591, MFJ $25,511). The American Rescue Plan Act temporarily expanded the age range to 19-24 and 65+ for TY2021 only; this axiom reflects the permanent pre-expansion rules unless a later tax year override is seeded. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedHighGapAxioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "Federal EITC eligibility for childless workers: a taxpayer without qualifying children is EITC-eligible when they are between ages 25 and 64 (inclusive) per pre-H.R.1 rules (26 U.S.C. Sec. 32(c)(1)(A)(ii)), have earned income, and meet the AGI phaseout limits (TY2024: single $18,591, MFJ $25,511). The American Rescue Plan Act temporarily expanded the age range to 19-24 and 65+ for TY2021 only; this axiom reflects the permanent pre-expansion rules unless a later tax year override is seeded. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedHighGapAxioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The same ages applied before 2021. For 2021 only, the ages were wider."
     }
   ],
   "origin": [

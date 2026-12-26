@@ -1,0 +1,349 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.standard-of-need.ma",
+  "title": "Massachusetts TAFDC need standard",
+  "statement": "The monthly need standard that countable income may not go over, in cents: $901 for three people in private housing, $861 in public or subsidized housing. The $40 difference is the rent allowance.",
+  "program": "tanf",
+  "agency": "Massachusetts Department of Transitional Assistance",
+  "jurisdiction": "MA",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_lower_housing_standard_applies",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-04-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "workbook.snap-tanf-config.tanf-max-benefit.hh1.ma"
+                    },
+                    4000
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        2
+                      ]
+                    },
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "workbook.snap-tanf-config.tanf-max-benefit.hh2.ma"
+                        },
+                        4000
+                      ]
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            3
+                          ]
+                        },
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "ref": "workbook.snap-tanf-config.tanf-max-benefit.hh3.ma"
+                            },
+                            4000
+                          ]
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                4
+                              ]
+                            },
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "ref": "workbook.snap-tanf-config.tanf-max-benefit.hh4.ma"
+                                },
+                                4000
+                              ]
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    5
+                                  ]
+                                },
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "ref": "workbook.snap-tanf-config.tanf-max-benefit.hh5.ma"
+                                    },
+                                    4000
+                                  ]
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        6
+                                      ]
+                                    },
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "ref": "workbook.snap-tanf-config.tanf-max-benefit.hh6.ma"
+                                        },
+                                        4000
+                                      ]
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            7
+                                          ]
+                                        },
+                                        {
+                                          "op": "sub",
+                                          "args": [
+                                            {
+                                              "ref": "workbook.snap-tanf-config.tanf-max-benefit.hh7.ma"
+                                            },
+                                            4000
+                                          ]
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                8
+                                              ]
+                                            },
+                                            {
+                                              "op": "sub",
+                                              "args": [
+                                                {
+                                                  "ref": "workbook.snap-tanf-config.tanf-max-benefit.hh8.ma"
+                                                },
+                                                4000
+                                              ]
+                                            },
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    9
+                                                  ]
+                                                },
+                                                173800,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        10
+                                                      ]
+                                                    },
+                                                    188500,
+                                                    {
+                                                      "op": "add",
+                                                      "args": [
+                                                        188500,
+                                                        {
+                                                          "op": "mul",
+                                                          "args": [
+                                                            15300,
+                                                            {
+                                                              "op": "sub",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                10
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "tanf_lower_housing_standard_applies"
+                },
+                0,
+                4000
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Massachusetts DTA Online Guide, Need and Payment Standards",
+          "role": "sets",
+          "url": "https://eohhs.ehs.state.ma.us/DTA/PolicyOnline/BEACON5/!SSL!/WebHelp/TAFDC/FinancialReq/NandP_Standards.htm",
+          "locator": "Need and Payment Standards Chart",
+          "quote": "| Household size | 200% Federal Poverty Guidelines/Level | TAFDC Without Rent Allowance | TAFDC With Rent Allowance |\n| 1 | $2,660 | $564 | $604 |\n| 2 | $3,607 | $713 | $753 |\n| 3 | $4,553 | $861 | $901 |\n| 4 | $5,550 | $1003 | $1043 |\n| 5 | $6,447 | $1150 | $1190 |\n| 6 | $7,393 | $1301 | $1341 |\n| 7 | $8,340 | $1448 | $1488 |\n| 8 | $9,287 | $1593 | $1633 |\n| 9 | $10,233 | $1738 | $1778 |\n| 10 | $11,180 | $1885 | $1925 |\n| Each additional household member | +947 | +153 | +153 |",
+          "quote_sha256": "2f60211ccb0ed36931ecc5d7709a1f9f498299b60aac5a36d1c3f06267d0669c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts DTA, FY 2026 Report on Standard Budgets of Assistance for TAFDC, Table 1",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/fiscal-year-2026-report-on-standard-budgets-of-assistance-for-transitional-aid-to-families-with-dependent-children-january-2026/download",
+          "locator": "Table 1",
+          "quote": "**TAFDC Benefit & Eligibility Levels**\n**Effective April 1, 2025**",
+          "quote_sha256": "083ffe909deb177296822ae17c6a58f6aef7f4e83611b9f98e38cbc4426960d2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "Reads the largest grants already held (workbook.snap-tanf-config.tanf-max-benefit), which are the private housing amounts and equal the need standard. September standards are higher by the clothing allowance for each child, not included here. tanf_lower_housing_standard_applies is true for public or subsidized housing, or when the family pays no rent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people in private housing: $901",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": 90100
+    },
+    {
+      "name": "Three people in public or subsidized housing: $861",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": 86100
+    },
+    {
+      "name": "Thirteen people in private housing: $2,384, the guide's own example",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 13,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": 238400
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MA/tanf/tanf-standard-of-need-ma.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

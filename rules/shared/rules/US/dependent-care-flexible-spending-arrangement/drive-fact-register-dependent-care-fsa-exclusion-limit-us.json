@@ -69,6 +69,43 @@
       },
       "title": "Dependent care FSA exclusion limit",
       "notes": "Applies to taxable years beginning after Dec. 31, 2025. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": "$7,500 ($3,750 separate return)",
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 129(a)(2)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s129",
+          "locator": "129(a)(2)(A)",
+          "quote": "shall not exceed $7,500 ($3,750 in the case of a separate return by a married individual).",
+          "quote_sha256": "e52c948438b9474b32357d4ffc747247ad942173b48c194fb5e5c6de79ca1bdc",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute sets this with no end date, and nothing adjusts it each year. It is the same in 2027 and after."
+      },
+      "title": "Dependent care FSA exclusion limit",
+      "notes": "No end date because the law has none, and there is no inflation adjustment."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "$7,500 ($3,750 separate return)"
     }
   ],
   "origin": [

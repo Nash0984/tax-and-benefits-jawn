@@ -16,11 +16,27 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-10-01"
       },
       "status": "active",
       "value": 300000,
       "legal_basis": [
+        {
+          "citation": "USDA FNS, SNAP Fiscal Year 2025 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/FNS.snap-colafy25.pdf",
+          "quote": "the COLAs are effective as of October 1, 2024. ... The asset limit for households will increase to $3,000",
+          "quote_sha256": "363a34e68fa638e1c4f96dbd44bbb1142593a8f8b793f3022d7db8c320e73b53",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "quote": "Alaska, Guam, Hawaii, and the U.S. Virgin Islands at $3,000.",
+          "quote_sha256": "3f292cbec699d8d28e90a002c5fd91665865b017c833e9c53f74cbc17e9d66cc",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "7 CFR 273.8",
           "role": "sets",
@@ -30,16 +46,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit rose to $3,000 on October 1, 2024 and did not change in October 2025 or October 2026."
       },
       "title": "resource_limit_standard_cents",
-      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. For households with no member aged 60 or older or disabled."
     }
   ],
   "origin": [

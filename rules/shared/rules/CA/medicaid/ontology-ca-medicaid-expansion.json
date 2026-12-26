@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.ca_medicaid_expansion"
   ],
-  "title": "California Medi-Cal covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion; California also extends Medi-Cal to undocumented adults 26+ at full state cost",
-  "statement": "California Medi-Cal covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion; California also extends Medi-Cal to undocumented adults 26+ at full state cost",
+  "title": "California Medi-Cal covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion",
+  "statement": "California Medi-Cal covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion",
   "program": "medicaid",
   "jurisdiction": "CA",
   "kind": "test",
@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -87,6 +87,33 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: California",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... California 261% 261% 261% N/A 7 208% N/A 133% 133% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "756a1d6799a1a46973170fdaefaaf77ab7564949305c9b58582e444ee880dde4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: California",
+          "quote": "California 109 133",
+          "quote_sha256": "d8a1347330868461768ddb2e2fe2426793462ee33950edc455f725d1fb293ae6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "CA W&IC Sec. 14005.60; 42 USC 1396a(a)(10)(A)(i)(VIII)",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -95,16 +122,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS shows California covering other adults at 133 percent from January 1, 2014, and MACPAC shows the same level for 2026. With the 5 point disregard that is 138 percent. Only the start date changes. The title also said undocumented adults 26 and over are covered; since January 1, 2026 adults 19 and over without a qualifying status can no longer newly enroll in full coverage (DHCS), so the title drops that."
       },
-      "title": "California Medi-Cal covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion; California also extends Medi-Cal to undocumented adults 26+ at full state cost",
-      "notes": "California Medi-Cal covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion; California also extends Medi-Cal to undocumented adults 26+ at full state cost Decides: medicaid_ca_adult_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "California Medi-Cal covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion",
+      "notes": "California Medi-Cal covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion; California also extends Medi-Cal to undocumented adults 26+ at full state cost Decides: medicaid_ca_adult_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
   "origin": [

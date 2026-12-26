@@ -1,0 +1,291 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.la",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Louisiana",
+  "statement": "Louisiana's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $100 a month, or $192 for a couple, with resources up to $2,000, or $3,000 for a couple.",
+  "program": "medicaid",
+  "agency": "Louisiana Department of Health",
+  "jurisdiction": "LA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 10000,
+        "medically_needy_income_couple_cents": 19200,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-400, Federal Benefit Rate, December 7, 2026",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-400.pdf",
+          "locator": "Row A, individual in own household: monthly and quarterly for 2023 to 2027",
+          "quote": "$914.00 $2742.00 | $943.00 $2829.00 | $967.00 $2901.00 | $994.00 $2982.00 | $1029.00 $3087.00",
+          "quote_sha256": "9e9f1eee7a8d9ee088241837c2314af06f70466fdca38d94968a9246eaebf14d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-400, Federal Benefit Rate, December 7, 2026",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-400.pdf",
+          "locator": "Row A, couple in own household",
+          "quote": "$1371.00 $4113.00 | $1415.00 $4245.00 | $1450.00 $4350.00 | $1491.00 $4473.00 | $1544 $4632",
+          "quote_sha256": "6c62f69c0a34d5ddf8c4a02eefbd5c454ca5e1489e8925ea90ada2939083ed6b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual I-1631",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/I-1630.pdf",
+          "quote": "$2,000 per individual, or",
+          "quote_sha256": "c0ffc57005d81402730822eeca2c23563d4429406c0d11c8d5c433876ddc0820",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-300, urban areas",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-300.pdf",
+          "quote": "| 1 | $100 | $300 | | 2 | 192 | 576 |",
+          "quote_sha256": "4c67bcbc8331447908050a690bfb771a194f13802789e1223e012902d9edaee3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-900, Medically Needy Program",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-900m.pdf",
+          "quote": "$2,000.00 for an individual $3,000.00 for two people/couple add $25.00 for each additional person",
+          "quote_sha256": "b822f13617c9db395180f552a9ff1862a833af7785837ec78c7d126621a42f82",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-300, rural areas",
+          "role": "explains",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-300.pdf",
+          "quote": "| 1 | $92 | $276 | | 2 | 167 | 501 |",
+          "quote_sha256": "555bd66df6e7284c84185061ce00e5c97763e6976087af33eefde2f0f9c4f2a9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual H-1031.2",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/H-1030.pdf",
+          "quote": "Verify that the applicant is: • aged, • blind, or • disabled.",
+          "quote_sha256": "20b0e01c0b6d64e015d29293447809a9fdf299aff8a388424b07aaa617271933",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Louisiana",
+          "quote": "|Louisiana |1634 |X |",
+          "quote_sha256": "830f3678049e7827d6901373940ecc98d400497dbfe7f86eb1cb6b901607c176",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The medically needy amounts are for the urban parishes: East Baton Rouge, Jefferson, Orleans and St. Bernard. In every other parish the level is $92 for one person and $167 for two. The agency tests the medically needy level by the quarter. Louisiana has no poverty level group for full Medicaid."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 10000,
+        "medically_needy_income_couple_cents": 19200,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-400, Federal Benefit Rate, December 7, 2026",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-400.pdf",
+          "locator": "Row A, individual in own household: monthly and quarterly for 2023 to 2027",
+          "quote": "$914.00 $2742.00 | $943.00 $2829.00 | $967.00 $2901.00 | $994.00 $2982.00 | $1029.00 $3087.00",
+          "quote_sha256": "9e9f1eee7a8d9ee088241837c2314af06f70466fdca38d94968a9246eaebf14d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-400, Federal Benefit Rate, December 7, 2026",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-400.pdf",
+          "locator": "Row A, couple in own household",
+          "quote": "$1371.00 $4113.00 | $1415.00 $4245.00 | $1450.00 $4350.00 | $1491.00 $4473.00 | $1544 $4632",
+          "quote_sha256": "6c62f69c0a34d5ddf8c4a02eefbd5c454ca5e1489e8925ea90ada2939083ed6b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual I-1631",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/I-1630.pdf",
+          "quote": "$2,000 per individual, or",
+          "quote_sha256": "c0ffc57005d81402730822eeca2c23563d4429406c0d11c8d5c433876ddc0820",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-300, urban areas",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-300.pdf",
+          "quote": "| 1 | $100 | $300 | | 2 | 192 | 576 |",
+          "quote_sha256": "4c67bcbc8331447908050a690bfb771a194f13802789e1223e012902d9edaee3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-900, Medically Needy Program",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-900m.pdf",
+          "quote": "$2,000.00 for an individual $3,000.00 for two people/couple add $25.00 for each additional person",
+          "quote_sha256": "b822f13617c9db395180f552a9ff1862a833af7785837ec78c7d126621a42f82",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual Z-300, rural areas",
+          "role": "explains",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/Z-300.pdf",
+          "quote": "| 1 | $92 | $276 | | 2 | 167 | 501 |",
+          "quote_sha256": "555bd66df6e7284c84185061ce00e5c97763e6976087af33eefde2f0f9c4f2a9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Medicaid Eligibility Manual H-1031.2",
+          "role": "sets",
+          "url": "https://ldh.la.gov/assets/medicaid/MedicaidEligibilityPolicy/H-1030.pdf",
+          "quote": "Verify that the applicant is: • aged, • blind, or • disabled.",
+          "quote_sha256": "20b0e01c0b6d64e015d29293447809a9fdf299aff8a388424b07aaa617271933",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Louisiana",
+          "quote": "|Louisiana |1634 |X |",
+          "quote_sha256": "830f3678049e7827d6901373940ecc98d400497dbfe7f86eb1cb6b901607c176",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "The medically needy amounts are for the urban parishes: East Baton Rouge, Jefferson, Orleans and St. Bernard. In every other parish the level is $92 for one person and $167 for two. The agency tests the medically needy level by the quarter. Louisiana has no poverty level group for full Medicaid. The 2027 SSI amounts are in the agency's own chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Louisiana on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 10000,
+        "medically_needy_income_couple_cents": 19200,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Louisiana on 2027-01-05: $1,029 a month for one person",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 10000,
+        "medically_needy_income_couple_cents": 19200,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/LA/medicaid/medicaid-aged-blind-disabled-standards-la.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

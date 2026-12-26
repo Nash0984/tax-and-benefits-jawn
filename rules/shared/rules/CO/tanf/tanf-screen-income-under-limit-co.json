@@ -1,0 +1,163 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.co",
+  "title": "Colorado Works (TANF) screening income test",
+  "statement": "True when a new applicant's monthly income passes Colorado's test: gross earnings less $90, plus unearned income, under the need standard for the family. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Colorado Department of Human Services",
+  "jurisdiction": "CO",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "caretaker_included_in_unit",
+      "unit": "bool"
+    },
+    {
+      "fact": "two_parent_family",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "tanf_monthly_gross_earned_income"
+                        },
+                        9000
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "fact": "tanf_monthly_unearned_income"
+                }
+              ]
+            },
+            {
+              "ref": "tanf.standard-of-need.co"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "9 CCR 2503-6, 3.606.2",
+          "role": "sets",
+          "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030",
+          "locator": "3.606.2, item 1",
+          "quote": "1. At application, the gross earned income minus the ninety dollar ($90.00) earned income disregard, plus any countable unearned income received or expected to be received by members of the assistance unit, shall not exceed the need standard for the household size and shall be applied.",
+          "quote_sha256": "347effba6c8e08577e369cda95c7f78856f5031e298285383dd2744fac0b6377",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "9 CCR 2503-6, 3.606.1.J(4)",
+          "role": "sets",
+          "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030",
+          "locator": "3.606.1.J(4)",
+          "quote": "4. If the net countable income equals or exceeds the need standard, the assistance unit is not eligible for Colorado Works basic cash assistance.",
+          "quote_sha256": "a9fdc68c32a83efe638ad6f2ed2a9596eb2c8bf32754cb8b44f51c32476a139b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "The rule text says once that income may not exceed the need standard and once that equal income is not eligible; the calculation step, which says equal is not eligible, is used, as in fr-co-tanf-income-need-standard. The $90 is taken once for the family; the rule does not say whether a second worker gets another. Once approved, all earnings are left out for the first certification period."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One caretaker and two children earning $510.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 51099,
+        "tanf_monthly_unearned_income": 0,
+        "caretaker_included_in_unit": true,
+        "two_parent_family": false
+      },
+      "expect": true
+    },
+    {
+      "name": "One caretaker and two children earning $511.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 51100,
+        "tanf_monthly_unearned_income": 0,
+        "caretaker_included_in_unit": true,
+        "two_parent_family": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Two caretakers, one working, and two children earning $622.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 4,
+        "tanf_monthly_gross_earned_income": 62299,
+        "tanf_monthly_unearned_income": 0,
+        "caretaker_included_in_unit": true,
+        "two_parent_family": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Two caretakers, one working, and two children earning $623.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 4,
+        "tanf_monthly_gross_earned_income": 62300,
+        "tanf_monthly_unearned_income": 0,
+        "caretaker_included_in_unit": true,
+        "two_parent_family": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CO/tanf/tanf-screen-income-under-limit-co.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

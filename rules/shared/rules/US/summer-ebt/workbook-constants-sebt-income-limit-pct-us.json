@@ -16,30 +16,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-12-29"
       },
       "status": "active",
       "value": 1.85,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 93 (no citation in the source row)",
+          "citation": "7 CFR 292.5(a)",
           "role": "sets",
-          "url": "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income",
-          "quote": "Under section 9(b), the income limit for reduced-price school meals is 185 percent of the Federal poverty guidelines, as adjusted.",
-          "quote_sha256": "3d03ae2b16ae33b724863e39eb69789d781c92e94d29166fe87c57a06d590c65"
+          "url": "https://www.ecfr.gov/current/title-7/section-292.5",
+          "locator": "(a)",
+          "quote": "(a) Summer EBT eligibility is based on the eligibility standards for the NSLP/SBP, which includes children who are income eligible for free or reduced-price school meals based on the Income Eligibility Guidelines published by the Department by notice in the Federal Register",
+          "quote_sha256": "aa6bf6ac1b67910cbba857ac927ce1dd1b3702ef83a788ee6c53cb85f752ca06",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1758(b)(1)(B)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1758.htm",
+          "locator": "(b)(1)(B)",
+          "quote": "The income guidelines for determining eligibility for reduced price lunches for any school year shall be 185 percent of the applicable family size income levels",
+          "quote_sha256": "0271585bf89da3589f2cdb488dd7abf936bc78d747a0621bc9bdbf0e7d4082b1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "88 FR 90230 (Dec. 29, 2023)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2023/12/29/2023-28488/establishing-the-summer-ebt-program-and-rural-non-congregate-option-in-the-summer-meal-programs",
+          "locator": "DATES",
+          "quote": "Effective date: This rule is effective December 29, 2023.",
+          "quote_sha256": "37526846296e89fc36fe1a000b8494f6d1451c5033cdeaed50fe227ce066b8a5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The Summer EBT rule took effect December 29, 2023 and uses the school meal income limits."
       },
       "title": "SEBT_INCOME_LIMIT_PCT",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. 185 percent of poverty, written as 1.85; the program's rule took effect December 29, 2023."
     }
   ],
   "origin": [

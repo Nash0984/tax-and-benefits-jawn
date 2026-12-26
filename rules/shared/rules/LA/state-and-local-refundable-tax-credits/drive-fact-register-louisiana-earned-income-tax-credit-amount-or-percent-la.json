@@ -68,6 +68,42 @@
       },
       "title": "Louisiana Earned Income Tax Credit: amount or percent",
       "notes": "Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.legis.la.gov/legis/Law.aspx?d=453085)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2030-12-31"
+      },
+      "status": "active",
+      "value": "5% of federal EITC (through TY2030; 3.5% after)",
+      "legal_basis": [
+        {
+          "citation": "La. R.S. 47:297.8(A)(2)",
+          "role": "sets",
+          "url": "https://www.legis.la.gov/legis/Law.aspx?d=453085",
+          "quote": "For tax years beginning on or after January 1, 2019, through December 31, 2030, there shall be a credit against the tax imposed by this Chapter for individuals in an amount equal to five percent of the federal earned income tax credit for which the individual is eligible for the taxable year under Section 32 of the Internal Revenue Code.",
+          "quote_sha256": "7a1c18b45566bff153c17720c08deb6225293d5e209cacbdb92a61ab60d6bcc3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets 5 percent through tax year 2030."
+      },
+      "title": "Louisiana Earned Income Tax Credit: amount or percent"
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "5% of federal EITC (through TY2030; 3.5% after)"
     }
   ],
   "origin": [

@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-07-01"
       },
       "status": "active",
       "logic": {
@@ -99,11 +99,29 @@
         },
         {
           "citation": "Michigan TANF State Plan effective January 1, 2026",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Inside-MDHHS/Reports-and-Statistics---Human-Services/State-Plans-and-Federal-Regulations/TANF_State_Plan_Effective_01-01-26.pdf",
           "locator": "2. Income",
           "quote": "The first $200 plus 50% of the remainder of each employed person’s monthly earned income is disregarded when calculating the issuance amount for ongoing benefits.",
           "quote_sha256": "40bea65f199f83865b6455ddc63a060fab8e8a3d1979a837066b2e1c269d3e2f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table I.E.2",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "locator": "Table I.E.2",
+          "quote": "Michigan $200 and 20% of remainder",
+          "quote_sha256": "8b80a5e0b63b21ccd0eb75d66932e14efb8eb8b5c78df9e645d6e9d20c74c53e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table II.A.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "locator": "Table II.A.1",
+          "quote": "Michigan $200 and 50% of remainder",
+          "quote_sha256": "ffe7f0dec05a686288c1dbe7411b635b19b84d2175197669ba5681ff58cc23dd",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -114,10 +132,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The formula took off 200 cents instead of $200. It also used the 20 percent for everyone, but that is only the test at application; the ongoing benefit takes off 50 percent."
+        "reason": "HHS shows 20 percent for the application test and 50 percent for the ongoing benefit on July 1, 2019."
       },
       "title": "Michigan FIP earned income disregard: $200 plus 20 percent of the rest in the test at application, and $200 plus 50 percent of the rest for the ongoing benefit (BEM 518)",
-      "notes": "Applied to each person's earnings separately. The benefit amount for the first month also uses the 50 percent disregard. Workbook source file: stateRules.ts."
+      "notes": "Applied to each person's earnings separately. The benefit amount for the first month also uses the 50 percent disregard. Workbook source file: stateRules.ts. In effect by July 1, 2019; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

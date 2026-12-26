@@ -10,30 +10,102 @@
   "unit": "bool",
   "period": "none",
   "inputs": [
-    { "fact": "all_members_abawd_eligible", "unit": "bool" },
-    { "fact": "all_members_general_work_eligible", "unit": "bool" },
-    { "fact": "all_members_student_eligible", "unit": "bool" },
-    { "fact": "bbce_eligible", "unit": "bool" },
-    { "fact": "cat", "unit": "bool" },
-    { "fact": "child", "unit": "cents" },
-    { "fact": "countable_resources", "unit": "cents" },
-    { "fact": "depcare", "unit": "cents" },
-    { "fact": "ed", "unit": "bool" },
-    { "fact": "earned", "unit": "cents" },
-    { "fact": "federal_poverty_level", "unit": "cents" },
-    { "fact": "gross_monthly_income", "unit": "cents" },
-    { "fact": "hh", "unit": "count" },
-    { "fact": "homeless", "unit": "bool" },
-    { "fact": "homeless_actual", "unit": "bool" },
-    { "fact": "jurisdiction_code", "unit": "code" },
-    { "fact": "lives_in_nassau_or_suffolk", "unit": "bool" },
-    { "fact": "medical", "unit": "cents" },
-    { "fact": "rent", "unit": "cents" },
-    { "fact": "snap_ca_asset_exempt", "unit": "bool" },
-    { "fact": "snap_utility_allowance_kind", "unit": "code" },
-    { "fact": "unearned", "unit": "cents" },
-    { "fact": "util", "unit": "cents" },
-    { "fact": "alaska_utility_area", "unit": "code" }
+    {
+      "fact": "all_members_abawd_eligible",
+      "unit": "bool"
+    },
+    {
+      "fact": "all_members_general_work_eligible",
+      "unit": "bool"
+    },
+    {
+      "fact": "all_members_student_eligible",
+      "unit": "bool"
+    },
+    {
+      "fact": "bbce_eligible",
+      "unit": "bool"
+    },
+    {
+      "fact": "cat",
+      "unit": "bool"
+    },
+    {
+      "fact": "child",
+      "unit": "cents"
+    },
+    {
+      "fact": "countable_resources",
+      "unit": "cents"
+    },
+    {
+      "fact": "depcare",
+      "unit": "cents"
+    },
+    {
+      "fact": "ed",
+      "unit": "bool"
+    },
+    {
+      "fact": "earned",
+      "unit": "cents"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "hh",
+      "unit": "count"
+    },
+    {
+      "fact": "homeless",
+      "unit": "bool"
+    },
+    {
+      "fact": "homeless_actual",
+      "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    },
+    {
+      "fact": "lives_in_nassau_or_suffolk",
+      "unit": "bool"
+    },
+    {
+      "fact": "medical",
+      "unit": "cents"
+    },
+    {
+      "fact": "rent",
+      "unit": "cents"
+    },
+    {
+      "fact": "snap_ca_asset_exempt",
+      "unit": "bool"
+    },
+    {
+      "fact": "snap_utility_allowance_kind",
+      "unit": "code"
+    },
+    {
+      "fact": "unearned",
+      "unit": "cents"
+    },
+    {
+      "fact": "util",
+      "unit": "cents"
+    },
+    {
+      "fact": "alaska_utility_area",
+      "unit": "code"
+    }
   ],
   "versions": [
     {
@@ -49,12 +121,18 @@
             {
               "op": "eq",
               "args": [
-                { "fact": "gross_monthly_income" },
+                {
+                  "fact": "gross_monthly_income"
+                },
                 {
                   "op": "add",
                   "args": [
-                    { "fact": "earned" },
-                    { "fact": "unearned" }
+                    {
+                      "fact": "earned"
+                    },
+                    {
+                      "fact": "unearned"
+                    }
                   ]
                 }
               ]
@@ -62,55 +140,87 @@
             {
               "op": "eq",
               "args": [
-                { "fact": "cat" },
-                { "ref": "fr-ca-snap-bbce-200fpl" }
+                {
+                  "fact": "cat"
+                },
+                {
+                  "ref": "fr-ca-snap-bbce-200fpl"
+                }
               ]
             },
             {
               "op": "eq",
               "args": [
-                { "fact": "bbce_eligible" },
-                { "fact": "cat" }
+                {
+                  "fact": "bbce_eligible"
+                },
+                {
+                  "fact": "cat"
+                }
               ]
             },
-            { "ref": "ontology.ca-snap-no-asset-test" },
+            {
+              "ref": "ontology.ca-snap-no-asset-test"
+            },
             {
               "op": "eq",
               "args": [
-                { "fact": "util" },
-                { "ref": "snap.standard-utility-allowance" }
+                {
+                  "fact": "util"
+                },
+                {
+                  "ref": "snap.standard-utility-allowance"
+                }
               ]
             },
-            { "ref": "snap.eligible" },
+            {
+              "ref": "snap.eligible"
+            },
             {
               "op": "or",
               "args": [
-                { "fact": "cat" },
+                {
+                  "fact": "cat"
+                },
                 {
                   "op": "le",
                   "args": [
-                    { "fact": "countable_resources" },
+                    {
+                      "fact": "countable_resources"
+                    },
                     {
                       "op": "if",
                       "args": [
-                        { "fact": "ed" },
-                        { "ref": "snap.param.resource-limit-ed" },
-                        { "ref": "snap.param.resource-limit" }
+                        {
+                          "fact": "ed"
+                        },
+                        {
+                          "ref": "snap.param.resource-limit-ed"
+                        },
+                        {
+                          "ref": "snap.param.resource-limit"
+                        }
                       ]
                     }
                   ]
                 }
               ]
             },
-            { "fact": "all_members_abawd_eligible" },
-            { "fact": "all_members_general_work_eligible" },
-            { "fact": "all_members_student_eligible" }
+            {
+              "fact": "all_members_abawd_eligible"
+            },
+            {
+              "fact": "all_members_general_work_eligible"
+            },
+            {
+              "fact": "all_members_student_eligible"
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "MPP Sec. 63-402.212; 7 CFR 273.2(j); CDSS ACL 20-119",
+          "citation": "USDA FNS, Broad-Based Categorical Eligibility, States chart",
           "role": "sets",
           "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
         },
@@ -118,19 +228,22 @@
           "citation": "7 CFR 273.8(a)-(b)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.8",
-          "quote": "Households which are categorically eligible as defined in § 273.2(j)(2) or 273.2(j)(4) do not have to meet the resource limits or definitions in this section."
+          "quote": "Households which are categorically eligible as defined in § 273.2(j)(2) or 273.2(j)(4) do not have to meet the resource limits or definitions in this section.",
+          "quote_sha256": "a1d0a1b178d05cfe8b4a0a6747ea02a53e1082144696289c7be0f6f9dea50231"
         },
         {
           "citation": "CDSS All County Letter 14-56, Example 2",
           "role": "implements",
           "url": "https://www.cdss.ca.gov/lettersnotices/EntRes/getinfo/acl/2014/14-56.pdf",
-          "quote": "The example is for a non-E/D household, but if the household contained at least one elderly/disabled individual, the county must determine whether the household is eligible based on net income and resource limit (ACL 13-32)."
+          "quote": "The example is for a non-E/D household, but if the household contained at least one elderly/disabled individual, the county must determine whether the household is eligible based on net income and resource limit (ACL 13-32).",
+          "quote_sha256": "b3560e22b87aef8806411b48525f9696020ae482a436fe8bfb3b611d7c6d293b"
         },
         {
           "citation": "CDSS All County Information Notice I-40-26 (FFY 2027 cost-of-living adjustments)",
           "role": "implements",
           "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-40_26.pdf",
-          "quote": "The resource limit for households remains at $3,000. The resource limit for households where at least one person is age 60 or older or is disabled increased to $4,750."
+          "quote": "The resource limit for households remains at $3,000. The resource limit for households where at least one person is age 60 or older or is disabled increased to $4,750.",
+          "quote_sha256": "d3c5d32bb363ae0a12e13a65e9acfff032976658c124cf80089c389c4cb54b29"
         },
         {
           "citation": "7 CFR 273.9(d); 7 CFR 273.10",
@@ -160,224 +273,224 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "A household above 200% FPL with a member who is 60 or older or disabled passed without any check of its resources."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
-      "notes": "This is a partial rules-engine screen, not an agency determination. The California 200% FPL BBCE result is passed into the existing federal worksheet as its categorical-eligibility input, so the gross-income screen and worksheet use the same gross income and the regular gross/net limits are not incorrectly imposed on a categorically eligible household. The federal worksheet applies countable earned and unearned income, deductions, shelter costs, utility costs, and its benefit calculation. The selected California utility allowance must match the household's actual utility situation; this rule checks the published amount, not whether the selected allowance category applies. A BBCE household has no resource limit. A household above 200% FPL is not BBCE; one with a member who is 60 or older or disabled has no gross income limit, so it can still pass, and it must then be within the federal resource limit. With a roster, this decision evaluates every member of the selected CalFresh unit using the active rules snap.elig.member.abawd-ok, snap.elig.member.work-requirements-ok, and snap.elig.member.student-ok, and reports unresolved facts for each member. Without a roster, callers still provide the three all_members_* facts. For each ABAWD member, the caller must evaluate snap.ca.abawd.county-waiver-active for that member's county FIPS and benefit-month date, then provide the result as m.county_abawd_waived to snap.elig.member.abawd-ok before aggregating member results. The California statewide ABAWD waiver ended January 31, 2026; the general work rule does not include every regulatory exemption. This root does not determine household composition without a roster, citizenship or immigration status, state residency, application verification, or other individual-specific exclusions. Supplied facts are not independently verified. Supported only from October 1, 2026 through September 30, 2027, the California utility-allowance period represented by the referenced records."
+      "notes": "This is a partial rules-engine screen, not an agency determination. The California 200% FPL BBCE result is passed into the existing federal worksheet as its categorical-eligibility input, so the gross-income screen and worksheet use the same gross income and the regular gross/net limits are not incorrectly imposed on a categorically eligible household. The federal worksheet applies countable earned and unearned income, deductions, shelter costs, utility costs, and its benefit calculation. The selected California utility allowance must match the household's actual utility situation; this rule checks the published amount, not whether the selected allowance category applies. A BBCE household has no resource limit. A household above 200% FPL is not BBCE; one with a member who is 60 or older or disabled has no gross income limit, so it can still pass, and it must then be within the federal resource limit. With a roster, this decision evaluates every member of the selected CalFresh unit using the active rules snap.elig.member.abawd-ok, snap.elig.member.work-requirements-ok, and snap.elig.member.student-ok, and reports unresolved facts for each member. Without a roster, callers still provide the three all_members_* facts. For each ABAWD member, the caller must evaluate snap.ca.abawd.county-waiver-active for that member's county FIPS and benefit-month date, then provide the result as m.county_abawd_waived to snap.elig.member.abawd-ok before aggregating member results. The California statewide ABAWD waiver ended January 31, 2026; the general work rule does not include every regulatory exemption. This root does not determine household composition without a roster, citizenship or immigration status, state residency, application verification, or other individual-specific exclusions. Supplied facts are not independently verified. Supported only from October 1, 2026 through September 30, 2027, the California utility-allowance period represented by the referenced records. The words come from the USDA chart. The imported record cited MPP Sec. 63-402.212; 7 CFR 273.2(j); CDSS ACL 20-119 for them."
     }
   ],
   "tests": [
-        {
-          "name": "At exactly 200% FPL with a matching California heating allowance and passing member work results",
-          "on": "2026-12-12",
-          "facts": {
-            "all_members_abawd_eligible": true,
-            "all_members_general_work_eligible": true,
-            "all_members_student_eligible": true,
-            "alaska_utility_area": "central",
-            "bbce_eligible": true,
-            "cat": true,
-            "child": 0,
-            "depcare": 0,
-            "ed": false,
-            "earned": 200000,
-            "federal_poverty_level": 100000,
-            "gross_monthly_income": 200000,
-            "hh": 1,
-            "homeless": false,
-            "homeless_actual": false,
-            "jurisdiction_code": "CA",
-            "lives_in_nassau_or_suffolk": false,
-            "medical": 0,
-            "rent": 80000,
-            "snap_ca_asset_exempt": true,
-            "snap_utility_allowance_kind": "heating-and-cooling",
-            "unearned": 0,
-            "util": 68600
-          },
-          "expect": true
-        },
-        {
-          "name": "One cent above the California 200% FPL limit fails the BBCE screen",
-          "on": "2026-12-12",
-          "facts": {
-            "all_members_abawd_eligible": true,
-            "all_members_general_work_eligible": true,
-            "all_members_student_eligible": true,
-            "alaska_utility_area": "central",
-            "bbce_eligible": false,
-            "cat": false,
-            "child": 0,
-            "depcare": 0,
-            "ed": false,
-            "earned": 200001,
-            "federal_poverty_level": 100000,
-            "gross_monthly_income": 200001,
-            "hh": 1,
-            "homeless": false,
-            "homeless_actual": false,
-            "jurisdiction_code": "CA",
-            "lives_in_nassau_or_suffolk": false,
-            "medical": 0,
-            "rent": 80000,
-            "snap_ca_asset_exempt": false,
-            "snap_utility_allowance_kind": "heating-and-cooling",
-            "unearned": 0,
-            "util": 68600
-          },
-          "expect": false
-        },
-        {
-          "name": "Above 200% FPL with an elderly or disabled member, resources at the $4,750 limit pass",
-          "on": "2026-12-12",
-          "facts": {
-            "all_members_abawd_eligible": true,
-            "all_members_general_work_eligible": true,
-            "all_members_student_eligible": true,
-            "alaska_utility_area": "central",
-            "bbce_eligible": false,
-            "cat": false,
-            "child": 0,
-            "countable_resources": 475000,
-            "depcare": 0,
-            "ed": true,
-            "earned": 0,
-            "federal_poverty_level": 133000,
-            "gross_monthly_income": 300000,
-            "hh": 1,
-            "homeless": false,
-            "homeless_actual": false,
-            "jurisdiction_code": "CA",
-            "lives_in_nassau_or_suffolk": false,
-            "medical": 150000,
-            "rent": 250000,
-            "snap_ca_asset_exempt": false,
-            "snap_utility_allowance_kind": "heating-and-cooling",
-            "unearned": 300000,
-            "util": 68600
-          },
-          "expect": true
-        },
-        {
-          "name": "Above 200% FPL with an elderly or disabled member, resources one cent over the $4,750 limit fail",
-          "on": "2026-12-12",
-          "facts": {
-            "all_members_abawd_eligible": true,
-            "all_members_general_work_eligible": true,
-            "all_members_student_eligible": true,
-            "alaska_utility_area": "central",
-            "bbce_eligible": false,
-            "cat": false,
-            "child": 0,
-            "countable_resources": 475001,
-            "depcare": 0,
-            "ed": true,
-            "earned": 0,
-            "federal_poverty_level": 133000,
-            "gross_monthly_income": 300000,
-            "hh": 1,
-            "homeless": false,
-            "homeless_actual": false,
-            "jurisdiction_code": "CA",
-            "lives_in_nassau_or_suffolk": false,
-            "medical": 150000,
-            "rent": 250000,
-            "snap_ca_asset_exempt": false,
-            "snap_utility_allowance_kind": "heating-and-cooling",
-            "unearned": 300000,
-            "util": 68600
-          },
-          "expect": false
-        },
-        {
-          "name": "A household fails when at least one member fails the ABAWD rule",
-          "on": "2026-12-12",
-          "facts": {
-            "all_members_abawd_eligible": false,
-            "all_members_general_work_eligible": true,
-            "all_members_student_eligible": true,
-            "alaska_utility_area": "central",
-            "bbce_eligible": true,
-            "cat": true,
-            "child": 0,
-            "depcare": 0,
-            "ed": false,
-            "earned": 200000,
-            "federal_poverty_level": 100000,
-            "gross_monthly_income": 200000,
-            "hh": 1,
-            "homeless": false,
-            "homeless_actual": false,
-            "jurisdiction_code": "CA",
-            "lives_in_nassau_or_suffolk": false,
-            "medical": 0,
-            "rent": 80000,
-            "snap_ca_asset_exempt": true,
-            "snap_utility_allowance_kind": "heating-and-cooling",
-            "unearned": 0,
-            "util": 68600
-          },
-          "expect": false
-        },
-        {
-          "name": "Every member passes the verified ABAWD, general work, and student checks",
-          "on": "2026-12-12",
-          "facts": {
-            "all_members_abawd_eligible": true,
-            "all_members_general_work_eligible": true,
-            "all_members_student_eligible": true,
-            "alaska_utility_area": "central",
-            "bbce_eligible": true,
-            "cat": true,
-            "child": 0,
-            "depcare": 0,
-            "ed": false,
-            "earned": 200000,
-            "federal_poverty_level": 100000,
-            "gross_monthly_income": 200000,
-            "hh": 1,
-            "homeless": false,
-            "homeless_actual": false,
-            "jurisdiction_code": "CA",
-            "lives_in_nassau_or_suffolk": false,
-            "medical": 0,
-            "rent": 80000,
-            "snap_ca_asset_exempt": true,
-            "snap_utility_allowance_kind": "heating-and-cooling",
-            "unearned": 0,
-            "util": 68600
-          },
-          "expect": true
-        },
-        {
-          "name": "A utility amount different from the published California standard fails closed",
-          "on": "2026-12-12",
-          "facts": {
-            "all_members_abawd_eligible": true,
-            "all_members_general_work_eligible": true,
-            "all_members_student_eligible": true,
-            "alaska_utility_area": "central",
-            "bbce_eligible": true,
-            "cat": true,
-            "child": 0,
-            "depcare": 0,
-            "ed": false,
-            "earned": 200000,
-            "federal_poverty_level": 100000,
-            "gross_monthly_income": 200000,
-            "hh": 1,
-            "homeless": false,
-            "homeless_actual": false,
-            "jurisdiction_code": "CA",
-            "lives_in_nassau_or_suffolk": false,
-            "medical": 0,
-            "rent": 80000,
-            "snap_ca_asset_exempt": true,
-            "snap_utility_allowance_kind": "heating-and-cooling",
-            "unearned": 0,
-            "util": 68601
-          },
-          "expect": false
-        }
+    {
+      "name": "At exactly 200% FPL with a matching California heating allowance and passing member work results",
+      "on": "2026-12-12",
+      "facts": {
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "alaska_utility_area": "central",
+        "bbce_eligible": true,
+        "cat": true,
+        "child": 0,
+        "depcare": 0,
+        "ed": false,
+        "earned": 200000,
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CA",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 0,
+        "rent": 80000,
+        "snap_ca_asset_exempt": true,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 0,
+        "util": 68600
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent above the California 200% FPL limit fails the BBCE screen",
+      "on": "2026-12-12",
+      "facts": {
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "alaska_utility_area": "central",
+        "bbce_eligible": false,
+        "cat": false,
+        "child": 0,
+        "depcare": 0,
+        "ed": false,
+        "earned": 200001,
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200001,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CA",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 0,
+        "rent": 80000,
+        "snap_ca_asset_exempt": false,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 0,
+        "util": 68600
+      },
+      "expect": false
+    },
+    {
+      "name": "Above 200% FPL with an elderly or disabled member, resources at the $4,750 limit pass",
+      "on": "2026-12-12",
+      "facts": {
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "alaska_utility_area": "central",
+        "bbce_eligible": false,
+        "cat": false,
+        "child": 0,
+        "countable_resources": 475000,
+        "depcare": 0,
+        "ed": true,
+        "earned": 0,
+        "federal_poverty_level": 133000,
+        "gross_monthly_income": 300000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CA",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 150000,
+        "rent": 250000,
+        "snap_ca_asset_exempt": false,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 300000,
+        "util": 68600
+      },
+      "expect": true
+    },
+    {
+      "name": "Above 200% FPL with an elderly or disabled member, resources one cent over the $4,750 limit fail",
+      "on": "2026-12-12",
+      "facts": {
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "alaska_utility_area": "central",
+        "bbce_eligible": false,
+        "cat": false,
+        "child": 0,
+        "countable_resources": 475001,
+        "depcare": 0,
+        "ed": true,
+        "earned": 0,
+        "federal_poverty_level": 133000,
+        "gross_monthly_income": 300000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CA",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 150000,
+        "rent": 250000,
+        "snap_ca_asset_exempt": false,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 300000,
+        "util": 68600
+      },
+      "expect": false
+    },
+    {
+      "name": "A household fails when at least one member fails the ABAWD rule",
+      "on": "2026-12-12",
+      "facts": {
+        "all_members_abawd_eligible": false,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "alaska_utility_area": "central",
+        "bbce_eligible": true,
+        "cat": true,
+        "child": 0,
+        "depcare": 0,
+        "ed": false,
+        "earned": 200000,
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CA",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 0,
+        "rent": 80000,
+        "snap_ca_asset_exempt": true,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 0,
+        "util": 68600
+      },
+      "expect": false
+    },
+    {
+      "name": "Every member passes the verified ABAWD, general work, and student checks",
+      "on": "2026-12-12",
+      "facts": {
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "alaska_utility_area": "central",
+        "bbce_eligible": true,
+        "cat": true,
+        "child": 0,
+        "depcare": 0,
+        "ed": false,
+        "earned": 200000,
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CA",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 0,
+        "rent": 80000,
+        "snap_ca_asset_exempt": true,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 0,
+        "util": 68600
+      },
+      "expect": true
+    },
+    {
+      "name": "A utility amount different from the published California standard fails closed",
+      "on": "2026-12-12",
+      "facts": {
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "alaska_utility_area": "central",
+        "bbce_eligible": true,
+        "cat": true,
+        "child": 0,
+        "depcare": 0,
+        "ed": false,
+        "earned": 200000,
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CA",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 0,
+        "rent": 80000,
+        "snap_ca_asset_exempt": true,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 0,
+        "util": 68601
+      },
+      "expect": false
+    }
   ],
   "origin": [
     {

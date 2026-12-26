@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -47,20 +47,30 @@
           "role": "sets",
           "url": "https://fhb.hhs.texas.gov/node/306311",
           "quote": "Temporary Assistance for Needy Families (TANF) Budgetary Allowances Effective Oct. 1, 2026 ... Family Size | Bud Needs (100%) | Rec Needs (25%) | Max Grant ... 3 | ... $751 | $188 | $388",
-          "quote_sha256": "8edd4f1b0a16d89f510b49ace3cc0a639df9564aae2bb013a662b368875fae19"
+          "quote_sha256": "8edd4f1b0a16d89f510b49ace3cc0a639df9564aae2bb013a662b368875fae19",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table II.A.2",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table II.A.2",
+          "quote": "Texas Maximum Grant minus net income",
+          "quote_sha256": "6a59574aa17eee7284fbabf37fe378fbf093b22fbe862c7ca5dd537f361481ec",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS shows the grant as the maximum less net income on July 1, 2000."
       },
       "title": "Texas TANF - Monthly Benefit Cap: Amount Must Not Exceed Payment Standard (1 Tex. Admin. Code Sec. 372.323)",
-      "notes": "Texas TANF monthly cash benefit (tanfMonthlyCents) must not exceed the maximum payment standard for the household size (tanfMaxBenefitCents). The payment standard is derived from the FY1996-frozen HHSC schedule. Z3 encodes: tanfMonthlyCents <= tanfMaxBenefitCents. Values stored in cents per ADR-006. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "Texas TANF monthly cash benefit (tanfMonthlyCents) must not exceed the maximum payment standard for the household size (tanfMaxBenefitCents). The payment standard is derived from the FY1996-frozen HHSC schedule. Z3 encodes: tanfMonthlyCents <= tanfMaxBenefitCents. Values stored in cents per ADR-006. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2000; the true start is not shown and may be earlier. The maximum grant itself changes each October."
     }
   ],
   "origin": [

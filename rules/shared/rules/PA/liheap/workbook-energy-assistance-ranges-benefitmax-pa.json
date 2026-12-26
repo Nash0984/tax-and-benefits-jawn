@@ -15,30 +15,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-10-01"
       },
       "status": "active",
       "value": 100000,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges, row 3, column value (no citation in the source row)",
+          "citation": "PA LIHEAP Model Plan, FFY 2023 (10/01/2022 to 09/30/2023), as filed with HHS",
           "role": "sets",
-          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
-          "quote": "Minimum benefit amount of $200; − Maximum benefit amount of $1,000",
-          "quote_sha256": "44cd7dec5dcb6c8bd51a0a4e46bb46028e6f09429d9b9ef2ccd353c7d7e1c879"
+          "url": "https://liheapch.acf.gov/sites/default/files/webfiles/docs/2023/state-plans/PA_Plan_2023.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2022 to 09/30/2023 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $300 Maximum Benefit $1,000",
+          "quote_sha256": "580c3d1d3a3f8c79aa9ff614bb3ae38604b4a66767ccaf0b7367a91bebc9331e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PA LIHEAP Model Plan, FFY 2022 (10/01/2021 to 09/30/2022), as filed with HHS",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/PA_Plan_2022.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2021 to 09/30/2022 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $500 Maximum Benefit $1,500",
+          "quote_sha256": "661c23efa1bcbd7fe0bb673c159f01002b4ea53d89ee0ec85f97ccdfacf48521",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PA LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), revision 1, as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/PA_Plan_2027.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2026 to 09/30/2027 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $200 Maximum Benefit $1,000",
+          "quote_sha256": "4fe5bc54473a01aafad99084e16cbaebe811b0df2a358ad7482922ab31e05bfd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
-        "verified_at": "2026-12-19"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FFY 2023 plan returns the maximum from $1,500 to $1,000. Every later plan keeps it."
       },
       "title": "PA energy assistance benefitMax",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Source link is now the 2026-2027 plan; the 2025-2026 plan file is gone."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. Source link is now the 2026-2027 plan; the 2025-2026 plan file is gone. The largest cash benefit was $1,500 the year before and $1,000 in the plans for FFY 2016 to FFY 2021."
     }
   ],
   "origin": [

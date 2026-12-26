@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1990-02-01"
       },
       "status": "active",
       "logic": {
@@ -78,24 +78,61 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 246.7(d)(1); 42 U.S.C. Sec. 1786(b)(1)",
+          "citation": "7 CFR 246.7(c)(1)",
           "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(c)(1)",
+          "quote": "(ii) Meet the income criteria specified in paragraph (d) of this section. (iii) Meet the nutritional risk criteria specified in paragraph (e) of this section.",
+          "quote_sha256": "a08d10b7986c6a7ccdb610dd26876ae62b651b654be9a79d165fec6891b1ad72",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 246.7(d)(2)(vi)(A)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7",
+          "locator": "246.7(d)(2)(vi)(A)",
+          "quote": "The State agency shall accept as income-eligible for the Program any applicant who documents that he/she is:",
+          "quote_sha256": "29ad5a2c435e1325c9251497d9019d8f51053c39886c19e355b97749b1673a7f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 FR 3385, February 1, 1990",
+          "role": "sets",
+          "url": "https://archives.federalregister.gov/issue_slice/1990/2/1/3385-3400.pdf",
+          "locator": "SUMMARY",
+          "quote": "Second, it implements the portion of the statute which requires that recipients of food stamps, or assistance under Aid to Families with Dependent Children (AFDC) or Medicaid, be considered adjunctively (i.e., automatically) income-eligible for WIC",
+          "quote_sha256": "fbff2b0f7094401b8b33d86be62f431573930dd7b81277cf08f72bbd7584d000",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 FR 3385, February 1, 1990",
+          "role": "explains",
+          "url": "https://archives.federalregister.gov/issue_slice/1990/2/1/3385-3400.pdf",
+          "locator": "EFFECTIVE DATES",
+          "quote": "EFFECTIVE DATES: February 1,1990.",
+          "quote_sha256": "5ffef05eb7d4d690fc561ceaa61de1d185faefdad39d975dcf3c147d1eef2a97",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 246.7(d)(1); 42 U.S.C. Sec. 1786(b)(1)",
+          "role": "explains",
           "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(iii)",
           "quote": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits. The exception to this requirement is persons who are also income eligible under other programs (see paragraph (d)(2)(vi) of this section).",
-          "quote_sha256": "8123b92509896b48656a507472191efa3c134b0cc8dfa595165a7c1453eb0880"
+          "quote_sha256": "8123b92509896b48656a507472191efa3c134b0cc8dfa595165a7c1453eb0880",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule applies the income test only when the shortcut does not, and the shortcut entered the regulation February 1, 1990. Only the start date changes."
       },
       "title": "WIC Federal Standard Income Test - 185% FPL (7 CFR 246.7(d)(1))",
-      "notes": "When no qualifying adjunct enrollment (SNAP, TANF, Medicaid) is active, household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size (7 CFR 246.7(d)(1)). Encoded as a conditional implication: when wic_adjunct_ok is false, the 185% FPL cross-multiply constraint applies (ADR-006 integer arithmetic): 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. wic_adjunct_ok is set by the eligibility engine from active enrollment data. Nutritional risk (7 CFR 246.7(e)) and categorical eligibility (7 CFR 246.7(b)) remain required regardless of which income path applies. Workbook source file: fed.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "When no qualifying adjunct enrollment (SNAP, TANF, Medicaid) is active, household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size (7 CFR 246.7(d)(1)). Encoded as a conditional implication: when wic_adjunct_ok is false, the 185% FPL cross-multiply constraint applies (ADR-006 integer arithmetic): 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. wic_adjunct_ok is set by the eligibility engine from active enrollment data. Nutritional risk (7 CFR 246.7(e)) and categorical eligibility (7 CFR 246.7(b)) remain required regardless of which income path applies. Workbook source file: fed.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). This form of the test, with the shortcut through another program, starts here. The 185 percent limit is older."
     }
   ],
   "origin": [

@@ -16,27 +16,42 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "value": 8.5,
       "legal_basis": [
         {
-          "citation": "IRS Rev. Proc. 2024-35; 26 CFR Sec. 1.36B-3(g); P.L. 117-2 (ARP) Sec.9661; P.L. 117-169 (IRA) Sec.12001",
+          "citation": "Rev. Proc. 2024-35, section 2.01",
           "role": "sets",
-          "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf"
+          "url": "https://www.irs.gov/pub/irs-drop/rp-24-35.pdf",
+          "locator": "Applicable Percentage Table for 2025",
+          "quote": "At least 400% and higher 8.50% 8.50%",
+          "quote_sha256": "ec6bb6770e6bb4abc3633e9b14579328cb6e674ef070e85e6753d8fd8c6d07b3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 36B(c)(1)(E)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s36B",
+          "locator": "Subsection (c)(1)(E)",
+          "quote": "In the case of a taxable year beginning after December 31, 2020, and before January 1, 2026, subparagraph (A) shall be applied without regard to “but does not exceed 400 percent”.",
+          "quote_sha256": "4e16e4f85de1349267b505c492f9b50030c5335fee83d3381a77855e7ea69c13",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 8.5 percent cap had no end date. It ended with tax year 2025."
       },
       "title": "ACA applicable percentage, 400-Infinity (no cliff -- ARP/IRA extension through 2025)% FPL",
-      "notes": "Workbook source file: acaPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"At least 400% and higher 8.50% 8.50%\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "There is no figure from 2026, because a household over 400 percent of the poverty line gets no premium tax credit. Workbook source file: acaPolicyConstants.ts."
     }
   ],
   "origin": [

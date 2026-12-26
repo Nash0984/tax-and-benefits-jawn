@@ -1,0 +1,242 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.me",
+  "title": "Maine TANF screening income test",
+  "statement": "True when a new applicant's monthly income passes Maine's only income test: gross earnings less $108 for each worker and half of the rest, plus unearned income, at or under the standard of need. The half applies only to pay up to the monthly poverty level. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Maine Department of Health and Human Services",
+  "jurisdiction": "ME",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "caretaker_included_in_unit",
+      "unit": "bool"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        2,
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "tanf_monthly_gross_earned_income"
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    10800,
+                                    {
+                                      "fact": "tanf_employed_members"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "min",
+                      "args": [
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "fact": "tanf_monthly_gross_earned_income"
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    10800,
+                                    {
+                                      "fact": "tanf_employed_members"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "federal_poverty_level"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    2,
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                2,
+                {
+                  "ref": "tanf.standard-of-need.me"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "22 M.R.S. 3762(3)(B)(7-C)",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/22/title22sec3762.html",
+          "locator": "(7-C)",
+          "quote": "(7-C) In determining financial eligibility for applicants who have earnings from employment, the department shall disregard from monthly earnings the following:\n(a) One hundred and eight dollars;\n(b) Fifty percent of the remaining earnings that are less than the federal poverty level; and",
+          "quote_sha256": "17843e25b53ee045dedf10e93b26ae280400706c72a6163746443938f5816ca2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "22 M.R.S. 3762(3)(B)(7-F)",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/22/title22sec3762.html",
+          "locator": "(7-F)",
+          "quote": "the department shall deduct the income less any applicable income disregards from the standard of need and may not apply any other income test;",
+          "quote_sha256": "dd6462afe16f613349ac6787b8d28b552f65de328291c77b9a8b16b87314e439",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. Ch. 331, Chapter IV, Section F(1)",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2024-10/TANF%20120A%20Rule%20Pages%20%28TC%29.pdf",
+          "locator": "F(1)(b)",
+          "quote": "b) When the assistance group’s initial income determination, E (5)(a) above, is less than or\nequal to the Standard of Need, proceed to the calculation of the payment.",
+          "quote_sha256": "41f74a9b1a58faddc4e5c832e43b2f93b5d5a962af07392f325ae407d9050f28",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "federal_poverty_level is the monthly poverty guideline for the family in cents. With two workers the poverty level cap is applied once to their pay together; it only matters for families of five or more."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $2,264.00 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 226400,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "federal_poverty_level": 227667
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $2,264.01 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 226401,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "federal_poverty_level": 227667
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and seven children, over the poverty level cap, earning $4,888.66 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 8,
+        "tanf_monthly_gross_earned_income": 488866,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "federal_poverty_level": 464333
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and seven children, over the poverty level cap, earning $4,888.67 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 8,
+        "tanf_monthly_gross_earned_income": 488867,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "caretaker_included_in_unit": true,
+        "federal_poverty_level": 464333
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ME/tanf/tanf-screen-income-under-limit-me.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

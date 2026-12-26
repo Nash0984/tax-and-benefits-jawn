@@ -16,30 +16,68 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 4500,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 33 (no citation in the source row)",
+          "citation": "USDA FNS, SNAP Fiscal Year 2025 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/FNS.snap-colafy25.pdf",
+          "quote": "the COLAs are effective as of October 1, 2024. ... will also increase to $4,500.",
+          "quote_sha256": "7b08d0af8e99d0c44f952d5022cdb9d46ba056893fd5f66b7a4336c07c9b6020",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments",
           "role": "sets",
           "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
-          "quote": "The asset limit for households where at least one person is age 60 or older, or is disabled, will also remain unchanged at $4,500.",
-          "quote_sha256": "76f035b07a15abd4b857061e1e4652803f2156d1a20c3506d83ccda6fe90a36c"
+          "quote": "also remain unchanged at $4,500.",
+          "quote_sha256": "db6121c61302dc29ff78c74e574deace102fa59f5927288ac149c3f01957ba70",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $4,500 limit began October 1, 2024. It rose to $4,750 on October 1, 2026."
       },
       "title": "SNAP_RESOURCE_LIMIT_ELDERLY_DISABLED",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. For households with a member aged 60 or older or disabled."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 4750,
+      "legal_basis": [
+        {
+          "citation": "USDA FNA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "quote": "households where at least one person is age 60 or older, or is disabled, will increase to ... $4,750.",
+          "quote_sha256": "cd78ae61f534ac8f6400ea42ca4b93a489f78e02604a98da374b9734357ad00f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $4,500 limit began October 1, 2024. It rose to $4,750 on October 1, 2026."
+      },
+      "title": "SNAP_RESOURCE_LIMIT_ELDERLY_DISABLED",
+      "notes": "Workbook source file: regulatory.ts. For households with a member aged 60 or older or disabled."
     }
   ],
   "origin": [

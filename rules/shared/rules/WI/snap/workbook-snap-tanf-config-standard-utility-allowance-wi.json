@@ -16,18 +16,17 @@
     {
       "effective": {
         "from": "2025-10-01",
-        "to": "2026-09-30"
+        "to": "2026-04-30"
       },
       "status": "active",
-      "value": 87000,
+      "value": 55300,
       "legal_basis": [
         {
-          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
+          "citation": "Wisconsin DHS, DMS Operations Memo 25-13 (September 16, 2025), Table 3",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "locator": "Wisconsin",
-          "quote": "Wisconsin | 870 | 436 | 139 | 34 | 112 | 112 | 47 | 106 | 0",
-          "quote_sha256": "568d94bc86b35f2b98529e1d2f6ef5583a52ac47182422793c0acc1afdd3c2f0",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2025-13.pdf",
+          "quote": "HSUA $553 Heating",
+          "quote_sha256": "4306cdc2e56f6d7f7599e736f5104147144a520cee6b1af182053df9ce2d1b37",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -38,10 +37,45 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored $424 does not match any published amount for this period."
+        "reason": "Wisconsin's new amounts began on May 1, 2026, not October 1, 2025. USDA's table for the year, updated in August 2026, shows only the later ones."
       },
-      "title": "Wisconsin SNAP heating and cooling allowance, monthly",
-      "notes": "Workbook source file: federalBenefitTables.ts."
+      "title": "Wisconsin SNAP heating and cooling allowance, monthly"
+    },
+    {
+      "effective": {
+        "from": "2026-05-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 87000,
+      "legal_basis": [
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-30 (August 19, 2026)",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-30.pdf",
+          "quote": "$553 $870 Heating",
+          "quote_sha256": "0520a412b776f83e081f7e57b7c1c25cc6b5b4626d50a5e31bcf7e1c00b5f8ad",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-30 (August 19, 2026)",
+          "role": "sets",
+          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-30.pdf",
+          "quote": "The effective date of Wisconsin’s updated SUA amounts is May 1, 2026.",
+          "quote_sha256": "6cae2c193e6a811840301a120c887df01140b652ae1ec8bee595c4362bc1908d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wisconsin's new amounts began on May 1, 2026, not October 1, 2025. USDA's table for the year, updated in August 2026, shows only the later ones."
+      },
+      "title": "Wisconsin SNAP heating and cooling allowance, monthly"
     },
     {
       "effective": {
@@ -51,9 +85,11 @@
       "value": 93000,
       "legal_basis": [
         {
-          "citation": "Wisconsin DHS, DMS Operations Memo 26-32",
+          "citation": "Wisconsin DHS, DMS Operations Memo 26-32 (September 16, 2026), Table 3",
           "role": "sets",
           "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-32.pdf",
+          "quote": "HSUA $930 Heating",
+          "quote_sha256": "387a25a54bfdaee0f38e64386a24f8da8e804605f9f3e4ca66da3dc1e4638be5",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -64,10 +100,29 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The stored $424 does not match any published amount for this period."
+        "reason": "The source now carries its exact words."
       },
-      "title": "Wisconsin SNAP heating and cooling allowance, monthly",
-      "notes": "Workbook source file: federalBenefitTables.ts."
+      "title": "Wisconsin SNAP heating and cooling allowance, monthly"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Before May 1, 2026",
+      "on": "2026-04-30",
+      "facts": {},
+      "expect": 55300
+    },
+    {
+      "name": "From May 1, 2026",
+      "on": "2026-05-01",
+      "facts": {},
+      "expect": 87000
+    },
+    {
+      "name": "From October 1, 2026",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": 93000
     }
   ],
   "origin": [

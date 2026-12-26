@@ -17,6 +17,7 @@ const facts = (earned = 172900) => ({
   unearned: { value: 0, unit: 'cents', period: 'month' },
   ed: { value: false, unit: 'bool', period: 'none' },
   cat: { value: false, unit: 'bool', period: 'none' },
+  jurisdiction_code: { value: 'US', unit: 'code', period: 'none' },
 });
 const request = (earned) => ({ scope, targets: ['snap.gross-fail'], facts: facts(earned) });
 const jurisdictionTree = parseJurisdictionTree(readFileSync(new URL('../rules/shared/jurisdictions.json', import.meta.url), 'utf8'));
@@ -39,9 +40,9 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 7114);
-  assert.equal(release.identity.versionCount, 8549);
-  assert.equal(release.identity.revision, 'e5712011b4dae44c2b526f23c8352fba1205b708');
+  assert.equal(release.identity.recordCount, 7276);
+  assert.equal(release.identity.versionCount, 9218);
+  assert.equal(release.identity.revision, 'd95dabc3c07ccba4e9e42bf7548ae28d34b82b1a');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
   assert.equal(listed.records.length, 1);
@@ -92,18 +93,18 @@ test('Pennsylvania WIC does not treat CHIP enrollment as adjunctive income eligi
   const chipOnly = await evaluate(true, false);
   assert.equal(chipOnly.status, 'completed', chipOnly.message);
   assert.equal(chipOnly.values[ruleId], false);
-  assert.ok(chipOnly.notYetReviewed.includes(ruleId), 'an unreviewed rule is labelled on the result');
+  assert.deepEqual(chipOnly.notYetReviewed, [], 'this rule was read against its source on December 25, 2026');
 
   const independentlyIncomeEligible = await evaluate(true, true);
   assert.equal(independentlyIncomeEligible.status, 'completed', independentlyIncomeEligible.message);
   assert.equal(independentlyIncomeEligible.values[ruleId], true);
 
-  assert.equal(chipOnly.reviewMark, 'not yet reviewed');
+  assert.equal(chipOnly.reviewMark, undefined);
 
   const release = installedSharedRules();
   const resolved = release.resolve(ruleId, { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' });
   assert.equal(resolved.record.agency, 'Pennsylvania Department of Health');
-  assert.ok(resolved.version.legal_basis.some((source) => source.locator === 'Section C.5.h'
+  assert.ok(resolved.version.legal_basis.some((source) => source.locator === 'C.5.h'
     && source.quote === 'Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.'));
 });
 
@@ -115,13 +116,13 @@ test('NYC child care assistance (CCAP/CCDF) uses 85% SMI effective October 1, 20
 
   assert.equal(basis.version.value, 'SMI');
   assert.equal(basis.version.effective.from, '2023-10-01');
-  assert.equal(basis.version.evidence.tier, 0);
+  assert.equal(basis.version.evidence.verified_at, '2026-12-15');
   assert.ok(basis.version.legal_basis.some((source) => source.url.endsWith('/26-OCFS-INF-06.pdf')
     && source.quote.includes('85% of the SMI')));
 
   assert.equal(pct.version.value, 85);
   assert.equal(pct.version.effective.from, '2023-10-01');
-  assert.equal(pct.version.evidence.tier, 0);
+  assert.equal(pct.version.evidence.verified_at, '2026-12-15');
   assert.ok(pct.version.legal_basis.some((source) => source.url.endsWith('/26-OCFS-INF-06.pdf')
     && source.quote.includes('85% of the SMI')));
 });
@@ -133,12 +134,12 @@ test('NYC SNAP gross income test enforces NY OTDA 200%/150%/130% FPL household t
     scope: snapScope,
     targets: [ruleId],
     facts: {
-      federalPovertyLevel: { value: 100000, unit: 'cents', period: 'month' },
-      monthlyGrossIncome: { value: monthlyGrossIncome, unit: 'cents', period: 'month' },
-      hasAgedOrDisabledMember: { value: Boolean(flags.agedOrDisabled), unit: 'bool', period: 'none' },
-      paysDependentCareCosts: { value: Boolean(flags.dependentCare), unit: 'bool', period: 'none' },
-      hasEarnedIncome: { value: Boolean(flags.earnedIncome), unit: 'bool', period: 'none' },
-      hasSanctionedOrDisqualifiedMember: { value: Boolean(flags.sanctioned), unit: 'bool', period: 'none' },
+      federal_poverty_level: { value: 100000, unit: 'cents', period: 'month' },
+      gross_monthly_income: { value: monthlyGrossIncome, unit: 'cents', period: 'month' },
+      elderly_or_disabled: { value: Boolean(flags.agedOrDisabled), unit: 'bool', period: 'none' },
+      dependent_care_costs: { value: flags.dependentCare ? 20000 : 0, unit: 'cents', period: 'month' },
+      hh_has_earned_income: { value: Boolean(flags.earnedIncome), unit: 'bool', period: 'none' },
+      sanctioned_or_disqualified_member: { value: Boolean(flags.sanctioned), unit: 'bool', period: 'none' },
     },
   });
 
@@ -154,9 +155,13 @@ test('NYC SNAP gross income test enforces NY OTDA 200%/150%/130% FPL household t
   assert.equal((await check(130000, {})).values[ruleId], true);
   assert.equal((await check(140000, {})).values[ruleId], false);
 
-  // Sanctioned/IPV households fall back to 130% FPL even with earned income or aged/disabled member
+  // Sanctioned/IPV households fall back to 130% FPL even with earned income
   assert.equal((await check(140000, { earnedIncome: true, sanctioned: true })).values[ruleId], false);
-  assert.equal((await check(130000, { agedOrDisabled: true, sanctioned: true })).values[ruleId], true);
+  assert.equal((await check(130000, { earnedIncome: true, sanctioned: true })).values[ruleId], true);
+
+  // A household with an aged or disabled member has no gross income test (7 CFR 273.9(a)),
+  // so a sanctioned member does not add one.
+  assert.equal((await check(300000, { agedOrDisabled: true, sanctioned: true })).values[ruleId], true);
 });
 
 test('every dated first-party rule version resolves, except the known unresolved ones', () => {
@@ -185,7 +190,7 @@ test('every dated first-party rule version resolves, except the known unresolved
     }
   }
   assert.deepEqual(outcomes, {
-    'active resolved': 8211, 'active authority_required': 9, 'retired resolved': 276, 'retired rule_not_available': 8,
+    'active resolved': 8755, 'active authority_required': 9, 'retired rule_not_available': 404, 'retired rule_expired': 2,
   });
 });
 
@@ -220,11 +225,62 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(result.status, 'completed', result.message);
   assert.deepEqual(result.values, { 'snap.gross-fail': false });
   assert.equal(result.humanDecision, null);
-  assert.equal(result.evidence.release.revision, 'e5712011b4dae44c2b526f23c8352fba1205b708');
+  assert.equal(result.evidence.release.revision, 'd95dabc3c07ccba4e9e42bf7548ae28d34b82b1a');
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
   assert.ok(version.legal_basis.some((source) => source.role === 'sets' && source.quote));
+});
+
+test('SNAP limits outside the 48 States use that place\u2019s own figures, and an unlisted place gets no answer', async () => {
+  const release = installedSharedRules();
+  const value = (raw, unit) => ({ value: raw, unit, period: 'none' });
+  const run = (target, given) => evaluateSharedRules({ scope: { ...scope, on: '2026-12-01' }, targets: [target], facts: given });
+  // The expected amounts are the worked examples that the release carries with each rule.
+  let checked = 0;
+  for (const target of ['snap.l10', 'snap.l13', 'snap.l31']) {
+    const { record: rule } = release.resolve(target, scope);
+    for (const example of rule.tests) {
+      const { hh, jurisdiction_code: place } = example.facts;
+      const result = await evaluateSharedRules({ scope: { ...scope, on: example.on }, targets: [target],
+        facts: { hh: value(hh, 'count'), jurisdiction_code: value(place, 'code') } });
+      assert.equal(result.status, 'completed', `${target} ${example.name}: ${result.message}`);
+      assert.equal(result.values[target], example.expect, `${target} ${example.name}`);
+      checked++;
+    }
+  }
+  assert.ok(checked >= 15, `${checked} worked examples`);
+
+  const grossTest = (place) => run('snap.gross-fail', { ...facts(200000), jurisdiction_code: value(place, 'code') });
+  assert.equal((await grossTest('PA')).values['snap.gross-fail'], true, '$2,000 is over $1,729 for one person');
+  assert.equal((await grossTest('AK')).values['snap.gross-fail'], false, '$2,000 is under $2,162 for one person in Alaska');
+  assert.equal((await grossTest('GU')).values['snap.gross-fail'], true, 'Guam uses the 48-State limit');
+
+  const unlisted = await grossTest('ZZ');
+  assert.equal(unlisted.status, 'needs_attention');
+  assert.equal(unlisted.code, 'place_not_covered');
+  assert.equal(unlisted.values, null);
+
+  const { jurisdiction_code: _place, ...noPlace } = facts();
+  const missing = await run('snap.gross-fail', noPlace);
+  assert.equal(missing.code, 'missing_fact');
+  assert.equal(missing.values, null);
+});
+
+test('a place lookup without a named place at every level is refused', async () => {
+  const table = { ...record('by-place', null), kind: 'parameter', unit: 'json',
+    versions: [{ ...testSourceEvidence(), status: 'active', effective: { from: '2020-01-01' }, value: { AK: 200, HI: { '1': 5 } } }] };
+  const lookup = { op: 'geoLookup', table: 'by-place', levels: ['state'], keys: { state: { fact: 'place' } } };
+  const release = fixtureRelease([table, record('figure', lookup), record('people', { op: 'mul', args: [{ fact: 'size' }, lookup] }),
+    record('no-key', { op: 'geoLookup', table: 'by-place', levels: ['state'] }), record('typed-in', { ...lookup, keys: { state: 'AK' } })]);
+  const place = { place: { value: 'AK', unit: 'code', period: 'none' } };
+  const size = { size: { value: 3, unit: 'count', period: 'none' } };
+  const run = (target, given) => evaluateSharedRules({ scope, targets: [target], facts: given }, { release });
+  assert.equal((await run('figure', place)).values.figure, 200);
+  assert.equal((await run('people', { ...place, ...size })).values.people, 600);
+  assert.equal((await run('no-key', {})).code, 'unsupported_expression');
+  assert.equal((await run('typed-in', {})).code, 'unsupported_lookup');
+  assert.equal((await run('figure', { place: { value: 'toString', unit: 'code', period: 'none' } })).code, 'place_not_covered');
 });
 
 test('Medicaid ex parte sufficiency rule reflects 42 CFR 435.916 and keeps human decisions separate', async () => {
@@ -384,11 +440,26 @@ test('unused former identifiers are not an active compatibility layer', () => {
   const release = fixtureRelease([base]);
   assert.throws(() => release.resolve('unused', scope), { code: 'rule_not_available' });
   assert.throws(() => { release.resolve('current', scope).record.versions[0].logic.expr = 99; }, TypeError);
-  const retired = record('historic', 123);
-  retired.versions[0].status = 'retired'; retired.versions[0].effective.to = '2025-12-31';
-  const historical = fixtureRelease([retired]);
+  const ended = record('historic', 123);
+  ended.versions[0].effective.to = '2025-12-31';
+  const historical = fixtureRelease([ended]);
   assert.equal(historical.resolve('historic', { ...scope, on: '2025-01-01' }).record.id, 'historic');
-  assert.throws(() => historical.resolve('historic', scope), { code: 'rule_not_available' });
+  assert.throws(() => historical.resolve('historic', scope), { code: 'rule_expired' });
+});
+
+test('a retired rule never answers, even inside its own period', async () => {
+  const release = installedSharedRules();
+  // The $464 heating and cooling allowance was one jurisdiction's amount and was retired as a default.
+  for (const jurisdiction of ['US', 'IL', 'CA', 'TX']) {
+    assert.throws(() => release.resolve('register.hcsua-cents.default.us', { program: 'snap', jurisdiction, on: '2026-11-01' }),
+      { code: 'rule_not_available' }, jurisdiction);
+  }
+  const retired = record('withdrawn-default', 46400);
+  retired.versions[0].status = 'retired';
+  const fixture = fixtureRelease([retired]);
+  assert.throws(() => fixture.resolve('withdrawn-default', scope), { code: 'rule_not_available' });
+  const result = await evaluateSharedRules({ scope, targets: ['withdrawn-default'], facts: {} }, { release: fixture });
+  assert.equal(result.status, 'needs_attention'); assert.equal(result.code, 'rule_not_available'); assert.equal(result.values, null);
 });
 
 test('an expired rule at one jurisdiction level does not block a current rule at another', () => {
@@ -545,7 +616,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 7114);
+  assert.equal(listed.json.release.recordCount, 7276);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });

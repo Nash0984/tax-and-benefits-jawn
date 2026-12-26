@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-04-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,33 @@
       },
       "legal_basis": [
         {
-          "citation": "Wis. Stat. Sec. 49.45; Wis. Admin. Code DHS 103.06(8m); CMS 1115 Waiver WI",
+          "citation": "Wisconsin DHS, ForwardHealth Update 2014-12",
           "role": "sets",
+          "url": "https://www.forwardhealth.wi.gov/kw/pdf/2014-12.pdf",
+          "quote": "Effective April 1, 2014, the following populations will be eligible for BadgerCare Plus, regardless of when they applied: ... Childless adults (adults ages 19-64 without dependent children living in the household) with incomes at or below 100 percent of the FPL.",
+          "quote_sha256": "4f0316ce0b09b6a0e0d7e34d14c23cd202a638e53e49911c8f01da56d0ae8b99",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. Sec. 49.45; Wis. Admin. Code DHS 103.06(8m); CMS 1115 Waiver WI",
+          "role": "explains",
           "url": "https://www.dhs.wisconsin.gov/publications/p10171-26-01.pdf",
           "quote": "Parents, caretakers, and childless adults already have the income disregard included in the income limit of 100 percent FPL. CWW will test against an income limit of 100% FPL.",
-          "quote_sha256": "af54a468b7a76d0690dafac2d9dc6374ea43deb44e5252f8a6c420dbf265dfce"
+          "quote_sha256": "af54a468b7a76d0690dafac2d9dc6374ea43deb44e5252f8a6c420dbf265dfce",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wisconsin opened BadgerCare Plus to all adults at or below 100 percent on April 1, 2014."
       },
       "title": "Wisconsin BadgerCare Plus - Adults Income Test (100% FPL; Wis. Stat. Sec. 49.45)",
-      "notes": "Wisconsin BadgerCare Plus (Medicaid) covers adults 19-64 at up to 100% FPL under a Section 1115 waiver - Wisconsin has NOT adopted full ACA Medicaid expansion at 138% FPL. MAGI must not exceed 100% of the Federal Poverty Level for adult coverage. Integer cross-multiply per ADR-006: 100 x magiIncome <= 100 x federalPovertyLevel. Workbook source file: wi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Wisconsin BadgerCare Plus (Medicaid) covers adults 19-64 at up to 100% FPL under a Section 1115 waiver - Wisconsin has NOT adopted full ACA Medicaid expansion at 138% FPL. MAGI must not exceed 100% of the Federal Poverty Level for adult coverage. Integer cross-multiply per ADR-006: 100 x magiIncome <= 100 x federalPovertyLevel. Workbook source file: wi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The 100 percent already includes the 5 point disregard."
     }
   ],
   "origin": [

@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2008-10-01"
       },
       "status": "active",
       "logic": {
@@ -60,6 +60,51 @@
       },
       "legal_basis": [
         {
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2009, Internet Archive copy",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20090601000000/http://liheap.ncat.org/tables/FY2009/POP09.htm",
+          "locator": "Utah row, columns Heat, Crisis, Wx",
+          "quote": "|Utah |150 FPG |150 FPG |150 FPG | | ... Source: FY 2009 State LIHEAP Plans",
+          "quote_sha256": "a18003eb22ac6903c71b280bb44eef2675d1932a0086327caf5b75994b3e8287",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2008, Internet Archive copy",
+          "role": "explains",
+          "url": "https://web.archive.org/web/20080613202534/http://liheap.ncat.org:80/tables/FY2008/POP08.htm",
+          "locator": "Utah row, columns Heat, Crisis, Wx",
+          "quote": "|Utah |125 FPG |125 FPG |125 FPG | | ... Source: FY 2008 State LIHEAP Plans",
+          "quote_sha256": "b61de9840f6a45cd340009bb252c1120395b91f3619596e6f527f5475180a885",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R982-403-1, Energy Assistance Income Standards",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/public/rule/R982-403/Current%20Rules?searchText=undefined",
+          "locator": "R982-403-1",
+          "quote": "Income must be at or below 150% of the federal poverty level to qualify for HEAT assistance.",
+          "quote_sha256": "36bf4e69fe14196daca5d106404a8f8ec34e10d989316ff2e1d111d915dda32f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 35A-8-1403(2)(a), renumbered from 9-12-103 by H.B. 139 (2012)",
+          "role": "explains",
+          "url": "https://le.utah.gov/~2012/bills/hbillenr/HB0139.htm",
+          "locator": "H.B. 139 (2012), section 132, 35A-8-1403(2)(a)",
+          "quote": "that the recipient's family, household, or individual income is 150% of the ... federal poverty level or less;",
+          "quote_sha256": "ef9fb4013e70a65299e679296aadbe94e6c7dc6894d98ff9594d8930087360b8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Utah |150 FPG |150 FPG |150 FPG |200 FPG |",
+          "quote_sha256": "f4b984b18863d3af978b47d7f67e747c2ccb45e6fae4a352d04c5afb71adbc58",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Utah Admin Code R986-500; 42 USC 8624",
           "role": "sets",
           "url": "https://jobs.utah.gov/heat",
@@ -68,16 +113,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The table moves from 125 to 150 percent between FY 2008 and FY 2009, and every later year shows 150 percent."
       },
       "title": "Utah HEAT program income limit is 150% of Federal Poverty Level",
-      "notes": "Utah HEAT program income limit is 150% of Federal Poverty Level Decides: liheap_ut_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Utah HEAT program income limit is 150% of Federal Poverty Level Decides: liheap_ut_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by October 1, 2008; the true start is not shown and may be earlier. The FY 2008 table gives 125 percent. The Utah statute has named 150 percent as the most allowed since before that."
     }
   ],
   "origin": [

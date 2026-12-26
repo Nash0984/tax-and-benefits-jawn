@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2007-01-01"
       },
       "status": "active",
       "logic": {
@@ -37,6 +37,15 @@
       },
       "legal_basis": [
         {
+          "citation": "New Mexico HB 436 (2007), sections 9 and 15 (Laws 2007, ch. 45; NMSA 7-2-18.15)",
+          "role": "sets",
+          "url": "https://www.nmlegis.gov/Sessions/07%20Regular/final/HB0436.pdf",
+          "locator": "Sections 9 and 15",
+          "quote": "A. A resident who files an individual New Mexico income tax return may claim a credit in an amount equal to eight percent of the federal income tax credit for which that individual is eligible for the same taxable year pursuant to Section 32 of the Internal Revenue Code. ... Section 15. APPLICABILITY.--The provisions of Sections 7 through 11 of this act apply to taxable years beginning on or after January 1, 2007.",
+          "quote_sha256": "79edcbb593ad14c57f38333168d4363801daa90be909123d490bf77e0488a985",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "NMSA Sec. 7-2-18.15",
           "role": "sets",
           "url": "https://realfile.tax.newmexico.gov/Income%20Tax%20Act.pdf",
@@ -45,16 +54,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HB 436 (2007) created the credit as a percent of the federal credit for taxable years beginning on or after January 1, 2007."
       },
       "title": "New Mexico EITC - Positive Earned Income (NMSA Sec. 7-2-18.15)",
-      "notes": "New Mexico Earned Income Tax Credit: 25% of the federal EITC amount, fully refundable. Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Refundable portion paid as a credit against NM personal income tax with excess refunded (NMSA Sec. 7-2-18.15(B)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "New Mexico Earned Income Tax Credit: 25% of the federal EITC amount, fully refundable. Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Refundable portion paid as a credit against NM personal income tax with excess refunded (NMSA Sec. 7-2-18.15(B)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The state credit has followed the federal earned income credit, which needs earned income, since taxable year 2007."
     }
   ],
   "origin": [

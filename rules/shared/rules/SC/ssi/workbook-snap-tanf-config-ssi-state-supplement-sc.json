@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.ssi_state_supplement.sc"
   ],
-  "title": "South Carolina ssi state supplement",
-  "statement": "South Carolina ssi state supplement",
+  "title": "South Carolina SSI State supplement, individual living independently",
+  "statement": "South Carolina SSI State supplement, individual living independently",
   "program": "ssi",
   "jurisdiction": "SC",
   "kind": "parameter",
@@ -15,26 +15,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2004-01-01"
       },
       "status": "active",
       "value": 0,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 32, column stateSupplementSSI (no citation in the source row)",
-          "role": "sets"
+          "citation": "SSA, State Assistance Programs for SSI Recipients, January 2004",
+          "role": "sets",
+          "url": "https://www.ssa.gov/policy/docs/progdesc/ssi_st_asst/2004/sc.html",
+          "quote": "Optional state supplement provided to all SSI recipients",
+          "quote_sha256": "f5fdaefa80fa0cb393e771d666258cbb4b01cda0bc782f30d63a1e22d15ea025",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA, Understanding SSI, 2026 edition",
+          "role": "explains",
+          "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm",
+          "quote": "The following States pay and administer their own supplemental payments",
+          "quote_sha256": "959ba20ec34fe45cc948a121f766130f197e4e3941a4955e772da7fbd48655ab",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "South Carolina does pay a supplement, but only to people in licensed community residential care facilities. A person living independently gets $0 from it, so the title now says so."
       },
-      "title": "South Carolina ssi state supplement",
-      "notes": "South Carolina does not use Broad-Based Cat-El (standard 130% FPL). DSS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "South Carolina SSI State supplement, individual living independently",
+      "notes": "South Carolina does not use Broad-Based Cat-El (standard 130% FPL). DSS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. In effect by January 1, 2004; the true start is not shown and may be earlier. South Carolina pays a supplement to people in licensed community residential care facilities."
     }
   ],
   "origin": [

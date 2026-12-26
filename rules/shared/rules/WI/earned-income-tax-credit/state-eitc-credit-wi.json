@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.wi",
-  "title": "Wisconsin earned income credit for tax year 2026",
-  "statement": "The Wisconsin earned income tax credit for tax year 2026, in cents: 4, 11 or 34 percent of the federal credit for 1, 2, or 3 or more qualifying children; none without a child. It is refundable (refund text not quoted here). `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. The percentages apply to the federal \"basic\" earned income credit. Married people filing separate Wisconsin returns get no credit (71.07(9e)(b)).",
+  "title": "Wisconsin earned income credit for tax years 2026 and later",
+  "statement": "The Wisconsin earned income tax credit for tax years 2026 and later, in cents: 4, 11 or 34 percent of the federal credit for 1, 2, or 3 or more qualifying children; none without a child. It is refundable (refund text not quoted here). `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. The percentages apply to the federal \"basic\" earned income credit. Married people filing separate Wisconsin returns get no credit (71.07(9e)(b)).",
   "program": "earned-income-tax-credit",
   "agency": "Wisconsin Department of Revenue",
   "jurisdiction": "WI",
@@ -139,6 +139,117 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. The percentages apply to the federal \"basic\" earned income credit. Married people filing separate Wisconsin returns get no credit (71.07(9e)(b))."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "eitc_qualifying_children"
+                },
+                3
+              ]
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 34,
+              "mode": "half-up"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "eitc_qualifying_children"
+                    },
+                    2
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "fact": "federal_eitc"
+                  },
+                  "rate": 11,
+                  "mode": "half-up"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "eitc_qualifying_children"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "pct",
+                      "of": {
+                        "fact": "federal_eitc"
+                      },
+                      "rate": 4,
+                      "mode": "half-up"
+                    },
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Wis. Stat. 71.07(9e)(aj) (link markup removed)",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/71.07(9e)",
+          "quote": "1. If the person has one qualifying child who has the same principal place of abode as the person, 4 percent.",
+          "quote_sha256": "d08926253fb0d330863079715a0776dcbf6bc99f0970652a7d9ccb94b5199319",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 71.07(9e)(aj)2.",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/71.07(9e)(aj)",
+          "quote": "2. If the person has 2 qualifying children who have the same principal place of abode as the person, 11 percent.",
+          "quote_sha256": "ba02585b0c04b8d53ee642ded3c99b79e8ba1d6aa679bb716074c3044011357c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 71.07(9e)(aj)3.",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/71.07(9e)(aj)",
+          "quote": "3. If the person has 3 or more qualifying children who have the same principal place of abode as the person, 34 percent.",
+          "quote_sha256": "b00cb45e805964528ca62ac3e52f1618c02a7435db27c799e9c92def68aff889",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "The percentages apply to the federal \"basic\" earned income credit. Married people filing separate Wisconsin returns get no credit (71.07(9e)(b))."
     }
   ],
   "tests": [
@@ -168,6 +279,24 @@
         "eitc_qualifying_children": 0
       },
       "expect": 0
+    },
+    {
+      "name": "$2,000 federal credit, two children: $220 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000,
+        "eitc_qualifying_children": 2
+      },
+      "expect": 22000
+    },
+    {
+      "name": "$8,000 federal credit, three children: $2,720 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 800000,
+        "eitc_qualifying_children": 3
+      },
+      "expect": 272000
     }
   ],
   "origin": [

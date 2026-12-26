@@ -15,12 +15,20 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-02-24",
+        "from": "2025-10-01",
         "to": "2026-09-30"
       },
       "status": "active",
       "value": 45700,
       "legal_basis": [
+        {
+          "citation": "Illinois DHS, Manual Release #25.33, October 2025 SNAP Adjustments",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=171481",
+          "quote": "Food & Nutrition Service (FNS) approved changes to the following utility standards, effective with October 2025 issuances: + Air Conditioning/Heating Standard $546 + Limited Utility Standard $457 + Single Utility Standard $78 + Telephone Standard $67",
+          "quote_sha256": "8840b3a1062ccdfa03355b213ce7d949d8558b7006f9f7110435c7d445c8b4d2",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "89 Ill. Adm. Code 121.63(g)(3)",
           "role": "sets",
@@ -42,13 +50,13 @@
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
-        "verified_at": "2026-10-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-29; text read from ilga.gov (JCAR) 2026-10-12",
-        "at": "2026-10-12",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount began on October 1, 2025. February 24, 2026 was the date of the manual page it was read from."
       },
       "title": "Illinois: limited utility standard allowance, two or more other utilities (FFY2026)",
       "notes": "Amended at 50 Ill. Reg. 4155, effective 2026-02-24. The end date 2026-09-30 is the end of federal fiscal year 2026, because these amounts are set per fiscal year (7 CFR 273.9(d)(6)(iii)); the rule text states no end date. No FY2027 Illinois amount has been published in the code, so the engine falls back to the federal value from 2026-10-01. "
@@ -91,6 +99,14 @@
       },
       "title": "Illinois: limited utility standard allowance (FFY2027)",
       "notes": "IDHS Manual Release #26.26 (read online 2026-10-19; no stored copy, so the quoted passage is not matched against a file) says these amounts are effective with October 2026 issuances. On 2026-10-19 the ilga.gov text of 89 Ill. Adm. Code 121 still showed the FFY2026 amounts (amended at 50 Ill. Reg. 4155, effective 2026-02-24). Tier 1: not yet signed off through the rule-change flow."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From October 1, 2025",
+      "on": "2025-10-01",
+      "facts": {},
+      "expect": 45700
     }
   ],
   "origin": [

@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.bbce_gross_income_limit_pct.ar"
   ],
-  "title": "Arkansas SNAP bbceGrossLimitPct",
-  "statement": "Arkansas SNAP bbceGrossLimitPct",
+  "title": "Arkansas SNAP gross income limit, percent of poverty, for a household with no older or disabled member",
+  "statement": "Arkansas SNAP gross income limit, percent of poverty, for a household with no older or disabled member",
   "program": "snap",
   "jurisdiction": "AR",
   "kind": "parameter",
@@ -15,30 +15,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-04-05"
       },
       "status": "active",
       "value": 130,
       "legal_basis": [
         {
-          "citation": "Ark. Admin. Code 016.20.1; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "Arkansas Department of Human Services, emergency rule filing under Act 675 of 2023",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Arkansas | All elderly or disabled households are eligible (brochure) | $5,500 2 | 165% ... Arkansas | All non-elderly or disabled households are eligible (brochure) | $5,500 2 | 130%",
-          "quote_sha256": "cb1de48eafd3a25473f22e2a9436203eff152feb541908fb0f21654e8874683b"
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/Recent-Final-Filing-Emergency-SNAP-updates-pursuant-to-Act-675-of-2023.pdf",
+          "locator": "Approval message and section 1919",
+          "quote": "its review and approval was effective at 12:01 a.m., Saturday, ... April 5, 2025: ... Broad Based Categorically Eligibility applies to all SNAP households that receive a non‐cash TANF or Maintenance of Effort benefit",
+          "quote_sha256": "f974f06fe3227a9524fd32a9c16e1639fd8a473197775d816d43c02be9c56c48",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arkansas SNAP Certification Manual, Appendix AA",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Appendices-10.01.2026.pdf",
+          "locator": "Appendix AA",
+          "quote": "Broad Based Categorical Eligibility (BBCE) applies to all SNAP households who fall under the TANF BBCE income limits which are 130% FPL for regular households and 165% FPL for aged/disabled households.",
+          "quote_sha256": "2b111e5709453af89ac3198e43d0ec51b85be3cd4290b558a8f5445fbc64e0b1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Arkansas",
+          "quote": "|Arkansas |All elderly or disabled households are eligible (brochure) |$5,500 ² |165% | ... |Arkansas |All non-elderly or disabled households are eligible (brochure) |$5,500 ² |130% |",
+          "quote_sha256": "f9b868220a09e437d38a60fc0accdd72b7fb5dcfbe2d4af935da77c52ee714d6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
-      "title": "Arkansas SNAP bbceGrossLimitPct",
-      "notes": "notes: Arkansas uses standard federal SNAP rules without Broad-Based Cat-El. AR uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Jurisdiction Profiles, row 4, column snap_bbce_percent."
+      "title": "Arkansas SNAP gross income limit, percent of poverty, for a household with no older or disabled member",
+      "notes": "notes: Arkansas uses standard federal SNAP rules without Broad-Based Cat-El. AR uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Jurisdiction Profiles, row 4, column snap_bbce_percent. This is the limit for households with no older or disabled member; those with one have 165 percent. The words come from the USDA chart. The imported record cited Ark. Admin. Code 016.20.1; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

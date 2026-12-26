@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.oh_tanf_income"
   ],
-  "title": "Ohio Works First (OWF) income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending ODJFS verification)",
-  "statement": "Ohio Works First (OWF) income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending ODJFS verification)",
+  "title": "Ohio Works First gross income at application must not exceed 50 percent of the federal poverty guidelines; countable income must then be below the payment standard.",
+  "statement": "Ohio Works First gross income at application must not exceed 50 percent of the federal poverty guidelines; countable income must then be below the payment standard.",
   "program": "tanf",
   "jurisdiction": "OH",
   "kind": "test",
@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2007-09-29"
       },
       "status": "active",
       "logic": {
@@ -60,24 +60,41 @@
       },
       "legal_basis": [
         {
-          "citation": "OAC Sec. 5101:1-23-20 (ODJFS); 42 USC 602",
+          "citation": "Ohio Rev. Code 5107.10(D)(1)",
           "role": "sets",
           "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.10",
           "quote": "The assistance group is ineligible to participate in Ohio works first if the assistance group's gross income, less the amounts disregarded, exceeds fifty per cent of the federal poverty guidelines. (b) If the assistance group's gross income ... does not exceed fifty per cent of the federal poverty guidelines, determine whether the assistance group's countable income is less than the payment standard.",
-          "quote_sha256": "9d6613f0d85615b23166f745c32000eb23a24914ee58f47cfd0c7ad961b56dc2"
+          "quote_sha256": "9d6613f0d85615b23166f745c32000eb23a24914ee58f47cfd0c7ad961b56dc2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Legislative Service Commission, analysis of House Bill 119 (2007)",
+          "role": "explains",
+          "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_127/legislation/hb119/supporting_documents/an_127_hb119ph/pdf",
+          "quote": "The bill further modifies the first step in the income eligibility requirement by providing that an assistance group's income, less disregards, cannot exceed 50% of the federal poverty guidelines rather than the higher of that amount or the dollar amount specified in prior law.",
+          "quote_sha256": "ad0379445701b3e753c2881ca6cbd3c3ad768c695291d599ce797d841d2cd68c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Rev. Code 5107.18, page heading",
+          "role": "explains",
+          "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5107",
+          "quote": "Effective: September 29, 2007 Latest Legislation: House Bill 119 - 127th General Assembly",
+          "quote_sha256": "5861bb415a6c318138c830cec068c346c8ad7bfc2a7027104b24a60084883e2a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "House Bill 119 made 50 percent of the poverty guidelines the only first step limit, and its changes to this chapter took effect September 29, 2007. From 2005 the limit had been the higher of 50 percent or an older dollar amount. The title mixed two tests and said the figures were still to be checked, so it is replaced."
       },
-      "title": "Ohio Works First (OWF) income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending ODJFS verification)",
-      "notes": "Ohio Works First (OWF) income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending ODJFS verification) Decides: tanf_oh_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Ohio Works First gross income at application must not exceed 50 percent of the federal poverty guidelines; countable income must then be below the payment standard.",
+      "notes": "Ohio Works First (OWF) income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending ODJFS verification) Decides: tanf_oh_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by September 29, 2007; the true start is not shown and may be earlier. The 50 percent test is for a new application."
     }
   ],
   "origin": [

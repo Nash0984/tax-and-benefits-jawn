@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.standard_utility_allowance.la"
   ],
-  "title": "Louisiana SNAP suaCents",
-  "statement": "Louisiana SNAP suaCents",
+  "title": "Louisiana SNAP limited utility allowance, monthly",
+  "statement": "Louisiana SNAP limited utility allowance, monthly",
   "program": "snap",
   "jurisdiction": "LA",
   "kind": "parameter",
@@ -15,30 +15,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-10-01"
       },
       "status": "active",
-      "value": 0,
+      "value": 26700,
       "legal_basis": [
         {
-          "citation": "LAC 67:III.19; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "Louisiana Department of Health, SNAP page",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "Louisiana | 465 | 0 | 0 | 0 | 0 | 0 | 0 | 76 | 4",
-          "quote_sha256": "b21d3181aefda2b70d915bcb53fe1d2f25d483fa47d4771db36feca7b4e2fbaa"
+          "url": "https://ldh.la.gov/supplemental-nutrition-assistance-program",
+          "locator": "SNAP Benefits Amounts",
+          "quote": "Basic utility allowance (BUA): $267",
+          "quote_sha256": "61550f79a9a5e90d1ed2e3a6c3f2705c8a6dd90c561e6c4236f26d36a0604789",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana, SNAP policy document 398997, B-650-SNAP Deductions",
+          "role": "sets",
+          "url": "https://public.powerdms.com/LADCFS/documents/398997",
+          "locator": "B-654-2-SNAP",
+          "quote": "Document No./Name B-650-SNAP Deductions ... Effective Date October 1, 2026 ... Allow a basic utility allowance (BUA) of $267.00 for SNAP households that incur utility expenses which do not include heating or cooling costs separate from their rent or mortgage.",
+          "quote_sha256": "e536ea871cc828261a588e0b45ef693e270a1a9a2d91c625d8181a0795ca3c25",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Louisiana does have a basic utility allowance: $267 from October 1, 2026. The stored $0 came from USDA's table, which leaves the column at 0. No official page reached gives the amount for October 2025 to September 2026, so no version is given for that year instead of a false $0."
       },
-      "title": "Louisiana SNAP suaCents",
-      "notes": "notes: Louisiana uses standard federal SNAP rules without Broad-Based Cat-El. LA uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Louisiana SNAP limited utility allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. The policy document that holds these amounts is effective October 1, 2026."
     }
   ],
   "origin": [

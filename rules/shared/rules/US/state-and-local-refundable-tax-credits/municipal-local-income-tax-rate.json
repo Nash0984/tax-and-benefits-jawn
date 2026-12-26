@@ -34,16 +34,30 @@
       },
       "legal_basis": [
         {
+          "citation": "City of Philadelphia, Wage Tax (employers)",
+          "role": "sets",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers",
+          "locator": "Tax rates, penalties, & fees",
+          "quote": "|July 1, 2026 |3.735% |3.425% | |July 1, 2025 |3.74% |3.43% |",
+          "quote_sha256": "2d359c282aad0ef7d055786d4311d5efc3546a1d575ece874f1c412e2d3c1b47",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Philadelphia Code § 19-1502(1); NYC Admin. Code § 11-1701; Ill. Const. Art. VII § 6(e)",
           "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
           "role": "implements"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "rules-jawn",
-        "at": "2026-12-18",
-        "reason": "Wire municipal local income tax lookup via unified geoLookup"
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The lookup starts with the first year of the table it reads, and the Philadelphia rates and dates there match the city's page. The New York City figure in that table (3.876 percent) is the top bracket, not one rate for everyone, so the table overstates the tax for most New York City residents."
+      },
+      "notes": "Looks up the rate for the place and date in the rate table, whose first year begins July 1, 2025, the date the Philadelphia rate became 3.74 percent."
     }
   ],
   "tests": [
@@ -54,6 +68,14 @@
         "municipality": "PHL"
       },
       "expect": 3.74
+    },
+    {
+      "name": "Philadelphia from July 1, 2026: 3.735%",
+      "on": "2026-07-01",
+      "facts": {
+        "municipality": "PHL"
+      },
+      "expect": 3.735
     },
     {
       "name": "Philadelphia Census Place FIPS 4260000 resolves to PHL rate",

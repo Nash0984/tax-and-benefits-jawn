@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -59,20 +59,30 @@
           "role": "sets",
           "url": "https://fhb.hhs.texas.gov/book/export/html/4661",
           "quote": "A member is exempt from participation if he is one of the following. ... Unable to work due to a mental or physical disability expected to last more than 180 days.",
-          "quote_sha256": "b0cd9336c8100471d42cad6dcb18083d01da510c00907d376c4d9f6155460ff1"
+          "quote_sha256": "b0cd9336c8100471d42cad6dcb18083d01da510c00907d376c4d9f6155460ff1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table III.B.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table III.B.1",
+          "quote": "Texas 30 ³⁶ Yes Yes 60 3 36",
+          "quote_sha256": "8fd7a3046e17e098eb632170828d63bdd1b4231792b6821370c2790f09a0f5a8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS shows an exemption for an ill or incapacitated adult on July 1, 2000."
       },
       "title": "Texas TANF - Work Exemption: Certified Disability (1 Tex. Admin. Code Sec. 372.321(c)(1))",
-      "notes": "Texas TANF exempts an adult recipient from work-participation requirements when the household has a certified disability on file (documented by a licensed medical professional). Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0, the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "Texas TANF exempts an adult recipient from work-participation requirements when the household has a certified disability on file (documented by a licensed medical professional). Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0, the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

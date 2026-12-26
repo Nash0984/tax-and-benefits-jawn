@@ -1,0 +1,189 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.sd",
+  "title": "South Dakota TANF screening income test",
+  "statement": "True when an applicant's monthly income passes South Dakota's test: gross earnings less $90 and 20 percent of the rest for each worker, plus unearned income, under the payment standard. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "South Dakota Department of Social Services",
+  "jurisdiction": "SD",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_lower_housing_standard_applies",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    80,
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "tanf_monthly_gross_earned_income"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                9000,
+                                {
+                                  "fact": "tanf_employed_members"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "ref": "tanf.payment-standard.sd"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ARSD 67:10:03:05",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:03:05",
+          "locator": "whole rule",
+          "quote": "each employed member of the assistance unit whose earned income is considered\nwhen determining the assistance grant is allowed a standard earned income\ndeduction of $90 plus 20 percent of the individual's remaining gross earned\nincome.",
+          "quote_sha256": "d4618d76a9f966c1631bfbc65dac599022f18f6eaddf245fae6ecaf262c69609",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD 67:10:05:02",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:05:02",
+          "locator": "subdivision (2)",
+          "quote": "(2) Subtract the sum from the applicable payment standard contained in §",
+          "quote_sha256": "e04f4d2f1b015af83c610a3b1a36cbe7cf9d49e5310ab382ce9360d35e2ce2df",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "The computation is older (August 31, 1997 for the deduction); this record starts with the present standards. A payment under $10 is not made."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children on their own earning $929.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 92999,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children on their own earning $930.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 93000,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and two children in a shared home earning $697.49 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 69749,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children in a shared home earning $697.50 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 69750,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/SD/tanf/tanf-screen-income-under-limit-sd.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

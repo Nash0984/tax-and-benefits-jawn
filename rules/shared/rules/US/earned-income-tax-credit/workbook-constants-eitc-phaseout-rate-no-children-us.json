@@ -16,30 +16,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1994-01-01"
       },
       "status": "active",
       "value": 0.0765,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 54 (no citation in the source row)",
+          "citation": "26 U.S.C. 32(b)(1)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
-          "quote": "| No qualifying children | 7.65 | 7.65 |",
-          "quote_sha256": "0085d693a2c5297b0d875b4f37f429dacbe85dbab0eb0e650306c843cbf031ce"
+          "locator": "(b)(1)",
+          "quote": "The credit percentage and the phaseout percentage shall be determined as follows: ... | No qualifying children | 7.65 | 7.65 |",
+          "quote_sha256": "5ca41e2504d691787586a727b3848f7405af5ae9ace79ad397915010ffcc125b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 32(b)(1)(C) (2011 edition)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2011-title26/html/USCODE-2011-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "(b)(1)(C)",
+          "quote": "(C) Transitional percentages for 1994 In the case of a taxable year beginning in 1994: ... | No qualifying children | 7.65 | 7.65 |",
+          "quote_sha256": "cb024d3c1d05704e98443437953b387c82f8c95d5dd24116b2f800017db993ff",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 103-66, sec. 13131(e), note under 26 U.S.C. 32",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "Effective Date of 1993 Amendment",
+          "quote": "The amendments made by this section [amending this section and sections 162, 213, and 3507 of this title] shall apply to taxable years beginning after December 31, 1993.",
+          "quote_sha256": "e52f09020156d50d80391e02f4f6b2356974a9afb61793aac13f7434e0eec0c1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1993 act added the credit for workers without a child at 7.65 percent for taxable years beginning after December 31, 1993."
       },
       "title": "EITC_PHASEOUT_RATE_NO_CHILDREN",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. 7.65 percent since taxable year 1994, when workers without a child first qualified."
     }
   ],
   "origin": [

@@ -1,0 +1,149 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.mn",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Minnesota",
+  "statement": "Minnesota's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. Some tests are stricter than SSI's, so an SSI recipient applies to the agency for Medicaid. People who are 65 or older, blind, or disabled qualify with countable income up to 100 percent of the poverty guideline and resources up to $3,000, or $6,000 for a couple. A person with more income can spend down to $1,330 a month, or $1,804 for a couple, with resources up to $3,000, or $6,000 for a couple.",
+  "program": "medicaid",
+  "agency": "Minnesota Department of Human Services",
+  "jurisdiction": "MN",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 300000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": null,
+        "ssi_related_income_couple_cents": null,
+        "ssi_related_resource_individual_cents": null,
+        "ssi_related_resource_couple_cents": null,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180400,
+        "medically_needy_resource_individual_cents": 300000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Minnesota Eligibility Policy Manual 2.3.3.3.1",
+          "role": "sets",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_3_3_3_1.htm",
+          "quote": "People must have income that is less than or equal to 100% FPG to be eligible MA-ABD.",
+          "quote_sha256": "b0ee7b94e6226f074e7ee6dadf852a1227df6c5e9b981b71d074c7b4a75f7574",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota Eligibility Policy Manual 2.3.3.2.1",
+          "role": "sets",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_3_3_2_1.htm",
+          "quote": "|$3,000 |$6,000 |$200 |",
+          "quote_sha256": "649598f731f6d744af49424e86344a919396046e5b052518e8d7532fdcb49192",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota DHS-3461A, effective 7/1/26 to 6/30/27",
+          "role": "sets",
+          "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+          "locator": "MA Elderly, Blind, Disabled (with a spenddown), 100% FPG. The amount for two is $1,804",
+          "quote": "1 $1,330 $15,960 $1,330 $15,960",
+          "quote_sha256": "eb477695468d4c9ecf1c714c3664f2bb8814d349abecd7d2e247af48c4acc6c7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota Eligibility Policy Manual 2.3.3.4",
+          "role": "sets",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_3_3_4.htm",
+          "locator": "MA-ABD Spenddown Standard",
+          "quote": "On or after July 1, 2022: 100% FPG",
+          "quote_sha256": "f995d499e0a6a737a438957ee2686d347e06515d2a6aa0a4937b9f09685c5cf6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 256B.056, subd. 4",
+          "role": "explains",
+          "url": "https://www.revisor.mn.gov/statutes/cite/256b.056",
+          "quote": "recipients of Supplemental Security Income may have an income up to the Supplemental Security Income standard in effect on that date.",
+          "quote_sha256": "0179d6c88d09d82d8da587623884b001812de79feb26c533edb23e3cb48ccad3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota Eligibility Policy Manual 2.1.3.1",
+          "role": "explains",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_1_3_1.htm",
+          "quote": "There is an asset limit for MA for People Who Are Age 65 or Older and People Who Are Blind or Have a Disability (MA-ABD), including those with a medical or long-term care spenddown.",
+          "quote_sha256": "dc5cc4551de2e5218186829b54cfdc4c0ff96c37a883f846442517a484441a42",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Minnesota",
+          "quote": "|Minnesota |209(b) |X |",
+          "quote_sha256": "531eeb144ea69d1c96fce342d78048a6c7f067dd7eb14b0a98749c0deb7df1b7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "The 209(b) states use at least one eligibility criterion more restrictive than the SSI program.",
+          "quote_sha256": "989d1400d7ac7d6ebc910a612eb835182664de22ce0fb8a2b67f70822f9148b0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Minnesota tests everyone 65 or older, blind or disabled at 100 percent of poverty, and spends down to the same amount. The statute also lets SSI recipients have income up to the SSI rate, which is lower, so the SSI entries are empty. Each more household member adds $200 to the resource limit. The spend down dollars are for July 1, 2026 to June 30, 2027. A limit stated as a percent of the poverty guideline has no yearly version."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Minnesota on 2026-12-25: 100 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": 300000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": null,
+        "ssi_related_income_couple_cents": null,
+        "ssi_related_resource_individual_cents": null,
+        "ssi_related_resource_couple_cents": null,
+        "medically_needy_income_individual_cents": 133000,
+        "medically_needy_income_couple_cents": 180400,
+        "medically_needy_resource_individual_cents": 300000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MN/medicaid/medicaid-aged-blind-disabled-standards-mn.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

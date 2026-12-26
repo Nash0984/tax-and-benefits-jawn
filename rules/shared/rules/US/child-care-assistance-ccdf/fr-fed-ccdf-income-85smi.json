@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-10-01"
       },
       "status": "active",
       "logic": {
@@ -56,6 +56,22 @@
       },
       "legal_basis": [
         {
+          "citation": "42 U.S.C. 9858n(4) and notes on Pub. L. 104-193 sec. 614(3)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap105-subchapII-B-sec9858n.htm",
+          "quote": "whose family income does not exceed 85 percent of the State median income for a family of the same size ... Pub. L. 104–193, §614(3), substituted \"85 percent\" for \"75 percent\". ... Amendment by Pub. L. 104–193 effective Oct. 1, 1996",
+          "quote_sha256": "732f202c987824832ef461b18121728af3764205656603e284144f0a780d790b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "45 CFR 98.20(a)(2)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/part-98/section-98.20",
+          "quote": "does not exceed 85 percent of the State's median income (SMI)",
+          "quote_sha256": "d397f03f9cb603b49f1c3b702d1c017d2b2d3ca744392666ed992d7f42aeb814",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "45 CFR 98.20(a)(1); 42 U.S.C. Sec. 9858c(c)(2)(F)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-45/part-98/section-98.20#p-98.20(a)(2)(i)",
@@ -64,16 +80,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The federal ceiling went from 75 to 85 percent of state median income on October 1, 1996."
       },
       "title": "CCDF Income Test - 85% State Median Income",
-      "notes": "Child Care and Development Fund: household income must not exceed 85% of the state median income for the family size. All families receiving CCDF subsidies must meet work, training, or education requirements. 45 CFR 98.20 sets the federal ceiling; states may set lower eligibility thresholds. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Child Care and Development Fund: household income must not exceed 85% of the state median income for the family size. All families receiving CCDF subsidies must meet work, training, or education requirements. 45 CFR 98.20 sets the federal ceiling; states may set lower eligibility thresholds. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). A jurisdiction may set a lower limit."
     }
   ],
   "origin": [

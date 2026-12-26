@@ -1,0 +1,332 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.standard-of-need.nc",
+  "title": "North Carolina Work First need standard",
+  "statement": "The monthly need standard that countable income must be under, in cents: $544 for three people. The grant is half of what is left.",
+  "program": "tanf",
+  "agency": "North Carolina Department of Health and Human Services",
+  "jurisdiction": "NC",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tanf_budget_group_size"
+                },
+                1
+              ]
+            },
+            36200,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    2
+                  ]
+                },
+                47200,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        3
+                      ]
+                    },
+                    54400,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            4
+                          ]
+                        },
+                        59400,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                5
+                              ]
+                            },
+                            64800,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    6
+                                  ]
+                                },
+                                69800,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        7
+                                      ]
+                                    },
+                                    74600,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            8
+                                          ]
+                                        },
+                                        77200,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                9
+                                              ]
+                                            },
+                                            81200,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    10
+                                                  ]
+                                                },
+                                                86000,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        11
+                                                      ]
+                                                    },
+                                                    89600,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            12
+                                                          ]
+                                                        },
+                                                        94600,
+                                                        {
+                                                          "op": "if",
+                                                          "args": [
+                                                            {
+                                                              "op": "le",
+                                                              "args": [
+                                                                {
+                                                                  "fact": "tanf_budget_group_size"
+                                                                },
+                                                                13
+                                                              ]
+                                                            },
+                                                            99200,
+                                                            {
+                                                              "op": "if",
+                                                              "args": [
+                                                                {
+                                                                  "op": "le",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "tanf_budget_group_size"
+                                                                    },
+                                                                    14
+                                                                  ]
+                                                                },
+                                                                104200,
+                                                                {
+                                                                  "op": "add",
+                                                                  "args": [
+                                                                    104200,
+                                                                    {
+                                                                      "op": "mul",
+                                                                      "args": [
+                                                                        5000,
+                                                                        {
+                                                                          "op": "sub",
+                                                                          "args": [
+                                                                            {
+                                                                              "fact": "tanf_budget_group_size"
+                                                                            },
+                                                                            14
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "North Carolina Work First Manual, Section 114",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/WF-114_ADA.pdf",
+          "locator": "Need Standard",
+          "quote": "**NEED STANDARD BY NUMBER IN THE BUDGET/ASSISTANCE UNIT**\nNumber in Budget/Household Unit\n1 2 3 4 5 6 7\nNeed Standard $362 $472 $544 $594 $648 $698 $746\nNumber in Budget/Household Unit\n8 9 10 11 12 13 14\nNeed Standard $772 $812 $860 $896 $946 $992 $1,042\nFor each additional person in the budget unit, $50.00 is added to the Need Standard.",
+          "quote_sha256": "3dff3590a9a3174ae6c5584c7e1b791980949e7db0687033eac859977f4eeb8c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Carolina Work First Manual, Section 114",
+          "role": "explains",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/WF-114_ADA.pdf",
+          "locator": "heading",
+          "quote": "# **Change # 04-2023 Income and Budgeting January 1, 2024**",
+          "quote_sha256": "b9d993c01d173d0f4823a3f2a64970ab3efdecfe0f5bd7ae82eb8285a139954c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.C. Gen. Stat. 108A-27.01",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-27.01.html",
+          "locator": "yearly table",
+          "quote": "1 $ 4,344\n2 5,664\n3 6,528\n4 7,128\n5 7,776\n6 8,376\n7 8,952\n8 9,256",
+          "quote_sha256": "734dbf4b7b05aaa92d16660f181aeffdc83378630b394e41c128a60dc21811ee",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "In effect by January 1, 2024, the date of this manual section; the true start is not shown and may be earlier. The monthly figures are the yearly limits in the statute divided by 12, except for eight people, where $9,256 a year is $771.33 and the agency uses $772."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people: $544",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3
+      },
+      "expect": 54400
+    },
+    {
+      "name": "Eight people: $772",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 8
+      },
+      "expect": 77200
+    },
+    {
+      "name": "Sixteen people: $1,042 plus 2 times $50",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 16
+      },
+      "expect": 114200
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NC/tanf/tanf-standard-of-need-nc.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

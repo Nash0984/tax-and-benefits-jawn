@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -59,20 +59,30 @@
           "role": "sets",
           "url": "https://iar.iga.in.gov/code/current/470/10.3",
           "quote": "(f) The following are exempt from participating in the IMPACT program: ... (3) Individuals receiving: (A) Supplemental Security Income (SSI); (B) Social Security Disability Assistance (SSDA); or (C) other assistance due to disability. (4) Individuals eligible for Medicaid for the disabled or blind.",
-          "quote_sha256": "2806a04f0f7f8691c92d0f23b47a95aac562eafd5e46efdac76bd00c00381541"
+          "quote_sha256": "2806a04f0f7f8691c92d0f23b47a95aac562eafd5e46efdac76bd00c00381541",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table III.B.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table III.B.1",
+          "quote": "Indiana No Exemption Yes Yes 60 4 3",
+          "quote_sha256": "7b70ab14ba35e75f193f74f42807e27675f0f066e861b04983575e309abc4e65",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS shows an exemption for an ill or incapacitated adult on July 1, 2000."
       },
       "title": "Indiana TANF - Work Exemption: Certified Disability (470 IAC 6-6-3(a); 42 USC 607(b)(5)(A))",
-      "notes": "Indiana TANF exempts an adult recipient from work-participation requirements when the participant has a certified physical or mental disability documented and verified by FSSA. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0, the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedInZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "Indiana TANF exempts an adult recipient from work-participation requirements when the participant has a certified physical or mental disability documented and verified by FSSA. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0, the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedInZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

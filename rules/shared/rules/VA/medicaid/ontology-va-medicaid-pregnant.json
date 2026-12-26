@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.va_medicaid_pregnant"
   ],
-  "title": "Virginia provides Medicaid coverage to pregnant women with MAGI income up to 205% FPL, with 12-month postpartum coverage extension",
-  "statement": "Virginia provides Medicaid coverage to pregnant women with MAGI income up to 205% FPL, with 12-month postpartum coverage extension",
+  "title": "Virginia covers pregnant women with MAGI income up to 205% FPL through Medicaid and FAMIS MOMS",
+  "statement": "Virginia covers pregnant women with MAGI income up to 205% FPL through Medicaid and FAMIS MOMS",
   "program": "medicaid",
   "jurisdiction": "VA",
   "kind": "test",
@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-12-01"
       },
       "status": "active",
       "logic": {
@@ -72,6 +72,33 @@
       },
       "legal_basis": [
         {
+          "citation": "CMS, Virginia FAMIS MOMS and FAMIS Select demonstration, approval of April 3, 2015",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/Medicaid-CHIP-Program-Information/By-Topics/Waivers/1115/downloads/va/FAMIS-MOMS-and-FAMIS-Select/va-famis-moms-famis-select-cms-appl-amend-04032015.pdf",
+          "locator": "Historical Background",
+          "quote": "Beginning on December 1, 2014, enrollment was reopened and new applications accepted for uninsured pregnant women with income up to and including 200 percent of the FPL.",
+          "quote_sha256": "4eae619a3c345defd78ac60c02a3c82d0e9e9c52c8dba8675b76f6ca7e87797c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Virginia",
+          "quote": "Virginia 143 – 143 – 143 109–143 200 200 143; 200",
+          "quote_sha256": "594dc71fa2fee898af5b985b488d7dd8d34ff4dcb0e06d99a97b3fd99f3919f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "12 VAC 30-40-240; 42 CFR 435.116",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -80,16 +107,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Virginia reached 205 percent for pregnant women through FAMIS MOMS, which reopened December 1, 2014 after closing to new applicants for 11 months. The title is reworded because the limit is not a Medicaid limit, and the length of coverage after birth is not part of the test."
       },
-      "title": "Virginia provides Medicaid coverage to pregnant women with MAGI income up to 205% FPL, with 12-month postpartum coverage extension",
-      "notes": "Virginia provides Medicaid coverage to pregnant women with MAGI income up to 205% FPL, with 12-month postpartum coverage extension Decides: medicaid_va_pregnant_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Virginia covers pregnant women with MAGI income up to 205% FPL through Medicaid and FAMIS MOMS",
+      "notes": "Virginia provides Medicaid coverage to pregnant women with MAGI income up to 205% FPL, with 12-month postpartum coverage extension Decides: medicaid_va_pregnant_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Limit for uninsured pregnant women through FAMIS MOMS. The percent includes the 5 point disregard; the standard itself is 200 percent. Medicaid alone stops at 148 percent with the disregard. From January 1 to November 30, 2014 FAMIS MOMS took no new applications."
     }
   ],
   "origin": [

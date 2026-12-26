@@ -16,30 +16,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2027-01-01"
       },
       "status": "active",
       "value": 64,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 86 (no citation in the source row)",
+          "citation": "CMS, CMCS Informational Bulletin on Pub. L. 119-21 (November 18, 2025)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
-          "quote": "(bb) has attained the age of 19 and is under 65 years of",
-          "quote_sha256": "2cac48292e768bd36c6d782a728c15160226f65f7d85776f838a1bc3f22e46f1"
+          "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/AID/cib11182025-2.pdf",
+          "locator": "Section 71119",
+          "quote": "beginning January 1, 2027, states must condition Medicaid eligibility for “applicable individuals” on their demonstration of community engagement.",
+          "quote_sha256": "8b863613c683d6fb45a3fc455ebca2196a925f53a78a4aee1986578860ba3d90",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 71119(a), adding 42 U.S.C. 1396a(xx)(9)(A)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf",
+          "locator": "139 Stat. 311",
+          "quote": "has attained the age of 19 and is under 65 years of age, is not pregnant",
+          "quote_sha256": "c85c77b4ee14045905bee7b69bd5b0298450cdd36461ab179cb0e6b651e14ec5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The community engagement requirement is new in Pub. L. 119-21 and binds every covered jurisdiction from January 1, 2027. It was not in effect on October 1, 2025."
       },
       "title": "MEDICAID_WORK_REQ_AGE_MAX",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. 64 is the last age covered, because the law says under 65. A jurisdiction may start earlier under a waiver or its state plan."
     }
   ],
   "origin": [

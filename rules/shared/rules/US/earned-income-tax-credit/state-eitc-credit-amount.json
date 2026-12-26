@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit-amount",
-  "title": "State earned income credit for a jurisdiction, tax year 2026",
-  "statement": "The State earned income credit in cents for a filer in a jurisdiction, given the federal earned income credit: the jurisdiction's own rule (state-eitc.credit.<code>) where the repository holds a sourced tax year 2026 figure, and 0 otherwise. 0 also means \"no figure held\", so an app reads state-eitc.published first. `federal_eitc` is the federal earned income credit for tax year 2026 in cents, `eitc_qualifying_children` the number of qualifying children on the federal credit, and `has_dependent_under_age_3` whether a dependent is under 3 at the end of the year (read for Oregon only). The day passed is a day in tax year 2026.",
+  "title": "State earned income credit for a jurisdiction, tax years 2026 and 2027",
+  "statement": "The State earned income credit in cents for a filer in a jurisdiction, given the federal earned income credit: the jurisdiction's own rule (state-eitc.credit.<code>) where the repository holds a sourced tax year 2026 or 2027 figure, and 0 otherwise. 0 also means \"no figure held\", so an app reads state-eitc.published first. `federal_eitc` is the federal earned income credit for tax year 2026 or 2027 in cents, `eitc_qualifying_children` the number of qualifying children on the federal credit, and `has_dependent_under_age_3` whether a dependent is under 3 at the end of the year (read for Oregon only). The day passed is a day in tax year 2026 or 2027.",
   "program": "earned-income-tax-credit",
   "agency": "Each jurisdiction's revenue agency",
   "jurisdiction": "US",
@@ -687,6 +687,670 @@
         }
       },
       "notes": "Jurisdictions held for tax year 2026: CO, CT, DC, HI, IA, IL, IN, KS, LA, MA, ME, MI, MT, NE, NJ, NM, NY, OH, OR, PA, RI, SC, UT, VA, VT, WI. Left out on purpose: Delaware (a choice of 20 percent not refundable or 4.5 percent refundable, 30 Del. C. 1117(a)(2)); Oklahoma (5 percent of a credit figured under 2020 federal rules, 68 O.S. 2357.43); Missouri (10 or 20 percent of a credit figured under federal law as of January 1, 2021, set by a revenue trigger, RSMo 143.177); California, Minnesota, Washington, Maryland and New York City (their own schedules); the District of Columbia for filers without a qualifying child (its own schedule); Kentucky and Puerto Rico (no percent-of-federal State credit found in the code read)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "CO"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.co"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "CT"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.ct"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "DC"
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "eitc_qualifying_children"
+                    },
+                    1
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.dc"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "HI"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.hi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "IA"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.ia"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "IL"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.il"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "IN"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.in"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "KS"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.ks"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "LA"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.la"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "MA"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.ma"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "ME"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.me"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "MI"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.mi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "MT"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.mt"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "NE"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.ne"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "NJ"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.nj"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "NM"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.nm"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "NY"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.ny"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "OH"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.oh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "OR"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.or"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "PA"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.pa"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "RI"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.ri"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "SC"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.sc"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "UT"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.ut"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "VA"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.va"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "VT"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.vt"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "WI"
+              ]
+            },
+            "then": {
+              "ref": "state-eitc.credit.wi"
+            }
+          }
+        ],
+        "default": 0
+      },
+      "legal_basis": [
+        {
+          "citation": "C.R.S. 39-22-123.5(2)(d)(II)(C) (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined)",
+          "role": "sets",
+          "locator": "39-22-123.5(2)(d)(II)(C)",
+          "quote": "(C) For income tax years commencing on or after January 1, 2026, twenty-five percent of the federal credit that the resident individual claimed on the resident individual's federal tax return for the same tax year.",
+          "quote_sha256": "acff51a7667dafd26f2b270754b2aaae722fc8949c1944265a0f43ab2efe2e45",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Conn. Gen. Stat. 12-704e(a) (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "role": "sets",
+          "url": "https://www.cga.ct.gov/current/pub/chap_229.htm",
+          "locator": "12-704e(a)",
+          "quote": "As used in this section, “applicable percentage” means (1) twenty-three per cent for taxable years commencing prior to January 1, 2021, (2) thirty and one-half per cent for taxable years commencing on or after January 1, 2021, and prior to January 1, 2023, and (3) forty per cent for taxable years commencing on or after January 1, 2023.",
+          "quote_sha256": "39c43796610d6a519ba5f086efddfd28a044cfed2c70ef9c1f330dd767ea8db1",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "D.C. Code 47-1806.04(f)(1)(B-2)(ii) (read 2026-12-12 on the official site through a fetch tool)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04",
+          "locator": "47-1806.04(f)(1)(B-2)(ii)",
+          "quote": "(ii) If a return is filed for a full calendar or fiscal year beginning after December 31, 2025, but before January 1, 2029, an individual with a qualifying child who is allowed an earned income tax credit under § 32 of the Internal Revenue Code of 1986 shall be allowed a credit against the tax imposed by this chapter for the taxable year in an amount equal to 85% of the earned income tax credit allowed under § 32",
+          "quote_sha256": "732ae4a932244b7a298fb3012da573a33aa515047a99ee20ae37f3380c374a92",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "HRS 235-55.75(a) (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "role": "sets",
+          "locator": "235-55.75(a)",
+          "quote": "The tax credit, for the appropriate taxable year, shall be forty per cent of the federal earned income tax credit allowed and properly claimed under section 32 of the Internal Revenue Code and reported as such on the individual's federal income tax return.",
+          "quote_sha256": "a62a849f9ea11f2706afbf127ed00cbce5a8132ddc5aeeeab848b87095883d44",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 701-304.13(2), implementing Iowa Code 422.12B (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined)",
+          "role": "sets",
+          "locator": "701-304.13(2)",
+          "quote": "For tax years beginning on or after January 1, 2014, an individual is allowed an Iowa earned income tax credit equal to 15 percent of the earned income credit to which the taxpayer is entitled on the taxpayer’s federal income tax return as authorized in Section 32 of the Internal Revenue Code. The Iowa earned income credit is refundable;",
+          "quote_sha256": "6b11b45d87de312ff595c37c3bb2f6dcd1ccb391d161c645346369d7e0239070",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "35 ILCS 5/212(a) (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003500050K212",
+          "locator": "212(a)(vi)",
+          "quote": "(vi) 20% of the federal tax credit for each taxable year beginning on or after January 1, 2023.",
+          "quote_sha256": "e13800d6818db5481e8d94563d951c938b6873f2ff5e382b124f609b099ca4a4",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "IC 6-3.1-21-6(a) (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined)",
+          "role": "sets",
+          "locator": "6-3.1-21-6(a)",
+          "quote": "an individual who is eligible for an earned income tax credit under Section 32 of the Internal Revenue Code as in effect on January 1, 2023, is eligible for a credit under this chapter equal to ten percent (10%) of the amount of the federal earned income tax credit",
+          "quote_sha256": "9187826e6b38e271792c8c44cecd2cc6d17d27773c4b82153fb54290a78dcb10",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "K.S.A. 79-32,205 (read 2026-12-12 on the official site through a fetch tool)",
+          "role": "sets",
+          "url": "https://www.ksrevisor.gov/statutes/chapters/ch79/079_032_0205.html",
+          "locator": "79-32,205(a)",
+          "quote": "(a) There shall be allowed as a credit against the tax liability of a resident individual imposed under the Kansas income tax act an amount equal to 18% for tax years 2010 through 2012, and an amount equal to 17% for tax year 2013, and all tax years thereafter, of the amount of the earned income credit allowed against such taxpayer's federal income tax liability",
+          "quote_sha256": "89dafead98295259c7e2be8bb9573e2ac0fb7bf070b91e1bfcc8ce1053b5f496",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "La. R.S. 47:297.8(A)(2) (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined)",
+          "role": "sets",
+          "locator": "47:297.8(A)(2)",
+          "quote": "For tax years beginning on or after January 1, 2019, through December 31, 2030, there shall be a credit against the tax imposed by this Chapter for individuals in an amount equal to five percent of the federal earned income tax credit for which the individual is eligible for the taxable year under Section 32 of the Internal Revenue Code.",
+          "quote_sha256": "7a1c18b45566bff153c17720c08deb6225293d5e209cacbdb92a61ab60d6bcc3",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "M.G.L. c. 62, sec. 6(h)(1) (read 2026-12-12 on the official site through a fetch tool)",
+          "role": "sets",
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6",
+          "locator": "6(h)(1)",
+          "quote": "The credit allowed by this subsection shall equal 40 per cent of the federal credit received by the taxpayer for the taxable year.",
+          "quote_sha256": "9e1f2eb6beaf2b512cc2bb910bcea937a8adf6e194a5fe84a8493504bff80239",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "36 M.R.S. 5219-S(1-A) (read 2026-12-12 on the official site through a fetch tool)",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/36/title36sec5219-S.html",
+          "locator": "5219-S(1-A)",
+          "quote": "For tax years beginning on or after January 1, 2022, a resident individual who is an eligible individual is allowed a credit against the tax otherwise due under this Part in the amount of 50% of the federal earned income credit for the same taxable year for a resident eligible individual who does not have a qualifying child and 25% of the federal earned income credit for the same taxable year for all other resident eligible individuals.",
+          "quote_sha256": "1d4f29d1f68cc23eb1c9fb2c03577f94205b98b750de05bc4c4b6bb20d2ee53a",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "MCL 206.272(1)(d) (read 2026-12-12 on the official site through a fetch tool)",
+          "role": "sets",
+          "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-272",
+          "locator": "206.272(1)(d)",
+          "quote": "(d) For tax years that begin after December 31, 2022, 30%.",
+          "quote_sha256": "753e11cde5459c2cd27d8931f7b1210ed86ca8e5c649e3924b7033764babf711",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "MCA 15-30-2318(2) (text read 2026-12-12 in DingDuff's copy of the State code; amended 2025, ch. 227)",
+          "role": "sets",
+          "url": "https://leg.mt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0180/0150-0300-0230-0180.html",
+          "locator": "15-30-2318(2)",
+          "quote": "(2) The amount of the credit allowed under subsection (1) is 20% of the amount of the credit determined for the tax year under section 32 of the Internal Revenue Code, 26 U.S.C. 32.",
+          "quote_sha256": "416e6db38d1b72b6787e5e8ae0f323384a7d55f4a5913f34a5ff37984710d834",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Neb. Rev. Stat. 77-2715.07(2)(e) (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "role": "sets",
+          "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.07",
+          "locator": "77-2715.07(2)(e)",
+          "quote": "(e) A refundable credit equal to ten percent of the federal credit allowed under section 32 of the Internal Revenue Code of 1986, as amended,",
+          "quote_sha256": "ef3c5b5ea72de4d6a06929d6740500e6310daa94ffcd247daaab4b59c541492f",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "N.J.S.A. 54A:4-7a.(2)(l) (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "role": "sets",
+          "locator": "54A:4-7a.(2)(l)",
+          "quote": "(l) 40% for taxable years beginning on or after January 1, 2020.",
+          "quote_sha256": "905c26e73484d0caf7f5e89785ae3424184e0a979adb0654705fdd1093de3f40",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "NMSA 1978 7-2-18.15(A) (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined)",
+          "role": "sets",
+          "locator": "7-2-18.15(A)",
+          "quote": "A taxpayer who is a resident and who files an individual New Mexico income tax return may claim a credit in an amount equal to twenty percent for taxable years beginning on or after January 1, 2021, and twenty-five percent for taxable years beginning on or after January 1, 2023, of the federal earned income tax credit for which that taxpayer is eligible for the same taxable year",
+          "quote_sha256": "b0be287325338dd106074b382fe069516fd56c934e2e3e03e730fbf0c5dd3dee",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "N.Y. Tax Law 606(d)(1) (read 2026-12-12 on the official site through a fetch tool; line breaks joined)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/TAX/606",
+          "locator": "606(d)(1)",
+          "quote": "(d) Earned income credit. (1) General. A taxpayer shall be allowed a credit as provided herein equal to (i) the applicable percentage of the earned income credit allowed under section thirty-two of the internal revenue code for the same taxable year, (ii) reduced by the credit permitted under subsection (b) of this section.",
+          "quote_sha256": "14279760bdee2bd9c4a8a9230b0c88f598fe6526618791017c5c05986be1a9a8",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Ohio Rev. Code 5747.71 (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.71",
+          "locator": "5747.71",
+          "quote": "There is hereby allowed a nonrefundable credit against a taxpayer's aggregate tax liability under section 5747.02 of the Revised Code for a taxpayer who is an \"eligible individual\" as defined in section 32 of the Internal Revenue Code. The credit shall equal thirty per cent of the federal credit allowed for the taxable year.",
+          "quote_sha256": "b67f282a9c4711cb36af2b5633e8a31042a7208668ea057145d1a0bb7dfc0e67",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Oregon Laws 2026, chapter 142, section 3 (ORS 315.266(1)(a))",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0142.pdf",
+          "locator": "Section 3, (1)(a)",
+          "quote": "in an amount equal to [ _nine_ ] **14** percent of the earned income credit allowable to the individual for the same tax year under section 32 of the Internal Revenue Code.",
+          "quote_sha256": "36650612283511ccc20988f69d5bcc65fe8742f90101572312e3054b3e509043",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fiscal Code art. XVI-W.2, sec. 1603-W.2(c) and (d), added by Act 45 of 2025 (P.L. 156) (read 2026-12-12 on the official site through a fetch tool)",
+          "role": "sets",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+          "locator": "sec. 1603-W.2(c)",
+          "quote": "(c) Amount of tax credit.--The tax credit shall be equal to 10% of the Federal earned income tax credit received by the taxpayer for the same taxable year.",
+          "quote_sha256": "7926b0366e6421c84cd713868940e003c0967925e8d41869dc316a6c540ea6a1",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "R.I. Gen. Laws 44-30-2.6(c)(2)(N)(1) (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined)",
+          "role": "sets",
+          "locator": "44-30-2.6(c)(2)(N)(1)",
+          "quote": "For tax years beginning on or after January 1, 2024, a taxpayer entitled to a federal earned-income credit shall be allowed a Rhode Island earned-income credit equal to sixteen percent (16%) of the federal earned-income credit.",
+          "quote_sha256": "0bb517cb56e21040eca654ce20c4b42524d9e731d873102cd32569a1091ea204",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "S.C. Code 12-6-3632, as amended by 2026 Act No. 110, section 7",
+          "role": "sets",
+          "url": "https://www.scstatehouse.gov/code/t12c006.php",
+          "locator": "12-6-3632",
+          "quote": "There is allowed as a nonrefundable credit against the tax imposed pursuant to Section 12-6-510 on a full-year resident individual taxpayer an amount equal to one hundred twenty-five percent of the federal earned income tax credit (EITC) allowed the taxpayer pursuant to Internal Revenue Code Section 32, but not to exceed two hundred dollars.",
+          "quote_sha256": "86cb209962d99d5cc577f0867363233b2260e6d58cbaf21b264ce9a55199b5f2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Code 59-10-1044(2) (text read 2026-12-12 in DingDuff's copy of the State code)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/59-10-S1044.html",
+          "locator": "59-10-1044(2)",
+          "quote": "(2) Subject to Section 59-10-1002.2 , a qualifying claimant may claim a nonrefundable earned income tax credit equal to the lesser of: (2)(a) 20% of the amount of the federal earned income tax credit that the qualifying claimant was entitled to claim on a federal income tax return for the current taxable year; and (2)(b) the total Utah wages reported on the qualifying claimant's W-2 form for the current taxable year.",
+          "quote_sha256": "7bca25a3fa5f07ae725d657d681eefe2e1100f432d4fd9e2e349a0fd28a7433c",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Virginia Department of Taxation, 2026 Legislative Summary, Credit for Low-income Taxpayers Extended",
+          "role": "sets",
+          "url": "https://www.tax.virginia.gov/sites/default/files/inline-files/2026-legislative-summary.pdf",
+          "locator": "Credit for Low-income Taxpayers Extended",
+          "quote": "The third enactment clause of the 2026 Appropriation Act (House Bill 30, Special Session I, Chapter 1) extends Virginia’s refundable earned income tax credit (“EITC”), equal to 20 percent of the federal EITC, through Taxable Year 2029. Under prior law, Virginia’s refundable EITC was scheduled to expire after Taxable Year 2026. Virginia’s refundable EITC is now scheduled to expire for taxable years beginning on and after January 1, 2030.",
+          "quote_sha256": "f28d57f9bbf38c9ad032e42e4de378dd9db2c8ae6c3f6fc38e343fc30c88edb2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "32 V.S.A. 5828b(a) (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined; amended 2025, No. 71)",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/32/151/05828b",
+          "locator": "5828b(a)",
+          "quote": "The credit shall be for an individual who claims one or more qualifying children 38 percent or for an individual who does not claim one or more qualifying children 100 percent of the earned income tax credit granted to the individual under the laws of the United States",
+          "quote_sha256": "17928c3c228445d43eabc27e094f5d70f4a6dc2fb4511bc8751880eacf6b2560",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Wis. Stat. 71.07(9e)(aj) (read 2026-12-12 on the official site through a fetch tool; link markup removed)",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/71.07(9e)",
+          "locator": "71.07(9e)(aj)1.",
+          "quote": "1. If the person has one qualifying child who has the same principal place of abode as the person, 4 percent.",
+          "quote_sha256": "d08926253fb0d330863079715a0776dcbf6bc99f0970652a7d9ccb94b5199319",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Oregon Laws 2007, chapter 880, section 6, as amended by 2025 c.562, section 1 (note after ORS 315.266)",
+          "role": "explains",
+          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors315.html",
+          "locator": "Note after 315.266",
+          "quote": "ORS 315.266 applies to tax years beginning before January 1, 2032.",
+          "quote_sha256": "90286778fc1fea5228bc1a48d5db7822a30f46fb8b1a1df7cbc0ca65c87defae",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: each quoted law checked for a last tax year; Oregon's read in the linked official source, the others read on the dates shown",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The list of jurisdictions is the same in 2027, because each law quoted reaches tax year 2027."
+      },
+      "notes": "Tax year 2027. Same 26 jurisdictions as 2026: CO, CT, DC, HI, IA, IL, IN, KS, LA, MA, ME, MI, MT, NE, NJ, NM, NY, OH, OR, PA, RI, SC, UT, VA, VT, WI. The laws quoted reach tax year 2027: Louisiana through 2030, Virginia through 2029, the District of Columbia through 2028, Oregon through 2031, Hawaii until its text is replaced on December 31, 2027, and the rest name no last year. Each amount comes from the jurisdiction's own rule, state-eitc.credit.<code>, and that rule must also have a 2027 version before this one can answer for it. If one of them is left ended, take that jurisdiction out here and in state-eitc.published."
     }
   ],
   "tests": [
@@ -785,6 +1449,39 @@
         "jurisdiction_code": "OK",
         "federal_eitc": 400000,
         "eitc_qualifying_children": 2,
+        "has_dependent_under_age_3": false
+      },
+      "expect": 0
+    },
+    {
+      "name": "Hand-worked, tax year 2027: Virginia, $4,000 federal credit: 20 percent is $800",
+      "on": "2027-12-31",
+      "facts": {
+        "jurisdiction_code": "VA",
+        "federal_eitc": 400000,
+        "eitc_qualifying_children": 2,
+        "has_dependent_under_age_3": false
+      },
+      "expect": 80000
+    },
+    {
+      "name": "Hand-worked, tax year 2027: Texas has no earned income credit: 0",
+      "on": "2027-12-31",
+      "facts": {
+        "jurisdiction_code": "TX",
+        "federal_eitc": 400000,
+        "eitc_qualifying_children": 2,
+        "has_dependent_under_age_3": false
+      },
+      "expect": 0
+    },
+    {
+      "name": "Hand-worked, tax year 2027: District of Columbia, no child: not held, 0",
+      "on": "2027-12-31",
+      "facts": {
+        "jurisdiction_code": "DC",
+        "federal_eitc": 60000,
+        "eitc_qualifying_children": 0,
         "has_dependent_under_age_3": false
       },
       "expect": 0

@@ -16,30 +16,78 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-08-22",
+        "to": "2018-12-19"
       },
       "status": "active",
       "value": "States may establish a standard deduction for homeless households to cover shelter costs instead of requiring documentation of actual expenses.",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab FNS State Options Detail, row 17, column value_description (no citation in the source row)",
+          "citation": "62 FR 18579 (April 16, 1997), USDA notice on Pub. L. 104-193 sec. 809",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(6)(i)",
-          "quote": "A State agency may provide a standard homeless shelter deduction of $143 a month to households in which all members are homeless individuals but are not receiving free shelter throughout the month.",
-          "quote_sha256": "c7c3c5df8dcb3c9922cad46ed155d188e327f85036bced17776aa8eb950485e7"
+          "url": "https://www.govinfo.gov/content/pkg/FR-1997-04-16/pdf/97-9830.pdf",
+          "locator": "Homeless Shelter Allowance",
+          "quote": "to allow State agencies the option to develop a standard, stand-alone homeless shelter allowance, which shall not exceed $143 per month",
+          "quote_sha256": "67ab3636275774357feb750ad7f1583bfaeb43d788e3f68360e2384626cf82fd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "House Ways and Means print, Summary of Welfare Reforms Made by Public Law 104-193, effective dates by title, sec. 809",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/CPRT-104WPRT27305/pdf/CPRT-104WPRT27305.pdf",
+          "locator": "Summary of effective dates, 809",
+          "quote": "Deductions from income Aug. 22, 1996, except that the ceiling on excess shelter expense deductions will rise on Jan. 1, 1997",
+          "quote_sha256": "4fc4ef7e3a4e3005b03091755db31628d685ad179384d948b76fe4471214d426",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 U.S.C. 2014, notes on Pub. L. 107-171 sec. 4105 and effective date",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2014.htm",
+          "quote": "\"In lieu of the deduction provided under subparagraph (A), a State agency may elect to allow a household in which all members are homeless individuals, but that is not receiving free shelter throughout the month, to receive a deduction of $143 per month.\" ... Amendment by sections 4101–4107 and 4112(b)(2) of Pub. L. 107–171 effective Oct. 1, 2002",
+          "quote_sha256": "3a996d5aec4c7de7b56f74a97561b1159b70a431c90d05351ee993d4a330ddc1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1996 welfare law made a standard homeless shelter allowance a choice for each agency from August 22, 1996. The 2018 farm law, signed December 20, 2018, made it a must."
       },
       "title": "Homeless Shelter Deduction",
-      "notes": "option_name: Homeless Shelter Deduction. eligibility_impact: Simplifies benefit calculation for homeless households. benefit_impact: May increase benefits for homeless households compared to no deduction. Workbook source file: seedFnsStateOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedFnsStateOptions.ts. The law made this a choice for each agency on August 22, 1996. From October 1, 2002 it was a $143 deduction in place of the shelter deduction."
+    },
+    {
+      "effective": {
+        "from": "2018-12-20"
+      },
+      "status": "active",
+      "value": "The agency must allow a standard homeless shelter deduction ($143 a month in the law, adjusted each year since fiscal year 2019) for a household where everyone is homeless, that does not get free shelter all month, and that does not choose the excess shelter deduction instead.",
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2014(e)(6)(D) as amended by Pub. L. 115-334 sec. 4004 (Dec. 20, 2018)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2014.htm",
+          "quote": "The State agency shall allow a deduction of $143 a month for households— ... that do not opt to claim an excess shelter expense deduction under subparagraph (A). ... For fiscal year 2019 and each subsequent fiscal year the amount of the homeless shelter deduction specified in clause (i) shall be adjusted ... §§4004, 4022(2), Dec. 20, 2018",
+          "quote_sha256": "eee8b5262ccbbbc4ee896c0eaa68d0fc1405fd45279af9233aa8ea3d4a6f17af",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1996 welfare law made a standard homeless shelter allowance a choice for each agency from August 22, 1996. The 2018 farm law, signed December 20, 2018, made it a must."
+      },
+      "title": "Homeless Shelter Deduction",
+      "notes": "Workbook source file: seedFnsStateOptions.ts. The agency may refuse it to households with extremely low shelter costs."
     }
   ],
   "origin": [

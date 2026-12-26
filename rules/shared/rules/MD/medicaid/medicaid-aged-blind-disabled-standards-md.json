@@ -1,0 +1,284 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.md",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Maryland",
+  "statement": "Maryland's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $350 a month, or $392 for a couple, with resources up to $2,500, or $3,000 for a couple.",
+  "program": "medicaid",
+  "agency": "Maryland Department of Health",
+  "jurisdiction": "MD",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 35000,
+        "medically_needy_income_couple_cents": 39200,
+        "medically_needy_resource_individual_cents": 250000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Maryland Medicaid Coverage Group Guide, S02",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/Coverage%20Groups/coverage-group-guide.pdf",
+          "quote": "Federally matched Medical Assistance is provided, without a separate MA application and without an annual MA redetermination, to all SSI recipients (children and adults) for as long as the U.S. Social Security Administration categorizes them as SSI recipients.",
+          "quote_sha256": "fbc530640187e48615efc768ad5005fc28290741e7a524352a493787ce793f49",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Medical Assistance Manual, 2026 schedules, SSI Payment Rate",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/Medicaid%20Manual/Appendix%20schedules%202026%20Eff%201_1_2026%20updates.docx.pdf",
+          "quote": "Individual $ 994 1/1/26 Couple $ 1,491 1/1/26",
+          "quote_sha256": "659d44efbcc1e4b66b3d3f354ff96581704a0b6ad912809ecd767d173799021f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Medical Assistance Manual, Schedule MA-2A",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/Medicaid%20Manual/Appendix%20schedules%202026%20Eff%201_1_2026%20updates.docx.pdf",
+          "locator": "Categorically Needy Resource Standards",
+          "quote": "Effective Individual Couple 1/1/1989 $2,000 $3,000",
+          "quote_sha256": "c784e3cacdebf2ab05f86672f060ced6d2b8c87c751dbedfdfa6a6d6c037ca70",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "COMAR 10.09.24.07 L, Schedule MA-1",
+          "role": "sets",
+          "url": "https://dsd.maryland.gov/regulations/Pages/10.09.24.07.aspx",
+          "quote": "|1 |$ 4,200 |$ 350 | |2 |4,700 |392 |",
+          "quote_sha256": "0f3005f268a6d4ef42c7141eced4801128b7c628f8875555844f385311d1d436",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Medical Assistance Manual, Schedule MA-2",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/Medicaid%20Manual/Appendix%20schedules%202026%20Eff%201_1_2026%20updates.docx.pdf",
+          "locator": "Medically Needy Resource Standards",
+          "quote": "Persons Standard 1 $2,500 2 $3,000",
+          "quote_sha256": "efd4e6a1e468ded4bd62e654970d75990d7d5efa0190c00a276053e1730106db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Department of Health, income limits",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/eligibility/Pages/incomelimits.aspx",
+          "quote": "Use these limits if you are aged 65+, blind or disabled, or are in a Home and Community-Based Service program.",
+          "quote_sha256": "dc15ed181c3a14b1a917e016e68171c42774a9656b9f3f3b623c15f0d97b9e46",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Maryland",
+          "quote": "|Maryland |1634 |X |",
+          "quote_sha256": "532eae977944bc902d950bd1f8e8fc4ca4636e8cfb61dd9901dade4b973ffb41",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "A person 65 or older or disabled who does not get SSI is tested against the $350 level and can spend down to it. Maryland has no poverty level group for full Medicaid."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 35000,
+        "medically_needy_income_couple_cents": 39200,
+        "medically_needy_resource_individual_cents": 250000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Maryland Medicaid Coverage Group Guide, S02",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/Coverage%20Groups/coverage-group-guide.pdf",
+          "quote": "Federally matched Medical Assistance is provided, without a separate MA application and without an annual MA redetermination, to all SSI recipients (children and adults) for as long as the U.S. Social Security Administration categorizes them as SSI recipients.",
+          "quote_sha256": "fbc530640187e48615efc768ad5005fc28290741e7a524352a493787ce793f49",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Medical Assistance Manual, 2026 schedules, SSI Payment Rate",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/Medicaid%20Manual/Appendix%20schedules%202026%20Eff%201_1_2026%20updates.docx.pdf",
+          "quote": "Individual $ 994 1/1/26 Couple $ 1,491 1/1/26",
+          "quote_sha256": "659d44efbcc1e4b66b3d3f354ff96581704a0b6ad912809ecd767d173799021f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Medical Assistance Manual, Schedule MA-2A",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/Medicaid%20Manual/Appendix%20schedules%202026%20Eff%201_1_2026%20updates.docx.pdf",
+          "locator": "Categorically Needy Resource Standards",
+          "quote": "Effective Individual Couple 1/1/1989 $2,000 $3,000",
+          "quote_sha256": "c784e3cacdebf2ab05f86672f060ced6d2b8c87c751dbedfdfa6a6d6c037ca70",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "COMAR 10.09.24.07 L, Schedule MA-1",
+          "role": "sets",
+          "url": "https://dsd.maryland.gov/regulations/Pages/10.09.24.07.aspx",
+          "quote": "|1 |$ 4,200 |$ 350 | |2 |4,700 |392 |",
+          "quote_sha256": "0f3005f268a6d4ef42c7141eced4801128b7c628f8875555844f385311d1d436",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Medical Assistance Manual, Schedule MA-2",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/Medicaid%20Manual/Appendix%20schedules%202026%20Eff%201_1_2026%20updates.docx.pdf",
+          "locator": "Medically Needy Resource Standards",
+          "quote": "Persons Standard 1 $2,500 2 $3,000",
+          "quote_sha256": "efd4e6a1e468ded4bd62e654970d75990d7d5efa0190c00a276053e1730106db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Department of Health, income limits",
+          "role": "sets",
+          "url": "https://health.maryland.gov/mmcp/eligibility/Pages/incomelimits.aspx",
+          "quote": "Use these limits if you are aged 65+, blind or disabled, or are in a Home and Community-Based Service program.",
+          "quote_sha256": "dc15ed181c3a14b1a917e016e68171c42774a9656b9f3f3b623c15f0d97b9e46",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Maryland",
+          "quote": "|Maryland |1634 |X |",
+          "quote_sha256": "532eae977944bc902d950bd1f8e8fc4ca4636e8cfb61dd9901dade4b973ffb41",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "A person 65 or older or disabled who does not get SSI is tested against the $350 level and can spend down to it. Maryland has no poverty level group for full Medicaid. The 2027 SSI rate is the amount CMS published on November 24, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maryland on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 35000,
+        "medically_needy_income_couple_cents": 39200,
+        "medically_needy_resource_individual_cents": 250000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Maryland on 2027-01-05: $1,029 a month for one person",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 35000,
+        "medically_needy_income_couple_cents": 39200,
+        "medically_needy_resource_individual_cents": 250000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MD/medicaid/medicaid-aged-blind-disabled-standards-md.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

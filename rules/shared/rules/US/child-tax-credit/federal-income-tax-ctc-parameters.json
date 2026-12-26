@@ -6,7 +6,7 @@
     "federal.income_tax.ctc.2025",
     "federal.income_tax.ctc.2026"
   ],
-  "title": "Federal Child Tax Credit Parameters (TY2024–TY2026)",
+  "title": "Federal Child Tax Credit Parameters (TY2024 to TY2027)",
   "statement": "Federal Child Tax Credit maximum per-child credit, refundable ACTC cap, and MAGI phaseout thresholds for tax years 2024 through 2026.",
   "program": "child-tax-credit",
   "agency": "Internal Revenue Service",
@@ -95,16 +95,66 @@
       },
       "legal_basis": [
         {
-          "citation": "IRS Revenue Procedure 2025-32, section 4.05; IRC 24",
+          "citation": "Rev. Proc. 2025-32, section 4.05",
           "role": "sets",
-          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "locator": "Section 4.05",
+          "quote": ".05 Child Tax Credit. (1) Maximum amount of the credit. For taxable years beginning in 2026, the maximum amount of the credit allowed under § 24(a) is $2,200. (2) Refundable portion. For taxable years beginning in 2026, the amount used in § 24(d)(1)(A) to determine the amount of the credit under § 24 that may be refundable is $1,700.",
+          "quote_sha256": "f16c84c4c50ae9c3f48c4acebe77ba76528d810a08ae2f5efdb271f3fb2eb62c",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported federal.income_tax.ctc.2026 from Nash0984/jawnarch."
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amounts match Rev. Proc. 2025-32. The rule ended on December 31, 2026 with nothing after it, so 2027 is added: $2,300 a child, $1,800 of it refundable."
+      },
+      "title": "Federal Child Tax Credit Parameters (TY2024 to TY2027)",
+      "notes": "$2,200 a child for tax year 2026, up to $1,700 of it refundable."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "perChild": 2300,
+        "refundablePerChild": 1800,
+        "qualifyingChildAgeExclusive": 17,
+        "phaseoutStart": {
+          "joint": 400000,
+          "other": 200000
+        },
+        "phaseoutIncrement": 1000,
+        "reductionPerIncrement": 50
+      },
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2026-35, section 3.05",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.05",
+          "quote": ".05 Child Tax Credit. (1) Maximum amount of the credit. For taxable years beginning in 2027, the maximum amount of the credit allowed under § 24(a) is $2,300. (2) Refundable portion. For taxable years beginning in 2027, the amount used in § 24(d)(1)(A) to determine the amount of the credit under § 24 that may be refundable is $1,800.",
+          "quote_sha256": "2a54fb84e51d927220b3c51b4fc039194a1b594aed6dcbcab9966ea9ec8ffab3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 amounts match Rev. Proc. 2025-32. The rule ended on December 31, 2026 with nothing after it, so 2027 is added: $2,300 a child, $1,800 of it refundable."
+      },
+      "title": "Federal Child Tax Credit Parameters (TY2024 to TY2027)",
+      "notes": "$2,300 a child for tax year 2027, up to $1,800 of it refundable. The age, income thresholds and $50 step are set in 26 U.S.C. 24 and did not change."
     }
   ],
   "origin": [

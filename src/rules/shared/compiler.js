@@ -36,7 +36,7 @@ export function compileSharedRules({ release, scope, targets, facts }) {
     const value = scalar(input.value, input);
     const symbol = `fact_${declaredFacts.size}`;
     lines.push(`(declare-const ${symbol} ${value.sort})`, `(assert (= ${symbol} ${value.term}))`);
-    const term = { ...value, term: symbol };
+    const term = { ...value, term: symbol, ...(typeof input.value === 'string' ? { given: input.value } : {}) };
     declaredFacts.set(name, term);
     return term;
   }
@@ -46,11 +46,67 @@ export function compileSharedRules({ release, scope, targets, facts }) {
     if (record.kind !== 'parameter' || !object(version.value) || record.unit === 'json') {
       fail('unsupported_table', 'Lookup requires a typed parameter table.', { ruleId: id });
     }
-    const entries = Object.entries(version.value);
+    return { selected, entries: numbered(version.value, id, record) };
+  }
+  function numbered(value, id, metadata) {
+    const entries = object(value) ? Object.entries(value) : [];
     if (!entries.length || entries.length > 1000 || entries.some(([key]) => !/^-?\d+$/.test(key) || !Number.isSafeInteger(Number(key)))) {
       fail('unsupported_table', 'Lookup keys must be explicit safe integers.', { ruleId: id });
     }
-    return { selected, entries: entries.map(([key, value]) => [Number(key), scalar(value, record)]) };
+    return entries.map(([key, item]) => [Number(key), scalar(item, metadata)]);
+  }
+  function byNumber(entries, keyExpression, clamp, depth) {
+    let key = numeric(expression(keyExpression, depth + 1));
+    if (key.sort !== 'Int') fail('type_mismatch', 'Lookup keys must be whole numbers; keys are never truncated.');
+    if (clamp !== undefined) {
+      if (!Number.isSafeInteger(clamp)) fail('unsupported_lookup', 'The lookup clamp must be an explicit integer.');
+      key = withTerm(key, `(ite (> ${key.term} ${numericLiteral(clamp)}) ${numericLiteral(clamp)} ${key.term})`);
+    }
+    const matched = entries.map(([n]) => `(= ${key.term} ${numericLiteral(n)})`);
+    let value = entries[0][1];
+    for (const [n, item] of entries.slice(1)) {
+      const metadata = compatible(value, item);
+      value = withTerm(metadata, `(ite (= ${key.term} ${numericLiteral(n)}) ${cast(item, metadata.sort)} ${cast(value, metadata.sort)})`);
+    }
+    return { key, matched, value };
+  }
+  /**
+   * Reads a table by place, such as Alaska's income limits. The place always comes from a
+   * supplied fact, so its entry is chosen here. A place that the table leaves out is refused.
+   */
+  function byPlace(expr, depth) {
+    if (Object.keys(expr).some((key) => !['op', 'table', 'levels', 'keys', 'subKey', 'clamp'].includes(key))
+      || !Array.isArray(expr.levels) || !expr.levels.length || !object(expr.keys)
+      || expr.levels.some((level) => !Object.hasOwn(expr.keys, level))) {
+      fail('unsupported_expression', 'A place lookup must name the place it reads at every level.');
+    }
+    const { record, version } = select(expr.table);
+    if (record.kind !== 'parameter' || !object(version.value)) {
+      fail('unsupported_table', 'Lookup requires a typed parameter table.', { ruleId: expr.table });
+    }
+    // These tables state no unit for their figures, only the period they cover.
+    const metadata = record.unit === 'json' ? { period: record.period } : record;
+    let found;
+    for (const level of expr.levels) {
+      const key = expression(expr.keys[level], depth + 1);
+      const place = key.known ?? key.given;
+      if (typeof place !== 'string') fail('unsupported_lookup', 'A place lookup needs a place code from a supplied fact.', { ruleId: expr.table });
+      const entries = object(version.value[level]) ? version.value[level]
+        : !record.geoLevel || record.geoLevel === level ? version.value : {};
+      if (Object.hasOwn(entries, place)) { found = entries[place]; break; }
+    }
+    if (found === undefined) {
+      fail('place_not_covered', 'The rule’s table has no entry for this place; no rule outcome was produced.', { ruleId: expr.table });
+    }
+    let value;
+    if (expr.subKey === undefined) value = scalar(found, metadata);
+    else {
+      const selected = byNumber(numbered(found, expr.table, metadata), expr.subKey, expr.clamp, depth);
+      guards.push(`(or ${selected.matched.join(' ')})`);
+      value = selected.value;
+    }
+    if (['Int', 'Real'].includes(value.sort)) return { ...value, unlabelled: !value.unit };
+    return expr.subKey === undefined ? { ...value, known: found } : value;
   }
   function select(id) {
     const selected = release.resolve(id, scope);
@@ -137,18 +193,9 @@ export function compileSharedRules({ release, scope, targets, facts }) {
       const allowed = expr.op === 'lookup' ? ['op', 'table', 'key', 'clamp'] : ['op', 'table', 'key', 'addl', 'from'];
       if (keys.some((key) => !allowed.includes(key))) fail('unsupported_expression', 'The lookup contains unknown fields.');
       const { entries } = table(expr.table);
-      let key = numeric(expression(expr.key, depth + 1));
-      if (key.sort !== 'Int') fail('type_mismatch', 'Lookup keys must be whole numbers; keys are never truncated.');
-      if (expr.clamp !== undefined) {
-        if (!Number.isSafeInteger(expr.clamp)) fail('unsupported_lookup', 'The lookup clamp must be an explicit integer.');
-        key = withTerm(key, `(ite (> ${key.term} ${numericLiteral(expr.clamp)}) ${numericLiteral(expr.clamp)} ${key.term})`);
-      }
-      const matched = entries.map(([n]) => `(= ${key.term} ${numericLiteral(n)})`);
-      let value = entries[0][1];
-      for (const [n, item] of entries.slice(1)) {
-        const metadata = compatible(value, item);
-        value = withTerm(metadata, `(ite (= ${key.term} ${numericLiteral(n)}) ${cast(item, metadata.sort)} ${cast(value, metadata.sort)})`);
-      }
+      const selected = byNumber(entries, expr.key, expr.clamp, depth);
+      const { key, matched } = selected;
+      let { value } = selected;
       if (expr.op === 'lookupAddl') {
         const base = entries.find(([n]) => n === expr.from)?.[1];
         if (!base || !Number.isSafeInteger(expr.from)) fail('unsupported_lookup', 'The extension point must exist in the table.');
@@ -160,6 +207,7 @@ export function compileSharedRules({ release, scope, targets, facts }) {
       guards.push(`(or ${matched.join(' ')})`);
       return value;
     }
+    if (expr.op === 'geoLookup') return byPlace(expr, depth);
     if (expr.op === 'pct') {
       if (keys.some((key) => !['op', 'of', 'rate', 'mode', 'step'].includes(key))
         || !['floor', 'ceil', 'half-up'].includes(expr.mode)
@@ -177,24 +225,35 @@ export function compileSharedRules({ release, scope, targets, facts }) {
     }
     if (keys.some((key) => !['op', 'args'].includes(key)) || !Array.isArray(expr.args)
       || expr.args.length < 1 || expr.args.length > 100) fail('unsupported_expression', 'The record contains an unknown expression shape.');
+    if (expr.op === 'if') {
+      if (expr.args.length !== 3) fail('unsupported_expression', 'The operator has an invalid number of operands.');
+      const condition = boolean(expression(expr.args[0], depth + 1));
+      // When the place settles the condition, the other places' figures and facts are not needed.
+      if (typeof condition.known === 'boolean') return expression(expr.args[condition.known ? 1 : 2], depth + 1);
+      const [yes, no] = expr.args.slice(1).map((value) => expression(value, depth + 1));
+      const metadata = compatible(yes, no);
+      return withTerm(metadata, `(ite ${condition.term} ${cast(yes, metadata.sort)} ${cast(no, metadata.sort)})`);
+    }
     const args = expr.args.map((value) => expression(value, depth + 1));
     const exact = (n) => { if (args.length !== n) fail('unsupported_expression', 'The operator has an invalid number of operands.'); };
     if (['and', 'or', 'not'].includes(expr.op)) {
       if (expr.op === 'not') exact(1);
       args.forEach(boolean);
-      return boolTerm(`(${expr.op} ${args.map(({ term }) => term).join(' ')})`);
-    }
-    if (expr.op === 'if') {
-      exact(3); boolean(args[0]);
-      const metadata = compatible(args[1], args[2]);
-      return withTerm(metadata, `(ite ${args[0].term} ${cast(args[1], metadata.sort)} ${cast(args[2], metadata.sort)})`);
+      const known = args.map((arg) => arg.known);
+      const settled = known.some((value) => typeof value !== 'boolean') ? {}
+        : { known: expr.op === 'not' ? !known[0] : expr.op === 'and' ? known.every(Boolean) : known.some(Boolean) };
+      return { ...boolTerm(`(${expr.op} ${args.map(({ term }) => term).join(' ')})`), ...settled };
     }
     if (['eq', 'ne', 'lt', 'le', 'gt', 'ge'].includes(expr.op)) {
       exact(2);
       const metadata = compatible(args[0], args[1]);
       if (!['eq', 'ne'].includes(expr.op)) args.forEach(numeric);
       const operator = { eq: '=', ne: 'distinct', lt: '<', le: '<=', gt: '>', ge: '>=' }[expr.op];
-      return boolTerm(`(${operator} ${args.map((arg) => cast(arg, metadata.sort)).join(' ')})`);
+      const compared = boolTerm(`(${operator} ${args.map((arg) => cast(arg, metadata.sort)).join(' ')})`);
+      const place = args.findIndex((arg) => typeof arg.known === 'string');
+      const other = expr.args[1 - place];
+      return ['eq', 'ne'].includes(expr.op) && place >= 0 && typeof other === 'string'
+        ? { ...compared, known: (args[place].known === other) === (expr.op === 'eq') } : compared;
     }
     args.forEach(numeric);
     if (['add', 'sub', 'min', 'max'].includes(expr.op)) {
@@ -208,7 +267,9 @@ export function compileSharedRules({ release, scope, targets, facts }) {
     if (expr.op === 'mul') {
       const dimensioned = args.filter((arg) => arg.unit && !arg.literal);
       if (dimensioned.length > 1) fail('unit_mismatch', 'Multiplication needs an explicit conversion when both operands carry units.');
-      const metadata = dimensioned[0] ?? args[0];
+      // A number of people times a table amount is an amount, not a number of people.
+      const amount = dimensioned[0]?.unit === 'count' ? args.find((arg) => arg.unlabelled) : undefined;
+      const metadata = amount ?? dimensioned[0] ?? args[0];
       const sort = args.some((arg) => arg.sort === 'Real') ? 'Real' : 'Int';
       return { ...metadata, sort, term: `(* ${args.map((arg) => cast(arg, sort)).join(' ')})` };
     }

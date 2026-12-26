@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.telephone_allowance.la"
   ],
-  "title": "Louisiana SNAP phoneCents",
-  "statement": "Louisiana SNAP phoneCents",
+  "title": "Louisiana SNAP telephone allowance, monthly",
+  "statement": "Louisiana SNAP telephone allowance, monthly",
   "program": "snap",
   "jurisdiction": "LA",
   "kind": "parameter",
@@ -15,30 +15,71 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 7600,
       "legal_basis": [
         {
-          "citation": "LAC 67:III.19; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "Louisiana | 465 | 0 | 0 | 0 | 0 | 0 | 0 | 76 | 4",
-          "quote_sha256": "b21d3181aefda2b70d915bcb53fe1d2f25d483fa47d4771db36feca7b4e2fbaa"
+          "locator": "Louisiana",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Louisiana | 465 | 0 | 0 | 0 | 0 | 0 | 0 | 76 | 4",
+          "quote_sha256": "a0aa49772119360fb2e0aab8b971e035f30e50edb06d196e2fb1ae15b307d1b5",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $76 is right from October 1, 2025 to September 30, 2026. The amount changed to $79 on October 1, 2026."
       },
-      "title": "Louisiana SNAP phoneCents",
-      "notes": "notes: Louisiana uses standard federal SNAP rules without Broad-Based Cat-El. LA uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Louisiana SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 7900,
+      "legal_basis": [
+        {
+          "citation": "Louisiana Department of Health, SNAP page",
+          "role": "sets",
+          "url": "https://ldh.la.gov/supplemental-nutrition-assistance-program",
+          "locator": "SNAP Benefits Amounts",
+          "quote": "Telephone standard: $79",
+          "quote_sha256": "133299aac3e8a29d524209c572f14e647683fc5e4d1a1989fda49d4149070144",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana, SNAP policy document 398997, B-650-SNAP Deductions",
+          "role": "explains",
+          "url": "https://public.powerdms.com/LADCFS/documents/398997",
+          "locator": "B-650-SNAP",
+          "quote": "Document No./Name B-650-SNAP Deductions ... Effective Date October 1, 2026",
+          "quote_sha256": "5094a1dc982553a5c0b518306d2e7fd97e28a44cdf2e193ff05119158716eda8",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $76 is right from October 1, 2025 to September 30, 2026. The amount changed to $79 on October 1, 2026."
+      },
+      "title": "Louisiana SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. The policy document that holds these amounts is effective October 1, 2026."
     }
   ],
   "origin": [

@@ -59,7 +59,9 @@ an owner decision.
 Scope contains `program`, `jurisdiction`, `on`, and optionally ordered
 `jurisdictions` ending at the requested jurisdiction. A more specific replacement
 requires an explicit authority type and a link to the replaced record.
-Historical retired versions require a closed effective interval. Drafts do not
+Only active versions answer. A retired version is kept for the record and is
+refused on every date, including dates inside its own period, because the rules
+repository retires a figure when it was wrong or has been replaced. Drafts do not
 produce outcomes. Overlapping applicable records remain ambiguous.
 
 Facts are explicit `{ value, unit, period }` objects. The compiler does not infer
@@ -74,6 +76,15 @@ Rounding uses exact rational SMT arithmetic. `pct` requires a supported explicit
 rounding mode and preserves the amount's unit. Integer division floors with a
 positive whole-number divisor. Lookup keys must match an actual table key unless
 the source explicitly specifies a clamp or additional-member extension.
+
+Some tables hold one entry for each place, such as SNAP limits for Alaska and
+Hawaii (`geoLookup`). The place must come from a supplied fact, such as
+`jurisdiction_code`, and must match an entry exactly. A place the table leaves
+out returns `place_not_covered` with no value. When the place settles a
+condition, only the branch for that place is read, so another place's facts are
+not required. Tables that look for a place at a ZIP code, county or city level
+without naming the fact are still refused.
+
 Unsupported shapes, missing facts, type conflicts, ambiguous versions, unknown
 references and inconclusive solver results return `needs_attention` with no
 value. They never become a failed eligibility test or denial.
@@ -127,9 +138,8 @@ node scripts/import-shared-rules.js --replace RULES_DIRECTORY FULL_COMMIT
 ```
 
 The importer requires the exact unchanged source revision. `--replace` keeps the
-installed jurisdiction hierarchy, the records that exist only in this
-application, and the records corrected here that the rules repository does not
-yet carry (listed in the importer). It is a development operation, not an application startup task.
+installed jurisdiction hierarchy and the records that exist only in this
+application. Corrections are made in the rules repository, never here. It is a development operation, not an application startup task.
 A replacement is reviewed as a pull request. With `PA_SHARED_RULES_STORAGE=postgres`,
 run `npm run db:migrate:pa-shared-rules` for the new manifest before starting.
 

@@ -1,0 +1,268 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.az",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Arizona",
+  "statement": "Arizona's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. People who are 65 or older, blind, or disabled qualify with countable income up to 100 percent of the poverty guideline, with no resource test. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. There is no spend down for this group.",
+  "program": "medicaid",
+  "agency": "Arizona Health Care Cost Containment System",
+  "jurisdiction": "AZ",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "AHCCCS Eligibility Policy Manual 413",
+          "role": "sets",
+          "url": "https://epm.azahcccs.gov/EligibilityPolicyManual/Policy/Chapter_400_AHCCCS_Medical_Assistance_Programs/MA0413.htm",
+          "quote": "Income at or below 100% of the FBR or 100% of the FPL",
+          "quote_sha256": "e1ec4175a45520f5dccb50291ddd91346181c5d74f1c962d8ad235addfea4849",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS Eligibility Policy Manual 615, SSI-MAO Standards",
+          "role": "sets",
+          "url": "https://epm.azahcccs.gov/EligibilityPolicyManual/Policy/Chapter_600_Income_Eligibility/MA0615.htm",
+          "locator": "100% of FBR, effective 1/1/2026 to 12/31/2026",
+          "quote": "|Individual |$943.00 |$967.00 |$994.00 | |Couple |$1,415.00 |$1,450.00 |$1,491.00 |",
+          "quote_sha256": "e03869f041d3d80c20c8e9ed7e24a52607744ac5fcd345f267a98ab3ef0362dd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS Fee For Service Provider Manual, chapter 2",
+          "role": "sets",
+          "url": "https://www.azahcccs.gov/PlansProviders/Downloads/FFSProviderManual/FFSChapter2Eligibility.pdf",
+          "quote": "A resource test is only required for the ALTCS program.",
+          "quote_sha256": "52eb76c2a555c1f5077f20971ebeae7c0b6ff582307b2124247552815ab016f9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS Eligibility Requirements, February 1, 2026",
+          "role": "sets",
+          "url": "https://azahcccs.gov/Members/Downloads/EligibilityRequirements.pdf",
+          "locator": "SSI MAO row: 100% FPL, $1,330 Individual, $1,804 Couple, resources N/A",
+          "quote": "Age 65 or older, determined to be blind, or have a disability",
+          "quote_sha256": "150b3644dd73cde27d4a449d4745cc4c4d1d6885d872e72fe418a1ada6ddb3e0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS Eligibility Policy Manual 611 A",
+          "role": "explains",
+          "url": "https://epm.azahcccs.gov/EligibilityPolicyManual/Policy/Chapter_600_Income_Eligibility/611_How_to_Calculate_Income_Eligibility_for_SSIMAO/611A.htm",
+          "quote": "The deduction for 1/2 of earned income does not apply when using the 100% FPL standard",
+          "quote_sha256": "110866105a6a3b4df2e26919411732e4c253e90281e46df279c1139608add38a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, 2026 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12092025.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-26",
+          "quote": "Individual 994.00 2,000.00 2,982.00 2,073.00 1,014.00 Couple 1,491.00 3,000.00",
+          "quote_sha256": "51c8309353bd62896355baeeabfb63b68aca04ae9c16135dd46f012a36903199",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Arizona",
+          "quote": "|Arizona |1634 | |",
+          "quote_sha256": "077309cd848b8907dbb3b02fca7297d690d9ce29c19659be253e0b66a246ffc1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The poverty level group has no resource test, so its resource limits are empty. Arizona tests the SSI rate first and 100 percent of poverty second. In the second test the one half of earnings is not excluded, so less of a worker's pay is ignored than under SSI. The $2,000 and $3,000 resource limits are for SSI itself. A limit stated as a percent of the poverty guideline has no yearly version."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "AHCCCS Eligibility Policy Manual 413",
+          "role": "sets",
+          "url": "https://epm.azahcccs.gov/EligibilityPolicyManual/Policy/Chapter_400_AHCCCS_Medical_Assistance_Programs/MA0413.htm",
+          "quote": "Income at or below 100% of the FBR or 100% of the FPL",
+          "quote_sha256": "e1ec4175a45520f5dccb50291ddd91346181c5d74f1c962d8ad235addfea4849",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS Fee For Service Provider Manual, chapter 2",
+          "role": "sets",
+          "url": "https://www.azahcccs.gov/PlansProviders/Downloads/FFSProviderManual/FFSChapter2Eligibility.pdf",
+          "quote": "A resource test is only required for the ALTCS program.",
+          "quote_sha256": "52eb76c2a555c1f5077f20971ebeae7c0b6ff582307b2124247552815ab016f9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS Eligibility Requirements, February 1, 2026",
+          "role": "sets",
+          "url": "https://azahcccs.gov/Members/Downloads/EligibilityRequirements.pdf",
+          "locator": "SSI MAO row: 100% FPL, $1,330 Individual, $1,804 Couple, resources N/A",
+          "quote": "Age 65 or older, determined to be blind, or have a disability",
+          "quote_sha256": "150b3644dd73cde27d4a449d4745cc4c4d1d6885d872e72fe418a1ada6ddb3e0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "AHCCCS Eligibility Policy Manual 611 A",
+          "role": "explains",
+          "url": "https://epm.azahcccs.gov/EligibilityPolicyManual/Policy/Chapter_600_Income_Eligibility/611_How_to_Calculate_Income_Eligibility_for_SSIMAO/611A.htm",
+          "quote": "The deduction for 1/2 of earned income does not apply when using the 100% FPL standard",
+          "quote_sha256": "110866105a6a3b4df2e26919411732e4c253e90281e46df279c1139608add38a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Arizona",
+          "quote": "|Arizona |1634 | |",
+          "quote_sha256": "077309cd848b8907dbb3b02fca7297d690d9ce29c19659be253e0b66a246ffc1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "The poverty level group has no resource test, so its resource limits are empty. Arizona tests the SSI rate first and 100 percent of poverty second. In the second test the one half of earnings is not excluded, so less of a worker's pay is ignored than under SSI. The $2,000 and $3,000 resource limits are for SSI itself. A limit stated as a percent of the poverty guideline has no yearly version. The 2027 SSI rate is the amount CMS published on November 24, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Arizona on 2026-12-25: 100 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Arizona on 2027-01-05: 100 percent of poverty",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 100,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": "65 or older, blind, or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/AZ/medicaid/medicaid-aged-blind-disabled-standards-az.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -61,6 +61,15 @@
       },
       "legal_basis": [
         {
+          "citation": "42 CFR 435.603(a)(2), as published at 77 FR 17144",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2012/03/23/2012-6560/medicaid-program-eligiblity-changes-under-the-affordable-care-act-of-2010",
+          "locator": "435.603(a)(2)",
+          "quote": "Effective January 1, 2014, the agency must apply the financial methodologies set forth in this section in determining the financial eligibility of all individuals for Medicaid",
+          "quote_sha256": "54602d515eb982d0c7da036d69102e60f4cf59aa3593b0982e1c846dd50f7d35",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 CFR Sec. 435.603; 42 CFR Sec. 435.1200",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
@@ -69,16 +78,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula turns household income, counted the tax way, into a percent of the poverty level. The regulation itself says that way of counting applies from January 1, 2014."
       },
       "title": "CROSS_ENROLLMENT: PercentOfFpl - MAGI Income as % of FPL",
-      "notes": "Encodes the MAGI household income as a percentage of the federal poverty level. Derived from magiAnnualCents / annualFplCents x 100. Used as the routing pivot for Medicaid (<=138%), CHIP (<=200%), and ACA marketplace (138-400%). Statutory anchor: 42 CFR Sec. 435.603 (MAGI income methodology). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Encodes the MAGI household income as a percentage of the federal poverty level. Derived from magiAnnualCents / annualFplCents x 100. Used as the routing pivot for Medicaid (<=138%), CHIP (<=200%), and ACA marketplace (138-400%). Statutory anchor: 42 CFR Sec. 435.603 (MAGI income methodology). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Medicaid uses current monthly income, so the yearly figure is only for sending a family to the right program. The 5 point income disregard is not in this figure."
     }
   ],
   "origin": [

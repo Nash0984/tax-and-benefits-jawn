@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2021-10-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,41 @@
       },
       "legal_basis": [
         {
-          "citation": "WAC 110-15-0001; WA DCYF Working Connections CCDF State Plan @needs-research; 45 CFR 98.20",
+          "citation": "Washington DCYF, Increased Income Eligibility and Lower Family Copayments Begin Oct. 1 (Sept. 20, 2021)",
           "role": "sets",
+          "url": "https://dcyf.wa.gov/services/early-learning-providers/subsidy/communications/2021-09-20",
+          "quote": "Effective Oct. 1, the maximum household income increases from 200% of the U.S. federal poverty level (FPL) to 60% of the State Median Income (SMI).",
+          "quote_sha256": "461d5054b205e9f6ee4bdeddfa1be03a9614c3926cd00890a33b3cdb618bc52b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 110-15-0005",
+          "role": "sets",
+          "url": "https://apps.leg.wa.gov/wac/default.aspx?cite=110-15-0005",
+          "quote": "Sixty percent of the SMI at initial application",
+          "quote_sha256": "b653a64952e37aac2c9d4c7ead21bc6762cc5c753263827c37bb8ccbebd0bb6b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 110-15-0001; WA DCYF Working Connections CCDF State Plan @needs-research; 45 CFR 98.20",
+          "role": "explains",
           "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=110-15-0005",
           "quote": "(f) Have one of the following: (i) Countable income at or below: (A) Sixty percent of the SMI at initial application; or (B) Sixty-five percent of the SMI at reapplication;",
-          "quote_sha256": "4af88cc46a4d5cb7e090c88b4ba279d5a893083ced59d2856c678fd2ac23929f"
+          "quote_sha256": "4af88cc46a4d5cb7e090c88b4ba279d5a893083ced59d2856c678fd2ac23929f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same rule was settled in the first list (workbook.ccdf-config.income-limit-pct.wa). Only the start date changes."
       },
       "title": "fr_wa_ccdf_60smi",
-      "notes": "Washington Working Connections Child Care (CCDF): household gross monthly income estimated at not exceeding 60% of the CY2025 Washington State Median Income (SMI) for the household size. @needs-research - verify against direct WA DCYF CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 60 x stateMedianIncome (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Washington Working Connections Child Care (CCDF): household gross monthly income estimated at not exceeding 60% of the CY2025 Washington State Median Income (SMI) for the household size. @needs-research - verify against direct WA DCYF CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 60 x stateMedianIncome (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit is 65 percent at reapplication, and higher for some child care workers and apprentices."
     }
   ],
   "origin": [

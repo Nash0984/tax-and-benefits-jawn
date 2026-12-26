@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-07-01"
       },
       "status": "active",
       "logic": {
@@ -71,24 +71,42 @@
       },
       "legal_basis": [
         {
-          "citation": "89 Ill. Adm. Code Sec. 112.64; 42 USC 608(a)(1)",
+          "citation": "Illinois TANF State Plan, payment levels",
           "role": "sets",
           "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=175579",
           "quote": "* * Size of Unit | Adult and Child(ren) | Child(ren) Only * 1 | $456 | $342 * 2 | 617 | 463 * 3 | 777 | 583",
-          "quote_sha256": "1ac903b52028bfeee3b98f13f4c5182248de06d99f5012fe4f8fac7068235904"
+          "quote_sha256": "1ac903b52028bfeee3b98f13f4c5182248de06d99f5012fe4f8fac7068235904",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Illinois DHS Policy Manual 03-06-00",
+          "role": "explains",
+          "url": "https://www.dhs.state.il.us/page.aspx?Item=13316",
+          "quote": "The 60-month limit does not apply to child-only cases. This includes cases where the caretaker is not a parent or where the children qualify for TANF and the parent is ineligible for a reason other than the 60-month limit",
+          "quote_sha256": "c6ac9fbb036e4f88d0d019d211f0247e4532b749004e988c914876c0df1c415e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS Assistant Secretary for Planning and Evaluation, Frequently Asked Questions About Child-Only Cases",
+          "role": "explains",
+          "url": "https://www.aspe.hhs.gov/reports/frequently-asked-questions-about-child-only-cases",
+          "locator": "AFDC Quality Control data, October 1996 to June 1997",
+          "quote": "| Illinois | 202,290 | 37,371 | 18% | 43% | 57% |",
+          "quote_sha256": "06b7f76fcfca9728a94f9002486cb9ed20c6800241a3eb515ef11821a91d4d08",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The HHS count of child-only families, from October 1996 to June 1997 data, already shows such cases in this jurisdiction, and its 1998 count shows them under the present program. No source found gives a first date for the category."
       },
       "title": "Illinois TANF child-only cases provide benefits when the adult caretaker is excluded from the assistance unit; only the children receive cash assistance",
-      "notes": "Illinois TANF child-only cases provide benefits when the adult caretaker is excluded from the assistance unit; only the children receive cash assistance Decides: tanf_il_child_only_case. Modality: permission; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Illinois TANF child-only cases provide benefits when the adult caretaker is excluded from the assistance unit; only the children receive cash assistance Decides: tanf_il_child_only_case. Modality: permission; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by July 1, 1997; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.snap_tanf_config.bbce_gross_income_limit_pct.in"
   ],
-  "title": "Indiana bbce gross income limit pct",
-  "statement": "Indiana bbce gross income limit pct",
+  "title": "Indiana SNAP gross income limit, percent of poverty",
+  "statement": "Indiana SNAP gross income limit, percent of poverty",
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "parameter",
@@ -47,6 +47,44 @@
       },
       "title": "Indiana bbce gross income limit pct",
       "notes": "After this date the regular federal gross limit applies, which is also 130 percent. Workbook source file: federalBenefitTables.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": 130,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(a)(1)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "locator": "(a)(1)(i)",
+          "quote": "The income eligibility standards for the 48 contiguous States and the District of Columbia, Guam and the Virgin Islands shall be 130 percent of the Federal income poverty levels for the 48 contiguous States and the District of Columbia.",
+          "quote_sha256": "edd1efd1080f1bb2df6534d41b881788d88e4619ff1010e2c297a86416f7c2a8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ind. Code 12-14-30-4, as amended by Senate Enrolled Act 1 (P.L. 63-2026), section 5",
+          "role": "sets",
+          "url": "https://legiscan.com/IN/text/SB0001/id/3375751/Indiana-2026-SB0001-Enrolled.pdf",
+          "locator": "Section 5",
+          "quote": "(1) may not apply gross income standards higher than the standards specified in 7 U.S.C. 2014(c);",
+          "quote_sha256": "c5a1ede372075e50f5f8253bf0055c49b312fe2fefcd25edcb001d4139e96e04",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Senate Enrolled Act 1 bars a gross limit above the federal one from July 1, 2026, and the federal limit is 130 percent, so the number stays the same."
+      },
+      "title": "Indiana SNAP gross income limit, percent of poverty",
+      "notes": "Workbook source file: federalBenefitTables.ts. Indiana ended broad-based categorical eligibility on this date. The regular federal limit applies, which is also 130 percent."
     }
   ],
   "origin": [

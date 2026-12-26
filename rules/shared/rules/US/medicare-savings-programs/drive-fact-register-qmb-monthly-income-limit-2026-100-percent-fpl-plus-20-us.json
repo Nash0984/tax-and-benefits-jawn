@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-01-01"
       },
       "status": "active",
       "value": "Individual $1,350; couple $1,824 (48 states and DC); Alaska $1,683 and $2,275; Hawaii $1,550 and $2,095",
@@ -27,19 +26,37 @@
           "url": "https://secure.ssa.gov/poms.nsf/lnx/0600815023",
           "quote": "All States except Alaska and Hawaii. | $1,350.00 | $1,824.00 ... Alaska | $1,683.00 | $2,275.00 ... Hawaii | $1,550.00 | $2,095.00",
           "quote_sha256": "4901995a574cbc38a42750659244d59f8df0ae365dec8a454363829f5474b3a1"
+        },
+        {
+          "citation": "42 U.S.C. 1396d(p)(2)(D)(ii)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t42/s1396d",
+          "locator": "1396d(p)(2)(D)(ii)",
+          "quote": "the term “transition month” means each month in a year through the month following the month in which the annual revision of the official poverty line, referred to in subparagraph (A), is published.",
+          "quote_sha256": "0c92f4da25e3e193e8ecbab60fdb85f4e11077edb87af60b4a69e206fdf330eb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMCS Informational Bulletin, 2027 SSI and Spousal Impoverishment Standards (November 24, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Footnote 4",
+          "quote": "Early in the calendar year following the publication of the new federal poverty levels, CMS publishes an annual informational bulletin which includes the Dual Eligible Standards chart for each calendar year.",
+          "quote_sha256": "0692c9027cfb418c4797ab5bd43628a60c0becbb3cfcee8aa5f7af0b74920ad6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit is a percent of the official poverty line, so the 2026 limit stays in use until the 2027 poverty line is published, usually in the middle of January."
       },
       "title": "QMB monthly income limit, 2026 (100 percent FPL plus $20)",
-      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medicaid.gov, Seniors & Medicare and Medicaid Enrollees: 2026 Dual Eligible Standards."
+      "notes": "When the 2027 limits are published, end this version the day before they take effect and add the new figure. Until the month after the new poverty line comes out, the yearly Social Security increase is not counted as income (42 U.S.C. 1396d(p)(2)(D)). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Medicaid.gov, Seniors & Medicare and Medicaid Enrollees: 2026 Dual Eligible Standards."
     }
   ],
   "origin": [

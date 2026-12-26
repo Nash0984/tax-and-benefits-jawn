@@ -1,0 +1,249 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.fl",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Florida",
+  "statement": "Florida's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. People who are 65 or older, or disabled qualify with countable income up to 88 percent of the poverty guideline and resources up to $5,000, or $6,000 for a couple. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $180 a month, or $241 for a couple, with resources up to $5,000, or $6,000 for a couple.",
+  "program": "medicaid",
+  "agency": "Florida Department of Children and Families",
+  "jurisdiction": "FL",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 88,
+        "poverty_level_group_resource_limit_individual_cents": 500000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 18000,
+        "medically_needy_income_couple_cents": 24100,
+        "medically_needy_resource_individual_cents": 500000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. 409.904(1)(a)",
+          "role": "sets",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0409/Sections/0409.904.html",
+          "quote": "a person who is age 65 or older or is determined to be disabled, whose income is at or below 88 percent of the federal poverty level, whose assets do not exceed established limitations, and who is not eligible for Medicare or, if eligible for Medicare, is also eligible for and receiving Medicaid-covered institutional care services, hospice services, or home and community-based services.",
+          "quote_sha256": "a11a8b7046e27f823f6d72c65d8ebd8ba5028e37ce80f1678e18116835e9bf77",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Florida DCF Appendix A-9, July 2026",
+          "role": "sets",
+          "url": "https://www.myflfamilies.com/documents/30451.pdf",
+          "quote": "MEDS-AD/ICP-MEDS/Individual (88% FPL)  $1,171 $ 5,000 MEDS-AD/ICP-MEDS/Couple  $1,588 $ 6,000",
+          "quote_sha256": "31f3cfaab109a9468d103dbb71121e2049f53709e101222412a4b020024fd7c3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Florida DCF Appendix A-9, July 2026",
+          "role": "sets",
+          "url": "https://www.myflfamilies.com/documents/30451.pdf",
+          "quote": "Medically Needy, MNIL-(I)-No income limit $ 180 $ 5,000 Medically Needy, MNIL-(C)-No income limit $ 241 $ 6,000",
+          "quote_sha256": "08fb4c8eba79022d89203d15037bcbf6f118569f00ed1a43e8ae4c2f9d20d89b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, 2026 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib12092025.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-26",
+          "quote": "Individual 994.00 2,000.00 2,982.00 2,073.00 1,014.00 Couple 1,491.00 3,000.00",
+          "quote_sha256": "51c8309353bd62896355baeeabfb63b68aca04ae9c16135dd46f012a36903199",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Florida",
+          "quote": "|Florida |1634 |X |",
+          "quote_sha256": "7c441b9fcb5471cdefb44f4169805e228cedade6ae9f95aefc00fb33bfdbc981",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Florida's poverty level group is called MEDS-AD and runs under a demonstration. A person with Medicare can use it only while getting Medicaid nursing home, hospice, or home and community based services. The SSI resource limits shown are those of SSI itself. A limit stated as a percent of the poverty guideline has no yearly version."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 88,
+        "poverty_level_group_resource_limit_individual_cents": 500000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 18000,
+        "medically_needy_income_couple_cents": 24100,
+        "medically_needy_resource_individual_cents": 500000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. 409.904(1)(a)",
+          "role": "sets",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0409/Sections/0409.904.html",
+          "quote": "a person who is age 65 or older or is determined to be disabled, whose income is at or below 88 percent of the federal poverty level, whose assets do not exceed established limitations, and who is not eligible for Medicare or, if eligible for Medicare, is also eligible for and receiving Medicaid-covered institutional care services, hospice services, or home and community-based services.",
+          "quote_sha256": "a11a8b7046e27f823f6d72c65d8ebd8ba5028e37ce80f1678e18116835e9bf77",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Florida DCF Appendix A-9, January 2027",
+          "role": "sets",
+          "url": "https://ffic.myflfamilies.com/manual/essfiles/30451.pdf",
+          "quote": "MEDS-AD/ICP-MEDS/Individual (88% FPL)  MEDS-AD/ICP-MEDS/Couple  $1,213 $1,645 $ 5,000 $ 6,000",
+          "quote_sha256": "2c352e49b52b0b8fe82bdc6b6112fd461a86b2d65c4e769a96fa59e130084fcd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Florida DCF Appendix A-9, January 2027",
+          "role": "sets",
+          "url": "https://ffic.myflfamilies.com/manual/essfiles/30451.pdf",
+          "quote": "Medically Needy, MNIL-(I)-No income limit Medically Needy, MNIL-(C)-No income limit (Subtract from gross income) $ 180 $ 241 $ 5,000 $ 6,000",
+          "quote_sha256": "63c673b83ed4cd12222b9a302c49a12f484c93603782484b91107713c21493c0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Florida DCF Appendix A-9, January 2027",
+          "role": "sets",
+          "url": "https://ffic.myflfamilies.com/manual/essfiles/30451.pdf",
+          "quote": "Coverage Group SSI/FBR $1029 - Individual",
+          "quote_sha256": "73b4030755f47923b904ec4952f2541d9f6f88e726a3d60f3635a8eaa3014c7b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Florida",
+          "quote": "|Florida |1634 |X |",
+          "quote_sha256": "7c441b9fcb5471cdefb44f4169805e228cedade6ae9f95aefc00fb33bfdbc981",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "Florida's poverty level group is called MEDS-AD and runs under a demonstration. A person with Medicare can use it only while getting Medicaid nursing home, hospice, or home and community based services. The SSI resource limits shown are those of SSI itself. A limit stated as a percent of the poverty guideline has no yearly version. The agency's January 2027 chart keeps the medically needy amounts and uses the $1,029 SSI rate."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Florida on 2026-12-25: 88 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 88,
+        "poverty_level_group_resource_limit_individual_cents": 500000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 18000,
+        "medically_needy_income_couple_cents": 24100,
+        "medically_needy_resource_individual_cents": 500000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Florida on 2027-01-05: 88 percent of poverty",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": 88,
+        "poverty_level_group_resource_limit_individual_cents": 500000,
+        "poverty_level_group_resource_limit_couple_cents": 600000,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 18000,
+        "medically_needy_income_couple_cents": 24100,
+        "medically_needy_resource_individual_cents": 500000,
+        "medically_needy_resource_couple_cents": 600000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/FL/medicaid/medicaid-aged-blind-disabled-standards-fl.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

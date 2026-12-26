@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.mt",
-  "title": "Montana earned income credit for tax year 2026",
-  "statement": "The Montana earned income tax credit for tax year 2026, in cents: 20 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "title": "Montana earned income credit for tax years 2026 and later",
+  "statement": "The Montana earned income tax credit for tax years 2026 and later, in cents: 20 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Montana Department of Revenue",
   "jurisdiction": "MT",
@@ -67,12 +67,64 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 20,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCA 15-30-2318(2)",
+          "role": "sets",
+          "url": "https://leg.mt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0180/0150-0300-0230-0180.html",
+          "quote": "(2) The amount of the credit allowed under subsection (1) is 20% of the amount of the credit determined for the tax year under section 32 of the Internal Revenue Code, 26 U.S.C. 32.",
+          "quote_sha256": "416e6db38d1b72b6787e5e8ae0f323384a7d55f4a5913f34a5ff37984710d834",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MCA 15-30-2318(4)",
+          "role": "sets",
+          "url": "https://leg.mt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0180/0150-0300-0230-0180.html",
+          "locator": "15-30-2318(4)",
+          "quote": "(4) The taxpayer is entitled to a refund equal to the amount by which the credit exceeds the taxpayer's tax liability or, if the taxpayer has no tax liability under this chapter, a refund equal to the amount of the credit.",
+          "quote_sha256": "2d0b9a211b835132c4b3e28cb44eb6613e38a0a0d2804c2be809899ed0dc6d90",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      }
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $400",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 40000
+    },
+    {
+      "name": "$2,000 federal credit: $400 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

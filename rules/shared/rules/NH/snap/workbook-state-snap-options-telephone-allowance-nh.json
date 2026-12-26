@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.telephone_allowance.nh"
   ],
-  "title": "New Hampshire SNAP phoneCents",
-  "statement": "New Hampshire SNAP phoneCents",
+  "title": "New Hampshire SNAP telephone allowance, monthly",
+  "statement": "New Hampshire SNAP telephone allowance, monthly",
   "program": "snap",
   "jurisdiction": "NH",
   "kind": "parameter",
@@ -15,30 +15,62 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 3900,
       "legal_basis": [
         {
-          "citation": "N.H. Admin. Rules He-W 700; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset\nNew Hampshire | 1018 | 373 | 217 | 0 | 0 | 0 | 0 | 39 | 0",
-          "quote_sha256": "7c86d1123a8e1002e7452c759d21d9f673b62df5845ac5a27895b35331c3ca0b"
+          "locator": "New Hampshire",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... New Hampshire | 1018 | 373 | 217 | 0 | 0 | 0 | 0 | 39 | 0",
+          "quote_sha256": "d0c92cc75f87e8e593dc172bcfa58abad5106c94bc6bd97cfedfcf4cd297464c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $39 is right from October 1, 2025 to September 30, 2026. The amount changed to $40 on October 1, 2026."
       },
-      "title": "New Hampshire SNAP phoneCents",
-      "notes": "notes: New Hampshire uses Broad-Based Cat-El at 185% FPL. HC reflects high northern heating costs. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "New Hampshire SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 4000,
+      "legal_basis": [
+        {
+          "citation": "New Hampshire DHHS, Bureau of Family Assistance, SR 26-26",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/sr_htm/html/sr_26-26_dated_10_26.htm",
+          "locator": "Standard Utility Allowances",
+          "quote": "Effective October 1, 2026, the Standard Utility Allowances are as follows: ... | Telephone Only | $40 |",
+          "quote_sha256": "125df5ee689081f0ce4af2d363db3eb2ed7f52b1276c80039a39b891440cc01a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $39 is right from October 1, 2025 to September 30, 2026. The amount changed to $40 on October 1, 2026."
+      },
+      "title": "New Hampshire SNAP telephone allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. New amount for the federal year that began October 1, 2026."
     }
   ],
   "origin": [

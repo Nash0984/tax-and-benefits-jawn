@@ -5,7 +5,7 @@
     "fr_phl_tax_freeze_income"
   ],
   "title": "PHL Senior Tax Freeze - Annual Income Test (Philadelphia Code Sec. 19-1306)",
-  "statement": "PHL Senior Tax Freeze - Annual Income Test (Philadelphia Code Sec. 19-1306)",
+  "statement": "True when total yearly income is $33,500 or less for a single person, or $41,500 or less for a married couple.",
   "program": "philadelphia-property-tax-freeze",
   "jurisdiction": "PHL",
   "kind": "test",
@@ -16,12 +16,16 @@
     {
       "fact": "gross_annual_income",
       "unit": "cents"
+    },
+    {
+      "fact": "married",
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-01-01"
       },
       "status": "active",
       "logic": {
@@ -31,30 +35,87 @@
             {
               "fact": "gross_annual_income"
             },
-            3350000
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "married"
+                },
+                4150000,
+                3350000
+              ]
+            }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 19-1306(2)(b)",
+          "citation": "City of Philadelphia, September 24, 2026 post on the senior tax freeze",
           "role": "sets",
+          "url": "https://www.phila.gov/2026-09-24-philly-seniors-heres-how-to-permanently-freeze-your-property-taxes/",
+          "quote": "|2022 – present |$33,500 or less |$41,500 or less |",
+          "quote_sha256": "f541574445dd4cc857dc1a94cc8d708f97da946ac8598ae1f0eae6c9535d8280",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Code Sec. 19-1306(2)(b)",
+          "role": "explains",
           "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze/",
+          "locator": "Income requirements",
           "quote": "Eligible applicant(s) will have a total income of: $33,500 or less for a single person, or $41,500 or less for a married couple.",
-          "quote_sha256": "40c72f089d25cf2c277620a942ba6d759fca398afda9d78562fa5028b173cfa4"
+          "quote_sha256": "40c72f089d25cf2c277620a942ba6d759fca398afda9d78562fa5028b173cfa4",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The city table gives these limits for people who first qualify in 2022 or later."
       },
       "title": "PHL Senior Tax Freeze - Annual Income Test (Philadelphia Code Sec. 19-1306)",
-      "notes": "Philadelphia Senior Citizen Tax Freeze: gross household annual income must not exceed $33,500 (grossAnnualIncomeCents <= 3350000, i.e. $33,500.00 in cents). The cap is indexed annually by Council ordinance; this axiom reflects the FY2025 threshold. All monetary values are integer cents per ADR-006. Philadelphia Code Sec. 19-1306(2)(b). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Amounts are in cents. The source row gave no start date; this version starts October 1, 2025. For years a person first qualified in 2018 to 2021 the limits are $27,500 and $35,500."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Single, exactly $33,500: within the limit",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_annual_income": 3350000,
+        "married": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Single, one cent over $33,500: over the limit",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_annual_income": 3350001,
+        "married": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Married, exactly $41,500: within the limit",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_annual_income": 4150000,
+        "married": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Married, one cent over $41,500: over the limit",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_annual_income": 4150001,
+        "married": true
+      },
+      "expect": false
     }
   ],
   "origin": [

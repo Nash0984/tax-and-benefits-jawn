@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.ca_liheap_income"
   ],
-  "title": "California HEAP (Home Energy Assistance Program) income limit is 60% of state median income or 150% of FPL, whichever is higher",
-  "statement": "California HEAP (Home Energy Assistance Program) income limit is 60% of state median income or 150% of FPL, whichever is higher",
+  "title": "California HEAP (Home Energy Assistance Program) income limit is 60% of state median income",
+  "statement": "California HEAP (Home Energy Assistance Program) income limit is 60% of state median income",
   "program": "liheap",
   "jurisdiction": "CA",
   "kind": "test",
@@ -14,26 +14,22 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "fpl_150_percent",
+      "fact": "gross_income",
       "unit": "cents"
     },
     {
-      "fact": "gross_income",
+      "fact": "smi_60_percent",
       "unit": "cents"
     },
     {
       "fact": "liheap_ca_income_eligible",
       "unit": "bool"
-    },
-    {
-      "fact": "smi_60_percent",
-      "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2010-10-01"
       },
       "status": "active",
       "logic": {
@@ -44,29 +40,13 @@
               "op": "not",
               "args": [
                 {
-                  "op": "or",
+                  "op": "le",
                   "args": [
                     {
-                      "op": "le",
-                      "args": [
-                        {
-                          "fact": "gross_income"
-                        },
-                        {
-                          "fact": "fpl_150_percent"
-                        }
-                      ]
+                      "fact": "gross_income"
                     },
                     {
-                      "op": "le",
-                      "args": [
-                        {
-                          "fact": "gross_income"
-                        },
-                        {
-                          "fact": "smi_60_percent"
-                        }
-                      ]
+                      "fact": "smi_60_percent"
                     }
                   ]
                 }
@@ -80,24 +60,85 @@
       },
       "legal_basis": [
         {
-          "citation": "CA H&SC Sec. 50711; 42 USC 8624",
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2011, Internet Archive copy",
           "role": "sets",
-          "url": "https://www.csd.ca.gov/Shared%20Documents/2026-Final-LIHEAP-State-Plan.pdf",
-          "quote": "Eligible households can receive one fuel assistance benefit per program year, and their income eligibility is established at 60% State Median Income.",
-          "quote_sha256": "4bcf444090d25ed9d5002fac6dd19a707a7da578561666b0ba0ef6dd69f5758d"
+          "url": "https://web.archive.org/web/20110601000000/http://liheap.ncat.org/tables/FY2011/POP11.htm",
+          "locator": "California row, columns Heat, Crisis, Wx",
+          "quote": "|California |60 SMI |60 SMI |60 SMI | | ... Source: FY 2011 State LIHEAP Plans",
+          "quote_sha256": "ef6e483a6b4a2dfe21c56e3ee8a2f8707beb4c76c64914d25c9358488693ca71",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2010, Internet Archive copy",
+          "role": "explains",
+          "url": "https://web.archive.org/web/20100601000000/http://www.liheap.ncat.org/tables/FY2010/POP10.htm",
+          "locator": "California row, columns Heat, Crisis, Wx",
+          "quote": "|California |75 SMI |60 SMI |60 SMI | | ... Source: FY 2010 State LIHEAP Plans",
+          "quote_sha256": "05453c7d38d1380f3706b0bece26f77c5ea10bc5f3d5ef3d39595c5da10e178e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CA LIHEAP Model Plan, FFY 2023 (10/01/2022 to 09/30/2023), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/sites/default/files/webfiles/docs/2023/state-plans/CA_Plan_2023.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2022 to 09/30/2023 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes State Median Income 60.00%",
+          "quote_sha256": "e91216595204ec832b7b5f7266a64b40878db2341888f5f228af98f6807ee54c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |California |60 SMI |60 SMI |60 SMI |60 SMI |",
+          "quote_sha256": "47bb4adb96a34d864d57198e7f7a21d1b876acbbfda2cc7a07fcaeac888688ee",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule also accepted 150 percent of the poverty guideline. The California plans give one limit, 60 percent of State median income, for every household size."
       },
-      "title": "California HEAP (Home Energy Assistance Program) income limit is 60% of state median income or 150% of FPL, whichever is higher",
-      "notes": "California HEAP (Home Energy Assistance Program) income limit is 60% of state median income or 150% of FPL, whichever is higher Decides: liheap_ca_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "California HEAP (Home Energy Assistance Program) income limit is 60% of state median income",
+      "notes": "Workbook source file: stateRules.ts. In effect by October 1, 2010; the true start is not shown and may be earlier. 60 percent of State median income for every household size. The FY 2010 table gives 75 percent for heating, which federal law allowed only for a time."
+    }
+  ],
+  "tests": [
+    {
+      "name": "4 people at the $79,812 limit and found eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 7981200,
+        "smi_60_percent": 7981200,
+        "liheap_ca_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "4 people at the $79,812 limit but found not eligible breaks the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 7981200,
+        "smi_60_percent": 7981200,
+        "liheap_ca_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "One cent over the limit and found not eligible is allowed",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 7981201,
+        "smi_60_percent": 7981200,
+        "liheap_ca_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

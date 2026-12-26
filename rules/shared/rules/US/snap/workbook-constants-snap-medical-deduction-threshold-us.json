@@ -16,30 +16,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1980-01-01"
       },
       "status": "active",
       "value": 35,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 30 (no citation in the source row)",
+          "citation": "Pub. L. 96-58 secs. 2 and 10, 93 Stat. 390, 392 (Aug. 14, 1979)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(3)",
-          "quote": "(3) Excess medical deduction. That portion of medical expenses in excess of $35 per month, excluding special diets, incurred by any household member who is elderly or disabled as defined in Sec. 271.2.",
-          "quote_sha256": "3b46ae8cc860a62b00cb8e6f4e443b5ef5a825ebabd75739edadee4baee669fd"
+          "url": "https://www.govinfo.gov/app/details/STATUTE-93/STATUTE-93-Pg389",
+          "quote": "an excess medical expense deduction for that portion of the actual cost of allowable medical expenses, incurred by household members who are sixty years of age or over ... that exceed $35 a month ... The provisions of sections 2 and 3 of this Act shall be implemented in all States by January 1, 1980",
+          "quote_sha256": "c99cd563cf65a68d4fe4b42b837ef0668845b4cb09707647846d99b9f4ed066d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.9(d)(3)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "quote": "That portion of medical expenses in excess of $35 per month, excluding special diets, incurred by any household member who is elderly or disabled as defined in § 271.2.",
+          "quote_sha256": "d0d22afd1d51d9f8ece149b538cb4bf38e880a328faa0f99e1a93aebc74df48c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1979 law created the medical deduction for costs over $35 a month, for use everywhere by January 1, 1980. A 1980 law set $25 from October 1981, and the 1981 law cancelled that before it began."
       },
       "title": "SNAP_MEDICAL_DEDUCTION_THRESHOLD",
-      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The $35 threshold is a fixed amount in the law."
     }
   ],
   "origin": [

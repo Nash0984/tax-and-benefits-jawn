@@ -11,18 +11,44 @@
   "unit": "bool",
   "period": "month",
   "inputs": [
-    { "fact": "va_medicaid_parent_locality_group", "unit": "code" },
-    { "fact": "household_size", "unit": "count" },
-    { "fact": "magi_income", "unit": "cents" },
-    { "fact": "group_has_highest_income_standard", "unit": "bool" },
-    { "fact": "x_is_pregnant", "unit": "bool" },
-    { "fact": "x_children_expected_to_deliver", "unit": "count" },
-    { "fact": "lives_in_alaska", "unit": "bool" },
-    { "fact": "lives_in_hawaii", "unit": "bool" }
+    {
+      "fact": "va_medicaid_parent_locality_group",
+      "unit": "code"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "group_has_highest_income_standard",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_is_pregnant",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_children_expected_to_deliver",
+      "unit": "count"
+    },
+    {
+      "fact": "lives_in_alaska",
+      "unit": "bool"
+    },
+    {
+      "fact": "lives_in_hawaii",
+      "unit": "bool"
+    }
   ],
   "versions": [
     {
-      "effective": { "from": "2026-01-13" },
+      "effective": {
+        "from": "2026-01-13"
+      },
       "status": "active",
       "logic": {
         "expr": {
@@ -31,15 +57,47 @@
             {
               "op": "or",
               "args": [
-                { "op": "eq", "args": [{ "fact": "va_medicaid_parent_locality_group" }, "group_i"] },
-                { "op": "eq", "args": [{ "fact": "va_medicaid_parent_locality_group" }, "group_ii"] },
-                { "op": "eq", "args": [{ "fact": "va_medicaid_parent_locality_group" }, "group_iii"] }
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "va_medicaid_parent_locality_group"
+                    },
+                    "group_i"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "va_medicaid_parent_locality_group"
+                    },
+                    "group_ii"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "va_medicaid_parent_locality_group"
+                    },
+                    "group_iii"
+                  ]
+                }
               ]
             },
             {
               "op": "le",
               "args": [
-                { "op": "mul", "args": [{ "fact": "magi_income" }, 1200] },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "magi_income"
+                    },
+                    1200
+                  ]
+                },
                 {
                   "op": "add",
                   "args": [
@@ -52,14 +110,51 @@
                             {
                               "op": "if",
                               "args": [
-                                { "op": "eq", "args": [{ "fact": "va_medicaid_parent_locality_group" }, "group_i"] },
-                                { "op": "lookup", "table": "medicaid.va.lifc-income-limit.group-i", "key": { "fact": "household_size" }, "clamp": 8 },
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "va_medicaid_parent_locality_group"
+                                    },
+                                    "group_i"
+                                  ]
+                                },
+                                {
+                                  "op": "lookup",
+                                  "table": "medicaid.va.lifc-income-limit.group-i",
+                                  "key": {
+                                    "fact": "household_size"
+                                  },
+                                  "clamp": 8
+                                },
                                 {
                                   "op": "if",
                                   "args": [
-                                    { "op": "eq", "args": [{ "fact": "va_medicaid_parent_locality_group" }, "group_ii"] },
-                                    { "op": "lookup", "table": "medicaid.va.lifc-income-limit.group-ii", "key": { "fact": "household_size" }, "clamp": 8 },
-                                    { "op": "lookup", "table": "medicaid.va.lifc-income-limit.group-iii", "key": { "fact": "household_size" }, "clamp": 8 }
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "va_medicaid_parent_locality_group"
+                                        },
+                                        "group_ii"
+                                      ]
+                                    },
+                                    {
+                                      "op": "lookup",
+                                      "table": "medicaid.va.lifc-income-limit.group-ii",
+                                      "key": {
+                                        "fact": "household_size"
+                                      },
+                                      "clamp": 8
+                                    },
+                                    {
+                                      "op": "lookup",
+                                      "table": "medicaid.va.lifc-income-limit.group-iii",
+                                      "key": {
+                                        "fact": "household_size"
+                                      },
+                                      "clamp": 8
+                                    }
                                   ]
                                 }
                               ]
@@ -67,19 +162,49 @@
                             {
                               "op": "mul",
                               "args": [
-                                { "op": "max", "args": [{ "op": "sub", "args": [{ "fact": "household_size" }, 8] }, 0] },
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "household_size"
+                                        },
+                                        8
+                                      ]
+                                    },
+                                    0
+                                  ]
+                                },
                                 {
                                   "op": "lookup",
                                   "table": "medicaid.va.lifc-income-limit.each-additional-person",
                                   "key": {
                                     "op": "if",
                                     "args": [
-                                      { "op": "eq", "args": [{ "fact": "va_medicaid_parent_locality_group" }, "group_i"] },
+                                      {
+                                        "op": "eq",
+                                        "args": [
+                                          {
+                                            "fact": "va_medicaid_parent_locality_group"
+                                          },
+                                          "group_i"
+                                        ]
+                                      },
                                       1,
                                       {
                                         "op": "if",
                                         "args": [
-                                          { "op": "eq", "args": [{ "fact": "va_medicaid_parent_locality_group" }, "group_ii"] },
+                                          {
+                                            "op": "eq",
+                                            "args": [
+                                              {
+                                                "fact": "va_medicaid_parent_locality_group"
+                                              },
+                                              "group_ii"
+                                            ]
+                                          },
                                           2,
                                           3
                                         ]
@@ -97,8 +222,53 @@
                     {
                       "op": "if",
                       "args": [
-                        { "fact": "group_has_highest_income_standard" },
-                        { "op": "mul", "args": [{ "ref": "medicaid.magi.poverty-guideline-for-family-size" }, 5] },
+                        {
+                          "fact": "group_has_highest_income_standard"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "add",
+                              "args": [
+                                {
+                                  "op": "lookup",
+                                  "table": "medicaid.va.five-percent-disregard",
+                                  "key": {
+                                    "ref": "medicaid.magi.family-size"
+                                  },
+                                  "clamp": 8
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "op": "max",
+                                      "args": [
+                                        {
+                                          "op": "sub",
+                                          "args": [
+                                            {
+                                              "ref": "medicaid.magi.family-size"
+                                            },
+                                            8
+                                          ]
+                                        },
+                                        0
+                                      ]
+                                    },
+                                    {
+                                      "op": "lookup",
+                                      "table": "medicaid.va.five-percent-disregard",
+                                      "key": 9
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            1200
+                          ]
+                        },
                         0
                       ]
                     }
@@ -136,12 +306,27 @@
           "locator": "435.603(d)(4)"
         }
       ],
-      "evidence": { "verified_by": "Replit Agent: official Virginia DMAS manuals and eCFR checked", "verified_at": "2026-12-23" },
-      "change": { "by": "Replit Agent", "at": "2026-12-23", "reason": "Compare directly with Virginia's dated dollar schedule and add the required federal disregard without converting the schedule to FPL." }
+      "evidence": {
+        "verified_by": "Replit Agent: official Virginia DMAS manuals and eCFR checked",
+        "verified_at": "2026-12-23"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 5 percent disregard is the whole-dollar amount in Virginia's chart, which its manual subtracts in every example, in place of the exact 5 percent."
+      }
     }
   ],
   "origin": [
-    { "repository": "Virginia Department of Medical Assistance Services", "path": "Medical Assistance Eligibility Manual, Chapter M04, Appendix 3", "locator": "LIFC Income Limits" },
-    { "repository": "Virginia Department of Medical Assistance Services", "path": "Medical Assistance Eligibility Manual, Chapter M00 Appendix", "locator": "Grouping of Localities" }
+    {
+      "repository": "Virginia Department of Medical Assistance Services",
+      "path": "Medical Assistance Eligibility Manual, Chapter M04, Appendix 3",
+      "locator": "LIFC Income Limits"
+    },
+    {
+      "repository": "Virginia Department of Medical Assistance Services",
+      "path": "Medical Assistance Eligibility Manual, Chapter M00 Appendix",
+      "locator": "Grouping of Localities"
+    }
   ]
 }

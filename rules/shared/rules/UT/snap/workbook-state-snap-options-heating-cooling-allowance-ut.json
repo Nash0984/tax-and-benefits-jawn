@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.heating_cooling_allowance.ut"
   ],
-  "title": "Utah SNAP heatingCoolingCents",
-  "statement": "Utah SNAP heatingCoolingCents",
+  "title": "Utah SNAP heating and cooling allowance, monthly",
+  "statement": "Utah SNAP heating and cooling allowance, monthly",
   "program": "snap",
   "jurisdiction": "UT",
   "kind": "parameter",
@@ -15,30 +15,62 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 51400,
       "legal_basis": [
         {
-          "citation": "Utah Admin. Code R986-200; 7 CFR 273.9(d)(6)(iii)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset\nUtah | 514 | 431 | 0 | 0 | 0 | 0 | 0 | 59 | 0",
-          "quote_sha256": "5271e91188a50237255250c16a5ab8cb1d1ad44c00ed4af0e778c894f877571d"
+          "locator": "Utah",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Utah | 514 | 431 | 0 | 0 | 0 | 0 | 0 | 59 | 0",
+          "quote_sha256": "4863a9e29086c1421937e21c3936352f33c7295ef146dfbf2c2ccabb92676223",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $514 is right from October 1, 2025 to September 30, 2026. The amount changed to $532 on October 1, 2026."
       },
-      "title": "Utah SNAP heatingCoolingCents",
-      "notes": "notes: Utah uses standard federal SNAP rules without Broad-Based Cat-El. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Utah SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 53200,
+      "legal_basis": [
+        {
+          "citation": "Utah DWS, Eligibility Manual Table 14",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_14_-_SNAP_Standard_Deduction,_Shelter,_and_Minimum_issuance_Tables.htm",
+          "locator": "Table 14",
+          "quote": "Table Effective: October 1, 2026 ... | Minimum Shelter Deduction | Standard Utility Allowance (SUA) | Non-Heathing/ Cooling Utility Allowance (WOHA) | Telephone Only Allowance (TOA) | Homeless Standard Shelter | ... | 769 | 532 | 446 | 61 | 205.66 |",
+          "quote_sha256": "fc3d4a4fa423b390de85bafb30e376dd4bb97f1c52be2190104d1c4fae644259",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $514 is right from October 1, 2025 to September 30, 2026. The amount changed to $532 on October 1, 2026."
+      },
+      "title": "Utah SNAP heating and cooling allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. New amount for the federal year that began October 1, 2026."
     }
   ],
   "origin": [

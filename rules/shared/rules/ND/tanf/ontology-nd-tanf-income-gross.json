@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-07-01"
       },
       "status": "active",
       "logic": {
@@ -70,11 +70,20 @@
         },
         {
           "citation": "North Dakota TANF Manual Letter, Release 25.1",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.nd.gov/dhs/policymanuals/40019/MLs/2025/TANF%20Release%2025.1%20October%201.2025.pdf",
           "locator": "Overview",
           "quote": "The TANF Standard of Need is increasing by 5% effective October 1, 2025.",
           "quote_sha256": "8e3bdbfdae96341e7b404d10edc4372086ce8dff3c7768f5b61add2b36d528f3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table II.A.2",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "locator": "Table II.A.2",
+          "quote": "North Dakota Standard of Need minus net income",
+          "quote_sha256": "57c28e92339d3be511a39fe216634c5baeb6dfa609f3019a56ee3bd02794425a",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -85,10 +94,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "North Dakota does not test gross income against a payment standard. It compares adjusted net income with the Total TANF Standard of Need, whose basic amount is $962 for one caretaker and two children from October 1, 2025."
+        "reason": "HHS shows the grant as the standard of need less net income on July 1, 2019. In 2000 a different test and formula applied."
       },
       "title": "North Dakota TANF: a household with adjusted net income below the Total TANF Standard of Need meets the income test.",
-      "notes": "countable_income is adjusted net income after disregards and deductions. The standard depends on the number of caretakers and children, plus special items of need. New fact tanf_standard_of_need. Workbook source file: stateRules.ts."
+      "notes": "countable_income is adjusted net income after disregards and deductions. The standard depends on the number of caretakers and children, plus special items of need. New fact tanf_standard_of_need. Workbook source file: stateRules.ts. In effect by July 1, 2019; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

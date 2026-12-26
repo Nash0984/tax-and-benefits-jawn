@@ -15,30 +15,77 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2005-10-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 50,
+      "legal_basis": [
+        {
+          "citation": "Massachusetts EEC, Child Care and Development Fund Plan, October 1, 2005 to September 30, 2007",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/department-of-early-education-and-care-child-care-and-development-fund-state-plan-2006-2007/download",
+          "locator": "Attachment 5, Income Eligibility Requirements",
+          "quote": "Effective Date: October 1, 2005 ... At the time the family first enrolls in a subsidized child care slot, the family's gross monthly income must be at or below 50% of the State Median Income (SMI).",
+          "quote_sha256": "fe46c5c8925ff0458ca8a17ff4ac87717b3ce82044182b7929ebd608e98e7eb4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Massachusetts EEC, news release of June 11, 2025",
+          "role": "sets",
+          "url": "https://www.mass.gov/news/board-of-early-education-and-care-vote-improves-access-to-child-care-financial-assistance",
+          "quote": "raising income eligibility for child care financial assistance from 50% of state median income to 85% of state median income. ... will take effect on January 1, 2026.",
+          "quote_sha256": "24b80472308b74596b3e4e171a360e4e63ec16d26bdb409353c12d77c16eeeda",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit to enter was 50 percent of state median income by October 1, 2005 and until December 31, 2025. It has been 85 percent since January 1, 2026. Families already enrolled could stay up to 85 percent."
+      },
+      "title": "MA Child care assistance (CCDF) income limit (% of SMI)",
+      "notes": "Workbook source file: federalBenefitTables.ts. In effect by October 1, 2005; the true start is not shown and may be earlier. The limit for families applying for the first time."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01"
       },
       "status": "active",
       "value": 85,
       "legal_basis": [
         {
-          "citation": "MA EEC CCDF State Plan FY2024-2025; M.G.L. c. 15D Sec. 5; 45 CFR 98.20",
+          "citation": "Massachusetts EEC, CCFA FY25 Regulatory Changes (December 2025)",
           "role": "sets",
-          "url": "https://www.mass.gov/how-to/apply-for-funds-to-help-pay-for-child-care",
-          "quote": "Household Size | Maximum Monthly Income (before taxes) is 85% of State Median Income",
-          "quote_sha256": "c02e65cee067e345dc99c8ea08dcc207af8bc3f1fd3b4cbec3093495d3c9de0a"
+          "url": "https://www.mass.gov/doc/december-2025-ccfa-policy-and-procedure-slides/download",
+          "quote": "effective January 1, 2026 ... Increase initial eligibility to families with incomes at and up to 85% of ... State Median Income (SMI)",
+          "quote_sha256": "5ad74a4c83a15824ef55e80a031fe58bf0f30c001023a1ab2bb10fd010baa91f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "606 CMR 10.04(2)(a)1",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/child-care-financial-assistance-regulations-606-cmr-1000/download",
+          "quote": "is at or below 85% of the State Median Income at the time of the family's initial enrollment",
+          "quote_sha256": "20dc0483319dd1ec23752f6dbb09b48fe144f546c85fbcd645524683616c8ec8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The limit to enter was 50 percent of state median income by October 1, 2005 and until December 31, 2025. It has been 85 percent since January 1, 2026. Families already enrolled could stay up to 85 percent."
       },
       "title": "MA Child care assistance (CCDF) income limit (% of SMI)",
-      "notes": "notes: Massachusetts CCDF (EEC subsidized child care) threshold at 85% SMI (federal ceiling) per MA EEC CCDF State Plan FY2024-2025 (M.G.L. c. 15D Sec. 5). Activity requirement applies. @source-cited - verify against FY2026 EEC rate schedule when published.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: federalBenefitTables.ts. Families at or below 50 percent get priority."
     }
   ],
   "origin": [

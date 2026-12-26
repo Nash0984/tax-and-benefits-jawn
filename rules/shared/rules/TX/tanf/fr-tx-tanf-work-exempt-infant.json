@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2006-07-01"
       },
       "status": "active",
       "logic": {
@@ -59,20 +59,30 @@
           "role": "sets",
           "url": "https://fhb.hhs.texas.gov/book/export/html/4661",
           "quote": "A member is exempt from participation if he is one of the following. ... A single parent or single caretaker relative caring for a child under age one at initial application.",
-          "quote_sha256": "d6eea2a638ab55bb0dbf357c64a9487441ec680f98e4d53a8204d4f26f6795e0"
+          "quote_sha256": "d6eea2a638ab55bb0dbf357c64a9487441ec680f98e4d53a8204d4f26f6795e0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2006, Table III.B.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2006.pdf",
+          "locator": "Table III.B.1",
+          "quote": "Texas 30 ⁴⁷ Yes ⁴⁸ Yes 60 No exemption ² 12 ⁴⁹",
+          "quote_sha256": "cad116eb6744128744778c7486618ba2054acea7f27acd069898c3d581bd1857",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "HHS shows the exemption for a child under 12 months on July 1, 2006."
       },
       "title": "Texas TANF - Work Exemption: Caretaker of Child Under 12 Months (1 Tex. Admin. Code Sec. 372.321(c)(4))",
-      "notes": "Texas TANF exempts a single caretaker from work-participation requirements when the youngest child in the household is under 12 months of age (infantAgeMonths <= 11). Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "Texas TANF exempts a single caretaker from work-participation requirements when the youngest child in the household is under 12 months of age (infantAgeMonths <= 11). Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2006; the true start is not shown and may be earlier. The age was higher in July 2000."
     }
   ],
   "origin": [

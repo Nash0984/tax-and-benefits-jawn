@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.id",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Idaho",
+  "statement": "Idaho's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. An SSI recipient qualifies, but applies to the agency for Medicaid. The SSI related limit is $1,027 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. There is no spend down for this group.",
+  "program": "medicaid",
+  "agency": "Idaho Department of Health and Welfare",
+  "jurisdiction": "ID",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102700,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "IDAPA 16.03.05.777",
+          "role": "sets",
+          "url": "https://files.dfm.idaho.gov/dfm-admin-website/rules/current/16/160305.pdf",
+          "quote": "An SSI recipient, or an individual who would be SSI eligible if they applied, is eligible for Medicaid if they meet any of the conditions below.",
+          "quote_sha256": "312956e206f49d2282010f9f91401301b46686fbdf88eb26924aeb79b72ebca6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Idaho DHW, Medicaid Program Income Limits, AABD Cash and AABD Medicaid",
+          "role": "sets",
+          "url": "https://healthandwelfare.idaho.gov/medicaid-program-income-limits",
+          "locator": "Effective January 2026",
+          "quote": "|MONTHLY INCOME LIMIT |$1,047 |$1,511* | |RESOURCE LIMIT |$2,000 |$3,000 |",
+          "quote_sha256": "b03fb373a1fc9b52bab8b4ef89f96ab8d502267087609b7f9e0f5165ae4b6553",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDAPA 16.03.05.501.01",
+          "role": "sets",
+          "url": "https://files.dfm.idaho.gov/dfm-admin-website/rules/current/16/160305.pdf",
+          "quote": "Beginning January 1, 2001, the basic allowance increase for a single participant is the dollar amount of the annual cost-of-living increase in the federal SSI benefit rate for a single person.",
+          "quote_sha256": "d847480b0ebd477b8b15075d581cbff70eda76adfd35d216087dd8c389f41049",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDAPA 16.03.05.301.01",
+          "role": "explains",
+          "url": "https://files.dfm.idaho.gov/dfm-admin-website/rules/current/16/160305.pdf",
+          "quote": "To get AABD-Medicaid, the participant does not have to apply for SSI benefits.",
+          "quote_sha256": "3f0052807ac3efd4ba1b765012d8c433035aae34bec8ee1946e0e8e60d6b6cc8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Idaho",
+          "quote": "|Idaho |SSI | |",
+          "quote_sha256": "a90c90517c17fb7f541dfced55c139c6ed8a0b11789b27f654f9ca368e9a91e7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "States known as SSI Criteria States make their own determinations for SSI recipients.",
+          "quote_sha256": "f4c834d1d4a8256e21ceef6560a5b5301b16a693e72e6ffee60ffc520c5b268f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Idaho prints $1,047 and $1,511, which include the $20 SSI exclusion. The table holds the limit after that exclusion, $1,027 and $1,491. The single limit is $33 above the SSI rate because Idaho's basic allowance is higher than SSI. An SSI recipient gets Medicaid under section 777, but SSA does not decide it: the person applies to the Department. No 2027 amount was published on December 25, 2026. Under section 501 the limit rises each January by the dollar increase in SSI, so this version should be replaced once the Department prints the 2027 limits. Idaho has no medically needy group. MACPAC lists the 77 percent figure as a poverty level group, but the rule ties it to the SSI rate, so it is held here as the SSI related limit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Idaho on 2026-12-25: $1,027 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "ssi_criteria",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102700,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": null,
+        "medically_needy_income_couple_cents": null,
+        "medically_needy_resource_individual_cents": null,
+        "medically_needy_resource_couple_cents": null,
+        "medically_needy_covers_aged_blind_disabled": false,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ID/medicaid/medicaid-aged-blind-disabled-standards-id.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-07-01"
       },
       "status": "active",
       "logic": {
@@ -54,24 +54,33 @@
       },
       "legal_basis": [
         {
-          "citation": "NMAC 8.102.430.13; 42 USC 608(a)(7)",
+          "citation": "8.102.410 NMAC",
           "role": "sets",
           "url": "https://www.srca.nm.gov/parts/title08/08.102.0410.html",
           "quote": "(1) NMW/TANF cash assistance shall not be provided to or for an adult or a minor head of household for more than 60 months during the individual's lifetime.",
-          "quote_sha256": "04cc0971b649f637113e8d9b9cc8501c3b19cd50ddee7572af0a98dfd0467c33"
+          "quote_sha256": "04cc0971b649f637113e8d9b9cc8501c3b19cd50ddee7572af0a98dfd0467c33",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Mexico TANF State Plan (in the combined workforce plan, 2020 to 2023)",
+          "role": "sets",
+          "url": "https://wioaplans.dol.gov/node/67576",
+          "quote": "The counting of months began with July 1997 or the first month thereafter in which the individual received TANF cash assistance",
+          "quote_sha256": "9257d6619b8bb097df8ff100ed4e920d989e8cf1c3777e6ccd621c45baa8a397",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The state plan counts months from July 1997, when the first program under the federal law began."
       },
       "title": "New Mexico follows the federal 60-month lifetime limit for NMW cash assistance; the state does not impose a shorter state-level time limit",
-      "notes": "New Mexico follows the federal 60-month lifetime limit for NMW cash assistance; the state does not impose a shorter state-level time limit Decides: tanf_nm_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "New Mexico follows the federal 60-month lifetime limit for NMW cash assistance; the state does not impose a shorter state-level time limit Decides: tanf_nm_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Months count from July 1, 1997."
     }
   ],
   "origin": [

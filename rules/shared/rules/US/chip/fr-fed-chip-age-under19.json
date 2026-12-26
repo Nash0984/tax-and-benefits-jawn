@@ -22,7 +22,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-10-01"
       },
       "status": "active",
       "logic": {
@@ -38,17 +38,40 @@
       },
       "legal_basis": [
         {
+          "citation": "42 U.S.C. 1397jj(c)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1397jj/",
+          "locator": "Subsection (c)(1)",
+          "quote": "The term “child” means an individual under 19 years of age.",
+          "quote_sha256": "b73cecb72595b496ea62938fb7f8a1389bd3283d06301ebfac5509654b883a59",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1397aa(d)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1397aa/",
+          "locator": "Subsection (d)",
+          "quote": "No State is eligible for payments under section 1397ee of this title for child health assistance for coverage provided for periods beginning before October 1, 1997.",
+          "quote_sha256": "424fd35a765c97e1651d3f2e39d144c221840457246c8308ca386051c2433401",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 U.S.C. § 1397jj(b)(1); 42 CFR 457.310(a)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/section-457.310"
         }
       ],
-      "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-18",
-        "reason": "Imported missing CHIP age axiom fr_fed_chip_age_under19 from Nash0984/JAWNmono1 engine/z3/chipRules.ts."
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
-      "title": "CHIP Age Requirement — Child Under Age 19"
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CHIP has covered children under 19 since coverage could first be paid for, October 1, 1997. The age limit is in 1397jj(c)(1), not (b)(1)."
+      },
+      "title": "CHIP Age Requirement — Child Under Age 19",
+      "notes": "Each jurisdiction may choose a lower age in its plan."
     }
   ],
   "tests": [

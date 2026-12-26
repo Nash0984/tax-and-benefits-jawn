@@ -120,6 +120,23 @@
         "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
       },
       "expect": true
+    },
+    {
+      "name": "California: a group that this rule does not list is not a pathway",
+      "on": "2026-12-22",
+      "facts": {
+        "medicaid_coverage_group": "medicaid.magi-coverage-group-work-screen.ca",
+        "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": true,
+        "income_standard_percent_fpl": 261,
+        "household_size": 2,
+        "magi_income": 0,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": false
     }
   ],
   "origin": [

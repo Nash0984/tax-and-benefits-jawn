@@ -16,30 +16,39 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2002-10-01"
       },
       "status": "active",
       "value": "States may use simplified reporting, requiring households to report income changes only when household income exceeds 130% FPL between certification periods.",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab FNS State Options Detail, row 12, column value_description (no citation in the source row)",
+          "citation": "7 U.S.C. 2015(c)(1)(D)(ii) and notes on Pub. L. 107-171 sec. 4109",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.12#p-273.12(a)(5)(v)",
-          "quote": "Reporting when gross income exceeds 130 percent of poverty. A household subject to simplified reporting in accordance with paragraph (a)(5)(i) of this section, whether or not it is required to submit a periodic report, must report when its monthly gross income exceeds the monthly gross income limit for its household size, as defined at Sec. 273.9(a)(1).",
-          "quote_sha256": "b3bc579f69bba56683c814970a94b59c19d74712397629181027297a48f29968"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm",
+          "quote": "report in a manner prescribed by the Secretary if the income of the household for any month exceeds the income standard of eligibility established under section 2014(c)(2) of this title. ... Subsec. (c)(1)(D). Pub. L. 107–171, §4109(2), added subpar. (D). ... Amendment by sections 4109, 4115(b)(2) of Pub. L. 107–171 effective Oct. 1, 2002",
+          "quote_sha256": "8a42a60b316234f44df5240d8077c4346cac5cd1c9f8098ca048c6efefd896f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.12(a)(5)(v)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.12",
+          "quote": "must report when its monthly gross income exceeds the monthly gross income limit for its household size, as defined at § 273.9(a)(1).",
+          "quote_sha256": "4ab0878b7fc6534b6eb9b0ce3c592a46d8469b7a2412d5ed0f841bfb8f41eff0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2002 farm law opened this choice for most households from October 1, 2002. A 2000 rule had allowed it only for households with earnings."
       },
       "title": "Simplified Reporting",
-      "notes": "option_name: Simplified Reporting. eligibility_impact: Reduces mid-period reporting burden for households. benefit_impact: Benefits adjusted at 6-month periodic report or annual recertification. Workbook source file: seedFnsStateOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "option_name: Simplified Reporting. eligibility_impact: Reduces mid-period reporting burden for households. benefit_impact: Benefits adjusted at 6-month periodic report or annual recertification. Workbook source file: seedFnsStateOptions.ts. Households may also have to send a report every 6 months."
     }
   ],
   "origin": [

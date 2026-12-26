@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2000-07-01"
       },
       "status": "active",
       "logic": {
@@ -70,7 +70,7 @@
         },
         {
           "citation": "R.I. Gen. Laws 40-5.2-10(g)(2)",
-          "role": "explains",
+          "role": "sets",
           "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
           "locator": "Subsection (g)(2)",
           "quote": "income in any month shall not include the first five hundred and twenty-five dollars ($525) of gross earnings plus fifty percent (50%) of the gross earnings of the family in excess of five hundred and twenty-five dollars ($525) earned during the month.",
@@ -79,11 +79,20 @@
         },
         {
           "citation": "R.I. Gen. Laws 40-5.2-11(e)",
-          "role": "explains",
+          "role": "sets",
           "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-11.htm",
           "locator": "Subsection (e)",
           "quote": "five hundred ten dollars ($510) (four hundred forty-five dollars ($445) for a family residing in subsidized housing) for the first person; one hundred ninety-one dollars ($191) for the second person; one hundred sixty-four dollars ($164) for the third person; and one hundred twenty-five dollars ($125) for each additional person.",
           "quote_sha256": "f715aa902d2250c7c280a9af42a7c6343593d9edf5b19380c1b795149cf5f5b3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2000, Table II.A.2",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/the_welfare_rules_databook_state_policies_as_of_july_2000.pdf",
+          "locator": "Table II.A.2",
+          "quote": "Rhode Island Cash Assistance Monthly Standard minus net income",
+          "quote_sha256": "9149bf5ef7133c046377ee8f221bb9316aaab2303ca52529f798708425d7f0d8",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -94,10 +103,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Rhode Island compares net income, not gross income, with the payment standard. The first $525 of earnings and half of the rest are left out. The 115 percent of poverty in the title of the paired record is not in the law."
+        "reason": "HHS shows the grant as the monthly standard less net income on July 1, 2000."
       },
       "title": "Rhode Island Works net monthly income must be below the cash assistance payment standard for the household size (218-RICR-20-00-2.15.5).",
-      "notes": "countable_income is unearned income plus earnings after the first $525 and half of the rest. tanfPaymentStandard is $865 a month for three ($800 in subsidized housing). Workbook source file: stateRules.ts."
+      "notes": "countable_income is unearned income plus earnings after the first $525 and half of the rest. tanfPaymentStandard is $865 a month for three ($800 in subsidized housing). Workbook source file: stateRules.ts. In effect by July 1, 2000; the true start is not shown and may be earlier. The $525 disregard used in the test began July 1, 2024."
     }
   ],
   "tests": [

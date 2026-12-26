@@ -15,11 +15,29 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-10-01"
       },
       "status": "active",
       "value": "FPL",
       "legal_basis": [
+        {
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2004, Internet Archive copy",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20040825180915/http://www.ncat.org:80/liheap/tables/FY2004/POP04.htm",
+          "locator": "Utah row, columns Heat, Crisis, Wx",
+          "quote": "State FY 2004 Percent of Poverty Guidelines for LIHEAP Components ... Utah 2004 125 FPG 125 FPG 125 FPG",
+          "quote_sha256": "ec31db339331c8162ff734783b43967d834035c5c697bdeb23f013bb07d59f4c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Utah |150 FPG |150 FPG |150 FPG |200 FPG |",
+          "quote_sha256": "f4b984b18863d3af978b47d7f67e747c2ccb45e6fae4a352d04c5afb71adbc58",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "UAC R982-401",
           "role": "sets",
@@ -29,16 +47,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FY 2004 table already uses the poverty guideline for Utah, and so does every later year. No earlier table was found."
       },
       "title": "Home Energy Assistance Target (HEAT): income limit basis",
-      "notes": "stateDisplayName: Home Energy Assistance Target (HEAT). applicationSeason: October - September (year-round). components: HEAT (LIHEAP-funded heating/cooling); Crisis assistance. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "stateDisplayName: Home Energy Assistance Target (HEAT). applicationSeason: October - September (year-round). components: HEAT (LIHEAP-funded heating/cooling); Crisis assistance. Workbook source file: jurisdictionStaticData.ts. In effect by October 1, 2003; the true start is not shown and may be earlier. The percent was 125 at first and has been 150 since the FY 2009 table."
     }
   ],
   "origin": [

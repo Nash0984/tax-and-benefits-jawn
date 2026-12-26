@@ -29,7 +29,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2021-10-01"
       },
       "status": "active",
       "logic": {
@@ -60,8 +60,44 @@
       },
       "legal_basis": [
         {
-          "citation": "Indiana Housing and Community Development Authority, Energy Assistance Program page (2026-2027)",
+          "citation": "IN LIHEAP Model Plan, FFY 2022 (10/01/2021 to 09/30/2022), revision 1, as filed with HHS",
           "role": "sets",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/IN_Plan_2022.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2021 to 09/30/2022 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes State Median Income 60.00%",
+          "quote_sha256": "9b213d97a6dc3e105d86eb80d650b470faf3ff19343079453b36ee0dbf4a8d99",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IN LIHEAP Model Plan, FFY 2021 (10/01/2020 to 09/30/2021), revision 4, as filed with HHS",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/IN_Plan_2021.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "a. Start Date: 10/01/2020 b. End Date: 09/30/2021 ... 2.1 Designate the income eligibility threshold used for the heating component: ... 1 1 State Median Income 60.00% 2 2 State Median Income 60.00% 3 3 State Median Income 60.00% 4 4 State Median Income 60.00% 5 5 State Median Income 60.00% 6 6 State Median Income 60.00% 7 7 State Median Income 60.00% 8 8 State Median Income 60.00% 9 9 HHS Poverty Guidelines 150.00%",
+          "quote_sha256": "e381286935ceed0ba548473c4df4f739344efb00bcacf7baef6f9bf9b78035c4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IN LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), revision 1, as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2026/state-plans/IN_Plan_2026.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2025 to 09/30/2026 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes State Median Income 60.00%",
+          "quote_sha256": "c7ab130b4639842e3963a3c93c31854bc76b13233c7f5023bc77afbe933d0e25",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Indiana |60 SMI | |60 SMI |200 FPG |",
+          "quote_sha256": "8ce2bdb6018cd35a9f84680fbbeffba1d286585c0cb969f6adde91cdaf11ccbe",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana Housing and Community Development Authority, Energy Assistance Program page (2026-2027)",
+          "role": "explains",
           "url": "https://www.in.gov/ihcda/homeowners-and-renters/low-income-home-energy-assistance-program-liheap",
           "locator": "What are the income and eligibility requirements?",
           "quote": "Indiana households that make 60% of the state median income (60 SMI) or less may qualify for these benefits.",
@@ -70,7 +106,7 @@
         },
         {
           "citation": "Indiana Housing and Community Development Authority, LIHEAP Detailed Model Plan, 10/01/2026 to 09/30/2027, accepted by HHS",
-          "role": "sets",
+          "role": "explains",
           "url": "https://in.gov/ihcda/files/DETAILED%20MODEL%20PLAN%20(LIHEAP)_10_01_2026%20-%20Final.pdf",
           "locator": "Section 2, item 2.1",
           "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes State Median Income 60.00%",
@@ -79,7 +115,7 @@
         },
         {
           "citation": "IN LIHEAP Model Plan, FFY 2026 (10/01/2025 to 09/30/2026), as filed with HHS",
-          "role": "sets",
+          "role": "explains",
           "url": "https://liheapch.acf.gov/docs/2026/state-plans/IN_Plan_2026.pdf",
           "locator": "Section 2, item 2.1",
           "quote": "2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes State Median Income 60.00%",
@@ -94,10 +130,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The rule tested 150 percent of the poverty guideline. Indiana uses 60 percent of State median income."
+        "reason": "The same limit was settled in the first list (fr-in-eap-60smi). Only the start date changes."
       },
       "title": "Indiana LIHEAP income limit is 60% of state median income",
-      "notes": "60 percent of State median income for every household size, in program years 2026 and 2027. Workbook source file: stateRules.ts."
+      "notes": "60 percent of State median income for every household size, in program years 2026 and 2027. Workbook source file: stateRules.ts. From October 1, 2018 to September 30, 2021 the same limit applied, except that the largest households used 150 percent of the poverty guideline."
     }
   ],
   "tests": [

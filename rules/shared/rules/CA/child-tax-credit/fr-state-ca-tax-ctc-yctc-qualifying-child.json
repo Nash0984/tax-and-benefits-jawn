@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-01-01"
       },
       "status": "active",
       "logic": {
@@ -37,6 +37,24 @@
       },
       "legal_basis": [
         {
+          "citation": "Cal. Rev. & Tax. Code 17052.1(a)(1), (c)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052.1",
+          "locator": "(a)(1), (c)",
+          "quote": "(a) (1) For each taxable year beginning on or after January 1, 2019, there shall be allowed against the “net tax,” as defined by Section 17039, a young child tax credit to a qualified taxpayer, in an amount as determined under paragraph (2). ... (c) “Qualifying child” shall have the same meaning as under Section 17052, except that the child shall be younger than six years of age as of the last day of the taxable year.",
+          "quote_sha256": "aa8df6623ab3ed260f9664f4f85799ebfd9a79686a3fa6cea257497e5e73d427",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Franchise Tax Board, 2025 CalEITC Booklet (FTB 3514)",
+          "role": "explains",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+          "locator": "Young Child Tax Credit",
+          "quote": "who have at least one qualifying child who is younger than six years old as of the last day of the taxable year.",
+          "quote_sha256": "0e90943c4043e330958ec272e9f5abed001315d41e9c6e2c885d22097099c254",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Cal. Rev. & Tax. Code Sec. 17052.1",
           "role": "sets",
           "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
@@ -45,16 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Section 17052.1 applies to taxable years beginning on or after January 1, 2019. The old note says earned income is needed; since 2022 it is not. The amount in that note is out of date ($1,189 for 2025)."
       },
       "title": "California Young Child Tax Credit - Qualifying Child Count > 0 (Cal. Rev. & Tax. Code Sec. 17052.1)",
-      "notes": "California Young Child Tax Credit (CalYCTC): filer must have at least one qualifying child under age 6 at the end of the tax year who qualifies for the CalEITC. Credit amount: $1,117 per qualifying young child (TY${JURISDICTION_EITC_TAX_YEAR}), fully refundable. Filer must also be eligible for CalEITC (earned income > 0, AGI <= $${(CA_YCTC_AGI_CEILING_CENTS / 100).toLocaleString()}). Independent state credit - NOT derived from or linked to the federal CTC (IRC Sec. 24). Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "California Young Child Tax Credit (CalYCTC): filer must have at least one qualifying child under age 6 at the end of the tax year who qualifies for the CalEITC. Credit amount: $1,117 per qualifying young child (TY${JURISDICTION_EITC_TAX_YEAR}), fully refundable. Filer must also be eligible for CalEITC (earned income > 0, AGI <= $${(CA_YCTC_AGI_CEILING_CENTS / 100).toLocaleString()}). Independent state credit - NOT derived from or linked to the federal CTC (IRC Sec. 24). Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The credit has needed at least one child under six since it began with taxable year 2019. The count used here must be of children under six."
     }
   ],
   "origin": [

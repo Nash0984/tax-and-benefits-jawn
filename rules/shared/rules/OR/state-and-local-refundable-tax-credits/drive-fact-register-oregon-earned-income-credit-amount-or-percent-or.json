@@ -79,6 +79,58 @@
       },
       "title": "Oregon Earned Income Credit: amount or percent",
       "notes": "Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2031-12-31"
+      },
+      "status": "active",
+      "value": "14% of federal EITC (17% with child under 3)",
+      "legal_basis": [
+        {
+          "citation": "Oregon Laws 2026, chapter 142, section 3 (ORS 315.266(1)(a))",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0142.pdf",
+          "quote": "in an amount equal to [ _nine_ ] **14** percent of the earned income credit allowable to the individual for the same tax year under section 32 of the Internal Revenue Code.",
+          "quote_sha256": "36650612283511ccc20988f69d5bcc65fe8742f90101572312e3054b3e509043",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oregon Laws 2026, chapter 142, section 3 (ORS 315.266(1)(b))",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0142.pdf",
+          "quote": "shall be in an amount equal to [ _12_ ] **17** percent of the earned income credit allowable to the individual for the same tax year under section 32 of the Internal Revenue Code.",
+          "quote_sha256": "175e695b8b55f5d7cdf8b42b5e6320ba3216456be297ed051227cebf432f1a9b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oregon Laws 2007, chapter 880, section 6, as amended by Oregon Laws 2025, chapter 562, section 1 (note under ORS 315.266)",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors315.html",
+          "quote": "ORS 315.266 applies to tax years beginning before January 1, 2032.",
+          "quote_sha256": "90286778fc1fea5228bc1a48d5db7822a30f46fb8b1a1df7cbc0ca65c87defae",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 law sets 14 and 17 percent, and the credit runs through tax year 2031."
+      },
+      "title": "Oregon Earned Income Credit: amount or percent"
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "14% of federal EITC (17% with child under 3)"
     }
   ],
   "origin": [

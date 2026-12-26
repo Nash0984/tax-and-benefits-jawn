@@ -15,21 +15,34 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2009-03-25",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 200,
       "legal_basis": [
         {
-          "citation": "New York OTDA GIS 26DC045",
+          "citation": "New York OTDA, 16-ADM-06 (June 2016)",
           "role": "sets",
-          "url": "https://otda.ny.gov/policy/gis/2026/26DC045.pdf",
+          "url": "https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf",
+          "locator": "Section III",
+          "quote": "on March 25, 2009, as established in 09 ADM-06, OTDA further expanded BBCE for SNAP households that incur and are responsible for paying out-of-pocket dependent care expenses for a member of the SNAP household. OTDA expanded categorical eligibility for these households to 200% of FPL.",
+          "quote_sha256": "a292a0c3385765d3239bc12db928e72020343357dbfd834611b0e154cd31d6f2",
           "retrieved_at": "2026-12-25"
         },
         {
           "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
-          "role": "sets",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row New York",
+          "quote": "|New York |Households with dependent care expenses are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |200% | ... |New York |Households with earned income are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |150% |",
+          "quote_sha256": "cde93dcd53e8a008e829e9314f75680826c643d9e8feba1e4b489043a86fb826",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York OTDA GIS 26DC045",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/gis/2026/26DC045.pdf",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -40,10 +53,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Checked against the source again; the value did not change. 200 percent is right, but only for some households."
+        "reason": "One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
       },
       "title": "NY SNAP bbce gross income limit pct",
-      "notes": "The value was checked again on 2026-12-25 and is right. 200 percent applies with an elderly or disabled member or dependent care costs. 150 percent applies to other households with earned income, and 130 percent to the rest. Workbook source file: seedTier2Jurisdictions.ts."
+      "notes": "The value was checked again on 2026-12-25 and is right. 200 percent applies with an elderly or disabled member or dependent care costs. 150 percent applies to other households with earned income, and 130 percent to the rest. Workbook source file: seedTier2Jurisdictions.ts. It applies to households with dependent care costs, and to older or disabled households since January 1, 2008. Other households have 150 percent with earned income and 130 percent without. Retired 2026-12-25: One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
     }
   ],
   "origin": [

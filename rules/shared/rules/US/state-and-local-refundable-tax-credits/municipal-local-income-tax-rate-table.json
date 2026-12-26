@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tax.municipal-local-income-tax-rate-table",
   "title": "Municipal resident local income and wage tax rates",
-  "statement": "Versioned municipal resident local income and wage tax rate lookup table keyed by municipality code or 7-digit Census Place FIPS (Philadelphia 4260000, Chicago 1714000, New York City 3651000) with a federal 0% fallback.",
+  "statement": "Versioned municipal resident local income and wage tax rate lookup table keyed by municipality code or 7-digit Census Place FIPS (Philadelphia 4260000, Chicago 1714000, New York City 3651000) with a federal 0% fallback. New York City's figure is its top bracket rate; ny.local-income-tax.rates holds its brackets.",
   "program": "state-and-local-refundable-tax-credits",
   "agency": "Municipal Revenue Departments (Philadelphia, Chicago, New York City)",
   "jurisdiction": "US",
@@ -14,7 +14,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01"
+        "from": "2025-07-01",
+        "to": "2026-06-30"
       },
       "status": "active",
       "value": {
@@ -47,6 +48,52 @@
         "at": "2026-12-18",
         "reason": "Add cited municipal local income/wage tax reference table for PHL, CHI, and NYC"
       }
+    },
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": {
+        "municipality": {
+          "PHL": 3.735,
+          "CHI": 0,
+          "NYC": 3.876
+        },
+        "US": 0
+      },
+      "legal_basis": [
+        {
+          "citation": "City of Philadelphia Department of Revenue, Wage Tax rates",
+          "role": "sets",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+          "locator": "Tax rates table",
+          "quote": "July 1, 2026 3.735% 3.425%",
+          "quote_sha256": "b4f78670c39b9ee86b910815ed9357ca146f8211bbb326016dbf13e5c060bd73",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York City Administrative Code § 11-1701 (NYC Personal Income Tax top bracket 3.876%)",
+          "url": "https://www.tax.ny.gov/pit/file/tax_tables.htm",
+          "role": "sets"
+        },
+        {
+          "citation": "Illinois Constitution Art. VII § 6(e) (prohibits municipal income tax without General Assembly authorization)",
+          "url": "https://www.ilga.gov/commission/lrb/con7.htm",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Philadelphia's rate fell to 3.735 percent on July 1, 2026, and the old rate had no end date."
+      },
+      "notes": "New York City's 3.876 percent is its top bracket only; ny.local-income-tax.rates holds all four brackets."
     }
   ],
   "origin": [

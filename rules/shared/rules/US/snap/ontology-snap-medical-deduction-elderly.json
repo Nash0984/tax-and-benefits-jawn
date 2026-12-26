@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1980-01-01"
       },
       "status": "active",
       "logic": {
@@ -81,6 +81,22 @@
       },
       "legal_basis": [
         {
+          "citation": "Pub. L. 96-58 secs. 2 and 10, 93 Stat. 390, 392 (Aug. 14, 1979)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/app/details/STATUTE-93/STATUTE-93-Pg389",
+          "quote": "an excess medical expense deduction for that portion of the actual cost of allowable medical expenses, incurred by household members who are sixty years of age or over ... that exceed $35 a month ... The provisions of sections 2 and 3 of this Act shall be implemented in all States by January 1, 1980",
+          "quote_sha256": "c99cd563cf65a68d4fe4b42b837ef0668845b4cb09707647846d99b9f4ed066d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.9(d)(3)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "quote": "That portion of medical expenses in excess of $35 per month, excluding special diets, incurred by any household member who is elderly or disabled as defined in § 271.2.",
+          "quote_sha256": "d0d22afd1d51d9f8ece149b538cb4bf38e880a328faa0f99e1a93aebc74df48c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "7 CFR 273.9(d)(3)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(3)",
@@ -96,10 +112,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The formula compared dollars with cents, so the amount was 100 times too small."
+        "reason": "The 1979 law created the medical deduction for costs over $35 a month, for use everywhere by January 1, 1980. A 1980 law set $25 from October 1981, and the 1981 law cancelled that before it began."
       },
       "title": "Households with elderly or disabled members may deduct allowable medical expenses in excess of $35 per month",
-      "notes": "Workbook source file: baseRules.ts."
+      "notes": "Workbook source file: baseRules.ts. The $35 threshold is a fixed amount in the law."
     }
   ],
   "tests": [
@@ -112,6 +128,16 @@
         "medical_deduction": 10000
       },
       "expect": true
+    },
+    {
+      "name": "$145 in medical costs with a $100 deduction: fails",
+      "on": "2026-12-01",
+      "facts": {
+        "elderly_or_disabled": true,
+        "medical_expenses": 14500,
+        "medical_deduction": 10000
+      },
+      "expect": false
     }
   ],
   "origin": [

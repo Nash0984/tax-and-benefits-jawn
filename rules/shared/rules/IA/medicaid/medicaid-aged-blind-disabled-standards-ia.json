@@ -1,0 +1,264 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.ia",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Iowa",
+  "statement": "Iowa's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $483 a month, for one person or a couple, with resources up to $10,000 for one person or a couple.",
+  "program": "medicaid",
+  "agency": "Iowa Department of Health and Human Services",
+  "jurisdiction": "IA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 48300,
+        "medically_needy_income_couple_cents": 48300,
+        "medically_needy_resource_individual_cents": 1000000,
+        "medically_needy_resource_couple_cents": 1000000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa HHS RC-0130, Medical Assistance Desk Aid",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/6948/download",
+          "quote": "SSI-Related Medicaid * $2,000 for one person Household Size (couple in own home) $3,000 for a couple 1 2 $994 $1,491",
+          "quote_sha256": "f1c4fcdcda5fd236e2b81b8e5ed7179af2acbb85ea174fd5de95fc055a8a913b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 441-75.8(7)",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/chapter/441.75.pdf",
+          "quote": "Number of Persons 1 2 3 4 5 6 7 8 9 10 MNIL $483 $483 $566 $666 $733 $816 $891 $975 $1058 $1158",
+          "quote_sha256": "da5511974ac67a9cfb854eb991237f96f833f6432d6052dd9dc6c749e78a8038",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 441-75.8(5)",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/chapter/441.75.pdf",
+          "quote": "The resource limit for adults in SSI-related households will be $10,000 per household.",
+          "quote_sha256": "2a58a4836c0295c2699ba6655df9f8bcb03e55d7e1ffd3f87e5363bc844a7966",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa HHS Employees' Manual 8-E",
+          "role": "explains",
+          "url": "https://hhs.iowa.gov/media/18750/download?inline",
+          "quote": "The monthly countable income limits based on SSI are: Single Person Couple 300% of SSI Maximum Benefit $994 $1,491 $2,982",
+          "quote_sha256": "e810dcdacb5fb503b75111b1d55d3559e67ca61af2790dfb7f0fe6872d49ad02",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa HHS Employees' Manual 8-J",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/4016/download?inline",
+          "quote": "To be eligible for the Medically Needy coverage group as SSI-related, the client must meet the SSI criteria for age, blindness, or disability.",
+          "quote_sha256": "22202d579f18ff22a8c3e5e7662f086e37da7f2506ece2ca45cfe0fdfa4804ad",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Iowa",
+          "quote": "|Iowa |1634 |X |",
+          "quote_sha256": "64a293c6df0e9830cb160ca56ec9e1567f7a58397e1cb287c4c798c025fd6f21",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Iowa counts a household of one as two for the medically needy level, so one person and a couple have the same $483. The $10,000 resource limit is for the household. Iowa has no poverty level group for full Medicaid."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 48300,
+        "medically_needy_income_couple_cents": 48300,
+        "medically_needy_resource_individual_cents": 1000000,
+        "medically_needy_resource_couple_cents": 1000000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa HHS RC-0130, Medical Assistance Desk Aid",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/6948/download",
+          "quote": "SSI-Related Medicaid * $2,000 for one person Household Size (couple in own home) $3,000 for a couple 1 2 $994 $1,491",
+          "quote_sha256": "f1c4fcdcda5fd236e2b81b8e5ed7179af2acbb85ea174fd5de95fc055a8a913b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 441-75.8(7)",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/chapter/441.75.pdf",
+          "quote": "Number of Persons 1 2 3 4 5 6 7 8 9 10 MNIL $483 $483 $566 $666 $733 $816 $891 $975 $1058 $1158",
+          "quote_sha256": "da5511974ac67a9cfb854eb991237f96f833f6432d6052dd9dc6c749e78a8038",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa Admin. Code r. 441-75.8(5)",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/chapter/441.75.pdf",
+          "quote": "The resource limit for adults in SSI-related households will be $10,000 per household.",
+          "quote_sha256": "2a58a4836c0295c2699ba6655df9f8bcb03e55d7e1ffd3f87e5363bc844a7966",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa HHS Employees' Manual 8-E",
+          "role": "explains",
+          "url": "https://hhs.iowa.gov/media/18750/download?inline",
+          "quote": "The monthly countable income limits based on SSI are: Single Person Couple 300% of SSI Maximum Benefit $994 $1,491 $2,982",
+          "quote_sha256": "e810dcdacb5fb503b75111b1d55d3559e67ca61af2790dfb7f0fe6872d49ad02",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa HHS Employees' Manual 8-J",
+          "role": "sets",
+          "url": "https://hhs.iowa.gov/media/4016/download?inline",
+          "quote": "To be eligible for the Medically Needy coverage group as SSI-related, the client must meet the SSI criteria for age, blindness, or disability.",
+          "quote_sha256": "22202d579f18ff22a8c3e5e7662f086e37da7f2506ece2ca45cfe0fdfa4804ad",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS Informational Bulletin, November 24, 2026, 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "Supplemental Security Income (SSI), effective 1-1-27",
+          "quote": "Individual 1,029.00 2,000.00 3,087.00 2,143.00 1,049.00 Couple 1,544.00 3,000.00",
+          "quote_sha256": "1935399b24ce2d20a4199b0f79a199e1d72dcee9c8eb92780a5f1932351ed9c9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Iowa",
+          "quote": "|Iowa |1634 |X |",
+          "quote_sha256": "64a293c6df0e9830cb160ca56ec9e1567f7a58397e1cb287c4c798c025fd6f21",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
+          "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2027 amounts are published and start January 1, 2027."
+      },
+      "notes": "Iowa counts a household of one as two for the medically needy level, so one person and a couple have the same $483. The $10,000 resource limit is for the household. Iowa has no poverty level group for full Medicaid. The 2027 SSI rate is the amount CMS published on November 24, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Iowa on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 48300,
+        "medically_needy_income_couple_cents": 48300,
+        "medically_needy_resource_individual_cents": 1000000,
+        "medically_needy_resource_couple_cents": 1000000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Iowa on 2027-01-05: $1,029 a month for one person",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 48300,
+        "medically_needy_income_couple_cents": 48300,
+        "medically_needy_resource_individual_cents": 1000000,
+        "medically_needy_resource_couple_cents": 1000000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IA/medicaid/medicaid-aged-blind-disabled-standards-ia.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

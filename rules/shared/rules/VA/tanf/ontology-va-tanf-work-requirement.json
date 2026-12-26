@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.va_tanf_work_requirement"
   ],
-  "title": "Virginia VIEW requires each participant to take part 35 hours a week, or 30 if employed full time (through September 30, 2026)",
-  "statement": "Virginia VIEW requires each participant to take part 35 hours a week, or 30 if employed full time (through September 30, 2026)",
+  "title": "Virginia VIEW requires each participant to take part in the activities assigned to them (35 hours a week, or 30 if employed full time, through September 30, 2026; no minimum hours since)",
+  "statement": "Virginia VIEW requires each participant to take part in the activities assigned to them (35 hours a week, or 30 if employed full time, through September 30, 2026; no minimum hours since)",
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "test",
@@ -14,11 +14,15 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "employed_full_time",
+      "fact": "view_takes_part_in_assigned_activities",
       "unit": "bool"
     },
     {
       "fact": "tanf_va_work_requirement_met",
+      "unit": "bool"
+    },
+    {
+      "fact": "employed_full_time",
       "unit": "bool"
     },
     {
@@ -110,6 +114,67 @@
       },
       "title": "Virginia VIEW requires each participant to take part 35 hours a week, or 30 if employed full time (through September 30, 2026)",
       "notes": "From October 1, 2026 each activity is fitted to the person (Transmittal 83, the federal TANF pilot). The two-parent and single-parent facts are dropped. Workbook source file: stateRules.ts."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "view_takes_part_in_assigned_activities"
+                }
+              ]
+            },
+            {
+              "fact": "tanf_va_work_requirement_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia TANF Manual Transmittal 83, October 1, 2026",
+          "role": "sets",
+          "url": "https://townhall.virginia.gov/L/GetFile.cfm?File=C:%5CTownHall%5Cdocroot%5CGuidanceDocs_Proposed%5C765%5CGDoc_DSS_8778_20261113.pdf",
+          "quote": "All TANF and TANF-UP recipients who are determined eligible for the VIEW Program and have already signed an Agreement of Personal Responsibility are required to participate in VIEW. Recipients are subject to sanction if they fail to participate without good cause.",
+          "quote_sha256": "223ac60330a4c2b65a0f9bbbd7171b248195d1458eea257a7d15f2e9e1835570",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual Transmittal 83, October 1, 2026",
+          "role": "sets",
+          "url": "https://townhall.virginia.gov/L/GetFile.cfm?File=C:%5CTownHall%5Cdocroot%5CGuidanceDocs_Proposed%5C765%5CGDoc_DSS_8778_20261113.pdf",
+          "quote": "activities no longer have hour requirements with the exception of FEP and VTP as FEP and VTP requirements remain the same.",
+          "quote_sha256": "81c81d5cc09abb97cda17175c849c2ab76c482556ebae6caf5693a465d17a610",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virginia TANF Manual Transmittal 83, October 1, 2026",
+          "role": "sets",
+          "url": "https://townhall.virginia.gov/L/GetFile.cfm?File=C:%5CTownHall%5Cdocroot%5CGuidanceDocs_Proposed%5C765%5CGDoc_DSS_8778_20261113.pdf",
+          "quote": "assessments and reassessments completed on or after October 1, 2026.",
+          "quote_sha256": "55d85cf5dcdba949868ebe6ddc7851628965960be6630443c77cb95ea408f5a2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "From October 1, 2026 the hours are gone, and the duty is to take part in the assigned activities. No fact in the catalog says that, so the version needs one new yes or no fact, view_takes_part_in_assigned_activities."
+      },
+      "title": "Virginia VIEW requires each participant to take part in the activities assigned to them (35 hours a week, or 30 if employed full time, through September 30, 2026; no minimum hours since)",
+      "notes": "Workbook source file: stateRules.ts. There is no hour count. A person meets the requirement by taking part in the activities on their plan, or has good cause."
     }
   ],
   "tests": [
@@ -139,6 +204,33 @@
       "facts": {
         "employed_full_time": false,
         "work_hours": 34,
+        "tanf_va_work_requirement_met": false
+      },
+      "expect": true
+    },
+    {
+      "name": "takes part and is counted as met",
+      "on": "2026-11-15",
+      "facts": {
+        "view_takes_part_in_assigned_activities": true,
+        "tanf_va_work_requirement_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "takes part but is not counted as met",
+      "on": "2026-11-15",
+      "facts": {
+        "view_takes_part_in_assigned_activities": true,
+        "tanf_va_work_requirement_met": false
+      },
+      "expect": false
+    },
+    {
+      "name": "does not take part, so it need not be met",
+      "on": "2026-11-15",
+      "facts": {
+        "view_takes_part_in_assigned_activities": false,
         "tanf_va_work_requirement_met": false
       },
       "expect": true

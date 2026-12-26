@@ -1,0 +1,188 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.ny",
+  "title": "New York Family Assistance (TANF) screening income test",
+  "statement": "True when a new applicant's monthly income passes New York's needs test: gross earnings less $150 for each worker, plus unearned income, under the standard of need for the family, its district and its rent. `new_york_social_services_district` is the district name in lower case with no spaces or punctuation (newyorkcity, stlawrence, erie). It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "New York State Office of Temporary and Disability Assistance",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "shelter_costs",
+      "unit": "cents"
+    },
+    {
+      "fact": "new_york_social_services_district",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "tanf_monthly_gross_earned_income"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            15000,
+                            {
+                              "fact": "tanf_employed_members"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "fact": "tanf_monthly_unearned_income"
+                }
+              ]
+            },
+            {
+              "ref": "tanf.standard-of-need.ny"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Social Services Law 131-a(8)(a)(iii)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/131-A",
+          "locator": "(8)(a)(iii)",
+          "quote": "one hundred fifty dollars of the earned income for such month that\nremains after application of subparagraph (ii) of this paragraph;",
+          "quote_sha256": "a85f3b4755eb983c10c0d6b11d9593b7fbb782d730c45c14efa334b0ccfcb422",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York State TANF State Plan 2024-2026",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/tanf/TANF-State-Plan-2024-2026.pdf",
+          "locator": "Earned Income Disregard",
+          "quote": "In order to qualify for the EID in the month of application, a working applicant must have received public assistance in one of the previous four months, or the working applicant must be eligible for public assistance without the earned income disregard. The amount of assistance is the standard of need less any income which is not disregarded.",
+          "quote_sha256": "1696db05366280b4d06b1b3184dc44f32ec70e115943b82e291f3b9c8b487dc2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OTDA 22-ADM-11",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf",
+          "locator": "Example 1",
+          "quote": "The Disregard Indicator code of “1 - If Eligible, Give Disregard” will automatically grant\nthe disregard if the applicant’s income minus work expense disregard is less than total needs.",
+          "quote_sha256": "6432a502b4652122198050de8c43264068673d4c09f05b43f07b3abea5d8347b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "The $150 work expense disregard and the needs test as the only income test began October 1, 2022 (22-ADM-11). A family that got aid in one of the last 4 months also has half of its pay left out first. The fuel for heating allowance is not in the standard, so a family that pays for its own heat can pass with more pay than this shows."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people in New York City, rent $1,200, earning $938.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 93899,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "shelter_costs": 120000,
+        "new_york_social_services_district": "newyorkcity"
+      },
+      "expect": true
+    },
+    {
+      "name": "Three people in New York City, rent $1,200, earning $939.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 93900,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "shelter_costs": 120000,
+        "new_york_social_services_district": "newyorkcity"
+      },
+      "expect": false
+    },
+    {
+      "name": "Two people in Erie County, rent $100, earning $541.49 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 54149,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "shelter_costs": 10000,
+        "new_york_social_services_district": "erie"
+      },
+      "expect": true
+    },
+    {
+      "name": "Two people in Erie County, rent $100, earning $541.50 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 2,
+        "tanf_monthly_gross_earned_income": 54150,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "shelter_costs": 10000,
+        "new_york_social_services_district": "erie"
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/NY/tanf/tanf-screen-income-under-limit-ny.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

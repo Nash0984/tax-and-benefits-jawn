@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.ut",
-  "title": "Utah earned income credit for tax year 2026",
-  "statement": "The Utah nonrefundable earned income tax credit for tax year 2026, in cents: 20 percent of the federal credit, no more than the Utah wages on the W-2. It is not refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Not refundable, and no more than the Utah W-2 wages or the Utah tax owed; this rule gives the 20 percent figure only.",
+  "title": "Utah earned income credit for tax years 2026 and later",
+  "statement": "The Utah nonrefundable earned income tax credit for tax years 2026 and later, in cents: 20 percent of the federal credit, no more than the Utah wages on the W-2. It is not refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. Not refundable, and no more than the Utah W-2 wages or the Utah tax owed; this rule gives the 20 percent figure only.",
   "program": "earned-income-tax-credit",
   "agency": "Utah State Tax Commission",
   "jurisdiction": "UT",
@@ -58,12 +58,56 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. Not refundable, and no more than the Utah W-2 wages or the Utah tax owed; this rule gives the 20 percent figure only."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 20,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Code 59-10-1044(2)",
+          "role": "sets",
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-P10_1800010118000101.pdf",
+          "quote": "(a) 20% of the amount of the federal earned income tax credit that the qualifying claimant was entitled to claim on a federal income tax return for the current taxable year; and",
+          "quote_sha256": "acd521ddfa6add82f5d9eadcff67826ecc58713c9d06313aef9085012b872ccd",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "Not refundable, and no more than the Utah W-2 wages or the Utah tax owed; this rule gives the 20 percent figure only."
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $400 before the limits",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 40000
+    },
+    {
+      "name": "$2,000 federal credit: $400 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

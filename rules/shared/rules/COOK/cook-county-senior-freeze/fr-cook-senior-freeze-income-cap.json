@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_cook_senior_freeze_income_cap"
   ],
-  "title": "Cook County Senior Freeze - Annual Household Income Cap ($65,000; 35 ILCS 200/15-172)",
-  "statement": "Cook County Senior Freeze - Annual Household Income Cap ($65,000; 35 ILCS 200/15-172)",
+  "title": "Cook County Senior Freeze - Annual Household Income Cap by taxable year (35 ILCS 200/15-172)",
+  "statement": "Cook County Senior Freeze - Annual Household Income Cap by taxable year (35 ILCS 200/15-172)",
   "program": "cook-county-senior-freeze",
   "jurisdiction": "COOK",
   "kind": "test",
@@ -21,7 +21,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2017-01-01",
+        "to": "2025-12-31"
       },
       "status": "active",
       "logic": {
@@ -37,24 +38,162 @@
       },
       "legal_basis": [
         {
-          "citation": "35 ILCS 200/15-172",
+          "citation": "35 ILCS 200/15-172(a), items (6) and (7)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/003502000K15-172.htm",
+          "locator": "Maximum income limitation, (6), (7)",
+          "quote": "property located in a county with 3,000,000 or more inhabitants and (ii) $55,000 for qualified property located in a county with fewer than 3,000,000 inhabitants; ... (7) for taxable years 2018 through 2025, $65,000 for all qualified property;",
+          "quote_sha256": "5a2b1e7d218e3a54bbefca46b427c5de4b6eb568a66d39d147c5625215fe6cd3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "35 ILCS 200/15-172(a), item (6)",
           "role": "sets",
           "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+          "locator": "Maximum income limitation, (6)",
+          "quote": "(6) for taxable year 2017, (i) $65,000 for qualified property located in a county with 3,000,000 or more inhabitants",
+          "quote_sha256": "1bdfb09436dc838ec0f07c81f4ea1d5655ee7429df7e2e5bf1097062c364e438",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "35 ILCS 200/15-172",
+          "role": "explains",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
           "quote": "(7) for taxable years 2018 and thereafter, $65,000 for all qualified property.",
-          "quote_sha256": "ecc091a8affd461d565bccf1df4c66a7cc1cbe622f8ebd223ab65de67bc5bc27"
+          "quote_sha256": "ecc091a8affd461d565bccf1df4c66a7cc1cbe622f8ebd223ab65de67bc5bc27",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $65,000 limit applied in Cook County for taxable years 2017 through 2025. Public Act 104-0452 raised it to $75,000 for 2026, $77,000 for 2027 and $79,000 for 2028 and after. The old rule turned away households with $65,001 to $75,000 for 2026."
       },
-      "title": "Cook County Senior Freeze - Annual Household Income Cap ($65,000; 35 ILCS 200/15-172)",
-      "notes": "Cook County Senior Freeze Exemption income test: annual household income must not exceed $65,000. This is a flat dollar cap, NOT an FPL percentage - encoded in cents per ADR-006 integer-math mandate (6,500,000 cents = $65,000.00). Authority: 35 ILCS 200/15-172. Both this income-cap axiom (fr_cook_senior_freeze_income_cap) and the age axiom (fr_cook_senior_freeze_age_65) must be simultaneously satisfied (SAT). Z3 assertion: annualHouseholdIncomeCents <= 6,500,000 (integer comparison; cents). Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "title": "Cook County Senior Freeze - Annual Household Income Cap by taxable year (35 ILCS 200/15-172)",
+      "notes": "Workbook source file: chi.rules.ts. $65,000 of household income in the year before, for taxable years 2017 through 2025."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "annual_household_income"
+            },
+            7500000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-172(a), item (8)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/003502000K15-172.htm",
+          "locator": "Maximum income limitation, (8)",
+          "quote": "(8) for taxable year 2026, $75,000 for all qualified property;",
+          "quote_sha256": "2bdd7c4ccb703ea668ab6d9e4ed6628760d1edaa002a6b8c1f82a91c2da69a30",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $65,000 limit applied in Cook County for taxable years 2017 through 2025. Public Act 104-0452 raised it to $75,000 for 2026, $77,000 for 2027 and $79,000 for 2028 and after. The old rule turned away households with $65,001 to $75,000 for 2026."
+      },
+      "title": "Cook County Senior Freeze - Annual Household Income Cap by taxable year (35 ILCS 200/15-172)",
+      "notes": "Workbook source file: chi.rules.ts. $75,000 of household income in 2025, for taxable year 2026."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "annual_household_income"
+            },
+            7700000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-172(a), item (9)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/003502000K15-172.htm",
+          "locator": "Maximum income limitation, (9)",
+          "quote": "(9) for taxable year 2027, $77,000 for all qualified property; and",
+          "quote_sha256": "dfe01f747a846f73b74b4a7d967307bd7c79fc8a9eddca66c5cc90529127ca87",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $65,000 limit applied in Cook County for taxable years 2017 through 2025. Public Act 104-0452 raised it to $75,000 for 2026, $77,000 for 2027 and $79,000 for 2028 and after. The old rule turned away households with $65,001 to $75,000 for 2026."
+      },
+      "title": "Cook County Senior Freeze - Annual Household Income Cap by taxable year (35 ILCS 200/15-172)",
+      "notes": "Workbook source file: chi.rules.ts. $77,000 of household income in 2026, for taxable year 2027."
+    },
+    {
+      "effective": {
+        "from": "2028-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "annual_household_income"
+            },
+            7900000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-172(a), item (10)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/003502000K15-172.htm",
+          "locator": "Maximum income limitation, (10)",
+          "quote": "(10) for taxable years 2028 and thereafter, $79,000 for all qualified property.",
+          "quote_sha256": "b1f269b722cfb8147fc7c55bc0ebdbbd7b91c3a82326e767645a6af9176805db",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The $65,000 limit applied in Cook County for taxable years 2017 through 2025. Public Act 104-0452 raised it to $75,000 for 2026, $77,000 for 2027 and $79,000 for 2028 and after. The old rule turned away households with $65,001 to $75,000 for 2026."
+      },
+      "title": "Cook County Senior Freeze - Annual Household Income Cap by taxable year (35 ILCS 200/15-172)",
+      "notes": "Workbook source file: chi.rules.ts. $79,000 of household income in the year before, for taxable year 2028 and after."
     }
   ],
   "origin": [

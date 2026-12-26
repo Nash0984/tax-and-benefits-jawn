@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-07-01"
       },
       "status": "active",
       "logic": {
@@ -53,11 +53,20 @@
         },
         {
           "citation": "Nebraska DHHS Guidance Document, Title 468, Standard of Need and Payment Standards",
-          "role": "explains",
+          "role": "sets",
           "url": "https://dhhs.ne.gov/Guidance%20Docs/Title%20468%20-%20Aid%20to%20Dependent%20Children.pdf",
           "locator": "Standard of Need and Payment Standards for ADC",
           "quote": "Effective July 1, 2025 ... 3 $1,067 $584",
           "quote_sha256": "7a134e3f87a52a7c27dc3325c77fdbe9544c9ffb99941eb2a9f328a3cc1683bd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF, Welfare Rules Databook, July 2019, Table I.E.1",
+          "role": "explains",
+          "url": "https://acf.gov/sites/default/files/documents/opre/2019%20Welfare%20Rules%20Databook%20%28final%2010%2019%202020%29-508.pdf",
+          "locator": "Table I.E.1",
+          "quote": "Nebraska Net income 100% of Standard of Need",
+          "quote_sha256": "7177198aed402bcc4c9b5e32e8b382f864110acce68832bf21088244d69b45db",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -68,10 +77,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Nebraska has no 51 percent of poverty screen. 468 NAC 3 compares net earned income (gross less 20 percent and child care) with the standard of need, which is $1,067 for 3 since July 1, 2025."
+        "reason": "HHS shows this test on July 1, 2019. The 2010 table shows no explicit test."
       },
       "title": "Nebraska Aid to Dependent Children initial income test: net earned income must be less than the standard of need (468 NAC 3)",
-      "notes": "This test applies at first application. An applicant who joins an existing ADC unit is excepted. New fact tanf_standard_of_need: $727, $897, $1,067, $1,237, $1,407, $1,577, $1,747, $1,917 for sizes 1 to 8. Workbook source file: ne.rules.ts."
+      "notes": "This test applies at first application. An applicant who joins an existing ADC unit is excepted. New fact tanf_standard_of_need: $727, $897, $1,067, $1,237, $1,407, $1,577, $1,747, $1,917 for sizes 1 to 8. Workbook source file: ne.rules.ts. In effect by July 1, 2019; the true start is not shown and may be earlier."
     }
   ],
   "tests": [

@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -69,6 +69,24 @@
       },
       "legal_basis": [
         {
+          "citation": "42 CFR 435.603(a)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (a)(2)",
+          "quote": "Effective January 1, 2014, the agency must apply the financial methodologies set forth in this section in determining the financial eligibility of all individuals for Medicaid",
+          "quote_sha256": "54602d515eb982d0c7da036d69102e60f4cf59aa3593b0982e1c846dd50f7d35",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(f)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (f)(1)",
+          "quote": "the household consists of the taxpayer and, subject to paragraph (f)(5) of this section, all persons whom such individual expects to claim as a tax dependent.",
+          "quote_sha256": "7042b4184764dd1f72979a2ace93b0d58208811ecd2eb281db69995dfe6cf59a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "42 CFR 435.603",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-42/section-435.603",
@@ -77,16 +95,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "42 CFR 435.603 states that these household rules apply from January 1, 2014."
       },
       "title": "For MAGI-based eligibility determinations, household composition is determined using tax filing unit rules: taxpayer, spouse if filing jointly, and claimed dependents",
-      "notes": "For MAGI-based eligibility determinations, household composition is determined using tax filing unit rules: taxpayer, spouse if filing jointly, and claimed dependents Decides: medicaid_magi_household_size. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "For MAGI-based eligibility determinations, household composition is determined using tax filing unit rules: taxpayer, spouse if filing jointly, and claimed dependents Decides: medicaid_magi_household_size. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). This is the rule for a taxpayer whom nobody else claims. Married couples living together count each other even when they file separately, and other rules cover dependents and people who do not file."
     }
   ],
   "origin": [

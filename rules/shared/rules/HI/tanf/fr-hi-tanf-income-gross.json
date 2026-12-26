@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2007-07-01"
       },
       "status": "active",
       "logic": {
@@ -72,21 +72,24 @@
           "role": "sets",
           "url": "https://humanservices.hawaii.gov/wp-content/uploads/2024/12/Hawaii_TANF_State_Plan_Signed_Certified-Eff_20231001.pdf",
           "quote": "In accordance with section 17-676.54.1, HAR, a household’s total monthly gross income may not exceed one hundred eighty-five percent (185%) of Hawaii’s 2006 FPG for the applicable household size.",
-          "quote_sha256": "abb617f57584c05f987090bdd70f4a8b6227000c3072b8f69c8e667b78d1a45c"
+          "quote_sha256": "abb617f57584c05f987090bdd70f4a8b6227000c3072b8f69c8e667b78d1a45c",
+          "retrieved_at": "2026-12-25"
         },
         {
           "citation": "HAR Sec. 17-676-54.1(a)(1)",
           "role": "sets",
           "url": "https://humanservices.hawaii.gov/wp-content/uploads/2019/03/HAR-17-676-INCOME.pdf",
           "quote": "the household’s total monthly gross income does not exceed one hundred eighty-five percent of the household’s standard of need;",
-          "quote_sha256": "85b58b7abeb461723ef4608e08dac302ebaa0e7d82e5fa9e851cf925f0eeebdd"
+          "quote_sha256": "85b58b7abeb461723ef4608e08dac302ebaa0e7d82e5fa9e851cf925f0eeebdd",
+          "retrieved_at": "2026-12-25"
         },
         {
           "citation": "HRS Sec. 346-53(a)",
-          "role": "implements",
+          "role": "sets",
           "url": "https://www.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0346/HRS_0346-0053.htm",
           "quote": "The standard of need shall be determined by dividing the 2006 federal poverty level by twelve and rounding down the quotient.",
-          "quote_sha256": "e584d451d0fb1f334a49a9dbd6c2dbd8b09976c47c194208db742eef1770ac91"
+          "quote_sha256": "e584d451d0fb1f334a49a9dbd6c2dbd8b09976c47c194208db742eef1770ac91",
+          "retrieved_at": "2026-12-25"
         },
         {
           "citation": "HHS, Annual Update of the HHS Poverty Guidelines, 71 FR 3848 (Jan. 24, 2006), table for Hawaii",
@@ -94,20 +97,39 @@
           "url": "https://www.govinfo.gov/content/pkg/FR-2006-01-24/pdf/06-624.pdf",
           "locator": "71 FR 3848-3849, 2006 Poverty Guidelines for Hawaii",
           "quote": "2006 POVERTY GUIDELINES FOR HAWAII Persons in family unit Poverty guideline 1 $11,270 2 15,180 3 19,090 4 23,000 5 26,910 6 30,820 7 34,730 8 38,640 For family units with more than 8 persons, add $3,910 for each additional person.",
-          "quote_sha256": "1b291fa87ce9eedc921bdcb7a97419dac88d78e44b45125655faac462182449c"
+          "quote_sha256": "1b291fa87ce9eedc921bdcb7a97419dac88d78e44b45125655faac462182449c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii Session Laws 2006, Act 287, section 5",
+          "role": "explains",
+          "url": "https://data.capitol.hawaii.gov/sessions/sessionlaws/Years/SLH2006/SLH2006_Act287.pdf",
+          "locator": "Section 5",
+          "quote": "This Act shall take effect on July 1, 2007",
+          "quote_sha256": "aababd5b548c70e29a5008c3f86dfcefb9af4134d528399426d43caa7abb4e2c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Hawaii Session Laws 2006, Act 287, section 2",
+          "role": "sets",
+          "url": "https://data.capitol.hawaii.gov/sessions/sessionlaws/Years/SLH2006/SLH2006_Act287.pdf",
+          "locator": "Section 1",
+          "quote": "The purpose of this Act is to adjust the State's standard of need by updating it to reflect the 2006 federal poverty level for Hawaii.",
+          "quote_sha256": "e85d8669190213d6d7c915004e3f1d3ef61c262c0cca32cafdd0703523fb7591",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-19: quotes read in the Federal Register notice (71 FR 3848), the HRS and the HAR text now linked",
-        "verified_at": "2026-12-19"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
-        "at": "2026-12-19",
-        "reason": "The logic compared gross income with the TANF payment standard. The state plan, section 10.1, and HAR Sec. 17-676-54.1 set the limit at 185 percent of the standard of need, which HRS Sec. 346-53(a) fixes at the 2006 Hawaii poverty guideline divided by twelve and rounded down. The rule now computes that limit by household size from the 2006 figures in the Federal Register."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Act 287 of 2006 moved the need standard to the 2006 poverty level, effective July 1, 2007."
       },
       "title": "Hawaii TANF - Gross Income Test: 185 Percent of the 2006 Standard of Need (HAR Sec. 17-676-54.1)",
-      "notes": "What changed, 2026-12-19: the logic no longer reads tanfPaymentStandard. The limit is 185 percent of the standard of need. The standard of need is the 2006 Hawaii poverty guideline for the household size (71 FR 3848, tables in tanf.hi.poverty-guideline-2006), divided by twelve and rounded down to whole dollars (HRS Sec. 346-53(a)), then multiplied by 185 percent and rounded down to whole dollars. For three people: $19,090 / 12 = $1,590, and 185 percent of $1,590 is $2,941, the figure the Hawaii Department of Human Services publishes at humanservices.hawaii.gov/bessd/tanf/. The state plan words the limit as 185 percent of the 2006 guideline; applied directly to $19,090 that gives $2,943 a month. The rule follows the HAR and the published $2,941, which differ by $2. This test covers the gross income limit only. The net income test against the standard of assistance (HAR Sec. 17-676-54.1(a)(2)) is a separate rule. HAR Sec. 17-641 and the 45 percent figure in the earlier notes are not in the sources read."
+      "notes": "What changed, 2026-12-19: the logic no longer reads tanfPaymentStandard. The limit is 185 percent of the standard of need. The standard of need is the 2006 Hawaii poverty guideline for the household size (71 FR 3848, tables in tanf.hi.poverty-guideline-2006), divided by twelve and rounded down to whole dollars (HRS Sec. 346-53(a)), then multiplied by 185 percent and rounded down to whole dollars. For three people: $19,090 / 12 = $1,590, and 185 percent of $1,590 is $2,941, the figure the Hawaii Department of Human Services publishes at humanservices.hawaii.gov/bessd/tanf/. The state plan words the limit as 185 percent of the 2006 guideline; applied directly to $19,090 that gives $2,943 a month. The rule follows the HAR and the published $2,941, which differ by $2. This test covers the gross income limit only. The net income test against the standard of assistance (HAR Sec. 17-676-54.1(a)(2)) is a separate rule. HAR Sec. 17-641 and the 45 percent figure in the earlier notes are not in the sources read. The need standard used the 1993 poverty level before July 1, 2007."
     }
   ],
   "tests": [

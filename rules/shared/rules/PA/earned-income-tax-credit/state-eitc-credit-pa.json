@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.pa",
-  "title": "Pennsylvania earned income credit for tax year 2026",
-  "statement": "The Working Pennsylvanians Tax Credit for tax year 2026, in cents: 10 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "title": "Pennsylvania earned income credit for tax years 2026 and later",
+  "statement": "The Working Pennsylvanians Tax Credit for tax years 2026 and later, in cents: 10 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Pennsylvania Department of Revenue",
   "jurisdiction": "PA",
@@ -76,6 +76,59 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 10,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fiscal Code sec. 1603-W.2(c), added by Act 45 of 2025",
+          "role": "sets",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+          "quote": "(c) Amount of tax credit.--The tax credit shall be equal to 10% of the Federal earned income tax credit received by the taxpayer for the same taxable year.",
+          "quote_sha256": "7926b0366e6421c84cd713868940e003c0967925e8d41869dc316a6c540ea6a1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fiscal Code sec. 1603-W.2(d), Act 45 of 2025",
+          "role": "sets",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+          "locator": "sec. 1603-W.2(d)",
+          "quote": "(d) Credit refundable.--If the amount of credit which the qualified taxpayer is eligible to receive under this section exceeds the qualified taxpayer's tax liability, the department shall refund the excess amount to the qualified taxpayer.",
+          "quote_sha256": "9f9818d493b4a1e3c21a359aec2988a52d201f995fce9d5b28060bf7b44e7296",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "Fiscal Code art. XVI-W.2, applicability, Act 45 of 2025",
+          "role": "sets",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0045..HTM",
+          "locator": "art. XVI-W.2, applicability",
+          "quote": "This article shall apply to taxable years beginning after December 31, 2024.",
+          "quote_sha256": "47bed525671b44e567e0a1fc4695c1e4abc974cb3b38f5856d3a039e27efbd12",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      }
     }
   ],
   "tests": [
@@ -94,6 +147,14 @@
         "federal_eitc": 64900
       },
       "expect": 6490
+    },
+    {
+      "name": "$2,000 federal credit: $200 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 20000
     }
   ],
   "origin": [

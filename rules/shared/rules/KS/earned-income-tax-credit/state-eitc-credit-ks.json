@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.ks",
-  "title": "Kansas earned income credit for tax year 2026",
-  "statement": "The Kansas earned income tax credit for tax year 2026, in cents: 17 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "title": "Kansas earned income credit for tax years 2026 and later",
+  "statement": "The Kansas earned income tax credit for tax years 2026 and later, in cents: 17 percent of the federal credit. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Kansas Department of Revenue",
   "jurisdiction": "KS",
@@ -67,12 +67,63 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "pct",
+          "of": {
+            "fact": "federal_eitc"
+          },
+          "rate": 17,
+          "mode": "half-up"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "K.S.A. 79-32,205(a)",
+          "role": "sets",
+          "url": "https://www.ksrevisor.gov/statutes/chapters/ch79/079_032_0205.html",
+          "quote": "an amount equal to 18% for tax years 2010 through 2012, and an amount equal to 17% for tax year 2013, and all tax years thereafter, of the amount of the earned income credit allowed against such taxpayer's federal income tax liability",
+          "quote_sha256": "f13ed9fb11e289946ac8b79bd838495975788918055233d7d8ab0997b16783b2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "K.S.A. 79-32,205(b)",
+          "role": "sets",
+          "url": "https://www.ksrevisor.gov/statutes/chapters/ch79/079_032_0205.html",
+          "quote": "(b) If the amount of the credit allowed by subsection (a) exceeds the taxpayer's income tax liability imposed under the Kansas income tax act, such excess amount shall be refunded to the taxpayer.",
+          "quote_sha256": "2df7ee3adc8aae8b7c62e1874a7ff99c04fe09939528d2047b182b28aebc02f4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      }
     }
   ],
   "tests": [
     {
       "name": "$2,000 federal credit: $340",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 200000
+      },
+      "expect": 34000
+    },
+    {
+      "name": "$2,000 federal credit: $340 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 200000
       },

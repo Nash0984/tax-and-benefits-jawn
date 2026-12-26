@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.pa_snap_work_exemptions"
   ],
-  "title": "Pennsylvania SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or already meeting",
-  "statement": "Pennsylvania SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or already meeting",
+  "title": "Pennsylvania SNAP time limit exemptions for people under 18 or age 65 and older, pregnant, caring for a child under 6, or medically certified as unfit for employment",
+  "statement": "Pennsylvania SNAP time limit exemptions for people under 18 or age 65 and older, pregnant, caring for a child under 6, or medically certified as unfit for employment",
   "program": "snap",
   "jurisdiction": "PA",
   "kind": "test",
@@ -18,11 +18,11 @@
       "unit": "count"
     },
     {
-      "fact": "caring_child_under_6",
+      "fact": "is_pregnant",
       "unit": "bool"
     },
     {
-      "fact": "is_pregnant",
+      "fact": "caring_child_under_6",
       "unit": "bool"
     },
     {
@@ -32,16 +32,12 @@
     {
       "fact": "snap_pa_work_exempt",
       "unit": "bool"
-    },
-    {
-      "fact": "work_registered",
-      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-11-01"
       },
       "status": "active",
       "logic": {
@@ -80,9 +76,6 @@
                     },
                     {
                       "fact": "medically_unfit"
-                    },
-                    {
-                      "fact": "work_registered"
                     }
                   ]
                 }
@@ -96,24 +89,71 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 501.3; 7 CFR 273.24(b)(1)",
+          "citation": "Pennsylvania DHS, SNAP Work Requirements; same date in Operations Memorandum 25-10-02 (Oct. 27, 2025)",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/resources/snap/snap-work-requirements-abawds",
+          "quote": "starting on November 1, 2025, even more people will be subject to SNAP work requirements and time limits ... Are between 18-64 years old;",
+          "quote_sha256": "42bfbb322aac8f3a8460a2e1611420bfe30734733dd1e49ba1325a44f7e97414",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 U.S.C. 2015(o)(3) and (d)(2)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm",
-          "quote": "Paragraph (2) shall not apply to an individual if the individual is - (A) under 18, or over 65, years of age; (B) medically certified as physically or mentally unfit for employment; (C) a parent or other member of a household with responsibility for a dependent child under 14 years of age; (D) otherwise exempt under subsection (d)(2); (E) a pregnant woman;",
-          "quote_sha256": "7bce32dca020dcf93aab08ce59e621b5c55db32511d3708c449e66f87a2ca67a"
+          "quote": "(A) under 18, or over 65, years of age; ... (B) medically certified as physically or mentally unfit for employment; ... (D) otherwise exempt under subsection (d)(2); ... (E) a pregnant woman; ... with responsibility for the care of a dependent child under age six",
+          "quote_sha256": "d662f63dc72fd45da6811ec5525ed9a409258227612d6d4ffc1453a3edf1bfea",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The age line of 65 in this list comes from the 2025 law, which Pennsylvania began to apply on November 1, 2025. The other exemptions on the list are older. The stored test also exempted anyone already registered for work. The law has no such exemption: people who must register for work are the ones the time limit covers. That part is taken out."
       },
-      "title": "Pennsylvania SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or already meeting",
-      "notes": "Pennsylvania SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or already meeting work registration requirements (7 CFR 273.24(b)(1): age exemption raised from 55+ to 65+ by P.L. 119-21 Sec.10102, eff. July 4, 2025) Decides: snap_pa_work_exempt. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Pennsylvania SNAP time limit exemptions for people under 18 or age 65 and older, pregnant, caring for a child under 6, or medically certified as unfit for employment",
+      "notes": "Workbook source file: stateRules.ts. People who meet another exemption in 7 U.S.C. 2015(d)(2), and American Indians, are exempt too."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pregnant, marked not exempt",
+      "on": "2026-12-01",
+      "facts": {
+        "is_pregnant": true,
+        "caring_child_under_6": false,
+        "medically_unfit": false,
+        "age": 30,
+        "snap_pa_work_exempt": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Age 65, marked exempt",
+      "on": "2026-12-01",
+      "facts": {
+        "is_pregnant": false,
+        "caring_child_under_6": false,
+        "medically_unfit": false,
+        "age": 65,
+        "snap_pa_work_exempt": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Age 64 with no exemption",
+      "on": "2026-12-01",
+      "facts": {
+        "is_pregnant": false,
+        "caring_child_under_6": false,
+        "medically_unfit": false,
+        "age": 64,
+        "snap_pa_work_exempt": false
+      },
+      "expect": true
     }
   ],
   "origin": [

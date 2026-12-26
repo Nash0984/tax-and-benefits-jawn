@@ -1,0 +1,293 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.standard-of-need.mo",
+  "title": "Missouri Temporary Assistance standard of need",
+  "statement": "The monthly standard of need that the three Missouri income tests use, in cents: $846 for three people. It has not changed since July 1, 1993.",
+  "program": "tanf",
+  "agency": "Missouri Department of Social Services, Family Support Division",
+  "jurisdiction": "MO",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "1993-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tanf_budget_group_size"
+                },
+                1
+              ]
+            },
+            39300,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "tanf_budget_group_size"
+                    },
+                    2
+                  ]
+                },
+                67800,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "tanf_budget_group_size"
+                        },
+                        3
+                      ]
+                    },
+                    84600,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "tanf_budget_group_size"
+                            },
+                            4
+                          ]
+                        },
+                        99000,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "le",
+                              "args": [
+                                {
+                                  "fact": "tanf_budget_group_size"
+                                },
+                                5
+                              ]
+                            },
+                            112300,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "le",
+                                  "args": [
+                                    {
+                                      "fact": "tanf_budget_group_size"
+                                    },
+                                    6
+                                  ]
+                                },
+                                124700,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "le",
+                                      "args": [
+                                        {
+                                          "fact": "tanf_budget_group_size"
+                                        },
+                                        7
+                                      ]
+                                    },
+                                    137200,
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "le",
+                                          "args": [
+                                            {
+                                              "fact": "tanf_budget_group_size"
+                                            },
+                                            8
+                                          ]
+                                        },
+                                        148900,
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "le",
+                                              "args": [
+                                                {
+                                                  "fact": "tanf_budget_group_size"
+                                                },
+                                                9
+                                              ]
+                                            },
+                                            160600,
+                                            {
+                                              "op": "if",
+                                              "args": [
+                                                {
+                                                  "op": "le",
+                                                  "args": [
+                                                    {
+                                                      "fact": "tanf_budget_group_size"
+                                                    },
+                                                    10
+                                                  ]
+                                                },
+                                                172200,
+                                                {
+                                                  "op": "if",
+                                                  "args": [
+                                                    {
+                                                      "op": "le",
+                                                      "args": [
+                                                        {
+                                                          "fact": "tanf_budget_group_size"
+                                                        },
+                                                        11
+                                                      ]
+                                                    },
+                                                    183900,
+                                                    {
+                                                      "op": "if",
+                                                      "args": [
+                                                        {
+                                                          "op": "le",
+                                                          "args": [
+                                                            {
+                                                              "fact": "tanf_budget_group_size"
+                                                            },
+                                                            12
+                                                          ]
+                                                        },
+                                                        195600,
+                                                        {
+                                                          "op": "add",
+                                                          "args": [
+                                                            195600,
+                                                            {
+                                                              "op": "mul",
+                                                              "args": [
+                                                                11600,
+                                                                {
+                                                                  "op": "sub",
+                                                                  "args": [
+                                                                    {
+                                                                      "fact": "tanf_budget_group_size"
+                                                                    },
+                                                                    12
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Missouri DSS Temporary Assistance Manual, Appendix B, Consolidated Standard and Percentage of Need",
+          "role": "sets",
+          "url": "https://dssmanuals.mo.gov/wp-content/uploads/2019/04/TA-AppendixB.pdf",
+          "locator": "From July 1, 1993 on",
+          "quote": "From July 1, 1993 on:\n\n# No. of Persons: 1 2 3 4 5 6 7 8 9 10 11\nConsolidated Standard: 393 678 846 990 1123 1247 1372 1489 1606 1722 1839 34.526% of Need: 136 234 292 342 388 431 474 514 554 595 635\n\n# No. of Persons: 12 13 14 15 16 17 18 19 20 21 22\nConsolidated Standard: 1956 2072 2188 2304 2420 2536 2652 2768 2884 3000 3116",
+          "quote_sha256": "7a94a2368bd9100a0fe05c61d8018bc1b6e670d9c35c69931657ce40f182423d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "13 CSR 40-2.310(13), table",
+          "role": "sets",
+          "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/13csr/13c40-2.pdf",
+          "locator": "Standard of Need row",
+          "quote": "Standard of Need: 393 678 846 990 1123 1247 1372 1489 1606 1722 1839",
+          "quote_sha256": "cce69eaaf1ae46de12871c3b105447ddba093b97cded56e69739ec06c1704906",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table: the shared rules held the test but not the dollar figures by family size."
+      },
+      "notes": "Each person above 12 adds $116, as the table shows up to 22 people."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Three people: $846",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3
+      },
+      "expect": 84600
+    },
+    {
+      "name": "Twelve people: $1,956",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 12
+      },
+      "expect": 195600
+    },
+    {
+      "name": "Twenty-two people: $3,116",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 22
+      },
+      "expect": 311600
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MO/tanf/tanf-standard-of-need-mo.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

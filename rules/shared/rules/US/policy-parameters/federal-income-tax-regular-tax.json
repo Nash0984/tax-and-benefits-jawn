@@ -1,9 +1,9 @@
 {
   "format": "rule-record/1",
   "id": "federal.income-tax.regular-tax",
-  "title": "Federal income tax before credits, tax year 2026",
-  "description": "The 2026 rate schedule for the filing status, applied to the Tax Table amount and rounded to the dollar.",
-  "statement": "The tax is the 2026 rate schedule for the filing status, applied to the Tax Table midpoint (or to taxable income at $100,000 or more), rounded to the nearest dollar.",
+  "title": "Federal income tax before credits, tax years 2026 and 2027",
+  "description": "The rate schedule of the tax year for the filing status, applied to the Tax Table amount and rounded to the dollar.",
+  "statement": "The tax is the rate schedule of the tax year for the filing status, applied to the Tax Table midpoint (or to taxable income at $100,000 or more), rounded to the nearest dollar.",
   "program": "policy-parameters",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
@@ -1057,6 +1057,1047 @@
         }
       },
       "notes": "filing_status is one of single, married_filing_jointly, married_filing_separately, head_of_household or qualifying_surviving_spouse. The bracket figures are the register.fed-tax-bracket-* rules (their values are percents despite \"bps\" in the ids). The Tax Computation Worksheet gives cents; this rule rounds to the dollar, as Form 1040 allows."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "married_filing_jointly"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "qualifying_surviving_spouse"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "pct",
+              "of": {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "register.fed-tax-bracket-rate-bps.b1.us"
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "min",
+                                "args": [
+                                  {
+                                    "ref": "federal.income-tax.tax-table-amount"
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.mfj-b1.us"
+                                  }
+                                ]
+                              },
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "register.fed-tax-bracket-rate-bps.b2.us"
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "min",
+                                "args": [
+                                  {
+                                    "ref": "federal.income-tax.tax-table-amount"
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.mfj-b2.us"
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "register.fed-tax-bracket-upper-cents.mfj-b1.us"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "register.fed-tax-bracket-rate-bps.b3.us"
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "min",
+                                "args": [
+                                  {
+                                    "ref": "federal.income-tax.tax-table-amount"
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.mfj-b3.us"
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "register.fed-tax-bracket-upper-cents.mfj-b2.us"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "register.fed-tax-bracket-rate-bps.b4.us"
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "min",
+                                "args": [
+                                  {
+                                    "ref": "federal.income-tax.tax-table-amount"
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.mfj-b4.us"
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "register.fed-tax-bracket-upper-cents.mfj-b3.us"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "register.fed-tax-bracket-rate-bps.b5.us"
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "min",
+                                "args": [
+                                  {
+                                    "ref": "federal.income-tax.tax-table-amount"
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.mfj-b5.us"
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "register.fed-tax-bracket-upper-cents.mfj-b4.us"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "register.fed-tax-bracket-rate-bps.b6.us"
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "min",
+                                "args": [
+                                  {
+                                    "ref": "federal.income-tax.tax-table-amount"
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.mfj-b6.us"
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "register.fed-tax-bracket-upper-cents.mfj-b5.us"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "register.fed-tax-bracket-rate-bps.b7.us"
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "ref": "federal.income-tax.tax-table-amount"
+                              },
+                              {
+                                "ref": "register.fed-tax-bracket-upper-cents.mfj-b6.us"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rate": 1,
+              "mode": "half-up",
+              "step": 100
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "head_of_household"
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "register.fed-tax-bracket-rate-bps.b1.us"
+                          },
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "min",
+                                    "args": [
+                                      {
+                                        "ref": "federal.income-tax.tax-table-amount"
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.hoh-b1.us"
+                                      }
+                                    ]
+                                  },
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "register.fed-tax-bracket-rate-bps.b2.us"
+                          },
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "min",
+                                    "args": [
+                                      {
+                                        "ref": "federal.income-tax.tax-table-amount"
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.hoh-b2.us"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.hoh-b1.us"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "register.fed-tax-bracket-rate-bps.b3.us"
+                          },
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "min",
+                                    "args": [
+                                      {
+                                        "ref": "federal.income-tax.tax-table-amount"
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.hoh-b3.us"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.hoh-b2.us"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "register.fed-tax-bracket-rate-bps.b4.us"
+                          },
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "min",
+                                    "args": [
+                                      {
+                                        "ref": "federal.income-tax.tax-table-amount"
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.hoh-b4.us"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.hoh-b3.us"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "register.fed-tax-bracket-rate-bps.b5.us"
+                          },
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "min",
+                                    "args": [
+                                      {
+                                        "ref": "federal.income-tax.tax-table-amount"
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.hoh-b5.us"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.hoh-b4.us"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "register.fed-tax-bracket-rate-bps.b6.us"
+                          },
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "min",
+                                    "args": [
+                                      {
+                                        "ref": "federal.income-tax.tax-table-amount"
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.hoh-b6.us"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.hoh-b5.us"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "register.fed-tax-bracket-rate-bps.b7.us"
+                          },
+                          {
+                            "op": "max",
+                            "args": [
+                              0,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "ref": "federal.income-tax.tax-table-amount"
+                                  },
+                                  {
+                                    "ref": "register.fed-tax-bracket-upper-cents.hoh-b6.us"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": 1,
+                  "mode": "half-up",
+                  "step": 100
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        "married_filing_separately"
+                      ]
+                    },
+                    {
+                      "op": "pct",
+                      "of": {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b1.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b1.us"
+                                          }
+                                        ]
+                                      },
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b2.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b2.us"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b1.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b3.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b3.us"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b2.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b4.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b4.us"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b3.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b5.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b5.us"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b4.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b6.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "federal.income-tax.married-filing-separately-35-percent-bracket-top"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b5.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b7.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "federal.income-tax.tax-table-amount"
+                                      },
+                                      {
+                                        "ref": "federal.income-tax.married-filing-separately-35-percent-bracket-top"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "rate": 1,
+                      "mode": "half-up",
+                      "step": 100
+                    },
+                    {
+                      "op": "pct",
+                      "of": {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b1.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b1.us"
+                                          }
+                                        ]
+                                      },
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b2.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b2.us"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b1.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b3.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b3.us"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b2.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b4.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b4.us"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b3.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b5.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b5.us"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b4.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b6.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "min",
+                                        "args": [
+                                          {
+                                            "ref": "federal.income-tax.tax-table-amount"
+                                          },
+                                          {
+                                            "ref": "register.fed-tax-bracket-upper-cents.single-b6.us"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b5.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "register.fed-tax-bracket-rate-bps.b7.us"
+                              },
+                              {
+                                "op": "max",
+                                "args": [
+                                  0,
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "federal.income-tax.tax-table-amount"
+                                      },
+                                      {
+                                        "ref": "register.fed-tax-bracket-upper-cents.single-b6.us"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "rate": 1,
+                      "mode": "half-up",
+                      "step": 100
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 1(j)(2)(C); Rev. Proc. 2026-35, section 3.01, Table 3",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.01, Table 3",
+          "quote": "Over $12,800 but not over $52,025 $1,280.00 plus 12% of the excess over $12,800",
+          "quote_sha256": "cad9c1e30dbfd40e847606354b87fcf836b92babe2e8fba3ac931fc2f5d4a363",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1(j)(2)(A); Rev. Proc. 2026-35, section 3.01, Table 1",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.01, Table 1",
+          "quote": "Over $25,600 but not over $104,050 $2,560.00 plus 12% of the excess over $25,600",
+          "quote_sha256": "831427d0d79f59ed05b493e91bb57c87b1228931698639cc4f4e1e3fc0d5ce19",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1(j)(2)(B); Rev. Proc. 2026-35, section 3.01, Table 2",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.01, Table 2",
+          "quote": "Over $18,250 but not over $69,650 $1,825.00 plus 12% of the excess over $18,250",
+          "quote_sha256": "ddb0eb8fe9c246de2e652aebadb532c4461f39d33b9c63815d33f851075980ec",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 1(j)(2)(D); Rev. Proc. 2026-35, section 3.01, Table 4",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.01, Table 4",
+          "quote": "Over $264,550 but not over $396,825 $60,349.00 plus 35% of the excess over $264,550",
+          "quote_sha256": "5badbefbdf17d625d998cdd8f6b0f2e778c213ebc42abf7fa0b56626aa49d69f",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula is the same in 2027 and reads the 2027 brackets the IRS published on November 5, 2026."
+      },
+      "notes": "Tax year 2027. The bracket figures are the register.fed-tax-bracket-* rules (their values are percents despite \"bps\" in the ids). The 2027 Tax Table is not published yet; see federal.income-tax.tax-table-amount. The Tax Computation Worksheet gives cents; this rule rounds to the dollar, as Form 1040 allows."
     }
   ],
   "tests": [
@@ -1176,6 +2217,42 @@
         "filing_status": "married_filing_separately"
       },
       "expect": 10908200
+    },
+    {
+      "name": "Hand-worked, tax year 2027: head_of_household, wages $45,000: $1,825 plus 12% of ($20,075 less $18,250)",
+      "on": "2027-12-31",
+      "facts": {
+        "adjusted_gross_income": 4500000,
+        "filing_status": "head_of_household"
+      },
+      "expect": 204400
+    },
+    {
+      "name": "Hand-worked, tax year 2027: single, wages $60,000: $1,280 plus 12% of ($43,425 less $12,800)",
+      "on": "2027-12-31",
+      "facts": {
+        "adjusted_gross_income": 6000000,
+        "filing_status": "single"
+      },
+      "expect": 495500
+    },
+    {
+      "name": "Hand-worked, tax year 2027: married_filing_jointly, $149,000 taxable: $11,974 plus 22% of $44,950",
+      "on": "2027-12-31",
+      "facts": {
+        "adjusted_gross_income": 18220000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": 2186300
+    },
+    {
+      "name": "Hand-worked, tax year 2027: married_filing_separately, $400,000 taxable: $106,645.25 plus 37% of $3,175",
+      "on": "2027-12-31",
+      "facts": {
+        "adjusted_gross_income": 41660000,
+        "filing_status": "married_filing_separately"
+      },
+      "expect": 10782000
     }
   ],
   "origin": [

@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-07-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,44 @@
       },
       "legal_basis": [
         {
-          "citation": "7 AAC 45.010; 7 CFR 273.2(j); 48 U.S.C. Sec. 1469a",
+          "citation": "Alaska Division of Public Assistance, SNAP Broad-Based Categorical Eligibility questions and answers",
           "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Alaska | All households are eligible (Support for you and your family notice) | No limit on assets | 200%",
-          "quote_sha256": "cc9354c6e386b172695975cfba3da845ecb88f4853a3d0448ebc0aa8b881354c"
+          "url": "https://health.alaska.gov/media/vw0lsl2m/bbce-faq.pdf",
+          "locator": "Which households are eligible for BBCE?",
+          "quote": "Most SNAP households that apply or recertify on or after July 1, 2025 will be eligible for BBCE.",
+          "quote_sha256": "07a9a04cd0244015f6d23d1b89060f3291520f54a303a7367ac097b8074cc372",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska SNAP Manual, MS 605-6, Categorical Eligibility",
+          "role": "sets",
+          "url": "https://dpaweb.hss.state.ak.us/manuals/fs/605/605-6.htm",
+          "locator": "605-6, item 2",
+          "quote": "Pass a gross income test of 200% of the federal poverty level but are not required to pass a net income test. ... There is no asset/resource test for broad based categorically eligible households except as noted.",
+          "quote_sha256": "6338a8bdc278c962cc85ba8d4f8ecb5e3f317c75a37b8e94aed38aa3e2adcc0c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Alaska",
+          "quote": "|Alaska |All households are eligible (Support for you and your family notice) |No limit on assets |200% |",
+          "quote_sha256": "63beecc787a5994cbba6d391ee9a01f808de326306216da6609fa6b14c326f62",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Alaska SNAP - BBCE Gross Income Test (200% FPL; 7 AAC 45.010)",
-      "notes": "Alaska SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Alaska FPL thresholds are higher than continental U.S. per 48 U.S.C. Sec. 1469a. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+      "notes": "Alaska SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Alaska FPL thresholds are higher than continental U.S. per 48 U.S.C. Sec. 1469a. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Alaska had no broad-based categorical eligibility before this. The words come from the USDA chart. The imported record cited 7 AAC 45.010; 7 CFR 273.2(j); 48 U.S.C. Sec. 1469a for them."
     }
   ],
   "origin": [

@@ -16,30 +16,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1997-07-01"
       },
       "status": "active",
       "value": "sanctioned -> CLOSE -> closed",
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 67 (no citation in the source row)",
+          "citation": "42 U.S.C. 607(e)(1)",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-45/section-261.14",
-          "quote": "The State may impose a greater reduction, including terminating assistance.",
-          "quote_sha256": "bac5cd0c212c1c03e3930482cb05cc5e4bb465783df6d43cb8c8667c5a98169c"
+          "url": "https://www.law.cornell.edu/uscode/text/42/607",
+          "locator": "607(e)(1)",
+          "quote": "refuses to engage in work required in accordance with this section, the State shall— (A) reduce the amount of assistance otherwise payable to the family pro rata (or more, at the option of the State ) with respect to any period during a month in which the individual so refuses; or (B) terminate such assistance",
+          "quote_sha256": "b88cbce2a52311c5e4676d4f07a0c10e5364d79f87800ba63a1370e64acada93",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 601 note, Pub. L. 104-193, section 116(a)(1)",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/601",
+          "locator": "Effective Date",
+          "quote": "this title and the amendments made by this title shall take effect on July 1, 1997 .",
+          "quote_sha256": "ad8450324e28dbb97cda07deee8af8607e5d4e671a31ca6e4975113de8e28b26",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 1996 welfare law set this and took effect July 1, 1997. The stored source, 45 CFR 261.14, only repeated the statute and was removed effective September 29, 2026, so the statute is cited here."
       },
       "title": "Case moves from sanctioned to closed on CLOSE",
-      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. Closing the case for refusing work is a choice the law allows. It is not required. A jurisdiction could start TANF earlier than July 1, 1997. The step names are the app's own."
     }
   ],
   "origin": [

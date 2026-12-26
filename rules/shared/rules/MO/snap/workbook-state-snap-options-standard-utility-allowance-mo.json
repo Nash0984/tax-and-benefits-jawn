@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.state_snap_options.standard_utility_allowance.mo"
   ],
-  "title": "Missouri SNAP suaCents",
-  "statement": "Missouri SNAP suaCents",
+  "title": "Missouri SNAP limited utility allowance, monthly",
+  "statement": "Missouri SNAP limited utility allowance, monthly",
   "program": "snap",
   "jurisdiction": "MO",
   "kind": "parameter",
@@ -15,30 +15,75 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": 37300,
       "legal_basis": [
         {
-          "citation": "13 CSR 40-2.010; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "citation": "USDA FNA, FY 2026 Standard Utility Allowances by State",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx",
-          "quote": "Missouri | 509 | 373 | 162 | 162 | 162 | 162 | 162 | 81 | 7",
-          "quote_sha256": "a198dea250f9a22e08385262083ae2106eac81564044aba8737cc159065b2cab"
+          "locator": "Missouri",
+          "quote": "Supplemental Nutrition Assistance Program (SNAP) FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State (with Region and Household Size) | Heating and Cooling Utility Allowance (HCSUA) | Basic/ Limited Utility Allowance (BUA/LUA) | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Missouri | 509 | 373 | 162 | 162 | 162 | 162 | 162 | 81 | 7",
+          "quote_sha256": "df7b487aec9e73e0f428f7df20a9d4a70878d8a4aaa11409712a9092155d0e89",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The stored $373 is right, but USDA's table ends it on September 30, 2026. No official amount from October 1, 2026 was found. The Missouri Medicaid manual gives the new heating and telephone amounts but not this one."
       },
-      "title": "Missouri SNAP suaCents",
-      "notes": "notes: Missouri uses standard federal SNAP rules without Broad-Based Cat-El. SUA/HC updated to FY2026 (snapscreener, @2026-07-15); phone not separately published (prior value retained).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Missouri SNAP limited utility allowance, monthly",
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 38600,
+      "legal_basis": [
+        {
+          "citation": "Missouri DSS, Family Support Division Policy Manual 18.2, SNAP Utility Standards, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://my.mo.gov/cms_fsd?id=fsd_policy_manual&sysparm_article=KB0010474",
+          "quote": "SNAP Utility Standards * SUA $527 * NHCS $386 * LUA $168 * Telephone $84",
+          "quote_sha256": "0f1ca00cb3c7a7d16a77d647a486de5580781ae1c70ea832cd88c29742ceaea4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount from October 1, 2026 was missing."
+      },
+      "title": "Missouri SNAP limited utility allowance, monthly",
+      "notes": "Missouri calls this its non-heating and cooling standard (NHCS). Its own LUA, $168, is for one utility alone."
+    }
+  ],
+  "tests": [
+    {
+      "name": "October 2026 amount",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": 38600
+    },
+    {
+      "name": "October 2025 amount",
+      "on": "2026-03-01",
+      "facts": {},
+      "expect": 37300
     }
   ],
   "origin": [

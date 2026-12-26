@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2018-07-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,41 @@
       },
       "legal_basis": [
         {
-          "citation": "9 CCR 2503-9; CO CDHS CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+          "citation": "Colorado HB 18-1335, sec. 3 and sec. 5",
           "role": "sets",
+          "url": "https://content.leg.colorado.gov/sites/default/files/2018a_1335_signed.pdf",
+          "quote": "EIGHTY-FIVE percent of the federal poverty level. ... This act takes effect July 1, 2018",
+          "quote_sha256": "1c1c4c54ffda9d6c08ac68927697ef5f2e913eea4fb44b802d96a0f82bfb5b58",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "8 CCR 1403-1, Low-Income Eligibility Guidelines",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=8%20CCR%201403-1&ruleVersionId=12658",
+          "quote": "not to be set below one hundred ... eighty-five percent (185%) of the federal poverty level.",
+          "quote_sha256": "81ce9f9997e264096f23bb61b780dc159ac7f29228b51b8bb9e8f6d195b268b3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "9 CCR 2503-9; CO CDHS CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+          "role": "explains",
           "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf",
           "quote": "The data in Table 1 is based on FY 2025-2027 State CCDF Plans submitted to the Office of Child Care in 2024. ... Table 1. Initial Income eligibility limit in dollars and as percentage of State Median Income (SMI) ... Colorado* | 46% | $3,833 | 47% | $4,625 | ... *OCC calculated Colorado's initial eligibility levels based on data the state provided for most populous county.",
-          "quote_sha256": "80a240280011cf036d5a2ab8c257cb2c0aaf7cf57176dac8ec2121355e03d394"
+          "quote_sha256": "80a240280011cf036d5a2ab8c257cb2c0aaf7cf57176dac8ec2121355e03d394",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same rule was settled in the first list (workbook.ccdf-config.income-limit-pct.co). Only the start date changes."
       },
       "title": "CO CCDF Income Test - 185% FPL @needs-research (9 CCR 2503-9)",
-      "notes": "Colorado Child Care Assistance Program (CCAP/CCDF): household gross monthly income estimated at not exceeding 185% of the Federal Poverty Level for the household size. @needs-research - verify against direct CO CDHS CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 185 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Colorado Child Care Assistance Program (CCAP/CCDF): household gross monthly income estimated at not exceeding 185% of the Federal Poverty Level for the household size. @needs-research - verify against direct CO CDHS CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 185 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). This is the lowest entry limit a county may have. Some counties use 225 or 265 percent."
     }
   ],
   "origin": [

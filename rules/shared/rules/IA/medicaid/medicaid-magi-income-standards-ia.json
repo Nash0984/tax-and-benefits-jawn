@@ -13,7 +13,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2023-12-01"
+        "from": "2023-12-01",
+        "to": "2025-03-31"
       },
       "status": "active",
       "value": {
@@ -39,23 +40,88 @@
           "locator": "Table row: Iowa",
           "quote": "The following table provides eligibility levels in each state for key coverage groups that use Modified Adjusted Gross Income (MAGI), as of December 1, 2023. ... All income standards are expressed as a percentage of the federal poverty level (FPL). |State |Children Medicaid Ages 0-1 ¹ |Children Medicaid Ages 1-5 ¹ |Children Medicaid Ages 6-18 ¹ |Children Separate CHIP ² |Pregnant Women Medicaid |Pregnant Women CHIP ³ |Adults (Medicaid) Parent/ Caretaker ⁴ |Adults (Medicaid) Expansion to Adults | |Iowa |375% |167% |167% |302% (1 up to 19) |375% |N/A |44%($) |133% |",
           "quote_sha256": "9793abecddd552b7087579affd3934837cb32b8520db5887942e4aa7bd3c3f11",
-          "retrieved_at": "2026-12-12"
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
-        "verified_at": "2026-12-12"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude, for Graham O'Neill",
-        "at": "2026-12-12",
-        "reason": "Gathered for the screening tool's Medicaid and CHIP results (Graham's message of 2026-12-11: \"we have these rules everywhere else ... combine everything\").",
-        "ai_drafted": {
-          "model": "claude-opus-5-5",
-          "instructions_sha256": "49b6302ca844b01681b2bfad1f8d8c7e441f766d712f8a29e13120f09f36b615"
-        }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS approved the change from 375 percent to 215 percent for pregnant women and to 300 percent for infants under 1, effective April 1, 2025. A first plan for January 1, 2025 was taken back for January to March 2025 by IA-25-0018. So two cells were wrong, not one. The agency page dated April 1, 2026 shows the same 215 and 300."
       },
-      "notes": "Groups: infants and children under 19, 42 CFR 435.118; pregnant women, 435.116; parents and other caretaker relatives, 435.110; the adult group, 435.119; separate CHIP, 42 CFR 457.310 and 457.320. A null value means CMS lists no coverage for the group (N/A or No). CMS has published no newer table as of 2026-12-12 (page read that day), so changes a jurisdiction made after December 1, 2023 are not reflected. The MAGI income test (medicaid.magi-income-at-or-under-standard) adds the 5 percentage point disregard. The older text record drive.fact-register.medicaid-and-chip-income-eligibility-levels-children-and-pregnant-wome.ia holds the same row as text. Footnote 4: These data show Medicaid state plan coverage of the eligibility group for parents and other caretaker relatives. In expansion states, parents and caretaker relatives with incomes above the standard shown here may be eligible for coverage in the adult group. Some states use dollar amounts based on household size instead of percentages of the FPL as the income standard for parent and caretaker relatives. For those states, CMS converted the amount to percentages of the FPL. CMS uses the highest percentage to show the eligibility level for the group. States that use dollar amounts to make determinations are indicated by ($). Footnote 2: CHIP covers birth up to age 19 unless otherwise noted in parentheses."
+      "notes": "CMS table as of December 1, 2023, in effect until the change that follows."
+    },
+    {
+      "effective": {
+        "from": "2025-04-01"
+      },
+      "status": "active",
+      "value": {
+        "as_of": "2025-04-01",
+        "medicaid_infants_under_1": 300,
+        "medicaid_children_1_to_5": 167,
+        "medicaid_children_6_to_18": 167,
+        "chip_children": 302,
+        "medicaid_pregnant_women": 215,
+        "chip_pregnant_women": null,
+        "medicaid_parents_and_caretaker_relatives": 44,
+        "medicaid_adult_group": 133,
+        "chip_children_from_age": 1,
+        "chip_children_under_age": 19,
+        "medicaid_infants_under_age": 1,
+        "parents_standard_is_dollar_amount_converted_by_cms": true
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa State Plan Amendment IA-25-0019, approved March 28, 2025",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/IA-25-0019.pdf",
+          "locator": "Approval letter",
+          "quote": "We approve Iowa State Plan Amendment (SPA) IA-25-0019 with an effective date of April 01, 2025.",
+          "quote_sha256": "4e2b12bb1d47798fa460c008e3151b588ff3d7bac5476a2658240345b2449cef",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa State Plan Amendment IA-25-0019, approved March 28, 2025",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/IA-25-0019.pdf",
+          "locator": "Summary",
+          "quote": "proposes to reduce the income standard for the pregnant women eligibility group from 375% to 215% of the FPL, and for infants in the infants and children under age 19 group from 375% to 300% of the FPL",
+          "quote_sha256": "bae4a60fe15ceec18d9f7e7aea1ef4e0d3d84c6eda15aba4f43d373434643651",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Iowa State Plan Amendment IA-25-0018",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/IA-25-0018.pdf",
+          "locator": "Summary",
+          "quote": "returning coverage for postpartum women in Iowa to 60 days and the FPL for infants and pregnant individuals to 375% effective January 1, 2025.",
+          "quote_sha256": "e7e4577dd47e18cd96018ed87a4f0b954f76607d7513193073e8e51543061b03",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table row: Iowa",
+          "quote": "The following table provides eligibility levels in each state for key coverage groups that use Modified Adjusted Gross Income (MAGI), as of December 1, 2023. ... All income standards are expressed as a percentage of the federal poverty level (FPL). |State |Children Medicaid Ages 0-1 ¹ |Children Medicaid Ages 1-5 ¹ |Children Medicaid Ages 6-18 ¹ |Children Separate CHIP ² |Pregnant Women Medicaid |Pregnant Women CHIP ³ |Adults (Medicaid) Parent/ Caretaker ⁴ |Adults (Medicaid) Expansion to Adults | |Iowa |375% |167% |167% |302% (1 up to 19) |375% |N/A |44%($) |133% |",
+          "quote_sha256": "9793abecddd552b7087579affd3934837cb32b8520db5887942e4aa7bd3c3f11",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS approved the change from 375 percent to 215 percent for pregnant women and to 300 percent for infants under 1, effective April 1, 2025. A first plan for January 1, 2025 was taken back for January to March 2025 by IA-25-0018. So two cells were wrong, not one. The agency page dated April 1, 2026 shows the same 215 and 300."
+      },
+      "notes": "Pregnant women are at 215 percent and infants under 1 at 300 percent from April 1, 2025, before the 5 point disregard. The other cells did not change."
     }
   ],
   "origin": [

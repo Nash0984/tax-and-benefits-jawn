@@ -95,6 +95,79 @@
       },
       "title": "Alabama ALL Kids published income screen",
       "notes": "Uses the separate CHIP income band for listed family sizes. Income alone cannot determine Medicaid or CHIP eligibility or routing."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-01-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "monthly_income_dollars"
+                },
+                {
+                  "op": "lookup",
+                  "table": "medicaid.qc.renewal.limit.children",
+                  "key": {
+                    "fact": "household_size"
+                  }
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "monthly_income_dollars"
+                },
+                {
+                  "op": "lookup",
+                  "table": "chip.qc.renewal.limit.children",
+                  "key": {
+                    "fact": "household_size"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ADPH ALL Kids Monthly Income Guidelines, page last updated December 22, 2026",
+          "role": "sets",
+          "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html",
+          "quote": "ALL Kids Monthly Income Guidelines Effective 2/1/2026",
+          "quote_sha256": "6fb6aba36311bf545bb51cf75b89ecc77a00566893beb08e2564d0bdd387223c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ADPH ALL Kids Monthly Income Guidelines, page last updated December 22, 2026, family of 4",
+          "role": "sets",
+          "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html",
+          "quote": "| 4 | 0 - $4,015 | $4,016 - $4,290 | $4,291 - $8,718 |",
+          "quote_sha256": "aae4bca500ef2a49d4657e417299660885ca0efa0d4ea556e89f5020eb15d449",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The chart took effect on February 1, 2026 and was still the current one on the agency page updated December 22, 2026."
+      },
+      "title": "Alabama ALL Kids published income screen",
+      "notes": "Reviewed through January 31, 2027 only. The chart follows the federal poverty guidelines, which change each January, and the 2026 chart started on February 1. Add the next chart when the agency posts it. Income alone cannot determine Medicaid or CHIP eligibility or routing."
     }
   ],
   "tests": [
@@ -131,6 +204,24 @@
       "facts": {
         "household_size": 4,
         "monthly_income_dollars": 8719
+      },
+      "expect": false
+    },
+    {
+      "name": "January 2027: family of four at the ALL Kids ceiling of $8,718 passes",
+      "on": "2027-01-15",
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 8718
+      },
+      "expect": true
+    },
+    {
+      "name": "January 2027: family of four at $4,015 is in the Medicaid range, not ALL Kids",
+      "on": "2027-01-15",
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 4015
       },
       "expect": false
     }

@@ -42,7 +42,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2016-12-02"
       },
       "status": "active",
       "logic": {
@@ -85,21 +85,32 @@
           "citation": "47 CFR 54.409(a)(2)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+          "locator": "(a)(2)",
           "quote": "(2) The consumer, one or more of the consumer's dependents, or the consumer's household must receive benefits from one of the following federal assistance programs: Medicaid; Supplemental Nutrition Assistance Program; Supplemental Security Income; Federal Public Housing Assistance; or Veterans and Survivors Pension Benefit.",
-          "quote_sha256": "32ee5eb7a4df45661e10f6faad3f5e6fdb8656f36e4b7a8dae98c65fa3a5b139"
+          "quote_sha256": "32ee5eb7a4df45661e10f6faad3f5e6fdb8656f36e4b7a8dae98c65fa3a5b139",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "FCC Public Notice DA 16-1133",
+          "role": "sets",
+          "url": "https://docs.fcc.gov/public/attachments/DA-16-1133A1_Rcd.pdf",
+          "locator": "Effective dates",
+          "quote": "Rules that will become effective on December 2, 2016: ... § 54.409(a)(2) – Consumer qualification for Lifeline",
+          "quote_sha256": "47904a5096971f221e7a1e7efee32d25d72caeebdec1d57c950eed305e0add05",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FCC's notice gives December 2, 2016 as the effective date of section 54.409(a)(2). An FCC web page says December 1; the notice is the formal source."
       },
       "title": "Lifeline Adjunct Eligibility - Program Enrollment",
-      "notes": "A household enrolled in SNAP, Medicaid, SSI, Federal Public Housing Assistance (FPHA), or Veterans Pension is automatically eligible for the Lifeline broadband/phone subsidy regardless of income. The adjunct path is represented as a boolean disjunction: if any enrollment flag is true, isEligible must be true. This rule is evaluated independently of fr_fed_lifeline_income_135 - either rule passing is sufficient. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "A household enrolled in SNAP, Medicaid, SSI, Federal Public Housing Assistance (FPHA), or Veterans Pension is automatically eligible for the Lifeline broadband/phone subsidy regardless of income. The adjunct path is represented as a boolean disjunction: if any enrollment flag is true, isEligible must be true. This rule is evaluated independently of fr_fed_lifeline_income_135 - either rule passing is sufficient. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The present list of five programs took effect December 2, 2016."
     }
   ],
   "origin": [

@@ -15,30 +15,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-10-01"
       },
       "status": "active",
       "value": 100,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges, row 14, column value (no citation in the source row)",
+          "citation": "MI LIHEAP Model Plan, FFY 2015 (10/01/2014 to 09/30/2015), as filed with HHS",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/tables/benefits.htm",
-          "quote": "| Michigan | $1 | $2,205 | $0 | $0 | $0 | $0 | $900 |",
-          "quote_sha256": "9c987340947a1111dad7cbeeb8ba708eb15770c64168e3ef6ff4792938839b14"
+          "url": "https://liheapch.acf.gov/stplans/2015/MIDETAILED15.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "a. Start Date: 10/01/2014 b. End Date: 09/30/2015 ... 2.6 Describe estimated benefit levels for FY 2015 ... Minimum Benefit $1 Maximum Benefit $906",
+          "quote_sha256": "825587e3d307e13e99bb509b47e818226a2bfe4ebb72255e82d707759cff758f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MI LIHEAP Model Plan, FFY 2027 (10/01/2026 to 09/30/2027), as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/docs/2027/state-plans/MI_Plan_2027.pdf",
+          "locator": "Report period and section 2, item 2.6",
+          "quote": "Report Period: 10/01/2026 to 09/30/2027 ... 2.6 Describe estimated benefit levels for the fiscal year for which this plan applies ... Minimum Benefit $1 Maximum Benefit $2,205",
+          "quote_sha256": "d677694cbb1a77f567f78cb82a64328d2f56659378273b23a14ecc70ef095076",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FFY 2015 plan already gives $1, and so does every later plan read."
       },
       "title": "MI energy assistance benefitMin",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. In effect by October 1, 2014; the true start is not shown and may be earlier."
     }
   ],
   "origin": [

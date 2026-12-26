@@ -42,7 +42,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2005-01-01"
       },
       "status": "active",
       "logic": {
@@ -113,24 +113,35 @@
       },
       "legal_basis": [
         {
-          "citation": "26 USC 32(c)(3)",
+          "citation": "26 U.S.C. 32(c)(3)(A)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "(c)(3)(A)",
           "quote": "The term \"qualifying child\" means a qualifying child of the taxpayer (as defined in section 152(c), determined without regard to paragraph (1)(D) thereof and section 152(e)).",
-          "quote_sha256": "398df8e69fea8ef5ed5150d1ef52d96c903c65171c9d8a4ae7f9c95c840a845e"
+          "quote_sha256": "398df8e69fea8ef5ed5150d1ef52d96c903c65171c9d8a4ae7f9c95c840a845e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Note under 26 U.S.C. 32",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "Effective Date of 2004 Amendment",
+          "quote": "Amendment by section 205 of Pub. L. 108–311 applicable to taxable years beginning after Dec. 31, 2004,",
+          "quote_sha256": "8e5aad9e00153458dddcb71f2a0360dc784028197539764c9f1dcbd6d8597e4c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2004 act replaced the credit's own child tests with the shared definition in section 152(c) for taxable years beginning after December 31, 2004. The child must also be younger than the filer unless disabled, not file a joint return, and have a valid Social Security number; this rule does not test those."
       },
       "title": "A qualifying child for EITC must meet relationship, age (under 19, or under 24 if full-time student, or any age if permanently disabled), and residency (lived with taxpayer for more than half the year",
-      "notes": "A qualifying child for EITC must meet relationship, age (under 19, or under 24 if full-time student, or any age if permanently disabled), and residency (lived with taxpayer for more than half the year) tests Decides: eitc_qualifying_child_met. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "A qualifying child for EITC must meet relationship, age (under 19, or under 24 if full-time student, or any age if permanently disabled), and residency (lived with taxpayer for more than half the year) tests Decides: eitc_qualifying_child_met. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The present test, which borrows the relationship, age and home rules of section 152(c), applies to taxable years beginning after December 31, 2004."
     }
   ],
   "origin": [

@@ -15,11 +15,38 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "value": 305,
       "legal_basis": [
+        {
+          "citation": "CMS, State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 (Internet Archive copy)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20140104024912/http://www.medicaid.gov/AffordableCareAct/Medicaid-Moving-Forward-2014/Downloads/Medicaid-and-CHIP-Eligibility-Levels-Table.pdf",
+          "locator": "Table row: Oregon",
+          "quote": "State Medicaid and CHIP Income Eligibility Standards Effective January 1, 2014 ... Oregon 185% 133% 133% 300% 185% 300% 133% 133% Y ... Eligibility levels in effect as of January 1, 2014",
+          "quote_sha256": "032a10603318673bd1d20115cca0a6a2e74905339b8aaf814d227b69dea29698",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 35 (December 2026), income eligibility levels for children and pregnant women, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-as-a-Percentage-of-the-FPL-for-Children-Preg-Women.pdf",
+          "locator": "Row: Oregon",
+          "quote": "Oregon 185 133–300 133 133–300 133 100–300 – 185 185",
+          "quote_sha256": "d6763c5b230a50457d0486de1d781ae359a057621b381edccad2571852fce3b5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
           "role": "sets",
@@ -27,15 +54,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CMS lists 300 percent for Oregon in its table of standards effective January 1, 2014, and MACPAC still shows it for 2026. With the 5 point disregard that is the stored figure. Only the start date changes."
       },
       "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
-      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Oregon. Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Oregon | 185% | 133% | 133% | 300% | 185% | N/A | 33%($) | 133% ... The MAGI-based rules generally include adjusting an indi\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Oregon. Status in the source: approved. Proof task, 2026-12-06: supports, quoting \"State | Children Medicaid Ages 0-1 | Ages 1-5 | Ages 6-18 | Children Separate CHIP | Pregnant Women Medicaid | Pregnant Women CHIP | Parent/Caretaker | Expansion to Adults ... Oregon | 185% | 133% | 133% | 300% | 185% | N/A | 33%($) | 133% ... The MAGI-based rules generally include adjusting an indi\"; the quote does not show the stored figure, so the rule keeps its evidence tier. Limit for children under 19 through CHIP. The percent includes the 5 point disregard; the standard itself is 300 percent."
     }
   ],
   "origin": [

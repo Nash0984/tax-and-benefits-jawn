@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2021-07-01"
       },
       "status": "active",
       "logic": {
@@ -55,6 +55,33 @@
       },
       "legal_basis": [
         {
+          "citation": "Mo. Const. art. IV, sec. 36(c)",
+          "role": "sets",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?constit=y&section=IV++36%28c%29",
+          "locator": "Subsection 1",
+          "quote": "beginning July 1, 2021, individuals nineteen years of age or older and under sixty-five years of age who qualify for MO HealthNet services ... and who have income at or below one hundred thirty-three percent of the federal poverty level plus five percent of the applicable family size",
+          "quote_sha256": "989064e2f1a2259024c22e01a671a5de0e01b22218924545214c3655fef8e656",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: Missouri",
+          "quote": "Missouri 13 133",
+          "quote_sha256": "922eed55c0a35820b0612974d28ae9c4ccf08eb792073789fdbbbf64b1882446",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Mo. Const. Art. IV Sec. 36b; 13 CSR 70-10.010; 42 CFR 435.603(d)(3)",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
@@ -63,16 +90,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The expansion group and its 133 percent standard, 138 with the disregard, were settled in the first list for this jurisdiction. Only the start date changes."
       },
       "title": "Missouri MO HealthNet - MAGI Income Test (138% FPL; Mo. Const. Art. IV Sec. 36b)",
-      "notes": "Missouri MO HealthNet (Medicaid) ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults 19-64. Missouri expanded Medicaid in August 2021 per voter-approved Mo. Const. Art. IV Sec. 36b. The 5% income disregard is folded into the 138% threshold. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: mo.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Missouri MO HealthNet (Medicaid) ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults 19-64. Missouri expanded Medicaid in August 2021 per voter-approved Mo. Const. Art. IV Sec. 36b. The 5% income disregard is folded into the 138% threshold. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: mo.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent. The agency began processing applications on October 1, 2021."
     }
   ],
   "origin": [

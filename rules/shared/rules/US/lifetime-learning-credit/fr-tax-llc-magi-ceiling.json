@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_tax_llc_magi_ceiling"
   ],
-  "title": "Lifetime Learning Credit MAGI Ceiling (IRC Sec. 25A(d)(2)) - MFJ $180,000",
-  "statement": "Lifetime Learning Credit MAGI Ceiling (IRC Sec. 25A(d)(2)) - MFJ $180,000",
+  "title": "Lifetime Learning Credit: income is below the point where the credit ends",
+  "statement": "True when modified adjusted gross income is below $180,000 on a joint return, or below $90,000 for any other filer. At or above that point the Lifetime Learning Credit is zero.",
   "program": "lifetime-learning-credit",
   "jurisdiction": "US",
   "kind": "test",
@@ -16,22 +16,55 @@
     {
       "fact": "adjusted_gross_income",
       "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2021-01-01"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "fact": "adjusted_gross_income"
             },
-            18000000
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        "married_filing_jointly"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        "married_joint"
+                      ]
+                    }
+                  ]
+                },
+                18000000,
+                9000000
+              ]
+            }
           ]
         }
       },
@@ -42,19 +75,93 @@
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
           "quote": "(1) In general The American Opportunity Tax Credit and the Lifetime Learning Credit shall each (determined without regard to this paragraph) be reduced (but not below zero) by the amount which bears the same ratio to each such credit (as so determined) as - (A) the excess of - (i) the taxpayer's modified adjusted gross income for such taxable year, over (ii) $80,000 ($160,000 in the case of a joint return), bears to (B) $10,000 ($20,000 in the case of a joint return).",
           "quote_sha256": "683dce607c3b8fb42165b2780af86c359479b923999bba0639bb22df648c415d"
+        },
+        {
+          "citation": "26 U.S.C. 25A(d)(1)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/26/25A",
+          "locator": "Paragraph (d)(1)(A)(ii)",
+          "quote": "$80,000 ($160,000 in the case of a joint return), bears to",
+          "quote_sha256": "a9e4ea2191da768aa50d683e11b6b5c1a9bb8e14a7e6f8254d4f9ea1b3183448",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 116-260, div. EE, section 104(c), note under 26 U.S.C. 25A",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/26/25A",
+          "locator": "Effective Date of 2020 Amendment",
+          "quote": "shall apply to taxable years beginning after December 31, 2020.",
+          "quote_sha256": "ddee9190235a1bbc86dbc6caa731b3a7b711b48b432269f43ac589b1a57e4ecd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The rule used the joint return limit, $180,000, for every filer. The credit is gone at $90,000 for everyone else. The start date was borrowed from another table; these limits have applied to both credits since tax year 2021."
       },
-      "title": "Lifetime Learning Credit MAGI Ceiling (IRC Sec. 25A(d)(2)) - MFJ $180,000",
-      "notes": "Lifetime Learning Credit: the credit phases out for single filers with MAGI above $80,000 and is fully phased out at $90,000. For married filing jointly the phase-out range is $160,000-$180,000. This rule encodes the MFJ complete phase-out ceiling. Credit: 20% of up to $10,000 in qualified expenses (max $2,000/return, no year limit). Threshold is in integer cents (18,000,000). Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Lifetime Learning Credit: income is below the point where the credit ends",
+      "notes": "Lifetime Learning Credit: the credit phases out for single filers with MAGI above $80,000 and is fully phased out at $90,000. For married filing jointly the phase-out range is $160,000-$180,000. This rule encodes the MFJ complete phase-out ceiling. Credit: 20% of up to $10,000 in qualified expenses (max $2,000/return, no year limit). Threshold is in integer cents (18,000,000). Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). At exactly $90,000 or $180,000 the credit is reduced to zero. Pass modified adjusted gross income. A married person filing separately cannot take the credit at any income (26 U.S.C. 25A(g)(6)); this rule checks income only. A joint return may be written married_filing_jointly or married_joint, because the other education credit rules use the second."
+    }
+  ],
+  "tests": [
+    {
+      "name": "single: one cent below $90,000",
+      "on": "2026-06-30",
+      "facts": {
+        "adjusted_gross_income": 8999999,
+        "filing_status": "single"
+      },
+      "expect": true
+    },
+    {
+      "name": "single: $90,000",
+      "on": "2026-06-30",
+      "facts": {
+        "adjusted_gross_income": 9000000,
+        "filing_status": "single"
+      },
+      "expect": false
+    },
+    {
+      "name": "head_of_household: $150,000",
+      "on": "2026-06-30",
+      "facts": {
+        "adjusted_gross_income": 15000000,
+        "filing_status": "head_of_household"
+      },
+      "expect": false
+    },
+    {
+      "name": "married_filing_jointly: one cent below $180,000",
+      "on": "2026-06-30",
+      "facts": {
+        "adjusted_gross_income": 17999999,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": true
+    },
+    {
+      "name": "married_filing_jointly: $180,000",
+      "on": "2026-06-30",
+      "facts": {
+        "adjusted_gross_income": 18000000,
+        "filing_status": "married_filing_jointly"
+      },
+      "expect": false
+    },
+    {
+      "name": "married_joint: $100,000",
+      "on": "2026-06-30",
+      "facts": {
+        "adjusted_gross_income": 10000000,
+        "filing_status": "married_joint"
+      },
+      "expect": true
     }
   ],
   "origin": [

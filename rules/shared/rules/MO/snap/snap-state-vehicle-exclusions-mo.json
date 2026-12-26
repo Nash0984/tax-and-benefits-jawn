@@ -1,0 +1,77 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.vehicle-exclusions.mo",
+  "title": "Missouri SNAP asset test: which vehicles count",
+  "statement": "Missouri counts no vehicle, including recreational vehicles. Vehicles left out because of how they are used, such as to earn income or to carry a member with a disability, do not count (7 CFR 273.8(e)(3)). allVehiclesExcluded means no vehicle counts. transportationVehiclesExcluded means vehicles the household uses to get around do not count. vehiclesExcludedPerHousehold and vehiclesExcludedPerAdult are how many vehicles are left out whatever they are worth. firstVehicleValueExemptCents and otherVehicleValueExemptCents apply to a vehicle that does count: the part of its fair market value left out, in cents. They are absent where the agency sets no such amount.",
+  "program": "snap",
+  "agency": "Missouri Department of Social Services, Family Support Division",
+  "jurisdiction": "MO",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2001-07-01"
+      },
+      "status": "active",
+      "value": {
+        "allVehiclesExcluded": true,
+        "transportationVehiclesExcluded": true,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0
+      },
+      "legal_basis": [
+        {
+          "citation": "Missouri DSS, SNAP Manual 1110.020.10, Vehicles",
+          "role": "sets",
+          "url": "https://dssmanuals.mo.gov/food-stamps/1110-000-00/1110-020-00/1110-020-10-vehicles",
+          "locator": "1110.020.10",
+          "quote": "Exclude the value of all vehicles.",
+          "quote_sha256": "1036c756573d7b2d5138b1404ade64e0fe4b59fba04fb9ea4fbd82980f977f03",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Missouri DSS, memorandum IM-123, July 2, 2001",
+          "role": "changes",
+          "url": "https://dssmanuals.mo.gov/wp-content/themes/mogovwp_dssmanuals/public/memos/memos_01/im123_01.html",
+          "locator": "Discussion",
+          "quote": "Effective July 1, 2001, exclude the value of all vehicles in the determination of available resources for food stamp eligibility.",
+          "quote_sha256": "a22884fd0d91ad78e5f13a695ce5b735db2e318765198b82721c2f98a6121471",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Missouri SNAP asset test: which vehicles count",
+      "notes": "The Navigator cites manual section 1105.015.10, which is about ineligible members. Vehicles are in 1110.020.10."
+    }
+  ],
+  "tests": [
+    {
+      "name": "No vehicle counts",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "allVehiclesExcluded": true,
+        "transportationVehiclesExcluded": true,
+        "vehiclesExcludedPerHousehold": 0,
+        "vehiclesExcludedPerAdult": 0
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MO/snap/snap-state-vehicle-exclusions-mo.json"
+    }
+  ]
+}

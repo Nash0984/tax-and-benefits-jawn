@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1996-01-01"
       },
       "status": "active",
       "logic": {
@@ -37,6 +37,24 @@
       },
       "legal_basis": [
         {
+          "citation": "Philadelphia Code 19-2903(1)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-299633",
+          "locator": "19-2903(1)",
+          "quote": "(1) For the tax year 1996 and each year thereafter taxpayers who meet the standards of eligibility established by this Chapter shall be deemed a separate class of subjects of taxation and, as such, shall be entitled to the benefit of special provisions of this Chapter.",
+          "quote_sha256": "1db8b7b01d0eb4ca5b7202d7dd9a70a1af09a98065769750d220a4e171bc9a54",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Code 19-2902(4)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-299623",
+          "locator": "19-2902(4)",
+          "quote": "(4) Senior citizen. A taxpayer who is sixty-five years of age or over, or whose spouse, if a member of the household, is sixty-five years of age or over, during a calendar year in which real property taxes are due and payable; or is both (a) the surviving unmarried spouse of someone who was sixty-five years of age or over and (b) fifty years of age or over",
+          "quote_sha256": "e939daa6a44fe9d0cc8baccdf4f4719c88f2c6837e82cf485e4b40374358014a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "Philadelphia Code Sec. 19-1306(2)(a)",
           "role": "sets",
           "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze/",
@@ -45,16 +63,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Chapter 19-2900 applies to tax year 1996 and each year after. The code section is 19-2902 and 19-2903, not 19-1306. Used alone this rule would turn away people who qualify through a spouse."
       },
       "title": "PHL Senior Tax Freeze - Age Test (Philadelphia Code Sec. 19-1306)",
-      "notes": "Philadelphia Senior Citizen Real Estate Tax Freeze: applicant must be age 65 or older (age >= 65). Surviving spouses aged 50+ previously enrolled are a special case handled by administrative review; this Z3 axiom encodes the standard age floor. Philadelphia Code Sec. 19-1306(2)(a). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Philadelphia Senior Citizen Real Estate Tax Freeze: applicant must be age 65 or older (age >= 65). Surviving spouses aged 50+ previously enrolled are a special case handled by administrative review; this Z3 axiom encodes the standard age floor. Philadelphia Code Sec. 19-1306(2)(a). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Age 65 has met the test since tax year 1996. A person under 65 also qualifies with a spouse aged 65 or over at home, or as an unmarried widow or widower aged 50 or over of someone who was 65; this rule tests only the first way."
     }
   ],
   "origin": [

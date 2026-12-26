@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-01-01"
       },
       "status": "active",
       "logic": {
@@ -119,8 +119,24 @@
       },
       "legal_basis": [
         {
-          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
+          "citation": "Maryland Department of Legislative Services, Public Benefits for Children and Families (2024)",
           "role": "sets",
+          "url": "https://dls.maryland.gov/pubs/prod/HHS/2024PublicBenefitsforChildrenandFamilies.pdf",
+          "quote": "increased the income eligibility for Maryland Energy Assistance Program (MEAP) benefits from 175% to 200% of federal poverty guidelines. This change sets income eligibility for MEAP benefits equal to EUSP income eligibility, which was increased to 200% of federal poverty guidelines by Chapter 207 of 2023, effective January 1, 2024.",
+          "quote_sha256": "256d246b400f02748ed9a9de89399b14c93d222a1743813d318f7303ff4f1dfd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland Department of Legislative Services, Evaluation of the Office of Home Energy Programs",
+          "role": "explains",
+          "url": "https://dls.maryland.gov/pubs/prod/ProgEval/EvalofOHEP.pdf",
+          "quote": "200% Federal Poverty Level (FPL) or 60% State Median Income for Households with 11+ people",
+          "quote_sha256": "023790809ee560c84e036bf6d3eca3a53f2a448751d5a45127adfefc33a24536",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
+          "role": "explains",
           "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
           "locator": "EUSP and MEAP Guidelines table",
           "quote": "EUSP and MEAP Guidelines - 200% FPL",
@@ -129,7 +145,7 @@
         },
         {
           "citation": "Maryland DHS, FY27 OHEP Income Guidelines",
-          "role": "sets",
+          "role": "explains",
           "url": "https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf",
           "locator": "MEAP Guidelines for households of 11 or more",
           "quote": "MEAP Guidelines for HH of 11+ 60% SMI",
@@ -138,7 +154,7 @@
         },
         {
           "citation": "Maryland DHS, FY26 LIHEAP Model Plan",
-          "role": "sets",
+          "role": "explains",
           "url": "https://dhs.maryland.gov/documents/OHEP/FY26%20LIHEAP%20Model%20Plan.pdf",
           "locator": "Heating, crisis and weatherization income eligibility thresholds",
           "quote": "1 1 HHS Poverty Guidelines 200.00% ... 10 10 HHS Poverty Guidelines 200.00% 11 11 State Median Income 60.00%",
@@ -153,10 +169,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The rule applied 60 percent of State median income to every household. That limit is only for MEAP households of 11 or more. All others use 200 percent of the poverty guideline. COMAR 07.01.10.07 is not the energy assistance regulation; COMAR 07.03.21.03 defers to the LIHEAP plan."
+        "reason": "Maryland raised the heating limit from 175 to 200 percent to match the electric program, which rose on January 1, 2024."
       },
       "title": "MD OHEP Income Test - 200% FPL (60% State Median Income for 11 or More People) [Z3 gateway path]",
-      "notes": "200 percent of the poverty guideline for 1 to 10 people. For 11 or more people MEAP uses 60 percent of State median income because federal law caps it there, and EUSP stays at 200 percent. A member with SNAP, cash assistance, SSI or a means-tested veterans benefit makes the household income-eligible. Money facts are monthly, in cents. Workbook source file: md-programs.rules.ts."
+      "notes": "200 percent of the poverty guideline for 1 to 10 people. For 11 or more people MEAP uses 60 percent of State median income because federal law caps it there, and EUSP stays at 200 percent. A member with SNAP, cash assistance, SSI or a means-tested veterans benefit makes the household income-eligible. Money facts are monthly, in cents. Workbook source file: md-programs.rules.ts. The limit was 175 percent before this date."
     }
   ],
   "tests": [

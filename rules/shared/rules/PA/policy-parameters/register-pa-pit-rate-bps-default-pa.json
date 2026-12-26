@@ -68,6 +68,50 @@
       },
       "title": "PA pa_pit_rate_bps (default)",
       "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/nonresident-withholding."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": 3.07,
+      "legal_basis": [
+        {
+          "citation": "Tax Reform Code sec. 302(a) (72 P.S. 7302)",
+          "role": "sets",
+          "url": "https://www.palegis.us/statutes/consolidated/view-statute&txtType=PDF&SessYr=1971&SessInd=0&ActNum=0002.&chpt=003.&subchpt=000.&sctn=002.&subsctn=000.",
+          "quote": "a tax upon each dollar of income received by that resident during that resident's taxable year at the rate of three and seven hundredths per cent.",
+          "quote_sha256": "60e87840e56735a3b5f09d8c78e489e60a9a78bab045d52a3c76fa4121003fb5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue, Personal Income Tax Rates",
+          "role": "explains",
+          "url": "https://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates",
+          "quote": "|2004 – Present |3.07% |",
+          "quote_sha256": "7ebd94d03ed0b345e010fcf682392b80e99d6394d152da1a78b252d6a6880e3c",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this figure with no end year, so it holds for tax year 2027."
+      },
+      "title": "PA pa_pit_rate_bps (default)",
+      "notes": "The copy of the law read is dated May 8, 2025. The agency's rate table shows 3.07 percent to the present."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 3.07
     }
   ],
   "origin": [

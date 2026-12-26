@@ -28,7 +28,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "fact": "adjusted_gross_income"
@@ -51,9 +51,9 @@
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Income at exactly the completed phaseout amount gets no credit: the IRS defines it as the amount at or above which no credit is allowed."
       },
       "title": "EITC AGI Income Ceiling (IRC Sec. 32(b)(2)(A)) - 3+ Children Single Filer, tax year 2024",
       "notes": "Version for tax year 2024: $59,899. The workbook figure, kept for tax year 2024. The workbook row had $59,899 (tax year 2024), dated from 2025-10-01. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). Earned Income Tax Credit: adjusted gross income must not exceed the program limit Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. The value was checked against the source again on 2026-12-25 and is right."
@@ -66,7 +66,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "fact": "adjusted_gross_income"
@@ -89,9 +89,9 @@
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Graham O'Neill",
-        "at": "2026-12-06",
-        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Income at exactly the completed phaseout amount gets no credit: the IRS defines it as the amount at or above which no credit is allowed."
       },
       "title": "EITC AGI Income Ceiling (IRC Sec. 32(b)(2)(A)) - 3+ Children Single Filer, tax year 2025",
       "notes": "Version for tax year 2025: $61,555. The workbook row had $59,899 (tax year 2024), dated from 2025-10-01. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). Earned Income Tax Credit: adjusted gross income must not exceed the program limit Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. The value was checked against the source again on 2026-12-25 and is right."
@@ -104,7 +104,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "fact": "adjusted_gross_income"
@@ -129,7 +129,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The 2026 amount is right, but it had no end date. The IRS published the tax year 2027 amount."
+        "reason": "Income at exactly the completed phaseout amount gets no credit: the IRS defines it as the amount at or above which no credit is allowed."
       },
       "title": "EITC income ceiling for a filer with 3 or more children who does not file jointly (IRC Sec. 32(b))",
       "notes": "Workbook source file: federal-baseline.rules.ts."
@@ -141,7 +141,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "fact": "adjusted_gross_income"
@@ -168,10 +168,76 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The 2026 amount is right, but it had no end date. The IRS published the tax year 2027 amount."
+        "reason": "Income at exactly the completed phaseout amount gets no credit: the IRS defines it as the amount at or above which no credit is allowed."
       },
       "title": "EITC income ceiling for a filer with 3 or more children who does not file jointly (IRC Sec. 32(b))",
       "notes": "Tax year 2027: $65,002. Workbook source file: federal-baseline.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "2024: $59,899 gets no credit",
+      "on": "2024-06-01",
+      "facts": {
+        "adjusted_gross_income": 5989900
+      },
+      "expect": false
+    },
+    {
+      "name": "2024: $59,898 gets some credit",
+      "on": "2024-06-01",
+      "facts": {
+        "adjusted_gross_income": 5989800
+      },
+      "expect": true
+    },
+    {
+      "name": "2025: $61,555 gets no credit",
+      "on": "2025-06-01",
+      "facts": {
+        "adjusted_gross_income": 6155500
+      },
+      "expect": false
+    },
+    {
+      "name": "2025: $61,554 gets some credit",
+      "on": "2025-06-01",
+      "facts": {
+        "adjusted_gross_income": 6155400
+      },
+      "expect": true
+    },
+    {
+      "name": "2026: $62,974 gets no credit",
+      "on": "2026-06-01",
+      "facts": {
+        "adjusted_gross_income": 6297400
+      },
+      "expect": false
+    },
+    {
+      "name": "2026: $62,973 gets some credit",
+      "on": "2026-06-01",
+      "facts": {
+        "adjusted_gross_income": 6297300
+      },
+      "expect": true
+    },
+    {
+      "name": "2027: $65,002 gets no credit",
+      "on": "2027-06-01",
+      "facts": {
+        "adjusted_gross_income": 6500200
+      },
+      "expect": false
+    },
+    {
+      "name": "2027: $65,001 gets some credit",
+      "on": "2027-06-01",
+      "facts": {
+        "adjusted_gross_income": 6500100
+      },
+      "expect": true
     }
   ],
   "origin": [

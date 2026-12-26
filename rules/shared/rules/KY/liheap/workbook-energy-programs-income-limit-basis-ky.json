@@ -15,11 +15,29 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-10-01"
       },
       "status": "active",
       "value": "FPL",
       "legal_basis": [
+        {
+          "citation": "LIHEAP Clearinghouse for HHS, Percent of Poverty Guidelines for LIHEAP Components, FY 2004, Internet Archive copy",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20040825180915/http://www.ncat.org:80/liheap/tables/FY2004/POP04.htm",
+          "locator": "Kentucky row, columns Heat, Crisis, Wx",
+          "quote": "State FY 2004 Percent of Poverty Guidelines for LIHEAP Components ... Kentucky 2004 110 FPG 110 FPG 125 FPG",
+          "quote_sha256": "2b5b00bb72704c0e98c584c0f0fac12f5c921d86bc06a701fb48f478a418af1e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Kentucky |150 FPG |150 FPG |150 FPG |200 FPG |",
+          "quote_sha256": "5e642771e2a2e2defb671e94f2506e8f9dd45c81178cd98dff3a79632cfadc2f",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "921 Ky. Admin. Regs. 3:040",
           "role": "sets",
@@ -29,16 +47,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The FY 2004 table already uses the poverty guideline for Kentucky, and so does every later table. No earlier table was found."
       },
       "title": "Kentucky Utility Assistance: income limit basis",
-      "notes": "stateDisplayName: Kentucky Utility Assistance. applicationSeason: October - April. components: LIHEAP Heating Assistance; Cooling Assistance; Crisis Assistance. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "stateDisplayName: Kentucky Utility Assistance. applicationSeason: October - April. components: LIHEAP Heating Assistance; Cooling Assistance; Crisis Assistance. Workbook source file: jurisdictionStaticData.ts. In effect by October 1, 2003; the true start is not shown and may be earlier. The percent has changed since, from 110 to 150, but always as a percent of the poverty guideline."
     }
   ],
   "origin": [

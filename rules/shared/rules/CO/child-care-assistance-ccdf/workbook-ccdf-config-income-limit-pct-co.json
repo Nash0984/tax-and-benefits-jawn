@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.ccdf_config.income_limit_pct.co"
   ],
-  "title": "CO Child care assistance (CCDF) income limit (% of FPL)",
-  "statement": "CO Child care assistance (CCDF) income limit (% of FPL)",
+  "title": "CO Child care assistance (CCDF) lowest entry income limit a county may have (% of FPL)",
+  "statement": "CO Child care assistance (CCDF) lowest entry income limit a county may have (% of FPL)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "CO",
   "kind": "parameter",
@@ -15,11 +15,27 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2018-07-01"
       },
       "status": "active",
       "value": 185,
       "legal_basis": [
+        {
+          "citation": "Colorado HB 18-1335, sec. 3 and sec. 5",
+          "role": "sets",
+          "url": "https://content.leg.colorado.gov/sites/default/files/2018a_1335_signed.pdf",
+          "quote": "EIGHTY-FIVE percent of the federal poverty level. ... This act takes effect July 1, 2018",
+          "quote_sha256": "1c1c4c54ffda9d6c08ac68927697ef5f2e913eea4fb44b802d96a0f82bfb5b58",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "8 CCR 1403-1, Low-Income Eligibility Guidelines",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=8%20CCR%201403-1&ruleVersionId=12658",
+          "quote": "not to be set below one hundred ... eighty-five percent (185%) of the federal poverty level.",
+          "quote_sha256": "81ce9f9997e264096f23bb61b780dc159ac7f29228b51b8bb9e8f6d195b268b3",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "CO CDHS CCDF State Plan FY2024-2025; 9 CCR 2503-9; 45 CFR 98.20",
           "role": "sets",
@@ -29,16 +45,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2018 law raised the entry limit from 165 to 185 percent on July 1, 2018. This is the lowest limit a county may have. The state's 2026 report shows higher tiers of 225 and 265 percent in some counties, so the title now says so."
       },
-      "title": "CO Child care assistance (CCDF) income limit (% of FPL)",
-      "notes": "notes: Colorado CCDF (Child Care Assistance Program) threshold at 185% FPL per CO CDHS CCDF State Plan FY2024-2025 (9 CCR 2503-9). Activity requirement applies. @source-cited - verify against FY2026 CDHS rate schedule when published.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "CO Child care assistance (CCDF) lowest entry income limit a county may have (% of FPL)",
+      "notes": "notes: Colorado CCDF (Child Care Assistance Program) threshold at 185% FPL per CO CDHS CCDF State Plan FY2024-2025 (9 CCR 2503-9). Activity requirement applies. @source-cited - verify against FY2026 CDHS rate schedule when published.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. Some counties use 225 or 265 percent."
     }
   ],
   "origin": [

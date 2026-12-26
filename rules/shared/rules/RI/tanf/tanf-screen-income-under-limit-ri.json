@@ -1,0 +1,192 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.screen.income-under-limit.ri",
+  "title": "Rhode Island Works (TANF) screening income test",
+  "statement": "True when an applicant's monthly income passes Rhode Island's test: gross earnings less $525 for each worker and half of the rest, plus unearned income, under the payment standard. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "program": "tanf",
+  "agency": "Rhode Island Department of Human Services",
+  "jurisdiction": "RI",
+  "kind": "test",
+  "entity": "tanf_unit",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_monthly_gross_earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_monthly_unearned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "tanf_employed_members",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_lower_housing_standard_applies",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "tanf_monthly_gross_earned_income"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            52500,
+                            {
+                              "fact": "tanf_employed_members"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    2,
+                    {
+                      "fact": "tanf_monthly_unearned_income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                2,
+                {
+                  "ref": "tanf.payment-standard.ri"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-10(g)(2)",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "(g)(2)",
+          "quote": "**(2)** In determining the eligibility for and the amount of cash assistance to which a family/assistance\nunit is entitled under this chapter, income in any month shall not include the first\nfive hundred and twenty-five dollars ($525) of gross earnings plus fifty percent (50%)\nof the gross earnings of the family in excess of five hundred and twenty-five dollars\n($525) earned during the month.",
+          "quote_sha256": "d06f6381758f86e183d26c8e6395934d60efdb0ae1e4a6bd612ca0f83d579c94",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "218-RICR-20-00-2, section 2.15.5",
+          "role": "sets",
+          "url": "https://dhs.ri.gov/media/12196/download?language=en",
+          "locator": "2.15.5(B)",
+          "quote": "B. This amount must be less than the appropriate cash assistance standard in order for financial eligibility to exist.",
+          "quote_sha256": "de06339db5ba245e1545921749699b159483333b8b1d1facea75e1cd544b07df",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "218-RICR-20-00-2, section 2.15.5",
+          "role": "sets",
+          "url": "https://dhs.ri.gov/media/12196/download?language=en",
+          "locator": "2.15.5(B)(1)",
+          "quote": "This disregard is allowed for each individual who has otherwise been found eligible to receive cash assistance.",
+          "quote_sha256": "bb27434113cc5c1e1db719f8914dff2aa4d616a9f3d01f8aba99af138e970e45",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+      },
+      "notes": "The regulation gives the $525 to each worker; the statute can be read to give it once for the family."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent and two children earning $2,254.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 225499,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children earning $2,255.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 225500,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": false
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and two children in subsidized housing earning $2,124.99 a month pass",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 212499,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent and two children in subsidized housing earning $2,125.00 fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 212500,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1,
+        "tanf_lower_housing_standard_applies": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/RI/tanf/tanf-screen-income-under-limit-ri.json",
+      "locator": "written 2026-12-25 from the primary texts named in each version, for the income tests of the website's cash assistance screen"
+    }
+  ]
+}

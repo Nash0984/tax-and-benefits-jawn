@@ -30,9 +30,10 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -57,33 +58,16 @@
         }
       ],
       "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-18",
-        "reason": "Imported missing CHIP categorical axiom fr_fed_chip_categorical from Nash0984/JAWNmono1 engine/z3/chipRules.ts."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "CHIP has no rule that makes a child eligible because the family gets SNAP, Medicaid or SSI. 42 CFR 457.310(b)(2) says a CHIP child must not be \"Found eligible or potentially eligible for Medicaid\", so the Medicaid part is the reverse of the law. The rule fr-us-medicaid-chip-children-eligible-gate holds the true test."
       },
-      "title": "CHIP Categorical Eligibility — SNAP, Medicaid, or SSI Enrollment"
-    }
-  ],
-  "tests": [
-    {
-      "name": "SNAP-enrolled household passes categorical check",
-      "on": "2026-03-01",
-      "facts": {
-        "snapEnrolled": true,
-        "medicaidEnrolled": false,
-        "ssiEnrolled": false
-      },
-      "expect": true
-    },
-    {
-      "name": "Household without SNAP, Medicaid, or SSI fails categorical check",
-      "on": "2026-03-01",
-      "facts": {
-        "snapEnrolled": false,
-        "medicaidEnrolled": false,
-        "ssiEnrolled": false
-      },
-      "expect": false
+      "title": "CHIP Categorical Eligibility — SNAP, Medicaid, or SSI Enrollment",
+      "notes": "Retired 2026-12-25: CHIP has no rule that makes a child eligible because the family gets SNAP, Medicaid or SSI. 42 CFR 457.310(b)(2) says a CHIP child must not be \"Found eligible or potentially eligible for Medicaid\", so the Medicaid part is the reverse of the law. The rule fr-us-medicaid-chip-children-eligible-gate holds the true test.",
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      }
     }
   ],
   "origin": [

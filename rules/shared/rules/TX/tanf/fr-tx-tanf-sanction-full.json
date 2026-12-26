@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2003-09-01"
       },
       "status": "active",
       "logic": {
@@ -59,17 +59,27 @@
           "role": "sets",
           "url": "https://fhb.hhs.texas.gov/book/export/html/4661",
           "quote": "Failure to cooperate with Choices requirements results in: a full-family sanction for one month or until cooperation, whichever is longer;",
-          "quote_sha256": "08931a86ebce7c7c936c63ea228cca02334e4071fc08285c79d0609612766ef8"
+          "quote_sha256": "08931a86ebce7c7c936c63ea228cca02334e4071fc08285c79d0609612766ef8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Workforce Commission, Choices Guide, B-801",
+          "role": "sets",
+          "url": "https://www.twc.texas.gov/sites/default/files/wf/docs/choices-guide-twc.pdf",
+          "locator": "B-801",
+          "quote": "mandates “pay for performance” requirements for TANF recipients, effective September 1, 2003. Under the pay for performance model, TANF recipients who fail to cooperate with Choices program requirements face full family sanction of their TANF benefits.",
+          "quote_sha256": "d30cbba0d961d31f4792476c22de5b236ae4f7217542f6b29160665be384a6b1",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The workforce agency gives September 1, 2003 for the full family sanction."
       },
       "title": "Texas TANF - Full-Family Sanction for Non-Compliance (1 Tex. Admin. Code Sec. 372.361)",
       "notes": "Texas applies a full-family sanction when any adult member fails to comply with work-participation requirements without good cause - the entire household loses TANF-funded cash assistance. Z3 encodes: tanfSanctionApplied = 1 -> tanfGrantCents must be 0. When tanfSanctionApplied = 0 the grant may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."

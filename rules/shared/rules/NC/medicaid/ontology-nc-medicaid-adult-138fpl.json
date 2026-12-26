@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.nc_medicaid_adult_138fpl"
   ],
-  "title": "North Carolina Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion (effective October 2023).",
-  "statement": "North Carolina Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion (effective October 2023).",
+  "title": "North Carolina Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion (effective December 1, 2023).",
+  "statement": "North Carolina Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion (effective December 1, 2023).",
   "program": "medicaid",
   "jurisdiction": "NC",
   "kind": "test",
@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-12-01"
       },
       "status": "active",
       "logic": {
@@ -77,6 +77,15 @@
                         },
                         19
                       ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        65
+                      ]
                     }
                   ]
                 }
@@ -90,24 +99,93 @@
       },
       "legal_basis": [
         {
+          "citation": "NC Medicaid, North Carolina Expands Medicaid",
+          "role": "sets",
+          "url": "https://medicaid.ncdhhs.gov/north-carolina-expands-medicaid",
+          "locator": "First paragraph",
+          "quote": "On December 1, 2023, NC Medicaid expanded to cover people ages 19 through 64 up to 138% of the federal poverty line.",
+          "quote_sha256": "06c019ac68f2d39d5ebd1bd8cbe5f4f6dd1e73739ce4748926927737a174dbfb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NC DHHS, Family and Children's Medicaid Manual MA-3236",
+          "role": "explains",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/MA-3236-1.pdf",
+          "locator": "Introduction",
+          "quote": "individuals aged 19 and under age 65 who have income at or below 133% of the Federal Poverty Level (FPL).",
+          "quote_sha256": "e2a6f8356b3d4c743d3f6dcd5d34ab6dda6b98c0cf1e1f86aa2f4f1a91fa4289",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MACPAC, MACStats Exhibit 36 (December 2026), income eligibility levels for adults, 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-36.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Non-Aged-Non-Disabled.pdf",
+          "locator": "Row: North Carolina",
+          "quote": "North Carolina 33 133",
+          "quote_sha256": "4db78cbb0a876a0ee16442d2b996e7548772d4eb7ca83991b0db622e7e46283e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.603(d)(4)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "locator": "Paragraph (d)(4)",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level",
+          "quote_sha256": "b782146d118b07761b2d80c758199681ea9550bd5d6aeec29d0f3cc9011c91f4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "NCGS Sec. 108A-54.1B; 42 U.S.C. Sec. 1396a; 42 CFR Sec. 435.119",
           "role": "sets",
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
           "quote": "State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: North Carolina | 211% | 211% | 211% | N/A | 196% | N/A | 36%($) | 133%",
           "quote_sha256": "3e57df9a37c345bebfe5d2f9b63386fcbc4c1332d9b8e08abd259ecac9e06c31"
+        },
+        {
+          "citation": "42 CFR 435.119(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.119",
+          "locator": "section heading",
+          "quote": "42 CFR § 435.119 Coverage for individuals age 19 or older and under age 65 at or below 133 percent FPL.",
+          "quote_sha256": "d87cd55c33d17faeb918a5518cd6a6c6a4e9bfe18563fa09af30ebdab1a3f7ca",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The North Carolina agency says expansion began December 1, 2023 at 138 percent, and CMS approved SPA 23-0030 from that date. MACPAC shows the 133 percent standard for 2026. The title said October 2023. A CMS data file also says October 1, 2023, but the CMS approval and the agency both say December 1, 2023. The group ends at age 65; the rule had no upper age, so it now stops there."
       },
-      "title": "North Carolina Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion (effective October 2023).",
-      "notes": "North Carolina Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion (effective October 2023). Decides: medicaid_nc_adult_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "North Carolina Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion (effective December 1, 2023).",
+      "notes": "North Carolina Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion (effective October 2023). Decides: medicaid_nc_adult_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Age 65 with low income: outside this group, so not being eligible here is right",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 65,
+        "magi_income": 100000,
+        "federal_poverty_level": 133000,
+        "medicaid_nc_adult_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Age 64 with low income: must be eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 64,
+        "magi_income": 100000,
+        "federal_poverty_level": 133000,
+        "medicaid_nc_adult_eligible": false
+      },
+      "expect": false
     }
   ],
   "origin": [

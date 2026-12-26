@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_fed_liheap_income_150"
   ],
-  "title": "LIHEAP Income Test - 150% FPL (Federal Ceiling)",
-  "statement": "LIHEAP Income Test - 150% FPL (Federal Ceiling)",
+  "title": "LIHEAP Income Test - Greater of 150% FPL or 60% State Median Income (Federal Ceiling)",
+  "statement": "LIHEAP Income Test - Greater of 150% FPL or 60% State Median Income (Federal Ceiling)",
   "program": "liheap",
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
@@ -15,39 +15,71 @@
   "period": "none",
   "inputs": [
     {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
       "fact": "federal_poverty_level",
       "unit": "cents"
     },
     {
-      "fact": "gross_monthly_income",
+      "fact": "smi_monthly",
       "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2011-04-15"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "op": "mul",
+              "op": "le",
               "args": [
-                100,
                 {
-                  "fact": "gross_monthly_income"
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "gross_monthly_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    150,
+                    {
+                      "fact": "federal_poverty_level"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "le",
               "args": [
-                150,
                 {
-                  "fact": "federal_poverty_level"
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "gross_monthly_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    60,
+                    {
+                      "fact": "smi_monthly"
+                    }
+                  ]
                 }
               ]
             }
@@ -56,24 +88,86 @@
       },
       "legal_basis": [
         {
-          "citation": "42 U.S.C. Sec. 8624(b)(2); 45 CFR 96.85",
+          "citation": "42 U.S.C. 8624(b)(2)(B)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8624.htm",
-          "quote": "(B) households with incomes which do not exceed the greater of - (i) an amount equal to 150 percent of the poverty level for such State; or (ii) an amount equal to 60 percent of the State median income;",
-          "quote_sha256": "5c969e3e2c82ada4badafd563ccf8484252f1cb29712750c0c497bbccd44e1a4"
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap94-subchapII-sec8624.htm",
+          "locator": "Sec. 8624(b)(2)(B)",
+          "quote": "households with incomes which do not exceed the greater of— ... an amount equal to 150 percent of the poverty level for such State; or ... an amount equal to 60 percent of the State median income;",
+          "quote_sha256": "831ebc2c53133da38f357bc00a0d6e7f8dd4d103760b86d00da3b52dc36e202c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP IM 2011-12, Appropriations FY 2011",
+          "role": "sets",
+          "url": "https://www.acf.hhs.gov/ocs/policy-guidance/liheap-im-2011-12-appropriations-fy-2011",
+          "locator": "State Median Income Eligibility under the Final Appropriation",
+          "quote": "The LIHEAP appropriations acts that covered FY 2009, FY 2010, and, until passage of P.L. 112-10 (which occurred on April 15, 2011) FY 2011, contained provisions that raised, for all funds appropriated for or available in those periods, the SMI income-eligibility standard from 60 percent of SMI to 75 percent of SMI. ... P.L. 112-10 explicitly lifted this provision, thus returning the standard to 60 percent of SMI",
+          "quote_sha256": "401ccff6ee4cdfd178927e571ca4f0a162693b3cfaaeff8170cd96c7c91c2b3c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 97-35, section 2605(b)(2)(B), August 13, 1981, 95 Stat. 896",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/STATUTE-95/pdf/STATUTE-95-Pg357.pdf",
+          "locator": "Title XXVI, section 2605(b)(2)(B)",
+          "quote": "households with incomes which do not exceed the greater of— ... an amount equal to 150 percent of the poverty level for such State; or ... an amount equal to 60 percent of the State median income;",
+          "quote_sha256": "831ebc2c53133da38f357bc00a0d6e7f8dd4d103760b86d00da3b52dc36e202c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The test used only 150 percent of the poverty guideline as the federal ceiling. The statute allows the greater of that and 60 percent of State median income, so households between the two were wrongly failed."
       },
-      "title": "LIHEAP Income Test - 150% FPL (Federal Ceiling)",
-      "notes": "Household gross income must not exceed 150% of the federal poverty level. States may set lower limits (minimum 60% of state median income). Categorical eligibility: households with SSI, SNAP, TANF, or certain veterans benefits are automatically eligible in most states. 42 U.S.C. Sec. 8624(b)(2) sets the federal ceiling. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "LIHEAP Income Test - Greater of 150% FPL or 60% State Median Income (Federal Ceiling)",
+      "notes": "Workbook source file: federal-baseline.rules.ts. Monthly figures in cents. The greater of the two limits applies, and a jurisdiction may set a lower one. The same test also held from October 1, 1981 to September 30, 2008. In between, appropriations acts raised 60 percent of State median income to 75 percent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "At 60 percent of a $10,000 monthly State median income, above 150 percent of the guideline",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 600000,
+        "federal_poverty_level": 275000,
+        "smi_monthly": 1000000
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent over both limits",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 600001,
+        "federal_poverty_level": 275000,
+        "smi_monthly": 1000000
+      },
+      "expect": false
+    },
+    {
+      "name": "At 150 percent of a $5,000 monthly guideline, above 60 percent of State median income",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 750000,
+        "federal_poverty_level": 500000,
+        "smi_monthly": 1000000
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent over 150 percent of the guideline and above 60 percent of State median income",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_monthly_income": 750001,
+        "federal_poverty_level": 500000,
+        "smi_monthly": 1000000
+      },
+      "expect": false
     }
   ],
   "origin": [

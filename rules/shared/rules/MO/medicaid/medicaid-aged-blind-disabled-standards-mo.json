@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.mo",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Missouri",
+  "statement": "Missouri's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. Some tests are stricter than SSI's, so an SSI recipient applies to the agency for Medicaid. People who are 65 or older, or disabled qualify with countable income up to 85 percent of the poverty guideline and resources up to $6,220.50, or $12,441 for a couple. A person with more income can spend down to $1,131 a month, or $1,533 for a couple, with resources up to $6,220.50, or $12,441 for a couple.",
+  "program": "medicaid",
+  "agency": "Missouri Department of Social Services",
+  "jurisdiction": "MO",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 85,
+        "poverty_level_group_resource_limit_individual_cents": 622050,
+        "poverty_level_group_resource_limit_couple_cents": 1244100,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": null,
+        "ssi_related_income_couple_cents": null,
+        "ssi_related_resource_individual_cents": null,
+        "ssi_related_resource_couple_cents": null,
+        "medically_needy_income_individual_cents": 113100,
+        "medically_needy_income_couple_cents": 153300,
+        "medically_needy_resource_individual_cents": 622050,
+        "medically_needy_resource_couple_cents": 1244100,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Missouri DSS, Benefit Program Income Limits",
+          "role": "sets",
+          "url": "https://dss.mo.gov/benefit-program-income-limits",
+          "quote": "|MO HealthNet for the Aged and Disabled |$13,566 |$18,394 |$23,222 |$28,050 |$32,878 |$37,706 |$42,534 |$47,362 |85% |",
+          "quote_sha256": "9ab21061d7b47674bc244f940a1458963cc2b11ff28bd2aaee5a74eda1b763e4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Missouri MHABD Manual, Appendix J",
+          "role": "sets",
+          "url": "https://dssmanuals.mo.gov/wp-content/uploads/2022/07/mhabd-appendix-j.pdf",
+          "quote": "1 person – aged or disabled $ 1,131 04-01-26 $ 6,220.50 07-01-26 2 people – aged or disabled 1,533 04-01-26 12,441.00 07-01-26",
+          "quote_sha256": "e84a5a1c8e0916884a38684258f03ad0d5b2acd22554c403eabbb47b32ac9ca4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Missouri MO HealthNet Eligibility for Non-MAGI Programs, Appendix K",
+          "role": "sets",
+          "url": "https://dssmanuals.mo.gov/wp-content/uploads/2018/10/appendix_k.pdf",
+          "quote": "No income limit, but you must spend down your income below the amount listed for non-spend down (above).",
+          "quote_sha256": "a3cbe743baca8be7e3d9baf71f64bf1162162f00a871847c543d227fa4314321",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mo. Rev. Stat. 208.151",
+          "role": "explains",
+          "url": "https://www.revisor.mo.gov/main/OneSection.aspx?section=208.151",
+          "locator": "Blind claimants",
+          "quote": "shall be used to raise the income limit to one hundred percent of the federal poverty level;",
+          "quote_sha256": "7dec098fb8734dc09f8dfd1b6a9a9f6edc8d6215fc559889e303839504428c5c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Missouri",
+          "quote": "|Missouri |209(b) | |",
+          "quote_sha256": "e498a0764d990832e82c2793668ae1772b8aef921f416bca2de8993501e22367",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "locator": "Section A",
+          "quote": "The 209(b) states use at least one eligibility criterion more restrictive than the SSI program.",
+          "quote_sha256": "989d1400d7ac7d6ebc910a612eb835182664de22ce0fb8a2b67f70822f9148b0",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "A blind person's limit is 100 percent of poverty, $1,330 for one person and $1,804 for two from April 1, 2026. Everyone uses one income limit, so there is no separate limit at the SSI rate and those entries are empty. Missouri has no optional medically needy group for people 65 or older or disabled, and SSA lists none. As a 209(b) jurisdiction it must still let them spend down, and it calls that MO HealthNet Spend Down. The medically needy entries hold that spend down. The income amounts started April 1, 2026 and the resource limits July 1, 2026. A limit stated as a percent of the poverty guideline has no yearly version."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Missouri on 2026-12-25: 85 percent of poverty",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "209b",
+        "poverty_level_group_income_percent": 85,
+        "poverty_level_group_resource_limit_individual_cents": 622050,
+        "poverty_level_group_resource_limit_couple_cents": 1244100,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
+        "ssi_related_income_individual_cents": null,
+        "ssi_related_income_couple_cents": null,
+        "ssi_related_resource_individual_cents": null,
+        "ssi_related_resource_couple_cents": null,
+        "medically_needy_income_individual_cents": 113100,
+        "medically_needy_income_couple_cents": 153300,
+        "medically_needy_resource_individual_cents": 622050,
+        "medically_needy_resource_couple_cents": 1244100,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MO/medicaid/medicaid-aged-blind-disabled-standards-mo.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

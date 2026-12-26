@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "ny.local-income-tax.rates",
-  "title": "New York City & Yonkers Local Income Tax Rates (TY2025)",
-  "statement": "New York City & Yonkers Local Income Tax Rates (TY2025) in percent by locality.",
+  "title": "New York City resident tax brackets and Yonkers surcharge (2025)",
+  "statement": "New York City taxes resident income in four brackets by filing status, in percent, with the top of each bracket in cents. The Yonkers resident surcharge is a percent of net New York State tax, not of income.",
   "program": "policy-parameters",
   "jurisdiction": "NY",
   "kind": "parameter",
@@ -17,20 +17,150 @@
       },
       "status": "active",
       "value": {
-        "NEW YORK CITY": 3.078,
-        "YONKERS": 16.75
+        "NEW YORK CITY": {
+          "married_filing_jointly": [
+            {
+              "upTo": 2160000,
+              "rate": 3.078
+            },
+            {
+              "upTo": 4500000,
+              "rate": 3.762
+            },
+            {
+              "upTo": 9000000,
+              "rate": 3.819
+            },
+            {
+              "upTo": null,
+              "rate": 3.876
+            }
+          ],
+          "qualifying_surviving_spouse": [
+            {
+              "upTo": 2160000,
+              "rate": 3.078
+            },
+            {
+              "upTo": 4500000,
+              "rate": 3.762
+            },
+            {
+              "upTo": 9000000,
+              "rate": 3.819
+            },
+            {
+              "upTo": null,
+              "rate": 3.876
+            }
+          ],
+          "single": [
+            {
+              "upTo": 1200000,
+              "rate": 3.078
+            },
+            {
+              "upTo": 2500000,
+              "rate": 3.762
+            },
+            {
+              "upTo": 5000000,
+              "rate": 3.819
+            },
+            {
+              "upTo": null,
+              "rate": 3.876
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 1200000,
+              "rate": 3.078
+            },
+            {
+              "upTo": 2500000,
+              "rate": 3.762
+            },
+            {
+              "upTo": 5000000,
+              "rate": 3.819
+            },
+            {
+              "upTo": null,
+              "rate": 3.876
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 1440000,
+              "rate": 3.078
+            },
+            {
+              "upTo": 3000000,
+              "rate": 3.762
+            },
+            {
+              "upTo": 6000000,
+              "rate": 3.819
+            },
+            {
+              "upTo": null,
+              "rate": 3.876
+            }
+          ]
+        },
+        "YONKERS": {
+          "percent_of_net_state_tax": 16.75
+        }
       },
       "legal_basis": [
         {
-          "citation": "N.Y. Tax Law § 1304 (NYC); § 1330 (Yonkers surcharge)",
-          "role": "sets"
+          "citation": "N.Y. Tax Law § 1304; 2025 Form IT-201 instructions, New York City tax rate schedule",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+          "locator": "Married filing jointly and qualifying surviving spouse",
+          "quote": "$0 $21,600 3.078% of line 47 21,600 45,000 $665 plus 3.762% of the excess over $21,600 45,000 90,000 1,545 plus 3.819% of the excess over 45,000 90,000 ---- 3,264 plus 3.876% of the excess over 90,000",
+          "quote_sha256": "c7e7430b4f05531f50a3cd75283101dfa436250bb1988b8826510cb2bb935441",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law § 1304; 2025 Form IT-201 instructions, New York City tax rate schedule",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+          "locator": "Single and married filing separately",
+          "quote": "$0 $12,000 3.078% of line 47 12,000 25,000 $369 plus 3.762% of the excess over $12,000 25,000 50,000 858 plus 3.819% of the excess over 25,000 50,000 ---- 1,813 plus 3.876% of the excess over 50,000",
+          "quote_sha256": "3e96557a605086f81fb5df8a02b8251f199241280a2a3aed00619bb2b6cdbdff",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.Y. Tax Law § 1304; 2025 Form IT-201 instructions, New York City tax rate schedule",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+          "locator": "Head of household",
+          "quote": "$0 $14,400 3.078% of line 47 14,400 30,000 $443 plus 3.762% of the excess over $14,400 30,000 60,000 1,030 plus 3.819% of the excess over 30,000 60,000 ---- 2,176 plus 3.876% of the excess over 60,000",
+          "quote_sha256": "626e851f34029de83652a955ac0dd032d535d202fc39a9b23d665d0af278b27b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form IT-201 instructions, Yonkers worksheet, line n",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+          "quote": "n. Yonkers resident tax rate (16.75%)",
+          "quote_sha256": "8209ba39ffb1ebdd85d798f8cceed25095a106823f0d7b2e536bc57899af9401",
+          "retrieved_at": "2026-12-25"
         }
       ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
       "change": {
-        "by": "Cross-repo tax import",
-        "at": "2026-12-13",
-        "reason": "Imported NY_LOCAL_TAX_RATES_TY2025 (2 localities) from Nash0984/JAWNmono1 seedMarylandTenantParams.ts."
-      }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New York City was stored as one rate, 3.078 percent, which is only its lowest bracket. Yonkers looked like 16.75 percent of income; it is 16.75 percent of State tax."
+      },
+      "title": "New York City resident tax brackets and Yonkers surcharge (2025)",
+      "notes": "Tax year 2025."
     }
   ],
   "origin": [

@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2014-01-01"
       },
       "status": "active",
       "logic": {
@@ -84,8 +84,25 @@
       },
       "legal_basis": [
         {
-          "citation": "Montana DPHHS, ACA/Family Medicaid 004, ACA Pregnancy Income (April 1, 2026)",
+          "citation": "CMS approval of Montana SPA MT-14-0004-MM7, Income Calculation Tool",
           "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/MT/MT-14-0004-MM7.pdf",
+          "locator": "Attachment, Current Income Calculation Tool, Pregnant Woman column",
+          "quote": "Montana Presumptive Eligibility Income Calculation Tool – Effective January 1, 2014 ... | 1 | $1,417 | $2,547 | $501 | $1,551 | N/A |",
+          "quote_sha256": "223744495cc8edb7f4f2fc4fab2a4106da43ed26c48c11fc80317443e85be589",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana DPHHS, Family Medicaid manual FMA 201-2",
+          "role": "sets",
+          "url": "https://www.dphhs.mt.gov/assets/hcsd/mamanual/FMA201.2.pdf",
+          "quote": "Income must be at or below 157% of the Federal Poverty Level",
+          "quote_sha256": "063215175447e4326060c988492ce2e71a19b806f749a7ffa178ae8beee08cf9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana DPHHS, ACA/Family Medicaid 004, ACA Pregnancy Income (April 1, 2026)",
+          "role": "explains",
           "url": "https://www.dphhs.mt.gov/assets/hcsd/mamanual/ACA004.pdf",
           "locator": "Overview, item 2",
           "quote": "Household income does not exceed 157 percent of the federal poverty level standard.",
@@ -109,10 +126,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit was 200 percent. Montana covers pregnant women up to 157 percent (ARM 37.82.701)."
+        "reason": "Montana used 157 percent plus the disregard from January 1, 2014, as its dollar table shows. The CMS table for that date shows 159 percent because it rests on information from September 2013."
       },
       "title": "Montana Medicaid covers pregnant women at up to 157% of the Federal Poverty Level.",
-      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (162 percent with it). Workbook source file: stateRules.ts."
+      "notes": "The percent does not include the 5-point disregard in 42 CFR 435.603(d)(4) (162 percent with it). Workbook source file: stateRules.ts. $1,551 a month for one person is 162 percent of the 2013 poverty guideline, which is 157 percent plus the 5 point disregard."
     }
   ],
   "tests": [

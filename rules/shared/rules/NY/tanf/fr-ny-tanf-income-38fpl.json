@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-10-01"
       },
       "status": "active",
       "logic": {
@@ -53,11 +53,19 @@
         },
         {
           "citation": "N.Y. Social Services Law 131-a(2)(b)",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.nysenate.gov/legislation/laws/SOS/131-A",
           "locator": "Subdivision 2, paragraph (b)",
           "quote": "In addition to the above, the standard of need shall include amounts for shelter and fuel for heating, amounts for home energy payments (including amounts for supplemental home energy grants)",
           "quote_sha256": "7f58fefedcd78e3288e809d306481a698d8d1e6722430d5765de58615755e616",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OTDA 22-ADM-11",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf",
+          "quote": "Effective October 1, 2022, Automated Budgeting and Eligibility Logic (ABEL) will no longer perform the GIT and PLT.",
+          "quote_sha256": "5e504ce64243294a71ba5a2f99af75e3b37e3feb81b54969973802a4a4ffd967",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -68,10 +76,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New York has no gross income test: it ended October 1, 2022, and no 38 percent figure exists. Net income must be below the district standard of need."
+        "reason": "The agency directive ended the other two tests October 1, 2022, which left this one."
       },
       "title": "New York Family Assistance - Needs Test: Net Income Below the Standard of Need (NY SSL Sec. 131-a; OTDA 22-ADM-11)",
-      "notes": "tanfPaymentStandard is the standard of need for the household and its social services district, including its shelter allowance. countable_income is net income after the earned income disregard (recipients, and applicants off assistance no more than four months) and the $150 work expense disregard. The disregard percent changes every June (65 percent from June 1, 2026). Workbook source file: ny.rules.ts."
+      "notes": "tanfPaymentStandard is the standard of need for the household and its social services district, including its shelter allowance. countable_income is net income after the earned income disregard (recipients, and applicants off assistance no more than four months) and the $150 work expense disregard. The disregard percent changes every June (65 percent from June 1, 2026). Workbook source file: ny.rules.ts. The needs test is older. Two gross income tests that went with it ended on October 1, 2022."
     }
   ],
   "tests": [

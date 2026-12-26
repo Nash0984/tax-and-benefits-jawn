@@ -15,30 +15,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2008-01-01"
       },
       "status": "active",
       "value": false,
       "legal_basis": [
         {
-          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Config Detail, row 9, column assetTest (no citation in the source row)",
+          "citation": "New York OTDA, 16-ADM-06 (June 2016)",
           "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf",
+          "locator": "Section III",
+          "quote": "On January 1, 2008, as established in 07 ADM-09, OTDA adopted BBCE and expanded categorical eligibility for SNAP to include almost all households",
+          "quote_sha256": "c93149599bec064268f51896f2281e6c4a320241c1b173ebb3b0f6d7f656fe0b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York OTDA, SNAP frequently asked questions",
+          "role": "sets",
+          "url": "https://otda.ny.gov/programs/snap/qanda.asp",
+          "locator": "Savings and resources",
+          "quote": "As of January 1, 2008, most households applying for SNAP benefits no longer have to pass a savings/resource test in order to get SNAP benefits.",
+          "quote_sha256": "ca24ae5bf84fe171516494c495a4955acfed6547edaa22f6524c9d246114b54f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "New York | Households with dependent care expenses are eligible (\"Helping Hands\" brochure mailed yearly) | No limit on assets | 200% ... New York | Households with earned income are eligible (\"Helping Hands\" brochure mailed yearly) | No limit on assets | 150%",
-          "quote_sha256": "6324e2a3be1281a6b088e07d0e8d36eec860ac50ef50b5fcae1161698c43a1ad"
+          "locator": "States chart, row New York",
+          "quote": "|New York |Households with dependent care expenses are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |200% | ... |New York |Households with earned income are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |150% |",
+          "quote_sha256": "cde93dcd53e8a008e829e9314f75680826c643d9e8feba1e4b489043a86fb826",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New York dropped the asset test for these households on January 1, 2008. The start moves from October 1, 2025."
       },
       "title": "NY SNAP asset test applies",
-      "notes": "Workbook source file: seedTier2Jurisdictions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: seedTier2Jurisdictions.ts. Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
     }
   ],
   "origin": [

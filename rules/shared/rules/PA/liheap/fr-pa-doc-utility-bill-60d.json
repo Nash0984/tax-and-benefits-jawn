@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_pa_doc_utility_bill_60d"
   ],
-  "title": "PA/PHL LIHEAP Utility Bill Recency - 60-Day Window",
-  "statement": "PA/PHL LIHEAP Utility Bill Recency - 60-Day Window",
+  "title": "PA/PHL LIHEAP Utility Bill Recency - within 2 months",
+  "statement": "PA/PHL LIHEAP Utility Bill Recency - within 2 months",
   "program": "liheap",
   "jurisdiction": "PA",
   "kind": "test",
@@ -21,7 +21,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1987-10-15"
       },
       "status": "active",
       "logic": {
@@ -31,11 +31,29 @@
             {
               "fact": "documentAgeDays"
             },
-            60
+            62
           ]
         }
       },
       "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 601.104(a)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter601/chap601toc.html&d=reduce",
+          "locator": "Sec. 601.104(a) and Source note",
+          "quote": "A recent bill or receipt is one that was issued within 2 months of the date before application. ... The provisions of this § 601.104 adopted June 3, 1988, effective upon publication and applies retroactively to October 15, 1987, 18 Pa.B. 2518.",
+          "quote_sha256": "cb7242035d709bc6497edd2743f512465333529e4ff7aecb4de3001934c321e1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "PA DHS, 2026-27 application for LIHEAP (HSEA 1)",
+          "role": "explains",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-applications/hsea-0001.pdf",
+          "locator": "What to send with the application",
+          "quote": "Attach a copy of your utility bill dated within 2 months of the date you submit your application.",
+          "quote_sha256": "a4dfdbf8bc0da103a4c3a8e2d1b5ee9e10b13d90cb17643d62921ec5d9fae4a9",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "55 Pa. Code Sec. 601.31; PA DHS LIHEAP Manual",
           "role": "sets",
@@ -44,16 +62,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The regulation and the form say within 2 months, not 60 days. A 60 day test could refuse a valid bill, so the limit is the longest two months can be, 62 days."
       },
-      "title": "PA/PHL LIHEAP Utility Bill Recency - 60-Day Window",
-      "notes": "Pennsylvania and Philadelphia LIHEAP program requires utility bills to be no more than 60 calendar days old at time of application. This stricter window overrides the 90-day federal fallback (fr_fed_doc_utility_bill_90d) for PA/PHL jurisdictions. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "PA/PHL LIHEAP Utility Bill Recency - within 2 months",
+      "notes": "Pennsylvania and Philadelphia LIHEAP program requires utility bills to be no more than 60 calendar days old at time of application. This stricter window overrides the 90-day federal fallback (fr_fed_doc_utility_bill_90d) for PA/PHL jurisdictions. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The rule says 2 months, which this test counts as 60 days. Bills for delivered fuel may go back to January of the last heating season. Two calendar months run from 59 to 62 days, so a bill 59 to 62 days old needs its date compared with the application date."
     }
   ],
   "origin": [

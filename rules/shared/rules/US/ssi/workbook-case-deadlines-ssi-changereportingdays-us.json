@@ -16,30 +16,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1985-12-01"
       },
       "status": "active",
       "value": 10,
       "legal_basis": [
         {
-          "citation": "20 CFR Sec. 416.714",
+          "citation": "20 CFR 416.714(a)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-20/section-416.714",
+          "locator": "416.714(a)",
           "quote": "If you do not report within 10 days after the close of the month in which the event happens, your report will be late.",
-          "quote_sha256": "a92bb30c56e32b5382056ee55563b9e8bb45b28d311d29a934b3fed2d262d3dc"
+          "quote_sha256": "a92bb30c56e32b5382056ee55563b9e8bb45b28d311d29a934b3fed2d262d3dc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "50 FR 48563, November 26, 1985",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1985-11-26/pdf/FR-1985-11-26.pdf",
+          "locator": "preamble, Subpart G",
+          "quote": "reports of events which effect SSI eligibility or benefit amount are considered to be late if they are not submitted within 10 days after the close of the month in which the event occurs.",
+          "quote_sha256": "97d514b07eb542ab46b4368da575f0abfaf1bbfc719b1245aeda655751e19c4f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "50 FR 48563, November 26, 1985",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1985-11-26/pdf/FR-1985-11-26.pdf",
+          "locator": "DATES",
+          "quote": "These regulations are effective December 1,1985.",
+          "quote_sha256": "fa17529d88a966fe2b0da085f0e36e7a925120d4c9cb2551637051b2d401e4e3",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "A 1985 rule changed the limit from 30 days after the calendar quarter to 10 days after the month, effective December 1, 1985."
       },
       "title": "SSI: changeReportingDays",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "The 10 days runs from the end of the month the change happens in."
     }
   ],
   "origin": [

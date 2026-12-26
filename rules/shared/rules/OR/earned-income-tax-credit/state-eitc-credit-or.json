@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.or",
-  "title": "Oregon earned income credit for tax year 2026",
-  "statement": "The Oregon earned income credit for tax year 2026, in cents: 14 percent of the federal credit, or 17 percent with a dependent under age 3. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. The excess over tax owed is refunded (ORS 315.266(6)).",
+  "title": "Oregon earned income credit for tax years 2026 to 2031",
+  "statement": "The Oregon earned income credit for tax years 2026 to 2031, in cents: 14 percent of the federal credit, or 17 percent with a dependent under age 3. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed. The excess over tax owed is refunded (ORS 315.266(6)).",
   "program": "earned-income-tax-credit",
   "agency": "Oregon Department of Revenue",
   "jurisdiction": "OR",
@@ -110,6 +110,83 @@
         "reason": "The rule used 9 and 12 percent. A 2026 law raised them to 14 and 17 percent for tax years beginning on or after January 1, 2026. The online ORS page still prints the old text."
       },
       "notes": "17 percent with a dependent under age 3 at the end of the year, 14 percent otherwise."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2031-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "has_dependent_under_age_3"
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 17,
+              "mode": "half-up"
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 14,
+              "mode": "half-up"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Oregon Laws 2026, chapter 142, section 3 (ORS 315.266(1)(a))",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0142.pdf",
+          "quote": "in an amount equal to [ _nine_ ] **14** percent of the earned income credit allowable to the individual for the same tax year under section 32 of the Internal Revenue Code.",
+          "quote_sha256": "36650612283511ccc20988f69d5bcc65fe8742f90101572312e3054b3e509043",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oregon Laws 2026, chapter 142, section 3 (ORS 315.266(1)(b))",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0142.pdf",
+          "quote": "shall be in an amount equal to [ _12_ ] **17** percent of the earned income credit allowable to the individual for the same tax year under section 32 of the Internal Revenue Code.",
+          "quote_sha256": "175e695b8b55f5d7cdf8b42b5e6320ba3216456be297ed051227cebf432f1a9b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oregon Laws 2026, chapter 142, section 10(1) (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0142.pdf",
+          "quote": "the amendments to ORS 315.266 by section 3 of this 2026 Act apply to tax years beginning on or after January 1, 2026.",
+          "quote_sha256": "edb92ff158249e616d70c09f2f224bcfb32fc5cc116d2719613c881118ebd055",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Oregon Laws 2007, chapter 880, section 6, as amended by Oregon Laws 2025, chapter 562, section 1 (note under ORS 315.266)",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors315.html",
+          "quote": "ORS 315.266 applies to tax years beginning before January 1, 2032.",
+          "quote_sha256": "90286778fc1fea5228bc1a48d5db7822a30f46fb8b1a1df7cbc0ca65c87defae",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 2026 law sets 14 and 17 percent, and the credit runs through tax year 2031."
+      },
+      "notes": "17 percent with a dependent under age 3 at the end of the year, 14 percent otherwise. The credit is law for tax years that begin before January 1, 2032."
     }
   ],
   "tests": [
@@ -148,6 +225,24 @@
         "federal_eitc": 100000
       },
       "expect": 14000
+    },
+    {
+      "name": "$2,000 federal credit, no dependent under 3: $280 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000,
+        "has_dependent_under_age_3": false
+      },
+      "expect": 28000
+    },
+    {
+      "name": "$2,000 federal credit, a dependent under 3: $340 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000,
+        "has_dependent_under_age_3": true
+      },
+      "expect": 34000
     }
   ],
   "origin": [

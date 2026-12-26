@@ -68,6 +68,62 @@
       },
       "title": "PeachCare for Kids (children through age 18) — published CHIP income screen",
       "notes": "Checks the published percentage ceiling only for an established Georgia PeachCare for Kids child group. It does not set the household's MAGI, use the undated dollar table from the web page, decide Medicaid eligibility, or test age, other coverage or continuous eligibility. The dates delimit this checked edition rather than establishing when Georgia first adopted the standard."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "countable_income_fpl_percent"
+            },
+            247
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Georgia Department of Community Health, PeachCare for Kids Eligibility Criteria (link markup removed)",
+          "role": "sets",
+          "url": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+          "quote": "Income amounts are based on 247 percent of the Federal Poverty Guidelines and are updated annually.",
+          "quote_sha256": "c17d544b330a2629afee4d2d03cd7ef594435e3b2466e257163694b73b28fcdf",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The agency page gives 247 percent with no end date. Only the dollar amounts change each year."
+      },
+      "title": "PeachCare for Kids (children through age 18) — published CHIP income screen",
+      "notes": "Checks the published percentage ceiling only. It does not set the household's MAGI, use the undated dollar table on the page, or test age, other coverage or continuous eligibility."
+    }
+  ],
+  "tests": [
+    {
+      "name": "2027: income at 247 percent of the poverty guideline passes",
+      "on": "2027-06-30",
+      "facts": {
+        "countable_income_fpl_percent": 247
+      },
+      "expect": true
+    },
+    {
+      "name": "2027: income at 248 percent fails",
+      "on": "2027-06-30",
+      "facts": {
+        "countable_income_fpl_percent": 248
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -1,8 +1,8 @@
 {
   "format": "rule-record/1",
   "id": "state-eitc.credit.me",
-  "title": "Maine earned income credit for tax year 2026",
-  "statement": "The Maine earned income credit for tax year 2026, in cents: 25 percent of the federal credit, or 50 percent with no qualifying child. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed.",
+  "title": "Maine earned income credit for tax years 2026 and later",
+  "statement": "The Maine earned income credit for tax years 2026 and later, in cents: 25 percent of the federal credit, or 50 percent with no qualifying child. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the jurisdiction's rounding to whole dollars, part-year rules or limits to tax owed.",
   "program": "earned-income-tax-credit",
   "agency": "Maine Revenue Services",
   "jurisdiction": "ME",
@@ -93,6 +93,72 @@
         }
       },
       "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "eitc_qualifying_children"
+                },
+                1
+              ]
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 25,
+              "mode": "half-up"
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 50,
+              "mode": "half-up"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "36 M.R.S. 5219-S(1-A)",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/36/title36sec5219-S.html",
+          "quote": "For tax years beginning on or after January 1, 2022, a resident individual who is an eligible individual is allowed a credit against the tax otherwise due under this Part in the amount of 50% of the federal earned income credit for the same taxable year for a resident eligible individual who does not have a qualifying child and 25% of the federal earned income credit for the same taxable year for all other resident eligible individuals.",
+          "quote_sha256": "1d4f29d1f68cc23eb1c9fb2c03577f94205b98b750de05bc4c4b6bb20d2ee53a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "36 M.R.S. 5219-S(4) (link markup removed)",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/36/title36sec5219-S.html",
+          "quote": "The credit allowed by this section may not reduce the Maine income tax to less than zero, except that for tax years beginning on or after January 1, 2016, the credit allowed under subsections 1 , 1‑A , 3 and 3‑A is refundable.",
+          "quote_sha256": "4109227509f3c6c7da466dc68dee35c873b45bdb8ad96f70ad82b6600e17f75d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The law sets this percent for tax year 2027 too, with no end year."
+      },
+      "notes": "The copy of the law read was saved on September 23, 2026."
     }
   ],
   "tests": [
@@ -108,6 +174,24 @@
     {
       "name": "No child, $600 federal credit: $300",
       "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 60000,
+        "eitc_qualifying_children": 0
+      },
+      "expect": 30000
+    },
+    {
+      "name": "$2,000 federal credit, one child: $500 for tax year 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "federal_eitc": 200000,
+        "eitc_qualifying_children": 1
+      },
+      "expect": 50000
+    },
+    {
+      "name": "$600 federal credit, no child: $300 for tax year 2027",
+      "on": "2027-06-30",
       "facts": {
         "federal_eitc": 60000,
         "eitc_qualifying_children": 0

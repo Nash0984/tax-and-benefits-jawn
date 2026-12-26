@@ -9,16 +9,17 @@
   "program": "medicaid",
   "jurisdiction": "VA",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magiIncome"
+                  "fact": "magi_income"
                 }
               ]
             },
@@ -45,7 +46,7 @@
               "args": [
                 138,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -69,14 +70,13 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Verified against Virginia DMAS eligibility manual and CoverVA adult guidance",
         "verified_at": "2026-12-16"
       },
       "change": {
-        "by": "Verified against Virginia DMAS eligibility manual and CoverVA adult guidance",
-        "at": "2026-12-16",
-        "reason": "Corrected the unsupported fiscal-year placeholder to the effective date of Virginia adult MAGI eligibility and confirmed the current 138% limit."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Carries over a correction held in tax-and-benefits-jawn (2026-12-16): first effective day changes from 2025-10-01 to 2019-01-01. Corrected the unsupported fiscal-year placeholder to the effective date of Virginia adult MAGI eligibility and confirmed the current 138% limit."
       },
       "title": "Virginia Medicaid - MAGI Income Test (138% FPL; 12VAC30-10-150)",
       "notes": "Virginia adult expansion covers adults ages 19-64 with MAGI income under 138% FPL, including the applicable federal 5-point disregard. Virginia DMAS identifies January 1, 2019 as the start of adult MAGI eligibility determinations."

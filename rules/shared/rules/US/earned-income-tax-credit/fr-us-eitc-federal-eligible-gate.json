@@ -5,7 +5,7 @@
     "fr_us_eitc_federal_eligible_gate"
   ],
   "title": "EITC Federal Eligible Determination Gate (26 U.S.C. § 32)",
-  "statement": "A taxpayer is eligible for the federal EITC when they have positive earned income, AGI at or below phaseout, a valid SSN, and investment income within the statutory limit.",
+  "statement": "A taxpayer is eligible for the federal EITC when they have positive earned income, AGI below the completed phaseout amount, a valid SSN, and investment income within the statutory limit.",
   "program": "earned-income-tax-credit",
   "jurisdiction": "US",
   "kind": "gate",
@@ -55,7 +55,7 @@
               ]
             },
             {
-              "op": "le",
+              "op": "lt",
               "args": [
                 {
                   "fact": "adjusted_gross_income"
@@ -84,16 +84,143 @@
       },
       "legal_basis": [
         {
+          "citation": "26 U.S.C. 32(a)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "locator": "(a)(1)",
+          "quote": "In the case of an eligible individual, there shall be allowed as a credit against the tax imposed by this subtitle for the taxable year an amount equal to the credit percentage of so much of the taxpayer's earned income for the taxable year as does not exceed the earned income amount.",
+          "quote_sha256": "1dcc1273ce0e1752c75b3cc875be95b8c99b65759a1f2ca13700fe6cdb7fb313",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rev. Proc. 2024-40, section 2.06(2)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf",
+          "locator": "Section 2.06(2)",
+          "quote": "(2) Excessive Investment Income. For taxable years beginning in 2025, the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $11,950.",
+          "quote_sha256": "b18712b2a14857c1cecc35197fec6a7f36a8e47c620b67fc46970af5766d39bc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rev. Proc. 2025-32, section 4.06(2)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "locator": "Section 4.06(2)",
+          "quote": "(2) Excessive Investment Income. For taxable years beginning in 2026, the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $12,200.",
+          "quote_sha256": "fdd8b7b9894d4cd0c18f872c90b9a57566816b7ce1f7a4ed0d1cc8a7d0b94b11",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rev. Proc. 2025-32, section 4.06(1)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "locator": "Section 4.06(1)",
+          "quote": "The \"completed phaseout amount\" is the amount of adjusted gross income (or, if greater, earned income) at or above which no credit is allowed.",
+          "quote_sha256": "27376bdfdd3f4ee591624136b9e8e786fb1473de70930903c598ddcd1682b532",
+          "retrieved_at": "2026-12-25"
+        },
+        {
           "citation": "26 U.S.C. § 32; 26 CFR § 1.32-2",
           "role": "sets"
         }
       ],
-      "change": {
-        "by": "Cross-repo axiom import",
-        "at": "2026-12-13",
-        "reason": "Imported fr_us_eitc_federal_eligible_gate from Nash0984/JAWNmono1; replaced its fixed TY2024 investment limit with the existing dated TY2025-TY2026 parameter, independently checked against IRS EITC tables."
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
-      "notes": "Source assertion used a fixed $11,600 investment limit and an October 2025 start. IRS tables instead specify $11,950 for TY2025 and $12,200 for TY2026. Other eligibility conditions in this imported gate remain under review; these passing component tests do not verify a complete EITC determination."
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Income at exactly the completed phaseout amount gets no credit (Rev. Proc. 2025-32, section 4.06(1): \"at or above which no credit is allowed\")."
+      },
+      "notes": "Source assertion used a fixed $11,600 investment limit and an October 2025 start. IRS tables instead specify $11,950 for TY2025 and $12,200 for TY2026. Other eligibility conditions in this imported gate remain under review; these passing component tests do not verify a complete EITC determination. Holds the earned income, income limit, Social Security number and investment income tests for tax years 2025 and 2026; it is not the whole eligibility test."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "earned_income"
+                },
+                0
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "adjusted_gross_income"
+                },
+                {
+                  "fact": "eitc_agi_phaseout_cents"
+                }
+              ]
+            },
+            {
+              "fact": "has_valid_ssn"
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "investment_income"
+                },
+                {
+                  "ref": "register.eitc-investment-cap-cents.default.us"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2026-35, section 3.06(2)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.06(2)",
+          "quote": "For taxable years beginning in 2027, the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $12,600.",
+          "quote_sha256": "194bd78b2e1f53d56c608a1f492bd405c6a63210d426107eba6b8b45eea5f98b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Rev. Proc. 2026-35, section 3.06(1)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.06(1)",
+          "quote": "The \"completed phaseout amount\" is the amount of adjusted gross income (or, if greater, earned income) at or above which no credit is allowed.",
+          "quote_sha256": "27376bdfdd3f4ee591624136b9e8e786fb1473de70930903c598ddcd1682b532",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 32(a)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32",
+          "locator": "32(a)(1)",
+          "quote": "In the case of an eligible individual, there shall be allowed as a credit against the tax imposed by this subtitle for the taxable year an amount equal to the credit percentage of so much of the taxpayer’s earned income for the taxable year as does not exceed the earned income amount.",
+          "quote_sha256": "308fa25e1c50fece1209c08665d8cad77c03da236f46458968748d9b3d26b821",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The IRS set the investment income limit at $12,600 for tax year 2027. The income test now says under the completed phaseout amount, because the IRS says no credit is allowed at that amount."
+      },
+      "notes": "Tax year 2027. eitc_agi_phaseout_cents is the completed phaseout amount for the filing status and number of children. Not the whole eligibility test."
     }
   ],
   "tests": [
@@ -144,6 +271,66 @@
         "investment_income": 1200000
       },
       "expect": true
+    },
+    {
+      "name": "Hand-worked, tax year 2027: AGI one cent under the $60,519 completed phaseout for 2 children passes",
+      "on": "2027-12-31",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 6051899,
+        "eitc_agi_phaseout_cents": 6051900,
+        "has_valid_ssn": true,
+        "investment_income": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Hand-worked, tax year 2027: AGI at exactly $60,519 fails",
+      "on": "2027-12-31",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 6051900,
+        "eitc_agi_phaseout_cents": 6051900,
+        "has_valid_ssn": true,
+        "investment_income": 100000
+      },
+      "expect": false
+    },
+    {
+      "name": "Hand-worked, tax year 2027: $12,600 of investment income passes",
+      "on": "2027-01-01",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
+        "eitc_agi_phaseout_cents": 6051900,
+        "has_valid_ssn": true,
+        "investment_income": 1260000
+      },
+      "expect": true
+    },
+    {
+      "name": "Hand-worked, tax year 2027: one cent over $12,600 of investment income fails",
+      "on": "2027-12-31",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
+        "eitc_agi_phaseout_cents": 6051900,
+        "has_valid_ssn": true,
+        "investment_income": 1260001
+      },
+      "expect": false
+    },
+    {
+      "name": "2026: income exactly at the completed phaseout amount gets no credit",
+      "on": "2026-12-25",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 5862900,
+        "eitc_agi_phaseout_cents": 5862900,
+        "has_valid_ssn": true,
+        "investment_income": 0
+      },
+      "expect": false
     }
   ],
   "origin": [

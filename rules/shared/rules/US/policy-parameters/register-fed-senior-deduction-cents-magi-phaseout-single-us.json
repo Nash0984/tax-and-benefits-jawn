@@ -68,6 +68,53 @@
       },
       "title": "US fed_senior_deduction_cents (magi_phaseout_single)",
       "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.irs.gov/publications/p505."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2028-12-31"
+      },
+      "status": "active",
+      "value": 7500000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 151(d)(5)(C)(iii)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s151",
+          "locator": "151(d)(5)(C)(iii)(I)",
+          "quote": "the $6,000 amount in clause (i) shall be reduced (but not below zero) by 6 percent of so much of the taxpayer’s modified adjusted gross income as exceeds $75,000 ($150,000 in the case of a joint return).",
+          "quote_sha256": "bb897f6edffddf0db916f4283e23bebbb0852a1536716c3617c54742b32406af",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 151(d)(5)(C)(i)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s151",
+          "locator": "151(d)(5)(C)(i)",
+          "quote": "In the case of a taxable year beginning before January 1, 2029, there shall be allowed a deduction in an amount equal to $6,000 for each qualified individual with respect to the taxpayer.",
+          "quote_sha256": "7ab7de3ab4846769972a60040642d3225fc0443055d16f8366820c985d32a274",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The statute sets this amount for tax years beginning before January 1, 2029, with no inflation adjustment. It is the same in 2027 and 2028, then ends."
+      },
+      "title": "US fed_senior_deduction_cents (magi_phaseout_single)",
+      "notes": "Temporary law: the last tax year is 2028."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 7500000
     }
   ],
   "origin": [

@@ -1,9 +1,9 @@
 {
   "format": "rule-record/1",
   "id": "federal.ctc.additional-child-tax-credit",
-  "title": "Additional child tax credit (refundable part), tax year 2026",
-  "description": "The smallest of the credit left after the tax, $1,700 for each qualifying child, and 15% of earned income over $2,500.",
-  "statement": "The refundable part is the smallest of: the credit left over after the tax, $1,700 for each qualifying child, and 15% of earned income over $2,500.",
+  "title": "Additional child tax credit (refundable part), tax years 2026 and 2027",
+  "description": "The smallest of the credit left after the tax, $1,700 in 2026 or $1,800 in 2027 for each qualifying child, and 15% of earned income over $2,500.",
+  "statement": "The refundable part is the smallest of: the credit left over after the tax, $1,700 in tax year 2026 or $1,800 in tax year 2027 for each qualifying child, and 15% of earned income over $2,500.",
   "program": "child-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
@@ -122,6 +122,112 @@
         }
       },
       "notes": "Leaves out the alternative for 3 or more children based on Social Security and Medicare taxes (24(d)(1)(B)(ii)), which can only raise the amount."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "min",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "federal.ctc.credit-before-tax-limit"
+                    },
+                    {
+                      "ref": "federal.ctc.credit-used-against-tax"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "register.actc-refundable-cap-cents.default.us"
+                    },
+                    {
+                      "fact": "ctc_qualifying_children"
+                    }
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "fact": "earned_income"
+                          },
+                          {
+                            "ref": "register.actc-earned-income-floor-cents.default.us"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": {
+                    "ref": "register.actc-phase-in-bps.default.us"
+                  },
+                  "mode": "half-up",
+                  "step": 100
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Rev. Proc. 2026-35, section 3.05(2)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "locator": "Section 3.05(2)",
+          "quote": "For taxable years beginning in 2027, the amount used in § 24(d)(1)(A) to determine the amount of the credit under § 24 that may be refundable is $1,800.",
+          "quote_sha256": "6e8a03e473ae2b79b6ba6df47c9b85f80c648252b5a90d044988e124d69272ea",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(6)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "locator": "24(h)(6)",
+          "quote": "Subsection (d)(1)(B)(i) shall be applied by substituting “$2,500” for “$3,000”.",
+          "quote_sha256": "72219bd79a3237fb2ae534a33e1291ecc7f4b5e8b90c1e0c6f9091a299dd89dc",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 U.S.C. 24(d)(1)(B)(i)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "locator": "24(d)(1)(B)(i)",
+          "quote": "15 percent of so much of the taxpayer’s earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $3,000",
+          "quote_sha256": "3f5a952ee0596d601a74c68fdebe3187b7b5cc1cf2bf9c8f9f6cb55c88952fa2",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The formula is the same in 2027 and now reads the $1,800 refundable limit for each child."
+      },
+      "notes": "Tax year 2027. Leaves out the alternative for 3 or more children based on Social Security and Medicare taxes (24(d)(1)(B)(ii)), which can only raise the amount."
     }
   ],
   "tests": [
@@ -267,6 +373,45 @@
         "other_dependents": 0
       },
       "expect": 0
+    },
+    {
+      "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $45,000: $4,600 less the $2,044 used against tax",
+      "on": "2027-12-31",
+      "facts": {
+        "adjusted_gross_income": 4500000,
+        "modified_adjusted_gross_income": 4500000,
+        "earned_income": 4500000,
+        "filing_status": "head_of_household",
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0
+      },
+      "expect": 255600
+    },
+    {
+      "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $9,000: 15% of $6,500",
+      "on": "2027-12-31",
+      "facts": {
+        "adjusted_gross_income": 900000,
+        "modified_adjusted_gross_income": 900000,
+        "earned_income": 900000,
+        "filing_status": "head_of_household",
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0
+      },
+      "expect": 97500
+    },
+    {
+      "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $26,600: 2 times $1,800 is the smallest",
+      "on": "2027-12-31",
+      "facts": {
+        "adjusted_gross_income": 2660000,
+        "modified_adjusted_gross_income": 2660000,
+        "earned_income": 2660000,
+        "filing_status": "head_of_household",
+        "ctc_qualifying_children": 2,
+        "other_dependents": 0
+      },
+      "expect": 360000
     }
   ],
   "origin": [

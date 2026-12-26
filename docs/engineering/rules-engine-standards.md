@@ -30,7 +30,7 @@ The platform-owner **Rules and source evidence** view lists installed rule versi
 - **Withdrawn** applies on and after an explicit withdrawal date. Earlier policy dates can still resolve against that immutable version.
 - **Unresolved** covers invalid source data, a review dated in the future, and missing effective starts. Draft versions are labeled separately. The resolver refuses either state instead of returning a value.
 - **Conflicting versions** are shown when multiple versions for the same rule, program, and jurisdiction overlap the selected date. Resolution refuses the ambiguous result.
-- **Expired**, **future**, and **retired** remain distinct from withdrawal. An ended period cannot support a later policy date; a retired version can still support a date inside its retained period. An expired version at one jurisdiction level does not block a current rule at another. A withdrawn version still does.
+- **Expired**, **future**, and **retired** remain distinct from withdrawal. An ended period cannot support a later policy date; a retired version is kept for the record and does not answer for any date. An expired version at one jurisdiction level does not block a current rule at another. A withdrawn version still does.
 
 Rule resolution also refuses a recorded review deadline on or before the current review date. Publishing a new version changes the release identity; existing case evidence retains the release identity and policy inputs used at the time. The owner view is read-only: inspection does not approve, alter, or activate a rule. The platform has no universal review schedule, and missing dates stay missing.
 

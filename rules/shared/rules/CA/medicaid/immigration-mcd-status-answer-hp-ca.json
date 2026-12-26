@@ -3,7 +3,7 @@
   "id": "immigration.mcd.status-answer-hp.ca",
   "title": "California: Medicaid and CHIP answer for 1 immigration status",
   "description": "California answer in MCD for the statuses hp. Any other status takes the federal answer.",
-  "statement": "An Afghan or Ukrainian humanitarian parolee falls under the emergency-only limit of Welfare and Institutions Code 14007.5(c)(2) from July 1, 2027 only if the parole is for a year or more (8 U.S.C. 1641(b)(4)). A shorter parole is not a status described in 1641. Answer: Some people or some places. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: hp (Afghan or Ukrainian humanitarian parolee). Any other status takes the answer of immigration.mcd.status-answer.",
+  "statement": "Afghan and Ukrainian humanitarian parolees who lost federal Medicaid on October 1, 2026 keep state-funded full Medi-Cal until June 30, 2027. From July 1, 2027 California law (Welfare and Institutions Code 14007.5(c)(2)) limits them to emergency and pregnancy care. Children, pregnant people and people who receive SSI, CalWORKs or foster care keep full Medi-Cal. A parole of less than a year outside the federal Afghan and Ukrainian programs is not covered by this answer. Answer: Yes for 2026, ends in 2027. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: hp (Afghan or Ukrainian humanitarian parolee). Any other status takes the answer of immigration.mcd.status-answer.",
   "program": "medicaid",
   "agency": "California Department of Health Care Services and Department of Social Services",
   "jurisdiction": "CA",
@@ -24,7 +24,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-12-19"
+        "from": "2026-12-19",
+        "to": "2027-06-30"
       },
       "status": "active",
       "logic": {
@@ -41,7 +42,7 @@
                 "hp"
               ]
             },
-            "then": "S",
+            "then": "E",
             "legal_basis": [
               {
                 "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
@@ -138,6 +139,33 @@
                 "quote": "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
                 "quote_sha256": "20b739e74e57d244b1af91c843b662af9095e0b64bdfb1173162eca62ea30c13",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+                "quote": "DHCS guidance issued in 2022 provided that new Afghan and Ukrainian arrivals prior to September 30, 2023 were eligible for Medi-Cal and RMA to the same extent as refugees if all requirements were met",
+                "quote_sha256": "9f27a94f9331a46399be00dd639fc7131087c0da2dd349c77e07e031d020d93c",
+                "retrieved_at": "2026-12-25",
+                "role_note": "p. 1"
+              },
+              {
+                "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+                "quote": "Immigrants paroled under Immigration and Nationality Act (INA) section 212(d)(5) for a year or more —These immigrants are Qualified Immigrants eligible for full scope Medi-Cal if otherwise eligible.",
+                "quote_sha256": "28505fb3fa5f957943a80c81584247a3b8daf46f20fd1ec9414b12d12230bb5e",
+                "retrieved_at": "2026-12-25",
+                "role_note": "p. 2"
+              },
+              {
+                "citation": "California H.R.1 Implementation Plan, DHCS (Jan. 29, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/federal-impacts/Documents/DHCS-HR1-Implementation-Plan.pdf",
+                "quote": "Individuals granted humanitarian parole, such as certain Afghans who aided U.S. operations in Afghanistan or people fleeing violence in the Ukrainian war.",
+                "quote_sha256": "9b5848f7b51203d6511c5aaaad7d80dd79f115b7d658058e14313b59df2fcb07",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Listed on its own, beside people paroled for one year or more, among the groups that lose federal Medi-Cal on October 1, 2026 and move to restricted scope"
               },
               {
                 "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
@@ -329,6 +357,33 @@
           "retrieved_at": "2026-12-19"
         },
         {
+          "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+          "quote": "DHCS guidance issued in 2022 provided that new Afghan and Ukrainian arrivals prior to September 30, 2023 were eligible for Medi-Cal and RMA to the same extent as refugees if all requirements were met",
+          "quote_sha256": "9f27a94f9331a46399be00dd639fc7131087c0da2dd349c77e07e031d020d93c",
+          "retrieved_at": "2026-12-25",
+          "role_note": "p. 1"
+        },
+        {
+          "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+          "quote": "Immigrants paroled under Immigration and Nationality Act (INA) section 212(d)(5) for a year or more —These immigrants are Qualified Immigrants eligible for full scope Medi-Cal if otherwise eligible.",
+          "quote_sha256": "28505fb3fa5f957943a80c81584247a3b8daf46f20fd1ec9414b12d12230bb5e",
+          "retrieved_at": "2026-12-25",
+          "role_note": "p. 2"
+        },
+        {
+          "citation": "California H.R.1 Implementation Plan, DHCS (Jan. 29, 2026)",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/federal-impacts/Documents/DHCS-HR1-Implementation-Plan.pdf",
+          "quote": "Individuals granted humanitarian parole, such as certain Afghans who aided U.S. operations in Afghanistan or people fleeing violence in the Ukrainian war.",
+          "quote_sha256": "9b5848f7b51203d6511c5aaaad7d80dd79f115b7d658058e14313b59df2fcb07",
+          "retrieved_at": "2026-12-25",
+          "role_note": "Listed on its own, beside people paroled for one year or more, among the groups that lose federal Medi-Cal on October 1, 2026 and move to restricted scope"
+        },
+        {
           "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
           "role": "explains",
           "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
@@ -427,13 +482,482 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Changes page undated, issued by DHCS; ACWDL dated 2026-08-21 (DHCS); chart as of August 2026 (DHCS). Verdict unclear because two DHCS pages differ for July 2027. Split by group 2026-12-20: hp stays S. 14007.5(c)(2) reaches parole only through 1641(b)(4), which needs a year or more, and the statuses of Afghan and Ukrainian parolees do not all meet it. The DHCS changes page lists humanitarian parolees \"for at least one year\" and the chart lists \"Paroled into the United States for one year or more\". Verification verdict: unclear. Flags: DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents. 2027 end of coverage, as the DHCS Medi-Cal changes page says it: state-funded full-scope Medi-Cal 'until June 30, 2027', and 'Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.' The page lists refugees and asylees, humanitarian parolees, and survivors of domestic violence or trafficking with a pending case. CONFLICT inside DHCS: its Immigration Status chart (August 2026, valid through June 30, 2027) says only refugees move to emergency-only Medi-Cal and dental in July 2027. For asylee, withholding, conditional entrant, parole of one year or more, T visa and battered immigrant it says they keep full Medi-Cal, emergency-only dental, and a premium for ages 21 to 59 (no premium otherwise). So the site's E (ends 2027, then emergency and pregnancy care only) is backed by the changes page for the statuses it names but contradicted by the chart for asy, wh, ce, par, t, vawa. The changes page does not name withholding of removal or conditional entrants. ACWDL 26-13 lists both as losing federal full scope on October 1, 2026 and moving to state-funded coverage, but gives no end date. Suggest the site keep E for refugees only and show the others as Y with July 2027 premium and emergency-only dental, or hold rule 1 until DHCS resolves the two pages."
+      "notes": "Changes page undated, issued by DHCS; ACWDL dated 2026-08-21 (DHCS); chart as of August 2026 (DHCS). Verdict unclear because two DHCS pages differ for July 2027. Corrected 2026-12-25: hp was S on every date because 14007.5(c) reaches parole only through 1641(b)(4), a year or more. That reading left out the two federal laws that treat these parolees as refugees whatever the length of the parole (Pub. L. 117-43 sec. 2502 and Pub. L. 117-128 sec. 401; MEDIL I 24-08). The DHCS H.R.1 plan names them on their own line among the groups that lose federal Medi-Cal, and MEDIL I 26-27 keeps that group on state-funded full scope until June 30, 2027. So the answer is E, then S from 2027-07-01, the same as for other parolees. MEDIL I 24-08 puts a parole of less than a year outside those programs under PRUCOL; since January 1, 2026 a new applicant aged 19 or older in that group gets emergency and pregnancy care only (14007.8(b)(1)). Verification verdict: unclear. Flags: DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents. 2027 end of coverage, as the DHCS Medi-Cal changes page says it: state-funded full-scope Medi-Cal 'until June 30, 2027', and 'Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.' The page lists refugees and asylees, humanitarian parolees, and survivors of domestic violence or trafficking with a pending case. CONFLICT inside DHCS: its Immigration Status chart (August 2026, valid through June 30, 2027) says only refugees move to emergency-only Medi-Cal and dental in July 2027. For asylee, withholding, conditional entrant, parole of one year or more, T visa and battered immigrant it says they keep full Medi-Cal, emergency-only dental, and a premium for ages 21 to 59 (no premium otherwise). So the site's E (ends 2027, then emergency and pregnancy care only) is backed by the changes page for the statuses it names but contradicted by the chart for asy, wh, ce, par, t, vawa. The changes page does not name withholding of removal or conditional entrants. ACWDL 26-13 lists both as losing federal full scope on October 1, 2026 and moving to state-funded coverage, but gives no end date. Suggest the site keep E for refugees only and show the others as Y with July 2027 premium and emergency-only dental, or hold rule 1 until DHCS resolves the two pages."
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "These changes affect whether some adults can continue keep federally funded full-scope Medi-Cal. If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+                "quote_sha256": "2bcc5444d4c97cbb0c39574b6f43f877cf61cad995eb0adb4e7f0efa1b439930",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.",
+                "quote_sha256": "d501f0d09a5e67a7831a45371fd12ece93612cf3adab5ab5b3f0afc4b87f055a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Refugee and asylees: People who left their home country for safety and don’t yet have a Green Card.",
+                "quote_sha256": "54c004921f3f86651c07e0a8a4d68c5f540a444a73e1d1f899d0606750b48859",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Humanitarian parolees: People allowed into the U.S. for urgent reasons for at least one year.",
+                "quote_sha256": "66c1a669cbd1172fb456138f13b613554198da01bf5449c258739bb126d59009",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Survivors of domestic violence or human trafficking who have with a pending immigration case.",
+                "quote_sha256": "dc6ad401c728848260a3501dd21b9009ce37e1df5ffdd507d9ac5b6ba5153add",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+                "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "QNC Immigration Statuses Eligible to Federal Full Scope Medicaid (Effective October 1, 2026) • LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants • Cuban/Haitian Entrants • COFA migrants",
+                "quote_sha256": "1972a989e798f060b96fe55a64af696f4769e92c2a241f8ce7a00df6b5f5e63b",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Refugee Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Move to emergency only Medi-Cal and dental Don’t pay premium for emergency only Medi-Cal and dental",
+                "quote_sha256": "5808b9edf5c7ebc5d92145f4b1908b36a9a468719d99ef7427987c39c5513325",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Asylee, Granted Withholding of Removal or Deportation, or Conditional entrant (before 1980) Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "56a74911b31584223ebd5178dc21dc40c167dd53903f41d8d4efdf0177322a11",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "83a303d976032855c2153f824e2806a499ea0563e0d2506fffe80b0fc17c05f7",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "6c8b1f045b26ba59f9f0b651f855bfbf6b58b73c600145a6243efdbebf86c23f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "20b739e74e57d244b1af91c843b662af9095e0b64bdfb1173162eca62ea30c13",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+                "quote": "DHCS guidance issued in 2022 provided that new Afghan and Ukrainian arrivals prior to September 30, 2023 were eligible for Medi-Cal and RMA to the same extent as refugees if all requirements were met",
+                "quote_sha256": "9f27a94f9331a46399be00dd639fc7131087c0da2dd349c77e07e031d020d93c",
+                "retrieved_at": "2026-12-25",
+                "role_note": "p. 1"
+              },
+              {
+                "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+                "quote": "Immigrants paroled under Immigration and Nationality Act (INA) section 212(d)(5) for a year or more —These immigrants are Qualified Immigrants eligible for full scope Medi-Cal if otherwise eligible.",
+                "quote_sha256": "28505fb3fa5f957943a80c81584247a3b8daf46f20fd1ec9414b12d12230bb5e",
+                "retrieved_at": "2026-12-25",
+                "role_note": "p. 2"
+              },
+              {
+                "citation": "California H.R.1 Implementation Plan, DHCS (Jan. 29, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/federal-impacts/Documents/DHCS-HR1-Implementation-Plan.pdf",
+                "quote": "Individuals granted humanitarian parole, such as certain Afghans who aided U.S. operations in Afghanistan or people fleeing violence in the Ukrainian war.",
+                "quote_sha256": "9b5848f7b51203d6511c5aaaad7d80dd79f115b7d658058e14313b59df2fcb07",
+                "retrieved_at": "2026-12-25",
+                "role_note": "Listed on its own, beside people paroled for one year or more, among the groups that lose federal Medi-Cal on October 1, 2026 and move to restricted scope"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Disclaimer: The information in the chart above is accurate as of August 2026 and remains valid through June 30, 2027. The chart will be updated in July 2027.",
+                "quote_sha256": "c4679c6078464bfb62f867d75eb5da0728a793f31aee8b0a389747256f34b384",
+                "retrieved_at": "2026-12-20"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(b)(1) (as amended by AB 173, eff. Sept. 18, 2026)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "(b) (1) No sooner than January 1, 2026, an individual who is 19 years of age or older, who does not have satisfactory immigration status as required by Section 14011.2, who is otherwise eligible for Medi-Cal services pursuant to subdivision (e) of Section 14007.5, and who applies for Medi-Cal on or after January 1, 2026, shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+                "quote_sha256": "5713f5ca40d9d5492f1c6d584dfea76bcc27414c31c508c3539ea795f8576714",
+                "retrieved_at": "2026-12-20"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A) (as amended by AB 173, eff. Sept. 18, 2026)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "(j) (1) (A) No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
+                "quote_sha256": "9d8d75976d622d3d6da921ade403050dc3b1ae13769d424ca797bf7f6231d102",
+                "retrieved_at": "2026-12-20"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "If a person does not have an immigration status that is satisfactory for federal full scope Medicaid eligibility, they are considered to have an Unsatisfactory Immigration Status (UIS).",
+                "quote_sha256": "e28ed567ffd77bd59894acf066d90ca28eefee66de55d7348666ad0ac0b10a83",
+                "retrieved_at": "2026-12-20"
+              },
+              {
+                "citation": "DHCS MEDIL I 26-27 (Oct. 1, 2026), enclosure",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/10/MEDIL-I26-27.pdf",
+                "quote": "On July 1, 2027, the Governor’s 2026–2027 state budget will transition this group from state- funded full scope Medi-Cal to restricted scope coverage if they are not eligible under another state-funded full scope coverage group.",
+                "quote_sha256": "d31c5fb9988be891932fa91f703ee4317a937a92219c06ac6f5c388075f5a563",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Read by a web fetch tool in another session and confirmed in a search excerpt; \"this group\" is qualified noncitizens no longer eligible for federal full scope Medicaid"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.5(c)(2) (as amended by AB 173, eff. Sept. 18, 2026)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+                "quote": "(2) Beginning July 1, 2027, an individual who has an immigration status described in Section 1641 of Title 8 of the United States Code, but is not described in Section 1396b(v)(5) of Title 42 of the United States Code shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+                "quote_sha256": "90e68bb9bca5158d194840f159efb87302fc3036fabdeb69d58e25360390eda8",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Text from search excerpts of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026 (california.public.law, lawref.org, midpage.ai, legiscan.com chaptered AB 173); leginfo returned a bot wall to scripted reads; the text says Section 1641 as a whole, which includes 1641(c) (battered noncitizens, trafficking victims). An earlier version of this section, read in PR 99, said 1641(b)"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.5(c)(1) (as amended by AB 173, eff. Sept. 18, 2026)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+                "quote": "(c) (1) Beginning October 1, 2026, and through June 30, 2027, an individual described in paragraph (1) of subdivision (b), but not described in Section 1396b(v)(5) of Title 42 of the United States Code, shall be eligible for the full scope of Medi-Cal state-funded benefits.",
+                "quote_sha256": "8f363755ce86075a688825041340f8c86ff85e0098ed3c30ca63d7aa9e740c9b",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Text from search excerpts of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026 (california.public.law, lawref.org, midpage.ai, legiscan.com chaptered AB 173); leginfo returned a bot wall to scripted reads"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.5(b)(2) (as amended by AB 173, eff. Sept. 18, 2026)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+                "quote": "(2) Beginning October 1, 2026, an individual described in paragraph (1) shall only be eligible for the full scope of Medi-Cal benefits if that individual meets either of the following criteria: (A) The individual is described in Section 1396b(v)(5) of Title 42 of the United States Code and is not subject to the limitation described in Section 1613(a) of Title 8 of the United States Code. (B) The individual receives supplemental security income under Title XVI of the federal Social Security Act.",
+                "quote_sha256": "dbc67bb2efba3a249b499d78162faecf31324271aea5505c409823f0a2b384e8",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Text from search excerpts of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026 (california.public.law, lawref.org, midpage.ai, legiscan.com chaptered AB 173); leginfo returned a bot wall to scripted reads"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.5(i)(1)(A) (as amended by AB 173, eff. Sept. 18, 2026)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+                "quote": "(1)(A)No sooner than July 1, 2027, all individuals described in subdivisions (c) and (d), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for the full scope of Medi-Cal benefits, subject to the service limitations described in subdivision (p), if they are otherwise eligible for benefits under this chapter.",
+                "quote_sha256": "27938129a7483f37fa655e5b9d23b5f6dba5df56452cce050a79e34635b51247",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Text from search excerpts of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026 (california.public.law, lawref.org, midpage.ai, legiscan.com chaptered AB 173); leginfo returned a bot wall to scripted reads; the premium names people in (c) and (d)"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "DHCS will continue to provide state-funded full scope coverage, including non-emergency dental services, to SSI/SSP, CalWORKs, and Foster Care eligible QNCs who will not be eligible for federal full scope Medicaid at this time.",
+                "quote_sha256": "30cb8e3541f92b826136b3b2be04d6dc816380d4766d6c9157831bdacf47d417",
+                "retrieved_at": "2026-12-20"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+          "quote": "These changes affect whether some adults can continue keep federally funded full-scope Medi-Cal. If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+          "quote_sha256": "2bcc5444d4c97cbb0c39574b6f43f877cf61cad995eb0adb4e7f0efa1b439930",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+          "quote": "Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.",
+          "quote_sha256": "d501f0d09a5e67a7831a45371fd12ece93612cf3adab5ab5b3f0afc4b87f055a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+          "quote": "Refugee and asylees: People who left their home country for safety and don’t yet have a Green Card.",
+          "quote_sha256": "54c004921f3f86651c07e0a8a4d68c5f540a444a73e1d1f899d0606750b48859",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+          "quote": "Humanitarian parolees: People allowed into the U.S. for urgent reasons for at least one year.",
+          "quote_sha256": "66c1a669cbd1172fb456138f13b613554198da01bf5449c258739bb126d59009",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+          "quote": "Survivors of domestic violence or human trafficking who have with a pending immigration case.",
+          "quote_sha256": "dc6ad401c728848260a3501dd21b9009ce37e1df5ffdd507d9ac5b6ba5153add",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+          "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+          "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+          "quote": "QNC Immigration Statuses Eligible to Federal Full Scope Medicaid (Effective October 1, 2026) • LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants • Cuban/Haitian Entrants • COFA migrants",
+          "quote_sha256": "1972a989e798f060b96fe55a64af696f4769e92c2a241f8ce7a00df6b5f5e63b",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+          "quote": "Refugee Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Move to emergency only Medi-Cal and dental Don’t pay premium for emergency only Medi-Cal and dental",
+          "quote_sha256": "5808b9edf5c7ebc5d92145f4b1908b36a9a468719d99ef7427987c39c5513325",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+          "quote": "Asylee, Granted Withholding of Removal or Deportation, or Conditional entrant (before 1980) Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "56a74911b31584223ebd5178dc21dc40c167dd53903f41d8d4efdf0177322a11",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+          "quote": "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "83a303d976032855c2153f824e2806a499ea0563e0d2506fffe80b0fc17c05f7",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+          "quote": "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "6c8b1f045b26ba59f9f0b651f855bfbf6b58b73c600145a6243efdbebf86c23f",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+          "quote": "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "20b739e74e57d244b1af91c843b662af9095e0b64bdfb1173162eca62ea30c13",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+          "quote": "DHCS guidance issued in 2022 provided that new Afghan and Ukrainian arrivals prior to September 30, 2023 were eligible for Medi-Cal and RMA to the same extent as refugees if all requirements were met",
+          "quote_sha256": "9f27a94f9331a46399be00dd639fc7131087c0da2dd349c77e07e031d020d93c",
+          "retrieved_at": "2026-12-25",
+          "role_note": "p. 1"
+        },
+        {
+          "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+          "quote": "Immigrants paroled under Immigration and Nationality Act (INA) section 212(d)(5) for a year or more —These immigrants are Qualified Immigrants eligible for full scope Medi-Cal if otherwise eligible.",
+          "quote_sha256": "28505fb3fa5f957943a80c81584247a3b8daf46f20fd1ec9414b12d12230bb5e",
+          "retrieved_at": "2026-12-25",
+          "role_note": "p. 2"
+        },
+        {
+          "citation": "California H.R.1 Implementation Plan, DHCS (Jan. 29, 2026)",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/federal-impacts/Documents/DHCS-HR1-Implementation-Plan.pdf",
+          "quote": "Individuals granted humanitarian parole, such as certain Afghans who aided U.S. operations in Afghanistan or people fleeing violence in the Ukrainian war.",
+          "quote_sha256": "9b5848f7b51203d6511c5aaaad7d80dd79f115b7d658058e14313b59df2fcb07",
+          "retrieved_at": "2026-12-25",
+          "role_note": "Listed on its own, beside people paroled for one year or more, among the groups that lose federal Medi-Cal on October 1, 2026 and move to restricted scope"
+        },
+        {
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+          "quote": "Disclaimer: The information in the chart above is accurate as of August 2026 and remains valid through June 30, 2027. The chart will be updated in July 2027.",
+          "quote_sha256": "c4679c6078464bfb62f867d75eb5da0728a793f31aee8b0a389747256f34b384",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(b)(1) (as amended by AB 173, eff. Sept. 18, 2026)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+          "quote": "(b) (1) No sooner than January 1, 2026, an individual who is 19 years of age or older, who does not have satisfactory immigration status as required by Section 14011.2, who is otherwise eligible for Medi-Cal services pursuant to subdivision (e) of Section 14007.5, and who applies for Medi-Cal on or after January 1, 2026, shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+          "quote_sha256": "5713f5ca40d9d5492f1c6d584dfea76bcc27414c31c508c3539ea795f8576714",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A) (as amended by AB 173, eff. Sept. 18, 2026)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+          "quote": "(j) (1) (A) No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
+          "quote_sha256": "9d8d75976d622d3d6da921ade403050dc3b1ae13769d424ca797bf7f6231d102",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+          "quote": "If a person does not have an immigration status that is satisfactory for federal full scope Medicaid eligibility, they are considered to have an Unsatisfactory Immigration Status (UIS).",
+          "quote_sha256": "e28ed567ffd77bd59894acf066d90ca28eefee66de55d7348666ad0ac0b10a83",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "DHCS MEDIL I 26-27 (Oct. 1, 2026), enclosure",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/10/MEDIL-I26-27.pdf",
+          "quote": "On July 1, 2027, the Governor’s 2026–2027 state budget will transition this group from state- funded full scope Medi-Cal to restricted scope coverage if they are not eligible under another state-funded full scope coverage group.",
+          "quote_sha256": "d31c5fb9988be891932fa91f703ee4317a937a92219c06ac6f5c388075f5a563",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Read by a web fetch tool in another session and confirmed in a search excerpt; \"this group\" is qualified noncitizens no longer eligible for federal full scope Medicaid"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.5(c)(2) (as amended by AB 173, eff. Sept. 18, 2026)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+          "quote": "(2) Beginning July 1, 2027, an individual who has an immigration status described in Section 1641 of Title 8 of the United States Code, but is not described in Section 1396b(v)(5) of Title 42 of the United States Code shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+          "quote_sha256": "90e68bb9bca5158d194840f159efb87302fc3036fabdeb69d58e25360390eda8",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Text from search excerpts of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026 (california.public.law, lawref.org, midpage.ai, legiscan.com chaptered AB 173); leginfo returned a bot wall to scripted reads; the text says Section 1641 as a whole, which includes 1641(c) (battered noncitizens, trafficking victims). An earlier version of this section, read in PR 99, said 1641(b)"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.5(c)(1) (as amended by AB 173, eff. Sept. 18, 2026)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+          "quote": "(c) (1) Beginning October 1, 2026, and through June 30, 2027, an individual described in paragraph (1) of subdivision (b), but not described in Section 1396b(v)(5) of Title 42 of the United States Code, shall be eligible for the full scope of Medi-Cal state-funded benefits.",
+          "quote_sha256": "8f363755ce86075a688825041340f8c86ff85e0098ed3c30ca63d7aa9e740c9b",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Text from search excerpts of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026 (california.public.law, lawref.org, midpage.ai, legiscan.com chaptered AB 173); leginfo returned a bot wall to scripted reads"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.5(b)(2) (as amended by AB 173, eff. Sept. 18, 2026)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+          "quote": "(2) Beginning October 1, 2026, an individual described in paragraph (1) shall only be eligible for the full scope of Medi-Cal benefits if that individual meets either of the following criteria: (A) The individual is described in Section 1396b(v)(5) of Title 42 of the United States Code and is not subject to the limitation described in Section 1613(a) of Title 8 of the United States Code. (B) The individual receives supplemental security income under Title XVI of the federal Social Security Act.",
+          "quote_sha256": "dbc67bb2efba3a249b499d78162faecf31324271aea5505c409823f0a2b384e8",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Text from search excerpts of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026 (california.public.law, lawref.org, midpage.ai, legiscan.com chaptered AB 173); leginfo returned a bot wall to scripted reads"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.5(i)(1)(A) (as amended by AB 173, eff. Sept. 18, 2026)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+          "quote": "(1)(A)No sooner than July 1, 2027, all individuals described in subdivisions (c) and (d), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for the full scope of Medi-Cal benefits, subject to the service limitations described in subdivision (p), if they are otherwise eligible for benefits under this chapter.",
+          "quote_sha256": "27938129a7483f37fa655e5b9d23b5f6dba5df56452cce050a79e34635b51247",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Text from search excerpts of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026 (california.public.law, lawref.org, midpage.ai, legiscan.com chaptered AB 173); leginfo returned a bot wall to scripted reads; the premium names people in (c) and (d)"
+        },
+        {
+          "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+          "role": "explains",
+          "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+          "quote": "DHCS will continue to provide state-funded full scope coverage, including non-emergency dental services, to SSI/SSP, CalWORKs, and Foster Care eligible QNCs who will not be eligible for federal full scope Medicaid at this time.",
+          "quote_sha256": "30cb8e3541f92b826136b3b2be04d6dc816380d4766d6c9157831bdacf47d417",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; built to the shape approved in handoff-immigration-build-2026-12-19.md",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
+        }
+      },
+      "notes": "Changes page undated, issued by DHCS; ACWDL dated 2026-08-21 (DHCS); chart as of August 2026 (DHCS). Verdict unclear because two DHCS pages differ for July 2027. Corrected 2026-12-25: hp was S on every date because 14007.5(c) reaches parole only through 1641(b)(4), a year or more. That reading left out the two federal laws that treat these parolees as refugees whatever the length of the parole (Pub. L. 117-43 sec. 2502 and Pub. L. 117-128 sec. 401; MEDIL I 24-08). The DHCS H.R.1 plan names them on their own line among the groups that lose federal Medi-Cal, and MEDIL I 26-27 keeps that group on state-funded full scope until June 30, 2027. So the answer is E, then S from 2027-07-01, the same as for other parolees. MEDIL I 24-08 puts a parole of less than a year outside those programs under PRUCOL; since January 1, 2026 a new applicant aged 19 or older in that group gets emergency and pregnancy care only (14007.8(b)(1)). Verification verdict: unclear. Flags: DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents. 2027 end of coverage, as the DHCS Medi-Cal changes page says it: state-funded full-scope Medi-Cal 'until June 30, 2027', and 'Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.' The page lists refugees and asylees, humanitarian parolees, and survivors of domestic violence or trafficking with a pending case. CONFLICT inside DHCS: its Immigration Status chart (August 2026, valid through June 30, 2027) says only refugees move to emergency-only Medi-Cal and dental in July 2027. For asylee, withholding, conditional entrant, parole of one year or more, T visa and battered immigrant it says they keep full Medi-Cal, emergency-only dental, and a premium for ages 21 to 59 (no premium otherwise). So the site's E (ends 2027, then emergency and pregnancy care only) is backed by the changes page for the statuses it names but contradicted by the chart for asy, wh, ce, par, t, vawa. The changes page does not name withholding of removal or conditional entrants. ACWDL 26-13 lists both as losing federal full scope on October 1, 2026 and moving to state-funded coverage, but gives no end date. Suggest the site keep E for refugees only and show the others as Y with July 2027 premium and emergency-only dental, or hold rule 1 until DHCS resolves the two pages. From 2027-07-01 the answer is S: 14007.5(c)(2) limits these parolees to emergency and pregnancy care, but children, pregnant people and people who receive SSI, CalWORKs or foster care keep full scope, so the answer is some people."
     }
   ],
   "tests": [
     {
-      "name": "Afghan or Ukrainian humanitarian parolee in California: Some people or some places",
+      "name": "Afghan or Ukrainian humanitarian parolee in California: Yes for 2026, ends in 2027",
       "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "E"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee in California on 2027-07-01: Some people or some places",
+      "on": "2027-07-01",
       "facts": {
         "immigration_status": "hp"
       },

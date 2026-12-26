@@ -23,9 +23,10 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-01-01"
+        "from": "2025-01-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "geoLookup",
@@ -45,48 +46,15 @@
         }
       ],
       "change": {
-        "by": "rules-jawn",
-        "at": "2026-12-18",
-        "reason": "Wire ACA rating-area SLCSP benchmark lookup via geoLookup"
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "It only looks up the table aca.slcsp-age40-benchmark-by-rating-area, which is wrong and out of date, and it falls back to a jurisdiction or national average. 26 CFR 1.36B-3(f) has no such fallback: the benchmark is the second lowest silver plan where the person lives."
+      },
+      "notes": "Retired 2026-12-25: It only looks up the table aca.slcsp-age40-benchmark-by-rating-area, which is wrong and out of date, and it falls back to a jurisdiction or national average. 26 CFR 1.36B-3(f) has no such fallback: the benchmark is the second lowest silver plan where the person lives.",
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       }
-    }
-  ],
-  "tests": [
-    {
-      "name": "Philadelphia CMS rating area PA-08 resolves to $512/month",
-      "on": "2026-01-15",
-      "facts": {
-        "rating_area": "PA-08",
-        "state": "PA"
-      },
-      "expect": 51200
-    },
-    {
-      "name": "Cook County CMS rating area IL-01 resolves to $468/month",
-      "on": "2026-01-15",
-      "facts": {
-        "rating_area": "IL-01",
-        "state": "IL"
-      },
-      "expect": 46800
-    },
-    {
-      "name": "Unlisted PA rating area falls back to PA state benchmark $489/month",
-      "on": "2026-01-15",
-      "facts": {
-        "rating_area": "PA-04",
-        "state": "PA"
-      },
-      "expect": 48900
-    },
-    {
-      "name": "Unlisted state falls back to US benchmark $497/month",
-      "on": "2026-01-15",
-      "facts": {
-        "rating_area": "TX-01",
-        "state": "TX"
-      },
-      "expect": 49700
     }
   ],
   "origin": [

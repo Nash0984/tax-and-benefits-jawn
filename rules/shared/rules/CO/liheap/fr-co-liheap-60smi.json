@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-11-01"
       },
       "status": "active",
       "logic": {
@@ -55,24 +55,61 @@
       },
       "legal_basis": [
         {
-          "citation": "CO LEAP Program Guidelines FY2026; C.R.S. Sec. 26-1-110; 42 U.S.C. Sec. 8624(b)(2)",
+          "citation": "9 CCR 2503-7 (Colorado LEAP rules), emergency rule, tracking number 2019-00485",
           "role": "sets",
+          "url": "https://www.sos.state.co.us/CCR/eDocketDetails.do?trackingNum=2019-00485",
+          "locator": "Purpose of rule and adopted rule effective date",
+          "quote": "Revising the income requirements to be based on 60% of State Median Income Guidelines released July 2019 by the U.S. Department of Housing and Human Services rather than 165% of the Federal Poverty Level ... |Effective Date |11/01/2019 |",
+          "quote_sha256": "6d35998bd07e337a5dcfc1715b0f09bd0dc15715cc5c2dd494a0d3673e4d7226",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CO LIHEAP Model Plan, FFY 2020 (10/01/2019 to 09/30/2020), revision 1, as filed with HHS",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/CO_Plan_2020.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2019 to 09/30/2020 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes State Median Income 60.00%",
+          "quote_sha256": "378a86634dd60ee0eb0b9d9eb3b1cc988c4adf38119b3e431d9e093013a08e48",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CO LIHEAP Model Plan, FFY 2019 (10/01/2018 to 09/30/2019), revision 2, as filed with HHS",
+          "role": "explains",
+          "url": "https://liheapch.acf.gov/sites/default/files//webfiles/docs/CO_Plan_2019.pdf",
+          "locator": "Report period and section 2, item 2.1",
+          "quote": "Report Period: 10/01/2018 to 09/30/2019 ... 2.1 Designate the income eligibility threshold used for the heating component: ... All Household Sizes HHS Poverty Guidelines 165.00%",
+          "quote_sha256": "ee8cf4a9ad1680dafbb5fdc5d0a7feb63d298d8af0940bfcc6f02da80c14e9f0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "HHS LIHEAP Clearinghouse, LIHEAP Income Eligibility for States and Territories, FY 2027 (last updated 11/23/2026)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "locator": "Percent of Poverty Table, columns Heat, Cool, Crisis, Wx",
+          "quote": "used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... |Colorado |60 SMI | |60 SMI |60 SMI |",
+          "quote_sha256": "e8f0979e45a13c2168505b0bdcaa67e942b162f21ebc49eebc3b4ebbb76864ac",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CO LEAP Program Guidelines FY2026; C.R.S. Sec. 26-1-110; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "explains",
           "url": "https://cdhs.colorado.gov/press-release/leap-provides-eligible-coloradans-with-many-benefits",
           "quote": "To qualify, Colorado households must have an income up to 60% of the state median income.",
-          "quote_sha256": "ece23b8cdd82f05c2f26f2ed450e1945823ea15d0b3e5b3ab22def8bf2c17284"
+          "quote_sha256": "ece23b8cdd82f05c2f26f2ed450e1945823ea15d0b3e5b3ab22def8bf2c17284",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The same limit was settled in the first list (workbook.liheap-config.income-limit-pct.co). Only the start date changes."
       },
       "title": "CO LEAP Income Test - 60% State Median Income (CO LEAP Program Guidelines FY2026; C.R.S. Sec. 26-1-110)",
-      "notes": "Colorado Low Income Energy Assistance Program (LEAP/LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Colorado State Median Income (SMI) for the household size. Colorado CDHS adopted the 60% SMI alternative per CO LEAP Program Guidelines FY2026 and C.R.S. Sec. 26-1-110, consistent with 42 U.S.C. Sec. 8624(b)(2). Energy Outreach Colorado administers on behalf of CDHS. Both heating and cooling components available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Colorado Low Income Energy Assistance Program (LEAP/LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Colorado State Median Income (SMI) for the household size. Colorado CDHS adopted the 60% SMI alternative per CO LEAP Program Guidelines FY2026 and C.R.S. Sec. 26-1-110, consistent with 42 U.S.C. Sec. 8624(b)(2). Energy Outreach Colorado administers on behalf of CDHS. Both heating and cooling components available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit was 165 percent of the poverty guideline before this rule."
     }
   ],
   "origin": [

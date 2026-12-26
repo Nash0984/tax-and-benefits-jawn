@@ -1,0 +1,279 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.aged-blind-disabled-standards.wa",
+  "title": "Medicaid limits for people 65 or older, blind or disabled, Washington",
+  "statement": "Washington's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA decides Medicaid along with SSI, so an SSI recipient does not apply separately. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $994 a month for one person or a couple, with resources up to $2,000, or $3,000 for a couple.",
+  "program": "medicaid",
+  "agency": "Washington State Health Care Authority",
+  "jurisdiction": "WA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 99400,
+        "medically_needy_income_couple_cents": 99400,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Washington",
+          "quote": "|Washington |1634 |X |",
+          "quote_sha256": "fdefaed6aad033b45fd1c0998a6835756cc6d575dedd877b9cd89d537a069769",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Washington HCA income standards",
+          "role": "sets",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/income-standards.pdf",
+          "quote": "CNIL Income $994 $1,491",
+          "quote_sha256": "d56dfa01df446a12273127e5366da1b35c65a215b5c7ed11d791b90f47b172f8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 182-512-0010",
+          "role": "sets",
+          "url": "https://apps.leg.wa.gov/wac/default.aspx?cite=182-512-0010",
+          "quote": "The SSI-related CNIL standards are the same as the SSI payment standards for single persons and couples.",
+          "quote_sha256": "811a65e94ce4766328379bb55de523648886c7ad596bba6619bae48aca368972",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Washington HCA income standards",
+          "role": "sets",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/income-standards.pdf",
+          "quote": "SSI Resources $2,000 $3,000",
+          "quote_sha256": "226cb127fbc47638d1c828a85938b03d676874dca93b358fa646ad561d014091",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Washington HCA income standards",
+          "role": "sets",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/income-standards.pdf",
+          "quote": "MNIL Standard (1/1/26) $994 $994",
+          "quote_sha256": "8debee6153b1d424174eeb2ce575711eaa1580af2a383635a5cb19a4cacc4ebf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 182-519-0050",
+          "role": "sets",
+          "url": "https://apps.leg.wa.gov/wac/default.aspx?cite=182-519&full=true&pdf=true",
+          "quote": "The \"effective\" MNIL is the one-person federal benefit rate (FBR) established by SSA each year, or the MNIL listed in the chart below, whichever amount is higher.",
+          "quote_sha256": "31a6191638c1d9605403a68c617575402bf5f5172910d3a01a09b9f389c29853",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Washington HCA income standards",
+          "role": "sets",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/income-standards.pdf",
+          "quote": "MN Resources $2,000 $3,000",
+          "quote_sha256": "7829b149ee17528dd2506c7a325050211b13f6f0b1554d415127870804cad406",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "Washington's medically needy level is the SSI rate for one person, for a household of one or two. Washington has no poverty level group. The sources read show no disregard beyond SSI's."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 102900,
+        "medically_needy_income_couple_cents": 102900,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020",
+          "role": "sets",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715020",
+          "locator": "Table row: Washington",
+          "quote": "|Washington |1634 |X |",
+          "quote_sha256": "fdefaed6aad033b45fd1c0998a6835756cc6d575dedd877b9cd89d537a069769",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SSA POMS SI 01715.010",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
+          "quote": "In these 1634 States, we make Medicaid eligibility decisions for individuals receiving SSI payments and federally-administered SSPs",
+          "quote_sha256": "98c00e278abbdd460a1c0458e15562f253a1d11620c96d271683d819e90ccd7a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 182-512-0010",
+          "role": "sets",
+          "url": "https://apps.leg.wa.gov/wac/default.aspx?cite=182-512-0010",
+          "quote": "The SSI-related CNIL standards are the same as the SSI payment standards for single persons and couples.",
+          "quote_sha256": "811a65e94ce4766328379bb55de523648886c7ad596bba6619bae48aca368972",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Individual 1,029.00",
+          "quote_sha256": "f0456a16cf8d53ecf521660078056417a8662c875691e6b4e9d39a4ea521a19b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "locator": "SSI federal benefit rate",
+          "quote": "Couple 1,544.00",
+          "quote_sha256": "465617b1c9f31d4e353fda50c90e94a7f67909d6cd882e42ce56aba73bce1638",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CMS informational bulletin, November 24, 2026, SSI standards for 2027",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "quote": "States must update their standards in accordance with this information for the changes that become effective on January 1, 2027.",
+          "quote_sha256": "282aa0097e514e25888b2ba6031cb6573ef81ecb2c616a6d575340bfabb37e79",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Washington HCA income standards",
+          "role": "sets",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/income-standards.pdf",
+          "quote": "SSI Resources $2,000 $3,000",
+          "quote_sha256": "226cb127fbc47638d1c828a85938b03d676874dca93b358fa646ad561d014091",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 182-519-0050",
+          "role": "sets",
+          "url": "https://apps.leg.wa.gov/wac/default.aspx?cite=182-519&full=true&pdf=true",
+          "quote": "The \"effective\" MNIL is the one-person federal benefit rate (FBR) established by SSA each year, or the MNIL listed in the chart below, whichever amount is higher.",
+          "quote_sha256": "31a6191638c1d9605403a68c617575402bf5f5172910d3a01a09b9f389c29853",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Washington HCA income standards",
+          "role": "sets",
+          "url": "https://www.hca.wa.gov/assets/free-or-low-cost/income-standards.pdf",
+          "quote": "MN Resources $2,000 $3,000",
+          "quote_sha256": "7829b149ee17528dd2506c7a325050211b13f6f0b1554d415127870804cad406",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+      },
+      "notes": "The 2027 amounts are the SSI rates CMS told each agency to use from January 1, 2027. Washington's rule sets its medically needy level at the SSI rate for one person, so it is $1,029 for a household of one or two. Washington has no poverty level group. The sources read show no disregard beyond SSI's."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Washington on 2026-12-25: $994 a month for one person",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 99400,
+        "ssi_related_income_couple_cents": 149100,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 99400,
+        "medically_needy_income_couple_cents": 99400,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    },
+    {
+      "name": "Washington on 2027-01-01: $1,029 a month for one person",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "ssi_recipient_method": "1634",
+        "poverty_level_group_income_percent": null,
+        "poverty_level_group_resource_limit_individual_cents": null,
+        "poverty_level_group_resource_limit_couple_cents": null,
+        "poverty_level_group_min_age_or_disabled": null,
+        "ssi_related_income_individual_cents": 102900,
+        "ssi_related_income_couple_cents": 154400,
+        "ssi_related_resource_individual_cents": 200000,
+        "ssi_related_resource_couple_cents": 300000,
+        "medically_needy_income_individual_cents": 102900,
+        "medically_needy_income_couple_cents": 102900,
+        "medically_needy_resource_individual_cents": 200000,
+        "medically_needy_resource_couple_cents": 300000,
+        "medically_needy_covers_aged_blind_disabled": true,
+        "extra_income_disregards": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WA/medicaid/medicaid-aged-blind-disabled-standards-wa.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}

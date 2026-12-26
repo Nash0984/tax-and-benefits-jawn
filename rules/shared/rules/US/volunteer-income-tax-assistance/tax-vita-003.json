@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2021-10-01"
       },
       "status": "active",
       "logic": {
@@ -55,8 +55,16 @@
       },
       "legal_basis": [
         {
-          "citation": "IRS Publication 4012 (Rev. 10-2026), Scope of Service chart",
+          "citation": "IRS Publication 4555-E (Rev. 10-2021), Internet Archive copy",
           "role": "sets",
+          "url": "https://web.archive.org/web/20211123041449id_/https://www.irs.gov/pub/irs-pdf/p4555e.pdf",
+          "quote": "Publication 4555-E (Rev. 10-2021) ... Health Savings Accounts (HSA) is no longer an optional specialty course and is included in the Advanced training.",
+          "quote_sha256": "e89c8387da5a92aa7018c30a53462576a69501e33929a37405d8ebe0f902ab0d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IRS Publication 4012 (Rev. 10-2026), Scope of Service chart",
+          "role": "explains",
           "url": "https://www.irs.gov/pub/irs-pdf/p4012.pdf",
           "locator": "Form 8889 row",
           "quote": "F 8889 Yes Health Savings Accounts (HSAs)",
@@ -65,7 +73,7 @@
         },
         {
           "citation": "IRS Publication 5838 (Rev. 10-2026)",
-          "role": "sets",
+          "role": "explains",
           "url": "https://www.irs.gov/pub/irs-pdf/p5838.pdf",
           "locator": "Example under Program Scope of Service",
           "quote": "Because of the need for HSA knowledge, the taxpayer must be assigned to a volunteer who is certified in the Advanced course.",
@@ -74,7 +82,7 @@
         },
         {
           "citation": "IRS Publication 4491-X (Rev. 1-2026), Scope of Service chart",
-          "role": "sets",
+          "role": "explains",
           "url": "https://www.irs.gov/pub/irs-pdf/p4491x.pdf",
           "locator": "Schedule 1, line 13",
           "quote": "S 1 13 Yes Health savings account deduction See F 8889 limitations Advanced certification required",
@@ -89,10 +97,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "There is no separate HSA certification and no fourth level is needed. The IRS scope chart asks for the Advanced level for health savings accounts. The December 6 finding that Basic could be enough was also wrong."
+        "reason": "The October 2021 edition says the topic moved from its own course into the Advanced training."
       },
       "title": "VITA returns with a health savings account need the Advanced certification",
-      "notes": "Level 2 is Advanced. Archer MSAs are out of scope for VITA. Workbook source file: seedVitaCertZ3Rules.ts."
+      "notes": "Level 2 is Advanced. Archer MSAs are out of scope for VITA. Workbook source file: seedVitaCertZ3Rules.ts. In effect by October 1, 2021; the true start is not shown and may be earlier. Before the change a separate health savings account course was used."
     }
   ],
   "tests": [
