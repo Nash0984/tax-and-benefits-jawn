@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-3ade40747569f747a2f5f998",
+  "programCode": "COOK_SENIOR_FREEZE",
+  "jurisdictionCode": "cook",
+  "rules": [
+    {
+      "id": "fr_chi_cook_senior_freeze_age",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Age Test (35 ILCS 200/15-172(a))",
+      "description": "Cook County Senior Freeze Exemption: the applicant must be age 65 or older as of January 1 of the assessment year (age ≥ 65). The Freeze locks the EAV at the prior year's level, preventing tax increases from assessment growth. 35 ILCS 200/15-172(a).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= age 65))",
+      "statutoryCitation": "35 ILCS 200/15-172(a)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "b4a74f316ac8582d667a14c6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_cook_senior_freeze_primary_residence",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Primary Residence Test (35 ILCS 200/15-172(b))",
+      "description": "Cook County Senior Freeze Exemption: the property must be the applicant's primary residence in Cook County as of January 1 of the assessment year (isPrimaryResidence = true). 35 ILCS 200/15-172(b).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isPrimaryResidence true))",
+      "statutoryCitation": "35 ILCS 200/15-172(b)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "d0d4047fadb921920fc97619",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_cook_senior_freeze_years",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Residency Duration Test (35 ILCS 200/15-172(c))",
+      "description": "Cook County Senior Freeze Exemption: the applicant must have owned and occupied the property as a primary residence for at least one consecutive year (yearsAtResidence ≥ 1). First-year owners do not qualify. Integer-math: yearsAtResidence is a whole-number count. 35 ILCS 200/15-172(c).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= yearsAtResidence 1))",
+      "statutoryCitation": "35 ILCS 200/15-172(c)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "2d4c2b67bcbac656cca98d40",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_cook_senior_freeze_income",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County senior freeze household income limit: $77,000",
+      "description": "The limit is $77,000. It applies from January 1, 2027 through December 31, 2027. Use a policy date in the taxable year, and the household’s income for the calendar year before it.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= grossAnnualIncomeCents 7700000))",
+      "statutoryCitation": "35 ILCS 200/15-172(a), maximum income limitation, as amended by P.A. 104-852",
+      "effectiveDate": "2027-01-01",
+      "effectiveThrough": "2027-12-31",
+      "limitNotes": {
+        "application": "Use a policy date in the taxable year, and the household’s income for the calendar year before it."
+      },
+      "key": "5b63589e16857584a7bacaaa",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/COOK/cook-county-senior-freeze/fr-chi-cook-senior-freeze-income.json",
+        "sha256": "013f8fa0393901ce4c3cd783c6d15f9765f58fbe5b84ebaf3a443e8c75c61657"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

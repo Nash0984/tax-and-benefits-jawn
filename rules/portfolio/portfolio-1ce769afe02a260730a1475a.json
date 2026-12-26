@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-1ce769afe02a260730a1475a",
+  "programCode": "PHL_BSRP",
+  "jurisdictionCode": "phl",
+  "rules": [
+    {
+      "id": "fr_phl_bsrp_income_ami80",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_BSRP",
+      "ruleName": "Philadelphia Basic Systems Repair Program income limit: 100% of area median income",
+      "description": "The limit is 100% of area median income. It applies from December 11, 2025. Some money for this program, such as federal block grants, comes with a lower income limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= grossAnnualIncomeCents ami100PctCents))",
+      "statutoryCitation": "Philadelphia City Council Resolution 250955 (December 11, 2025); PHDC, Income Guidelines",
+      "effectiveDate": "2025-12-11",
+      "limitNotes": {
+        "application": "Some money for this program, such as federal block grants, comes with a lower income limit."
+      },
+      "key": "247cbb868c14b90fb28d86ad",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/PHL/philadelphia-basic-systems-repair-program/fr-phl-bsrp-income-ami80.json",
+        "sha256": "1614569c3c3d51acac9ec7860872d3b327a5d357db278edbd616df83d1f499e7"
+      }
+    },
+    {
+      "id": "fr_phl_bsrp_ownership_min",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_BSRP",
+      "ruleName": "PHL BSRP — Minimum Ownership Duration (Philadelphia Code § 9-1703)",
+      "description": "Basic Systems Repair Program (BSRP): the applicant must have owned the property for at least 1 year (yearsOwned ≥ 1). This prevents recently-purchased properties from receiving BSRP grants intended for established low-income homeowners. Integer-math: yearsOwned is a whole-number count. Philadelphia Code § 9-1703.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= yearsOwned 1))",
+      "statutoryCitation": "Philadelphia Code § 9-1703",
+      "sourceExports": [
+        "PHL_CITY_AXIOMS"
+      ],
+      "key": "16c4c06a2046e558b75a9f82",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/phl.rules.ts",
+        "sha256": "2185eeecee578f2192dbc4173defc2d556b0c6c613037b450eaf588e55d98018"
+      }
+    },
+    {
+      "id": "fr_phl_bsrp_primary_residence",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_BSRP",
+      "ruleName": "PHL BSRP — Primary Residence Test (Philadelphia Code § 9-1703)",
+      "description": "Basic Systems Repair Program (BSRP): the property must be the applicant's primary residence (isPrimaryResidence = true). BSRP is an owner-occupied homeowner repair grant program; rental properties and vacant lots are excluded. Philadelphia Code § 9-1703.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isPrimaryResidence true))",
+      "statutoryCitation": "Philadelphia Code § 9-1703",
+      "sourceExports": [
+        "PHL_CITY_AXIOMS"
+      ],
+      "key": "5d19d48ed50383f9c30993e6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/phl.rules.ts",
+        "sha256": "2185eeecee578f2192dbc4173defc2d556b0c6c613037b450eaf588e55d98018"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

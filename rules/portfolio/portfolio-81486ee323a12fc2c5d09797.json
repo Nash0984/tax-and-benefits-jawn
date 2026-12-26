@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-81486ee323a12fc2c5d09797",
+  "programCode": "co_tanf",
+  "jurisdictionCode": "co",
+  "rules": [
+    {
+      "id": "fr_co_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "co_tanf",
+      "ruleName": "Colorado Works lifetime limit: 60 months",
+      "description": "The limit is 60 months. It applies from July 1, 1997. The month being checked counts. A county can approve more months when the household shows good cause, such as a hardship or domestic violence.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "9 CCR 2503-6, 3.606.6; C.R.S. 26-2-706.5",
+      "effectiveDate": "1997-07-01",
+      "limitNotes": {
+        "application": "The month being checked counts. A county can approve more months when the household shows good cause, such as a hardship or domestic violence.",
+        "renewal": "The month being checked counts. A county can approve more months when the household shows good cause, such as a hardship or domestic violence."
+      },
+      "key": "5fd33d275a087b391bf6ab57",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+        "path": "rules/CO/tanf/fr-co-tanf-lifetime-limit.json",
+        "sha256": "3ec56ca5b7025d83f51fcf423c912b53362391d29684c748c4fc86f010469531"
+      }
+    },
+    {
+      "id": "fr_co_tanf_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "co_tanf",
+      "ruleName": "Colorado Works — Income Screen (130% FPL; 9 CCR 2503-6 § 3.400)",
+      "description": "Colorado Works (TANF) categorical income ceiling: gross monthly income must not exceed 130% of the Federal Poverty Level — among the most generous TANF income limits nationally. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "CRS § 26-2-714; 9 CCR 2503-6 § 3.400; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CO_AXIOMS"
+      ],
+      "key": "98212b246565a54f434e64f2",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/co.rules.ts",
+        "sha256": "918536285976e889c43a0e684337daeb09971ad69efdaa8991a986e3a1cea650"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}
