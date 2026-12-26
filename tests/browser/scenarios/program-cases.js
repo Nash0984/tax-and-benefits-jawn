@@ -163,9 +163,10 @@ try {
   const decided = (await app.call(`/api/program-cases/${view.id}`)).json;
   const notice = await post(`/api/program-cases/${view.id}/notices`, { version: decided.version, kind: 'approval',
     title: 'Decision on your case', body: 'Your case was approved. You can ask for a review.', appealDeadlineOn: null });
-  await post(`/api/program-cases/${view.id}/notices/${notice.id}/submit`, { revision: 1 });
+  const { revisions: [{ checklist }] } = await post(`/api/program-cases/${view.id}/notices/${notice.id}/submit`, { revision: 1 });
   const reviewer = { as: (await app.signIn('worker')).cookie };
-  await post(`/api/program-cases/${view.id}/notices/${notice.id}/review`, { revision: 1, decision: 'approve', note: 'Checked against the decision.' }, reviewer);
+  await post(`/api/program-cases/${view.id}/notices/${notice.id}/review`, { revision: 1, decision: 'approve',
+    note: 'Checked against the decision.', checkedParts: checklist.parts.map(({ id }) => id) }, reviewer);
   const residentView = (await app.call(`/api/person/program-cases/${view.id}`, resident)).json;
   const appeal = await post(`/api/person/program-cases/${view.id}/notices/${notice.id}/appeal`,
     { revisionId: residentView.notices[0].revisions[0].revisionId, statement: 'Please check the income you used.' }, resident);
