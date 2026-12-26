@@ -53,3 +53,9 @@ export const reviewMarkNote = (item) => [
     'App setting. This result uses a setting an app chose. No law sets it.') : null,
   item?.figuresNote ? h('p', { class: 'message message-warning' }, item.figuresNote) : null,
 ];
+
+/** What staff should know about a check that covers only part of the rules. Nothing here is a task or a result. */
+export const staffNoteBoxes = (notes) => (notes ?? []).map((note) => h('div', { class: 'message message-info pc-notice pc-staff-note' },
+  h('strong', {}, note.title), note.paragraphs.map((text) => h('p', {}, text)),
+  h('p', {}, 'Source: ', h('a', { class: 'text-link', href: note.source.url, target: '_blank', rel: 'noopener noreferrer' },
+    `${note.source.label} (new tab)`), `, ${note.source.section}.`)));
