@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-cofa.tx",
+  "title": "Texas: TANF answer for 1 immigration status",
+  "description": "Texas answer in TANF for the statuses cofa. Any other status takes the federal answer.",
+  "statement": "The Texas handbook lists citizens of Micronesia, the Marshall Islands and Palau as eligible for Medicaid and says nothing about TANF for them. Answer: Not settled. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: cofa (COFA citizen (Micronesia, Marshall Islands or Palau)). Any other status takes the answer of immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "Texas Health and Human Services Commission",
+  "jurisdiction": "TX",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "U",
+            "legal_basis": [
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Compact of Free Association (COFA) citizens residing in the U.S.",
+                "quote_sha256": "67be20faa01c3b6fe62750942f2d2d504b957fa5a05f91ecdacda0dc9990837c",
+                "retrieved_at": "2026-12-26"
+              },
+              {
+                "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+                "role": "sets",
+                "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+                "quote": "Eligible for Medicaid",
+                "quote_sha256": "4a048de6768c911571e92af6935b60e0b0e52faccde3832a9397bc00b14af9d2",
+                "retrieved_at": "2026-12-26"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "Compact of Free Association (COFA) citizens residing in the U.S.",
+          "quote_sha256": "67be20faa01c3b6fe62750942f2d2d504b957fa5a05f91ecdacda0dc9990837c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+          "quote": "Eligible for Medicaid",
+          "quote_sha256": "4a048de6768c911571e92af6935b60e0b0e52faccde3832a9397bc00b14af9d2",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The national answer is a plain yes, and the Texas handbook lists this group for Medicaid only."
+      },
+      "notes": "For the other groups in this chart the handbook prints TANF and Medicaid side by side. For COFA citizens it prints Medicaid alone. Federal law lets a jurisdiction pay them TANF. Ask the agency.",
+      "title": "Texas: TANF answer for 1 immigration status"
+    }
+  ],
+  "tests": [
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau) in Texas: Not settled",
+      "on": "2026-12-26",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "U"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/TX/tanf/immigration-tanf-status-answer-cofa-tx.json"
+    }
+  ]
+}

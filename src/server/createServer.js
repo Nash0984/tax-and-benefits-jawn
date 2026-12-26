@@ -352,7 +352,7 @@ export function createServer({
     readJson,
     limitSignIn: (request) => limitRequest(signIns, request),
   });
-  registerSharedRuleRoutes({ route, cases: programCases, readJson });
+  registerSharedRuleRoutes({ route, cases: programCases, readJson, agencyRuntime: currentRuntime, clock });
   registerPersonSessionRoutes({
     publicRoute, personRoute, personAuth, residentAccounts, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,
     identityForRequest: (request) => request.staffClerkId,
