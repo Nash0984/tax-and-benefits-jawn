@@ -54,13 +54,6 @@ jobs:
       # Page timing fails when other tests share the processor, so these run apart from them.
       - name: Run the browser tests
         run: npm run test:browser -- --test-reporter=spec | tee "$RUNNER_TEMP/tests.log"
-      - name: Temporary pictures
-        if: always()
-        run: |
-          for name in notice-draft-parts notice-review-checklist appeal-continued-benefits staff-continued-benefits; do
-            file="generated-artifacts/$name.jpg"
-            if [ -f "$file" ]; then echo "PICTURE $name"; base64 -w 400 "$file"; echo "PICTURE-END"; fi
-          done
       - name: Fail if a test was skipped
         run: |
           ! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' "$RUNNER_TEMP/tests.log"
