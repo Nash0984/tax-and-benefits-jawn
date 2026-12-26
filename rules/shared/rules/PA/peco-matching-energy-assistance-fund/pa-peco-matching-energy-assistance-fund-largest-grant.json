@@ -1,0 +1,120 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.peco-matching-energy-assistance-fund.largest-grant",
+  "title": "PECO Matching Energy Assistance Fund (MEAF), largest grant",
+  "statement": "The largest MEAF grant is $1,250 for each PECO account. Before the change confirmed on February 26, 2025 it was $500 for each commodity, electric or gas.",
+  "program": "peco-matching-energy-assistance-fund",
+  "agency": "PECO Energy Company",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-07-18",
+        "to": "2025-02-25"
+      },
+      "status": "active",
+      "value": {
+        "largest_grant_cents": 50000,
+        "counted_per": "commodity"
+      },
+      "legal_basis": [
+        {
+          "citation": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as revised and filed July 18, 2022, section 3",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/pcdocs/1752328.pdf",
+          "quote": "The maximum MEAF grant is five hundred dollars ($500) per commodity.",
+          "quote_sha256": "0083fc563f479641a2834e63f0b243249cc557a1496c1fcec7ae348a04716e49",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Pennsylvania Public Utility Commission, Order of June 16, 2022, Docket M-2018-3005795",
+          "role": "explains",
+          "url": "https://www.puc.pa.gov/pcdocs/1748763.pdf",
+          "quote": "2019 USECP is approved and shall take effect, unless otherwise indicated, as of the filing date of its Revised 2019 USECP.",
+          "quote_sha256": "a6d9fd92eaecf49123469379217cebf510108cfc0603605870142b9c685fa746",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. Graham asked for the PECO grant as its own program, apart from the Utility Emergency Services Fund (partner portal channel, December 26, 2026: \"Yes, add MEAF\")."
+      },
+      "notes": "The $500 limit is older than this plan. This version starts with the plan that carries it.",
+      "title": "PECO Matching Energy Assistance Fund (MEAF), largest grant"
+    },
+    {
+      "effective": {
+        "from": "2025-02-26"
+      },
+      "status": "active",
+      "value": {
+        "largest_grant_cents": 125000,
+        "counted_per": "account"
+      },
+      "legal_basis": [
+        {
+          "citation": "PECO compliance filing, February 26, 2025, Dockets R-2024-3046931 and R-2024-3046932",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/pcdocs/1867749.pdf",
+          "quote": "PECO has amended its Matching Energy Assistance Fund (“MEAF”) program to set maximum grants at $1,250 per account.",
+          "quote_sha256": "ecad30504e9d1b8ca616fc88caecf3223dd5469a2a6c4cab1cc05a5b9e7490bd",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
+          "role": "sets",
+          "url": "https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf",
+          "quote": "The maximum MEAF grant is one thousand two hundred fifty dollars ($1,250) per account.",
+          "quote_sha256": "8f4dbafd266c3e8d4593112b6126047c971f0f8f7a9504997b9749ca8426b755",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "First version. Graham asked for the PECO grant as its own program, apart from the Utility Emergency Services Fund (partner portal channel, December 26, 2026: \"Yes, add MEAF\")."
+      },
+      "notes": "The settlements behind the change were approved on December 12, 2024. The filing of February 26, 2025 is the first document read that says the change is made, so the true start may be some weeks earlier.",
+      "title": "PECO Matching Energy Assistance Fund (MEAF), largest grant"
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2024-06-01",
+      "on": "2024-06-01",
+      "facts": {},
+      "expect": {
+        "largest_grant_cents": 50000,
+        "counted_per": "commodity"
+      }
+    },
+    {
+      "name": "In force on 2026-12-26",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": {
+        "largest_grant_cents": 125000,
+        "counted_per": "account"
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/PA/peco-matching-energy-assistance-fund/pa-peco-matching-energy-assistance-fund-largest-grant.json"
+    }
+  ]
+}
