@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
-import { resolve, join, relative } from 'node:path';
+import { resolve, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseJurisdictionTree } from '../src/rules/shared/jurisdictionTree.js';
 import { ruleChangeFileName, ruleChangeFileText, ruleChangeList } from '../src/rules/shared/ruleChanges.js';
@@ -97,7 +97,12 @@ if (replace && previousRevision !== revision) {
   });
   const changesDirectory = fileURLToPath(new URL('../rules/rule-changes/', import.meta.url));
   mkdirSync(changesDirectory, { recursive: true });
-  writeFileSync(join(changesDirectory, ruleChangeFileName(list)), ruleChangeFileText(list));
+  const baseChangesDirectory = resolve(changesDirectory);
+  const changeFilePath = resolve(baseChangesDirectory, ruleChangeFileName(list));
+  if (!changeFilePath.startsWith(baseChangesDirectory + sep)) {
+    throw new Error('Rule change file path escapes the rule changes directory.');
+  }
+  writeFileSync(changeFilePath, ruleChangeFileText(list));
 }
 if (replace) rmSync(join(destination, 'rules'), { recursive: true });
 for (const entry of [...entries.filter(({ path }) => !kept.some(({ entry: item }) => item.path === path)), ...kept.map(({ entry: { path }, text }) => ({ path, text }))]) {

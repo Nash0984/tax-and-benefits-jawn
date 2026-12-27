@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { installedSharedRules } from './release.js';
 import { easternDay, validRuleDate } from './dates.js';
@@ -11,8 +11,13 @@ const REVISION = /^[a-f0-9]{40}$/;
 
 /** Reads every list of rule changes, newest first. Each list compares one loaded release with the one before it. */
 export function loadRuleChangeHistory(directory = RULE_CHANGES_DIRECTORY) {
-  return readdirSync(directory).filter((name) => name.endsWith('.json')).map((name) => {
-    const list = JSON.parse(readFileSync(join(directory, name), 'utf8'));
+  const baseDirectory = resolve(directory);
+  return readdirSync(baseDirectory).filter((name) => name.endsWith('.json')).map((name) => {
+    const filePath = resolve(baseDirectory, name);
+    if (!filePath.startsWith(baseDirectory + sep)) {
+      throw new Error(`The list of rule changes in ${name} is outside the changes directory.`);
+    }
+    const list = JSON.parse(readFileSync(filePath, 'utf8'));
     if (list.format !== RULE_CHANGES_FORMAT || !validRuleDate(list.loadedOn) || Number.isNaN(Date.parse(list.loadedAt))
       || !REVISION.test(list.fromRevision ?? '') || !REVISION.test(list.toRevision ?? '') || !Array.isArray(list.changes)
       || list.changes.some((change) => !RULE_CHANGE_KINDS.includes(change.kind) || !change.program || !change.jurisdiction || !change.title)) {
