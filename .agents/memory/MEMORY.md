@@ -30,3 +30,4 @@
 - [Reviewed reference coverage](reviewed-reference-coverage.md) — Compare executable release snapshots, not the retained archive; a deliberate date exclusion applies only to the reviewed change.
 - [Application question roles](application-question-roles.md) — Rule inputs can be applicant reports, staff facts, or agency settings; similar identifiers do not establish equivalence.
 - [White-label agency packs](agency-packs.md) — Use data-driven white-label agency packs across the entire project instead of hard-coding state or agency specifics.
+- [Cross-repository Python test environments](cross-repo-python-environments.md) — Match each repository’s pinned Python and avoid mixing dependency sets in one workspace.
