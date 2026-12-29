@@ -187,8 +187,8 @@ try {
   await wait("document.querySelector('#owner-source-title')?.textContent==='Rules and provenance registry'");
   await wait("document.querySelector('#owner-authority-title')?.textContent==='Existing SNAP and Medicaid authority register'");
   await wait("[...document.querySelectorAll('.owner-source-results')].length===2&&[...document.querySelectorAll('.owner-source-results')].every((element)=>element.getAttribute('aria-busy')==='false')");
-  await wait("document.querySelector('.owner-source-count')?.textContent.includes('86 source records')");
-  assert.match(await evaluate("document.querySelector('.owner-source-count').textContent"), /9 source collections indexed/);
+  await wait("document.querySelector('.owner-source-count')?.textContent.includes('107 source records')");
+  assert.match(await evaluate("document.querySelector('.owner-source-count').textContent"), /18 source collections indexed/);
   await evaluate(`(() => { const search=document.querySelector('#source-search'); search.value='portfolio capability atlas'; search.closest('form').requestSubmit(); })()`);
   await wait("document.querySelector('.owner-source-title')?.textContent.includes('Existing portfolio capability atlas and evidence ledger')");
   await evaluate(`(() => { const search=document.querySelector('#source-search'); const repository=document.querySelector('#source-repository'); search.value=''; repository.value='qc_platform_ag'; repository.closest('form').requestSubmit(); })()`);
