@@ -9,13 +9,14 @@ const EXPECTED_IN_SCOPE_REPOS = [
   'apsllccode',
   'partner-change-reporting',
   'tax-and-benefits-jawn',
-  'jawnarch',
+  'vita-tax-preparation',
+  'tax-roundtable-companion-site',
   'qc_platform',
   'rules-jawn',
   'tax-benefits-policy-system',
 ];
 
-const EXPECTED_EXCLUDED_REPOS = ['qc_platform_ag', 'og2', 'ogqc1', 'JAWNmono1'];
+const EXPECTED_EXCLUDED_REPOS = ['qc_platform_ag', 'og2', 'ogqc1', 'JAWNmono1', 'jawnarch', 'Nash0984'];
 
 export function verifyGcpPortfolio(workspaceRoot = root) {
   const errors = [];
@@ -49,6 +50,18 @@ export function verifyGcpPortfolio(workspaceRoot = root) {
   if (manifest.repositoryAliases?.jawn_the_younger !== 'tax-and-benefits-jawn') {
     errors.push('Historical alias jawn_the_younger must map to tax-and-benefits-jawn.');
   }
+  if (manifest.repositoryAliases?.['benefit-and-tax-rules'] !== 'rules-jawn') {
+    errors.push('Historical alias benefit-and-tax-rules must map to rules-jawn.');
+  }
+
+  const jawnEntry = (manifest.repositories ?? []).find((entry) => entry.name === 'tax-and-benefits-jawn');
+  if (!jawnEntry?.secretReferences?.includes('jawn-resend-staff-invite-senders')) {
+    errors.push('tax-and-benefits-jawn must reference jawn-resend-staff-invite-senders.');
+  }
+  const vitaEntry = (manifest.repositories ?? []).find((entry) => entry.name === 'vita-tax-preparation');
+  if (vitaEntry?.dataBoundary?.database !== 'vita_tax_prep') {
+    errors.push('vita-tax-preparation must use isolated database vita_tax_prep.');
+  }
 
   const requiredFiles = [
     'Dockerfile',
@@ -57,6 +70,7 @@ export function verifyGcpPortfolio(workspaceRoot = root) {
     'infra/gcp/variables.tf',
     'infra/gcp/main.tf',
     'infra/gcp/outputs.tf',
+    'infra/gcp/backend.tf.example',
     'infra/gcp/environments/staging.tfvars.example',
     '.github/workflows/gcp-release.yml',
     'scripts/gcp/run-schema-release.mjs',
@@ -83,6 +97,12 @@ export function verifyGcpPortfolio(workspaceRoot = root) {
   }
   if (!mainTf.includes('ssl_mode = "ENCRYPTED_ONLY"')) {
     errors.push('Cloud SQL must require encrypted connections (ssl_mode = "ENCRYPTED_ONLY").');
+  }
+  if (!mainTf.includes('RESEND_STAFF_INVITE_SENDERS')) {
+    errors.push('Terraform must bind RESEND_STAFF_INVITE_SENDERS on tax_and_benefits_jawn.');
+  }
+  if (!mainTf.includes('vita_tax_prep')) {
+    errors.push('Terraform must provision isolated vita_tax_prep database and identity.');
   }
   for (const excluded of EXPECTED_EXCLUDED_REPOS) {
     if (mainTf.includes(excluded)) {

@@ -152,6 +152,65 @@ async function select(record, { focusRow = false } = {}) {
   render();
 }
 
+function signedReportBox(personId, ledger) {
+  const defaultMonths = [
+    ...(ledger?.monthlyStatus?.months ?? []),
+    ...(ledger?.medicaidMonthlyStatus?.months ?? []),
+  ].map((item) => item.month).sort();
+  const program = h('select', { class: 'input', id: 'report-program' },
+    h('option', { value: 'snap' }, 'SNAP'),
+    h('option', { value: 'medicaid' }, 'Medicaid'));
+  const from = h('input', { class: 'input', id: 'report-from', type: 'month', required: true, value: defaultMonths[0] ?? '' });
+  const to = h('input', { class: 'input', id: 'report-to', type: 'month', required: true, value: defaultMonths.at(-1) ?? '' });
+  const output = h('div', { 'aria-live': 'polite' });
+  const generate = h('button', { type: 'submit', class: 'button button-secondary' }, 'Generate signed state report');
+  let downloadUrl = null;
+  const form = h('form', { class: 'disclosure-body', onsubmit: async (event) => {
+    event.preventDefault();
+    generate.disabled = true;
+    output.textContent = 'Generating signed determination support report…';
+    try {
+      const envelope = await api(`/api/admin/people/${encodeURIComponent(personId)}/partner-report`, {
+        method: 'POST',
+        body: { program: program.value, from: from.value, to: to.value },
+      });
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+      const blob = new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json' });
+      downloadUrl = URL.createObjectURL(blob);
+      const summary = envelope.report.cmsAuditSummary;
+      output.replaceChildren(
+        messageBox(
+          'success',
+          'Signed report ready',
+          `Program ${envelope.report.program}, ${envelope.report.period.from} to ${envelope.report.period.to}. Key fingerprint ${envelope.keyFingerprint}. ${envelope.report.approvedRecords.length} approved records (${summary.completeRecords} audit complete, ${summary.incompleteRecords} missing contact or description fields).`,
+        ),
+        h('a', { class: 'button button-secondary', href: downloadUrl, download: `partner-report-${personId}-${envelope.report.program}-${envelope.report.period.from}.json` }, 'Download signed JSON report'),
+      );
+    } catch (error) {
+      output.replaceChildren(messageBox('error', 'Could not generate report', error.message));
+    } finally {
+      generate.disabled = false;
+    }
+  } },
+  h('div', { class: 'form-grid' },
+    h('div', { class: 'field' }, h('label', { for: 'report-program' }, 'Program'), program),
+    h('div', { class: 'field' }, h('label', { for: 'report-from' }, 'From month'), from),
+    h('div', { class: 'field' }, h('label', { for: 'report-to' }, 'Through month'), to)),
+  h('div', { class: 'button-row' }, generate), output);
+  return h('details', { class: 'disclosure' },
+    h('summary', {}, 'Generate signed state report'),
+    form);
+}
+
+function formatContactSummary(record) {
+  const poc = record.partnerPointOfContact;
+  const parts = [
+    record.partnerAddress ?? null,
+    poc ? [poc.name, poc.email, poc.phone].filter(Boolean).join(', ') : null,
+  ].filter(Boolean);
+  return parts.length > 0 ? parts.join(' · ') : 'Not recorded';
+}
+
 function render() {
   const record = state.selected;
   if (!record) {
@@ -164,7 +223,10 @@ function render() {
     h('div', { class: 'detail-head' }, h('div', {}, h('h1', {}, describe(record)), h('p', {}, `Person ${record.personId}`)), statusChip(record.reviewStatus)),
     h('div', { class: 'box' },
       row('Sent by', `${record.partnerName} (${record.partnerType})`),
+      row('Partner contact', formatContactSummary(record)),
       row('Record', record.recordId),
+      record.detail?.activityDescription ? row('Activity description', record.detail.activityDescription) : null,
+      record.consentReference ? row('Consent reference', record.consentReference) : null,
       row('Rule', record.citation ?? 'No citation in the rule file'),
       row('Received', formatDateTime(record.receivedAt)),
       record.replaces ? row('Corrects', record.replaces) : null,
@@ -174,6 +236,7 @@ function render() {
       h('p', { class: 'section-note' }, 'Every record for this person, with its source and who reviewed it. Approved records are checked again if the partner is suspended or the person revokes consent.'),
       state.ledger ? ledgerSection(state.ledger) : h('p', { class: 'section-note', role: 'status' }, 'Loading...'),
       state.evaluationPanel,
+      signedReportBox(record.personId, state.ledger),
       accessCodeBox(record.personId)),
   ].filter(Boolean));
 }

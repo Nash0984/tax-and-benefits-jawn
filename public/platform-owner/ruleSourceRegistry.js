@@ -221,7 +221,7 @@ export function ruleSourceRegistrySection() {
         select.replaceChildren(h('option', { value: '' }, label),
           ...values.map((value) => h('option', { value, selected: value === currentValue }, value)));
       };
-      setOptions(repository, repositories.map((entry) => entry.name), 'All source collections', filters.repository);
+      setOptions(repository, [...new Set(repositories.map((entry) => entry.name))], 'All source collections', filters.repository);
       setOptions(category, categories, 'All categories', filters.category);
       setOptions(program, programs, 'All programs', filters.program);
       const from = result.total ? result.offset + 1 : 0;

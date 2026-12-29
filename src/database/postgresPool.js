@@ -8,8 +8,16 @@ const DATABASE_POOL_OPTIONS = Object.freeze({
   // A database that sleeps when idle has to wake before it accepts a connection.
   connectionTimeoutMillis: 10_000,
   idleTimeoutMillis: 30000,
+  statement_timeout: 15_000,
+  idle_in_transaction_session_timeout: 10_000,
+  application_name: 'tax-and-benefits-jawn',
   allowExitOnIdle: false,
 });
+
+function boundedTimeoutMs(raw, fallback) {
+  const parsed = Number(raw);
+  return Number.isInteger(parsed) && parsed >= 1000 && parsed <= 120_000 ? parsed : fallback;
+}
 
 export function buildPostgresPoolConfig({
   connectionString = process.env.NEON_DATABASE_URL ?? process.env.DATABASE_URL,
@@ -19,12 +27,22 @@ export function buildPostgresPoolConfig({
   password = process.env.PGPASSWORD,
   max = Number(process.env.PGPOOL_MAX ?? DATABASE_POOL_OPTIONS.max),
   sslMode = process.env.DATABASE_SSL_MODE,
+  statementTimeoutMs = process.env.PG_STATEMENT_TIMEOUT_MS,
+  idleInTransactionTimeoutMs = process.env.PG_IDLE_IN_TRANSACTION_TIMEOUT_MS,
 } = {}) {
   const poolMax = Number.isInteger(max) && max >= 1 && max <= 50 ? max : DATABASE_POOL_OPTIONS.max;
+  const baseConfig = {
+    ...DATABASE_POOL_OPTIONS,
+    max: poolMax,
+    statement_timeout: boundedTimeoutMs(statementTimeoutMs, DATABASE_POOL_OPTIONS.statement_timeout),
+    idle_in_transaction_session_timeout: boundedTimeoutMs(
+      idleInTransactionTimeoutMs,
+      DATABASE_POOL_OPTIONS.idle_in_transaction_session_timeout,
+    ),
+  };
   if (typeof connectionString === 'string' && connectionString.trim().length > 0) {
     const config = {
-      ...DATABASE_POOL_OPTIONS,
-      max: poolMax,
+      ...baseConfig,
       connectionString: normalizeConnectionString(connectionString.trim()),
     };
     if (sslMode === 'require') {
@@ -38,8 +56,7 @@ export function buildPostgresPoolConfig({
       throw new Error('PGDATABASE and PGUSER must be configured when using CLOUD_SQL_INSTANCE.');
     }
     return {
-      ...DATABASE_POOL_OPTIONS,
-      max: poolMax,
+      ...baseConfig,
       host: `/cloudsql/${cloudSqlInstance.trim()}`,
       database,
       user,

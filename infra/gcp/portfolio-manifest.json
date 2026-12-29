@@ -2,15 +2,19 @@
   "schemaVersion": 1,
   "platform": "google-cloud",
   "defaultRegion": "us-east1",
+  "reconciledOn": "2026-12-29",
   "excludedRepositories": [
     "qc_platform_ag",
     "og2",
     "ogqc1",
-    "JAWNmono1"
+    "JAWNmono1",
+    "jawnarch",
+    "Nash0984"
   ],
   "repositoryAliases": {
     "income-verification-screens": "tax-and-benefits-jawn",
-    "jawn_the_younger": "tax-and-benefits-jawn"
+    "jawn_the_younger": "tax-and-benefits-jawn",
+    "benefit-and-tax-rules": "rules-jawn"
   },
   "applicationIntegrationPolicy": {
     "defaultMode": "application-code",
@@ -38,11 +42,11 @@
         "jawn-database-url",
         "jawn-clerk-secret-key",
         "jawn-clerk-publishable-key",
-        "jawn-session-secret",
-        "jawn-resend-api-key"
+        "jawn-rate-limit-secret",
+        "jawn-resend-staff-invite-senders"
       ],
       "releaseJobs": ["jawn-schema-release"],
-      "externalConnections": ["Clerk", "Resend", "Telnyx (optional)", "Configured AI providers (tenant-controlled)"]
+      "externalConnections": ["Clerk", "Resend (per-sender staff invite config)", "Telnyx (optional)", "Configured AI providers (tenant-controlled)"]
     },
     {
       "name": "partner-change-reporting",
@@ -50,7 +54,7 @@
       "runtimeRole": "cloud-run-service",
       "serviceName": "partner-change-reporting",
       "serviceAccount": "partner-reporting-sa",
-      "runtime": "nodejs-22",
+      "runtime": "nodejs-26",
       "containerImage": "partner-change-reporting",
       "healthPath": "/healthz",
       "readinessPath": "/healthz",
@@ -72,7 +76,7 @@
       "runtimeRole": "cloud-run-service",
       "serviceName": "qc-platform",
       "serviceAccount": "qc-platform-sa",
-      "runtime": "nodejs-22",
+      "runtime": "nodejs-26-python-3.13",
       "containerImage": "qc-platform",
       "healthPath": "/healthz",
       "readinessPath": "/healthz",
@@ -94,7 +98,7 @@
       "runtimeRole": "cloud-run-service",
       "serviceName": "tax-benefits-policy-system",
       "serviceAccount": "policy-system-sa",
-      "runtime": "python-3.13",
+      "runtime": "python-3.12",
       "containerImage": "tax-benefits-policy-system",
       "healthPath": "/health",
       "readinessPath": "/health",
@@ -122,7 +126,7 @@
       "dataBoundary": {
         "database": "none-read-only-published-rules",
         "storageBucketRole": "none",
-        "isolation": "Stateless read-only HTTP API over dated rule data; shared rule files remain versioned data artifacts rather than extra hosted services"
+        "isolation": "Stateless read-only HTTP API over dated rule data; release publishing runs in a separate workflow writing to staging Neon"
       },
       "secretReferences": [
         "rules-publishing-database-url"
@@ -131,31 +135,51 @@
       "externalConnections": ["Read-only HTTP API", "MCP server (stdio/HTTP)"]
     },
     {
-      "name": "jawnarch",
+      "name": "vita-tax-preparation",
       "historicalNames": [],
       "runtimeRole": "cloud-run-service",
-      "serviceName": "jawnarch-runtime",
-      "serviceAccount": "jawn-platform-sa",
-      "runtime": "nodejs-22",
-      "containerImage": "jawnarch-runtime",
+      "serviceName": "vita-tax-preparation",
+      "serviceAccount": "vita-tax-prep-sa",
+      "runtime": "nodejs-26",
+      "containerImage": "vita-tax-preparation",
       "healthPath": "/healthz",
       "readinessPath": "/healthz",
       "dataBoundary": {
-        "database": "jawn_platform",
-        "storageBucketRole": "agency-documents",
-        "isolation": "Deploys runtime API/portal artifacts only; shared rule libraries and schemas stay build-time packages"
+        "database": "vita_tax_prep",
+        "storageBucketRole": "none",
+        "isolation": "Standalone VITA preparation, review, and admin runtime isolated in vita_tax_prep per IRC 7216 and IRC 6103; never shares jawn_platform database credentials"
       },
       "secretReferences": [
-        "jawn-database-url",
-        "jawn-session-secret"
+        "vita-tax-prep-database-url"
       ],
       "releaseJobs": [],
-      "externalConnections": ["VITA and IEE runtime APIs"]
+      "externalConnections": ["Dedicated VITA referral and intake boundary"]
+    },
+    {
+      "name": "tax-roundtable-companion-site",
+      "historicalNames": [],
+      "runtimeRole": "cloud-run-service",
+      "serviceName": "tax-roundtable-companion-site",
+      "serviceAccount": "tax-roundtable-sa",
+      "runtime": "nodejs-26",
+      "containerImage": "tax-roundtable-companion-site",
+      "healthPath": "/healthz",
+      "readinessPath": "/healthz",
+      "dataBoundary": {
+        "database": "tax_roundtable",
+        "storageBucketRole": "none",
+        "isolation": "Separate public companion site database and runtime identity isolated from benefits case data"
+      },
+      "secretReferences": [
+        "tax-roundtable-database-url"
+      ],
+      "releaseJobs": [],
+      "externalConnections": ["Public companion web and API surface"]
     },
     {
       "name": "apsllccode",
       "historicalNames": [],
-      "runtimeRole": "static-site-and-service",
+      "runtimeRole": "cloudflare-pages-and-workers-with-gcp-fallback",
       "serviceName": "aps-mailer-api",
       "serviceAccount": "aps-services-sa",
       "runtime": "static-and-nodejs-22",
@@ -165,13 +189,13 @@
       "dataBoundary": {
         "database": "none",
         "storageBucketRole": "aps-static-site",
-        "isolation": "Static site hosted on Cloud Storage + CDN; lightweight mailer/rate-limit API on Cloud Run; documentation remains build-time"
+        "isolation": "Primary deployment targets Cloudflare Pages and Workers; optional Cloud Run mailer fallback and Cloud Storage static mirror remain isolated"
       },
       "secretReferences": [
         "aps-mailer-api-key"
       ],
       "releaseJobs": [],
-      "externalConnections": ["Resend", "Cloudflare DNS/CDN (optional)"]
+      "externalConnections": ["Cloudflare Pages/Workers (primary)", "Resend"]
     },
     {
       "name": "graham-oneill-website",

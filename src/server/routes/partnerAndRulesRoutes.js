@@ -1,6 +1,7 @@
 import { AppError } from '../../errors.js';
 import { actorIdentifier } from '../../audit/actorIdentity.js';
 import { callTool, toolList } from '../../mcp/tools.js';
+import { createSignedAgencyPartnerReport } from '../../partners/partnerAgencyReport.js';
 import { requireHttpsForExternalHost } from '../httpHelpers.js';
 import { registerPartnerEvaluationRoutes } from './partnerEvaluationRoutes.js';
 
@@ -13,6 +14,7 @@ function medicaidPartnerRulesSummary(rules) {
     monthlyHoursRequired: rules.monthlyHoursRequired,
     maximumHoursInOneRecord: rules.maximumHoursInOneMonth,
     activities: rules.partnerRecords.hourActivities.map(entry),
+    activityDescriptions: (rules.partnerRecords.activityDescriptions ?? []).map((item) => ({ code: item.code, label: item.label })),
     exemptions: rules.partnerRecords.exemptions.map((item) => ({ ...entry(item), result: item.result })),
   };
 }
@@ -80,6 +82,7 @@ export function registerPartnerAndRulesRoutes({
         ruleSetId: partnerRules.id,
         monthlyHoursRequired: partnerRules.monthlyHoursRequired,
         activities: partnerRules.hourActivities.map((a) => ({ code: a.code, label: a.label, partnerTypes: a.partnerTypes, citation: a.citation })),
+        activityDescriptions: (partnerRules.activityDescriptions ?? []).map((item) => ({ code: item.code, label: item.label })),
         maximumHoursInOneRecord: partnerRules.maximumHoursInOneRecord,
         exemptions: partnerRules.exemptions.map((e) => ({ code: e.code, label: e.label, partnerTypes: e.partnerTypes, citation: e.citation })),
         removedExemptions: partnerRules.removedExemptions.map((e) => ({ code: e.code, label: e.label, removedBy: e.removedBy })),
@@ -103,6 +106,10 @@ export function registerPartnerAndRulesRoutes({
 
     adminRoute('POST', '/api/admin/partners', async (_match, request, user) => ({
       status: 201, body: partners.registerPartner(await readJson(request), user.displayName),
+    }));
+
+    adminRoute('PUT', '/api/admin/partners/([A-Za-z0-9-]+)/contact', async (match, request, user) => ({
+      status: 200, body: partners.updatePartnerContact(match[1], await readJson(request), user.displayName),
     }));
 
     adminRoute('POST', '/api/admin/partners/([A-Za-z0-9-]+)/status', async (match, request, user) => ({
@@ -160,6 +167,11 @@ export function registerPartnerAndRulesRoutes({
       body: { personId: person.personId, consents: partners.consentsFor(person.personId), partners: partners.listApprovedPartners() },
     }));
 
+    personRoute('GET', '/api/person/consents/([A-Za-z0-9-]+)/handoff', async (match, _request, person) => ({
+      status: 200,
+      body: partners.buildConsentHandoff({ personId: person.personId, partnerId: match[1] }),
+    }));
+
     personRoute('POST', '/api/person/consents', async (_match, request, person) => {
       const { partnerId, expiresOn } = await readJson(request);
       if (!partners.listApprovedPartners().some((partner) => partner.id === partnerId)) throw new AppError(404, 'partner_not_available', 'That organization is not available.');
@@ -184,6 +196,31 @@ export function registerPartnerAndRulesRoutes({
     snapRoute('GET', '/api/admin/people/([A-Za-z0-9-]+)/ledger', async (match) => {
       currentRuntime().programAccess.requireLegacyPerson(match[1]);
       return { status: 200, body: partners.personLedger(match[1]) };
+    });
+
+    route('POST', '/api/admin/people/([A-Za-z0-9-]+)/partner-report', async (match, request, user) => {
+      const runtime = currentRuntime();
+      const body = await readJson(request);
+      const program = body?.program ?? 'snap';
+      if (!['snap', 'medicaid'].includes(program)) {
+        throw new AppError(400, 'invalid_value', 'program must be snap or medicaid.');
+      }
+      runtime.programAccess.requireProgram(program === 'medicaid' ? 'MEDICAID' : 'SNAP');
+      runtime.programAccess.requireLegacyPerson(match[1]);
+      return {
+        status: 200,
+        body: createSignedAgencyPartnerReport({
+          partners,
+          db: runtime.db,
+          agencyId: runtime.agencyId,
+          personId: match[1],
+          program,
+          from: body?.from,
+          to: body?.to,
+          actor: actorIdentifier(user),
+          signer: runtime.partnerReportSigner,
+        }),
+      };
     });
 
     for (const [path, method, status] of [['', 'grantConsent', 201], ['/revoke', 'revokeConsent', 200]]) {

@@ -304,6 +304,10 @@ CREATE TABLE IF NOT EXISTS partners (
   partner_type TEXT NOT NULL,
   public_key_pem TEXT NOT NULL,
   status TEXT NOT NULL CHECK (status IN ('approved', 'suspended')),
+  address TEXT,
+  contact_name TEXT,
+  contact_email TEXT,
+  contact_phone TEXT,
   registered_at TEXT NOT NULL
 );
 
@@ -327,10 +331,12 @@ CREATE TABLE IF NOT EXISTS partner_records (
   program TEXT NOT NULL DEFAULT 'snap' CHECK (program IN ('snap', 'medicaid')),
   month TEXT,
   activity TEXT,
+  activity_description TEXT,
   hours INTEGER CHECK (hours IS NULL OR hours >= 0),
   exemption_code TEXT,
   starts_on TEXT,
   ends_on TEXT,
+  consent_reference TEXT,
   issued_at TEXT NOT NULL,
   received_at TEXT NOT NULL,
   record_json TEXT NOT NULL,

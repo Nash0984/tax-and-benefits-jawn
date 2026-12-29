@@ -277,14 +277,17 @@ test('PostgreSQL schema release runner loads 8-digit postgresMigrations and appl
 test('Google Cloud portfolio manifest, Terraform, Dockerfile, and deployment plan enforce scope and exclusions', () => {
   const verification = verifyGcpPortfolio();
   assert.equal(verification.ok, true, verification.errors.join('; '));
-  assert.equal(verification.repositoryCount, 8);
-  assert.equal(verification.excludedCount, 4);
+  assert.equal(verification.repositoryCount, 9);
+  assert.equal(verification.excludedCount, 6);
   const terraform = readFileSync(resolve('infra/gcp/main.tf'), 'utf8');
   const uptimeCheck = terraform.match(/resource "google_monitoring_uptime_check_config" "jawn_health" \{([\s\S]*?)\n\}/)?.[1];
   assert.ok(uptimeCheck);
   assert.match(uptimeCheck, /path\s*=\s*"\/readyz"/);
   assert.match(terraform, /startup_probe\s*\{[\s\S]*?path\s*=\s*"\/readyz"/);
   assert.match(terraform, /liveness_probe\s*\{[\s\S]*?path\s*=\s*"\/healthz"/);
+  assert.match(terraform, /RESEND_STAFF_INVITE_SENDERS/);
+  assert.match(terraform, /vita_tax_prep/);
+  assert.equal(terraform.includes('jawnarch'), false);
 
   const plan = buildDeploymentPlan({
     projectId: 'civic-portfolio-staging',
@@ -298,6 +301,7 @@ test('Google Cloud portfolio manifest, Terraform, Dockerfile, and deployment pla
   assert.deepEqual(verbs.slice(1, 3), ['run jobs update', 'run jobs execute']);
   assert.equal(plan.excludedRepositories.includes('qc_platform_ag'), true);
   assert.equal(plan.excludedRepositories.includes('JAWNmono1'), true);
+  assert.equal(plan.excludedRepositories.includes('jawnarch'), true);
 
   assert.throws(
     () => buildDeploymentPlan({ projectId: 'civic-portfolio-prod', environment: 'production' }),

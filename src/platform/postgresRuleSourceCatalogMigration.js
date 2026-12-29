@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { withPostgresTransaction } from '../database/postgresPool.js';
 import { RULE_SOURCE_CATALOG, sourceId, sourcePaths } from './ruleSourceCatalog.js';
 
-const EXPECTED_CATALOG_SHA256 = 'f9a41f39e2c1e0073d26715f66fc2e4a68b1dc175b51898919979f0b01e04ade';
+const EXPECTED_CATALOG_SHA256 = 'f336cc5e9df3e7c4227eb70af3af931c56034b35718741709b302a3e9ce6cfb2';
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 

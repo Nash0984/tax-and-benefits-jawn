@@ -56,6 +56,7 @@ function consentRow(consent, refresh) {
     }
   });
   const referenceStatus = h('span', { class: 'section-note', role: 'status', 'aria-live': 'polite' });
+  const handoffOutput = h('div', { 'aria-live': 'polite' });
   const copyReference = h('button', { type: 'button', class: 'button button-secondary' }, 'Copy consent reference');
   copyReference.addEventListener('click', async () => {
     try {
@@ -65,11 +66,30 @@ function consentRow(consent, refresh) {
       referenceStatus.textContent = `Copy is unavailable. Your consent reference is ${consent.consentReference}.`;
     }
   });
+  const copyHandoff = h('button', { type: 'button', class: 'button button-secondary' }, 'Copy state ID handoff for partner');
+  copyHandoff.addEventListener('click', async () => {
+    copyHandoff.disabled = true;
+    try {
+      const packet = await api(`/api/person/consents/${encodeURIComponent(consent.partnerId)}/handoff`);
+      const packetJson = JSON.stringify(packet, null, 2);
+      const copied = await navigator.clipboard?.writeText(packetJson).then(() => true, () => false);
+      handoffOutput.replaceChildren(
+        h('p', { class: 'hint', role: 'status' }, copied
+          ? 'Handoff packet copied. Share it with this organization so they can enter your state ID and consent reference.'
+          : 'Copy is unavailable. Share the handoff packet below with this organization.'),
+        h('pre', { class: 'code-block' }, packetJson),
+      );
+    } catch (error) {
+      handoffOutput.replaceChildren(note('error', 'Could not create handoff packet', error.message));
+    } finally {
+      copyHandoff.disabled = false;
+    }
+  });
   const reference = live ? h('div', { class: 'field' },
     h('strong', {}, 'Consent reference'),
     h('code', {}, consent.consentReference),
     h('p', { class: 'hint' }, 'This identifies your active grant. It does not authorize a partner on its own; the partner must still be approved and sign each submission.'),
-    copyReference, referenceStatus) : null;
+    h('div', { class: 'button-row' }, copyReference, copyHandoff), referenceStatus, handoffOutput) : null;
   return h('li', {}, h('span', {}, h('strong', {}, consent.partnerName), ' ', h('span', { class: `chip ${status[0]}` }, status[1]),
     h('br'), h('span', { class: 'section-note' }, consent.status === 'revoked' ? `You stopped sharing on ${day(consent.revokedAt)}.` : live ? `Until ${day(consent.expiresAt)}.` : `Ended ${day(consent.expiresAt)}.`)),
     reference, action, out);
@@ -80,7 +100,10 @@ function shareForm(partners, consents, refresh) {
   const choices = partners.filter((partner) => !sharing.has(partner.id));
   if (choices.length === 0) return h('p', { class: 'section-note' }, 'There is no other organization to choose.');
   const out = h('div', { 'aria-live': 'polite' });
-  const partner = h('select', { class: 'input input-wide', id: 'partner' }, choices.map((p) => h('option', { value: p.id }, p.name)));
+  const partner = h('select', { class: 'input input-wide', id: 'partner' }, choices.map((p) => {
+    const contactDetail = [p.address, p.pointOfContact?.phone, p.pointOfContact?.email].filter(Boolean).join(', ');
+    return h('option', { value: p.id }, contactDetail ? `${p.name} (${contactDetail})` : p.name);
+  }));
   const length = h('select', { class: 'input', id: 'length' }, MONTHS_CHOICES.map(([value, label]) => h('option', { value: value, selected: value === '6' }, label)));
   const form = h('form', {}, field('partner', 'Organization', partner), field('length', 'For how long', length, 'You can stop sooner at any time.'),
     h('div', { class: 'button-row' }, h('button', { class: 'button', type: 'submit' }, 'Yes, let them send my information')), out);

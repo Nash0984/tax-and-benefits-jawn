@@ -59,6 +59,22 @@ export function validateAbawdRules(rules) {
       }
     }
   }
+  if (rules.activityDescriptions !== undefined) {
+    if (!Array.isArray(rules.activityDescriptions) || rules.activityDescriptions.length === 0) {
+      problems.push('activityDescriptions must be a non-empty list');
+    } else {
+      const seenDescriptions = new Set();
+      for (const item of rules.activityDescriptions) {
+        if (typeof item?.code !== 'string' || item.code.trim() === '' || seenDescriptions.has(item.code)) {
+          problems.push(`activityDescriptions has a missing or repeated code ${item?.code}`);
+        }
+        seenDescriptions.add(item?.code);
+        if (typeof item?.label !== 'string' || item.label.trim() === '') {
+          problems.push(`activityDescriptions.${item?.code} needs a label`);
+        }
+      }
+    }
+  }
   if (rules.workfare !== undefined && typeof rules.workfare?.citation !== 'string') problems.push('workfare needs a citation');
   if (!Array.isArray(rules.sources) || rules.sources.length === 0) problems.push('sources are missing');
   return problems;

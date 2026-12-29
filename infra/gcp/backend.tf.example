@@ -1,0 +1,9 @@
+# Copy to backend.tf only after an owner-approved GCS state bucket exists.
+# Enable object versioning, uniform bucket-level access, and public access prevention on the bucket.
+# Supply bucket and prefix through `terraform init -backend-config=...` instead of committing environment values.
+terraform {
+  backend "gcs" {
+    bucket = "REPLACE_WITH_APPROVED_TERRAFORM_STATE_BUCKET"
+    prefix = "civic-portfolio/staging"
+  }
+}

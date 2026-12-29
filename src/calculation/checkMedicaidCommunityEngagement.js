@@ -75,6 +75,22 @@ function validatePartnerRecords(rules) {
       }
     }
   }
+  if (block?.activityDescriptions !== undefined) {
+    if (!Array.isArray(block.activityDescriptions) || block.activityDescriptions.length === 0) {
+      problems.push('partnerRecords.activityDescriptions must be a non-empty list');
+    } else {
+      const seenDescriptions = new Set();
+      for (const item of block.activityDescriptions) {
+        if (typeof item?.code !== 'string' || item.code.trim() === '' || seenDescriptions.has(item.code)) {
+          problems.push(`partnerRecords.activityDescriptions has a missing or repeated code ${item?.code}`);
+        }
+        seenDescriptions.add(item?.code);
+        if (typeof item?.label !== 'string' || item.label.trim() === '') {
+          problems.push(`partnerRecords.activityDescriptions.${item?.code} needs a label`);
+        }
+      }
+    }
+  }
   if (!Number.isInteger(rules.maximumHoursInOneMonth) || rules.maximumHoursInOneMonth < 1) problems.push('maximumHoursInOneMonth must be positive');
   return problems;
 }

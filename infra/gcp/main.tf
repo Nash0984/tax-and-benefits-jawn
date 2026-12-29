@@ -25,23 +25,26 @@ locals {
     qc_platform       = "qc-platform-sa"
     policy_system     = "policy-system-sa"
     rules_api         = "rules-api-sa"
+    vita_tax_prep     = "vita-tax-prep-sa"
+    tax_roundtable    = "tax-roundtable-sa"
     aps_services      = "aps-services-sa"
   }
 
   secret_definitions = {
-    jawn_database_url              = { id = "${local.name_prefix}-jawn-database-url", accessor = "jawn_platform" }
-    jawn_clerk_secret_key          = { id = "${local.name_prefix}-jawn-clerk-secret-key", accessor = "jawn_platform" }
-    jawn_clerk_publishable_key     = { id = "${local.name_prefix}-jawn-clerk-publishable-key", accessor = "jawn_platform" }
-    jawn_session_secret            = { id = "${local.name_prefix}-jawn-session-secret", accessor = "jawn_platform" }
-    jawn_rate_limit_secret         = { id = "${local.name_prefix}-jawn-rate-limit-secret", accessor = "jawn_platform" }
-    jawn_resend_api_key            = { id = "${local.name_prefix}-jawn-resend-api-key", accessor = "jawn_platform" }
-    partner_reporting_database_url = { id = "${local.name_prefix}-partner-reporting-database-url", accessor = "partner_reporting" }
-    partner_reporting_session      = { id = "${local.name_prefix}-partner-reporting-session-secret", accessor = "partner_reporting" }
-    qc_platform_database_url       = { id = "${local.name_prefix}-qc-platform-database-url", accessor = "qc_platform" }
-    qc_platform_session_secret     = { id = "${local.name_prefix}-qc-platform-session-secret", accessor = "qc_platform" }
-    policy_system_database_url     = { id = "${local.name_prefix}-policy-system-database-url", accessor = "policy_system" }
-    rules_publishing_database_url  = { id = "${local.name_prefix}-rules-publishing-database-url", accessor = "rules_api" }
-    aps_mailer_api_key             = { id = "${local.name_prefix}-aps-mailer-api-key", accessor = "aps_services" }
+    jawn_database_url                 = { id = "${local.name_prefix}-jawn-database-url", accessor = "jawn_platform" }
+    jawn_clerk_secret_key             = { id = "${local.name_prefix}-jawn-clerk-secret-key", accessor = "jawn_platform" }
+    jawn_clerk_publishable_key        = { id = "${local.name_prefix}-jawn-clerk-publishable-key", accessor = "jawn_platform" }
+    jawn_rate_limit_secret            = { id = "${local.name_prefix}-jawn-rate-limit-secret", accessor = "jawn_platform" }
+    jawn_resend_staff_invite_senders  = { id = "${local.name_prefix}-jawn-resend-staff-invite-senders", accessor = "jawn_platform" }
+    partner_reporting_database_url    = { id = "${local.name_prefix}-partner-reporting-database-url", accessor = "partner_reporting" }
+    partner_reporting_session         = { id = "${local.name_prefix}-partner-reporting-session-secret", accessor = "partner_reporting" }
+    qc_platform_database_url          = { id = "${local.name_prefix}-qc-platform-database-url", accessor = "qc_platform" }
+    qc_platform_session_secret        = { id = "${local.name_prefix}-qc-platform-session-secret", accessor = "qc_platform" }
+    policy_system_database_url        = { id = "${local.name_prefix}-policy-system-database-url", accessor = "policy_system" }
+    rules_publishing_database_url     = { id = "${local.name_prefix}-rules-publishing-database-url", accessor = "rules_api" }
+    vita_tax_prep_database_url        = { id = "${local.name_prefix}-vita-tax-prep-database-url", accessor = "vita_tax_prep" }
+    tax_roundtable_database_url       = { id = "${local.name_prefix}-tax-roundtable-database-url", accessor = "tax_roundtable" }
+    aps_mailer_api_key                = { id = "${local.name_prefix}-aps-mailer-api-key", accessor = "aps_services" }
   }
 
   isolated_databases = toset([
@@ -49,6 +52,8 @@ locals {
     "partner_reporting",
     "qc_platform",
     "policy_system",
+    "vita_tax_prep",
+    "tax_roundtable",
   ])
 
   image_base = "${var.region}-docker.pkg.dev/${var.project_id}/${var.artifact_registry_repository}"
@@ -93,7 +98,7 @@ resource "google_project_iam_member" "runtime_metrics" {
 }
 
 resource "google_project_iam_member" "sql_clients" {
-  for_each = toset(["jawn_platform", "partner_reporting", "qc_platform", "policy_system"])
+  for_each = local.isolated_databases
   project  = var.project_id
   role     = "roles/cloudsql.client"
   member   = "serviceAccount:${google_service_account.runtime[each.value].email}"
@@ -290,15 +295,6 @@ resource "google_cloud_run_v2_service" "tax_and_benefits_jawn" {
         }
       }
       env {
-        name = "SESSION_SECRET"
-        value_source {
-          secret_key_ref {
-            secret  = google_secret_manager_secret.portfolio["jawn_session_secret"].secret_id
-            version = "latest"
-          }
-        }
-      }
-      env {
         name = "RATE_LIMIT_SECRET"
         value_source {
           secret_key_ref {
@@ -308,10 +304,10 @@ resource "google_cloud_run_v2_service" "tax_and_benefits_jawn" {
         }
       }
       env {
-        name = "RESEND_API_KEY"
+        name = "RESEND_STAFF_INVITE_SENDERS"
         value_source {
           secret_key_ref {
-            secret  = google_secret_manager_secret.portfolio["jawn_resend_api_key"].secret_id
+            secret  = google_secret_manager_secret.portfolio["jawn_resend_staff_invite_senders"].secret_id
             version = "latest"
           }
         }
@@ -432,12 +428,19 @@ resource "google_cloud_run_v2_service" "portfolio_services" {
       health_path     = "/health"
       db_secret       = null
     }
-    jawnarch_runtime = {
-      name            = "${local.name_prefix}-jawnarch-runtime"
-      image           = "${local.image_base}/jawnarch-runtime:${var.image_tag}"
-      service_account = google_service_account.runtime["jawn_platform"].email
+    vita_tax_preparation = {
+      name            = "${local.name_prefix}-vita-tax-preparation"
+      image           = "${local.image_base}/vita-tax-preparation:${var.image_tag}"
+      service_account = google_service_account.runtime["vita_tax_prep"].email
       health_path     = "/healthz"
-      db_secret       = "jawn_database_url"
+      db_secret       = "vita_tax_prep_database_url"
+    }
+    tax_roundtable_companion_site = {
+      name            = "${local.name_prefix}-tax-roundtable-companion-site"
+      image           = "${local.image_base}/tax-roundtable-companion-site:${var.image_tag}"
+      service_account = google_service_account.runtime["tax_roundtable"].email
+      health_path     = "/healthz"
+      db_secret       = "tax_roundtable_database_url"
     }
     aps_mailer_api = {
       name            = "${local.name_prefix}-aps-mailer-api"

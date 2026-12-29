@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS platform_owner_accounts (
   created_by TEXT REFERENCES platform_owner_accounts(id),
   revoked_at TEXT
 );
+CREATE INDEX IF NOT EXISTS platform_owner_accounts_created_by
+  ON platform_owner_accounts(created_by);
 
 CREATE TABLE IF NOT EXISTS platform_setup (
   id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -26,6 +28,10 @@ CREATE TABLE IF NOT EXISTS audit_log (
   previous_hash TEXT NOT NULL,
   hash TEXT NOT NULL
 );
+CREATE INDEX IF NOT EXISTS audit_log_event_seq
+  ON audit_log(event, seq DESC);
+CREATE INDEX IF NOT EXISTS audit_log_actor_seq
+  ON audit_log(actor, seq DESC);
 
 CREATE TABLE IF NOT EXISTS platform_rule_source (
   id TEXT PRIMARY KEY,
@@ -72,6 +78,8 @@ CREATE TABLE IF NOT EXISTS platform_contact_provider_selection (
   updated_at TEXT NOT NULL,
   updated_by TEXT NOT NULL REFERENCES platform_owner_accounts(id)
 );
+CREATE INDEX IF NOT EXISTS platform_contact_provider_selection_updated_by
+  ON platform_contact_provider_selection(updated_by);
 
 CREATE TABLE IF NOT EXISTS platform_authority_snapshot (
   source_file_id TEXT NOT NULL,
@@ -111,6 +119,8 @@ CREATE INDEX IF NOT EXISTS platform_authority_record_order
   ON platform_authority_record(source_file_id, source_row);
 CREATE INDEX IF NOT EXISTS platform_authority_record_program
   ON platform_authority_record(program, jurisdiction);
+CREATE INDEX IF NOT EXISTS platform_authority_record_program_upper
+  ON platform_authority_record(upper(program), upper(jurisdiction));
 
 CREATE TABLE IF NOT EXISTS adaptive_interview_drafts (
   id TEXT PRIMARY KEY,
@@ -152,6 +162,8 @@ CREATE TABLE IF NOT EXISTS verified_program_references (
 );
 CREATE INDEX IF NOT EXISTS verified_program_reference_scope
   ON verified_program_references(program, parameter, layer, jurisdiction, basis, effective_from, effective_to);
+CREATE INDEX IF NOT EXISTS verified_program_reference_scope_upper
+  ON verified_program_references(upper(program), upper(parameter), upper(layer), upper(jurisdiction));
 
 CREATE TABLE IF NOT EXISTS program_parameter_candidate_batches (
   id TEXT PRIMARY KEY,
@@ -298,6 +310,8 @@ CREATE INDEX IF NOT EXISTS platform_agency_program_relationships_agency
   ON platform_agency_program_relationships(agency_id, status, created_at);
 CREATE INDEX IF NOT EXISTS platform_agency_program_relationships_scope
   ON platform_agency_program_relationships(status, program_code, jurisdiction_code);
+CREATE INDEX IF NOT EXISTS platform_agency_program_relationships_scope_upper
+  ON platform_agency_program_relationships(status, upper(program_code), upper(jurisdiction_code));
 
 CREATE TABLE IF NOT EXISTS platform_agency_jurisdiction_authorities (
   authority_id TEXT PRIMARY KEY,

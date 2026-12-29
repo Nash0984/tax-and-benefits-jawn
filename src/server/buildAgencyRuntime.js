@@ -3,6 +3,7 @@ import { createIncomeSourceAdapterRegistry } from '../income/incomeEvidence.js';
 import { createSyntheticPayrollAdapter } from '../income/employerRecordSource.js';
 import { createCaseService } from '../cases/caseService.js';
 import { createPartnerService } from '../partners/partnerService.js';
+import { createAgencyReportSigner } from '../partners/partnerAgencyReport.js';
 import { createPartnerMembershipService } from '../partners/partnerMembershipService.js';
 import { createPartnerEvaluationService } from '../rules/partnerEvaluationService.js';
 import { createProgramCaseService } from '../programs/programCaseService.js';
@@ -262,6 +263,9 @@ export function buildAgencyRuntimes({
       db: input.db, agencyId: profile.agencyId, partners: partnerService, rules: partnerRules,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, environment: profile.environment, clock,
     }) : null;
+    const partnerReportSigner = partnerService
+      ? createAgencyReportSigner({ privateKeyPem: input.reportSigningPrivateKeyPem ?? process.env.AGENCY_REPORT_SIGNING_PRIVATE_KEY_PEM })
+      : null;
     const agencyPersonAuth = createPersonAuth({ db: input.db, clock });
     const snapInterviewPolicy = profile.environment === 'synthetic' && profile.programs.SNAP.enabled
       && jurisdictionIncomeRules ? createSnapInterviewPolicy({
@@ -322,6 +326,7 @@ export function buildAgencyRuntimes({
       jurisdictionIncomeRules,
       cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, jurisdictionCode: profile.stateCode, clock }),
       partners: partnerService,
+      partnerReportSigner,
       partnerMemberships,
       partnerEvaluations,
       programCases,

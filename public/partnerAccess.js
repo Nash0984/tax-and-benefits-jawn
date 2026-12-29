@@ -54,6 +54,10 @@ export function partnerAdministration() {
         h('option', { value: '' }, 'Choose verified organization type'),
         ...data.partnerTypes.map((value) => h('option', { value }, value.replaceAll('_', ' '))));
       const key = h('textarea', { class: 'input input-wide', id: 'register-partner-key', required: true, maxlength: '10000', rows: '4', spellcheck: 'false' });
+      const address = h('input', { class: 'input input-wide', id: 'partner-address', maxlength: '300', autocomplete: 'street-address' });
+      const contactName = h('input', { class: 'input', id: 'partner-contact-name', maxlength: '120', autocomplete: 'name' });
+      const contactEmail = h('input', { class: 'input', id: 'partner-contact-email', type: 'email', maxlength: '200', autocomplete: 'email' });
+      const contactPhone = h('input', { class: 'input', id: 'partner-contact-phone', type: 'tel', maxlength: '32', autocomplete: 'tel' });
       const attested = h('input', { type: 'checkbox', id: 'register-partner-verified', required: true });
       const save = h('button', { type: 'submit', class: 'button' }, 'Register verified partner');
       const form = h('form', { onsubmit: async (event) => {
@@ -65,7 +69,19 @@ export function partnerAdministration() {
         save.disabled = true;
         status.textContent = 'Registering partner…';
         try {
-          await api('/api/admin/partners', { method: 'POST', body: { id: id.value, name: name.value, partnerType: type.value, publicKeyPem: key.value } });
+          await api('/api/admin/partners', {
+            method: 'POST',
+            body: {
+              id: id.value,
+              name: name.value,
+              partnerType: type.value,
+              publicKeyPem: key.value,
+              address: address.value,
+              contactName: contactName.value,
+              contactEmail: contactEmail.value,
+              contactPhone: contactPhone.value,
+            },
+          });
           form.reset();
           await load();
           content.prepend(h('p', { role: 'status', class: 'message message-success' }, 'Partner registered. The person must give consent before evidence can be submitted. Staff review is still required.'));
@@ -74,6 +90,10 @@ export function partnerAdministration() {
       } }, h('h3', {}, 'Register an organization'),
       field('register-partner-id', 'Partner ID', id), field('register-partner-name', 'Organization name', name),
       field('register-partner-type', 'Verified partner type', type),
+      field('partner-address', 'Street address (optional)', address, 'Supports CMS 91 FR 33400 organization confirmation.'),
+      field('partner-contact-name', 'Point of contact name (optional)', contactName),
+      field('partner-contact-email', 'Point of contact email (optional)', contactEmail),
+      field('partner-contact-phone', 'Point of contact phone (optional)', contactPhone),
       field('register-partner-key', 'Ed25519 public key in PEM format', key, 'Ask the organization for its public key. Its private signing key must stay with the organization.'),
       h('label', { class: 'check', for: 'register-partner-verified' }, attested, 'I verified this organization’s identity, authority and public-key ownership under agency procedures.'),
       save, status);
@@ -89,10 +109,51 @@ export function partnerAdministration() {
             await load();
           } catch (error) { output.textContent = error.message; change.disabled = false; }
         } }, partner.status === 'approved' ? 'Suspend partner' : 'Restore partner');
+        const poc = partner.pointOfContact;
+        const contactSummary = [
+          partner.address ? `Address: ${partner.address}` : null,
+          poc ? `Contact: ${[poc.name, poc.email, poc.phone].filter(Boolean).join(', ')}` : null,
+        ].filter(Boolean).join(' · ');
+        const editAddress = h('input', { class: 'input input-wide', id: `contact-address-${partner.id}`, maxlength: '300', value: partner.address ?? '' });
+        const editName = h('input', { class: 'input', id: `contact-name-${partner.id}`, maxlength: '120', value: poc?.name ?? '' });
+        const editEmail = h('input', { class: 'input', id: `contact-email-${partner.id}`, type: 'email', maxlength: '200', value: poc?.email ?? '' });
+        const editPhone = h('input', { class: 'input', id: `contact-phone-${partner.id}`, type: 'tel', maxlength: '32', value: poc?.phone ?? '' });
+        const editStatus = h('div', { role: 'status', 'aria-live': 'polite' });
+        const editSave = h('button', { type: 'submit', class: 'button button-secondary' }, 'Save address and contact');
+        const contactEditor = h('details', { class: 'disclosure' },
+          h('summary', {}, 'Address and contact'),
+          h('form', { class: 'disclosure-body', onsubmit: async (event) => {
+            event.preventDefault();
+            editSave.disabled = true;
+            editStatus.textContent = 'Saving contact details…';
+            try {
+              await api(`/api/admin/partners/${partner.id}/contact`, {
+                method: 'PUT',
+                body: {
+                  address: editAddress.value,
+                  contactName: editName.value,
+                  contactEmail: editEmail.value,
+                  contactPhone: editPhone.value,
+                },
+              });
+              await load();
+            } catch (error) {
+              editStatus.replaceChildren(h('p', { role: 'alert' }, error.message));
+              editSave.disabled = false;
+            }
+          } },
+          field(`contact-address-${partner.id}`, 'Street address', editAddress),
+          field(`contact-name-${partner.id}`, 'Point of contact name', editName),
+          field(`contact-email-${partner.id}`, 'Point of contact email', editEmail),
+          field(`contact-phone-${partner.id}`, 'Point of contact phone', editPhone),
+          editSave, editStatus));
         const members = partnerMemberManagement(partner, data.agencyId);
         const partnerKeys = partnerKeyManagement(partner);
         list.append(h('li', {}, h('span', {}, h('strong', {}, partner.name),
-          ` · ${partner.id} · ${partner.partnerType.replaceAll('_', ' ')} · ${partner.status}`), change, output, members, partnerKeys));
+          ` · ${partner.id} · ${partner.partnerType.replaceAll('_', ' ')} · ${partner.status}`,
+          contactSummary ? h('br') : null,
+          contactSummary ? h('span', { class: 'section-note' }, contactSummary) : null),
+        change, output, contactEditor, members, partnerKeys));
       }
       content.replaceChildren(h('p', {}, 'Administrator-only agency access. Organization registration is not individual consent, staff approval of evidence, or a benefit determination.'),
         data.partners.length ? list : h('p', { role: 'status' }, 'No partners registered. Verify an organization and register its public key below.'),
