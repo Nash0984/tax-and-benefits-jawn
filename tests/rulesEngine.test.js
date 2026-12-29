@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runZ3 } from '../src/rules/z3Engine.js';
@@ -13,6 +14,8 @@ import {
 } from '../src/income/incomeEvidence.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
+const lockedZ3Package = JSON.parse(readFileSync(new URL('../node_modules/z3-solver/package.json', import.meta.url), 'utf8'));
+const lockedZ3VersionPattern = new RegExp(lockedZ3Package.version.replaceAll('.', '\\.'));
 const rules = findRuleSet(loadRuleSets(fileURLToPath(new URL('../rules/', import.meta.url))), 'SNAP', '2026-01-15');
 const base = { householdSize: 1, hasElderlyOrDisabledMember: false, categoricallyEligible: false,
   earnedIncome: 0, unearnedIncome: 0, dependentCare: 0, medicalExpenses: 0, shelterCosts: 0, initialMonth: true };
@@ -34,7 +37,7 @@ test('real Z3 independently derives SNAP thresholds, deductions, rounding and mi
     const solved = await runZ3({ kind: 'snap', facts, rules });
     assert.equal(solved.status, 'sat');
     assert.equal(solved.uniqueness, 'unsat', 'No different constrained output can satisfy these same facts and rules.');
-    assert.match(solved.solver, /5\.4\.1/);
+    assert.match(solved.solver, lockedZ3VersionPattern);
     assert.match(solved.smtlib, /assert/);
     assert.ok(solved.proof);
     assert.match(solved.uniquenessAssertion, /distinct/);
