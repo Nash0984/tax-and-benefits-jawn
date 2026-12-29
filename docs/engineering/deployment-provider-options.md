@@ -218,3 +218,31 @@ backup/retention requirements.
 This comparison is a provider-screening result, not legal advice, an
 authorization package, exhaustive discovery of every account repository, or
 approval to deploy.
+
+## 2026-12-29 manifest reconciliation note
+
+On December 29, 2026, `infra/gcp/portfolio-manifest.json`, `infra/gcp/main.tf`,
+and `scripts/gcp/verify-portfolio.mjs` were reconciled against the nine active
+repositories on `Nash0984`:
+
+- `tax-and-benefits-jawn` (`nodejs-26`): replaced retired `SESSION_SECRET` and
+  `RESEND_API_KEY` bindings with `RESEND_STAFF_INVITE_SENDERS`.
+- `partner-change-reporting` (`nodejs-26`), `qc_platform`
+  (`nodejs-26-python-3.13`), and `tax-benefits-policy-system` (`python-3.12`):
+  updated runtime labels to match repository container definitions.
+- `rules-jawn` (`nodejs-22`): added `benefit-and-tax-rules` as a historical
+  alias and noted that release publishing writes to Neon staging separately
+  from the stateless read-only API.
+- `vita-tax-preparation` (`nodejs-26`) and `tax-roundtable-companion-site`
+  (`nodejs-26`): added with dedicated service accounts and isolated Cloud SQL
+  databases (`vita_tax_prep` under IRC 7216 and IRC 6103, and `tax_roundtable`).
+- `apsllccode`: marked Cloudflare Pages and Workers as the primary deployment
+  shape, retaining optional GCP fallback notes.
+- `jawnarch` and `JAWNmono1` (along with `qc_platform_ag`, `og2`, `ogqc1`, and
+  profile repository `Nash0984`): listed in `excludedRepositories` and removed
+  from `infra/gcp/main.tf`.
+- Added `infra/gcp/backend.tf.example` as a versioned GCS remote state template
+  without committing bucket names or credentials.
+
+No cloud provider is selected, no Terraform apply was run, and no production
+deployment is authorized.
