@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ABAWD Community Partner Records API",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "summary": "An open standard for community partners to send signed SNAP ABAWD and Medicaid community engagement hours and exemption records to a state.",
     "description": "Each partner holds an Ed25519 key. The state registers the partner's public key. A partner signs each record: the signature is Ed25519 over the record written as canonical JSON (keys sorted at every level, no spaces), sent in base64. The state checks the signature, the partner's approval and type, and the person's consent before it receives a record. A received record waits as pending until state staff approve it, and only approved records count. Consent is the person's own choice, lasts at most 365 days and can be stopped at any time. A record can add hours or show an exemption. It can never report that someone failed a requirement. Exemption records carry a code and dates only, never a diagnosis. A record is for SNAP unless it says program \"medicaid\". A Medicaid record reports hours under 42 CFR 435.552 or dates under 435.552(a)(4) or 435.554(c), is taken only by a state that runs Medicaid, and never changes a SNAP month. Each partner is limited to 600 attempts a minute, accepted or refused.",
     "license": { "name": "CC0-1.0", "identifier": "CC0-1.0" }
@@ -33,6 +33,36 @@
             "headers": { "Retry-After": { "description": "Seconds to wait", "schema": { "type": "integer", "minimum": 1 } } },
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } } }
           }
+        }
+      }
+    },
+    "/api/admin/people/{personId}/partner-report": {
+      "post": {
+        "summary": "Generate a signed agency determination support report bundling approved partner records and signatures (state staff only, needs staff sign-in)",
+        "operationId": "createSignedPartnerReport",
+        "parameters": [
+          { "name": "personId", "in": "path", "required": true, "schema": { "$ref": "#/components/schemas/Id" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["from", "to"],
+                "properties": {
+                  "program": { "enum": ["snap", "medicaid"], "default": "snap" },
+                  "from": { "$ref": "#/components/schemas/Month" },
+                  "to": { "$ref": "#/components/schemas/Month" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Signed agency determination support report.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SignedAgencyReport" } } } },
+          "400": { "$ref": "#/components/responses/Problem" },
+          "403": { "$ref": "#/components/responses/Problem" }
         }
       }
     },
@@ -82,6 +112,7 @@
           "recordId": { "$ref": "#/components/schemas/Id", "description": "Unique per partner. A repeat is refused." },
           "partnerId": { "$ref": "#/components/schemas/Id" },
           "personId": { "$ref": "#/components/schemas/Id", "description": "The state's ID for the person, given to the partner with consent." },
+          "consentReference": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", "description": "Optional UUID consent reference issued by the agency to confirm the person's active consent grant." },
           "recordType": { "enum": ["hours", "exemption"] },
           "program": { "enum": ["snap", "medicaid"], "default": "snap", "description": "The program the record is for. Leave it out for SNAP." },
           "issuedAt": { "type": "string", "format": "date-time", "description": "RFC 3339 date-time when signed. Records in the future or older than 7 days are refused." },
@@ -102,6 +133,16 @@
         "properties": {
           "month": { "$ref": "#/components/schemas/Month" },
           "activity": { "enum": ["work", "volunteer", "training"] },
+          "activityDescription": {
+            "type": "string",
+            "description": "Optional controlled activity category code. Free text is not accepted.",
+            "enum": [
+              "food_distribution", "shelter_and_housing_support", "community_health_outreach",
+              "childcare_and_youth_program", "elder_and_disability_support", "municipal_or_public_service",
+              "job_readiness_and_skills_training", "vocational_or_classroom_instruction",
+              "on_the_job_employment", "conservation_and_facilities_service"
+            ]
+          },
           "hours": { "type": "integer", "minimum": 0, "maximum": 744 }
         }
       },
@@ -123,6 +164,16 @@
         "properties": {
           "month": { "$ref": "#/components/schemas/Month" },
           "activity": { "enum": ["work", "community_service", "work_program", "educational_program"] },
+          "activityDescription": {
+            "type": "string",
+            "description": "Optional controlled activity category code supporting CMS 91 FR 33400 confirmation. Free text is not accepted.",
+            "enum": [
+              "food_distribution", "shelter_and_housing_support", "community_health_outreach",
+              "childcare_and_youth_program", "elder_and_disability_support", "municipal_or_public_service",
+              "job_readiness_and_skills_training", "vocational_or_classroom_instruction",
+              "on_the_job_employment", "conservation_and_facilities_service"
+            ]
+          },
           "hours": { "type": "integer", "minimum": 0, "maximum": 744 }
         }
       },
@@ -138,6 +189,16 @@
           "endsOn": { "$ref": "#/components/schemas/Date" }
         }
       },
+      "SignedAgencyReport": {
+        "type": "object",
+        "required": ["report", "signature", "publicKeyPem", "keyFingerprint"],
+        "properties": {
+          "report": { "type": "object" },
+          "signature": { "type": "string", "contentEncoding": "base64", "description": "Agency Ed25519 signature over canonical JSON of report." },
+          "publicKeyPem": { "type": "string" },
+          "keyFingerprint": { "type": "string" }
+        }
+      },
       "Problem": {
         "type": "object",
         "required": ["error", "message"],
@@ -146,7 +207,7 @@
             "description": "A stable code to act on. The message is for people and can change.",
             "enum": [
               "invalid_json", "json_required", "body_too_large", "invalid_record", "unsupported_version", "invalid_value", "issued_in_future", "issued_too_old",
-              "unknown_activity", "unknown_exemption", "exemption_removed", "partner_not_found", "bad_signature", "partner_suspended",
+              "unknown_activity", "unknown_activity_description", "unknown_exemption", "exemption_removed", "partner_not_found", "bad_signature", "partner_suspended",
               "not_allowed_for_partner_type", "partner_program_channel_required", "program_not_enabled", "https_required", "no_consent", "consent_expired", "duplicate_record", "cannot_replace", "already_replaced", "rate_limited"
             ]
           },

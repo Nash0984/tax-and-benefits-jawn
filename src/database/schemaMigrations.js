@@ -82,10 +82,21 @@ function upgradePartnerConsents(db) {
   for (const row of missingReferences) updateReference.run(randomUUID(), row.id);
 }
 
+function upgradePartners(db) {
+  const columns = tableColumns(db, 'partners');
+  if (!columns.size) return;
+  addColumn(db, 'partners', columns, 'address', 'TEXT');
+  addColumn(db, 'partners', columns, 'contact_name', 'TEXT');
+  addColumn(db, 'partners', columns, 'contact_email', 'TEXT');
+  addColumn(db, 'partners', columns, 'contact_phone', 'TEXT');
+}
+
 function upgradePartnerRecords(db) {
   const columns = tableColumns(db, 'partner_records');
   if (!columns.size) return;
   addColumn(db, 'partner_records', columns, 'program', "TEXT NOT NULL DEFAULT 'snap' CHECK (program IN ('snap', 'medicaid'))");
+  addColumn(db, 'partner_records', columns, 'activity_description', 'TEXT');
+  addColumn(db, 'partner_records', columns, 'consent_reference', 'TEXT');
   addColumn(db, 'partner_records', columns, 'review_status',
     "TEXT NOT NULL DEFAULT 'pending' CHECK (review_status IN ('pending', 'approved', 'declined'))");
   addColumn(db, 'partner_records', columns, 'reviewed_by', 'TEXT');
@@ -116,6 +127,7 @@ export function migrateLegacyDatabaseSchema(db) {
     db.exec('BEGIN IMMEDIATE');
     try {
       upgradeCases(db);
+      upgradePartners(db);
       upgradePartnerConsents(db);
       upgradePartnerRecords(db);
       upgradeStaffUsers(db);

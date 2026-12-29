@@ -21,8 +21,10 @@ const serverSource = [
 const schemas = spec.components.schemas;
 const documentedCodes = schemas.Problem.properties.error.enum;
 
-// Codes that only the staff and admin routes throw. A partner never sees them, so the partner spec leaves them out.
+// Codes that only the staff, resident and admin routes throw. A partner never sees them, so the partner spec leaves them out.
 const NOT_FOR_PARTNERS = new Set(['invalid_public_key', 'unknown_partner_type', 'partner_exists', 'record_not_found', 'note_required', 'already_reviewed',
+  // Thrown only by the resident consent handoff route.
+  'consent_not_found',
   // Thrown only by the staff routes that add and revoke a partner's signing keys.
   'key_exists', 'key_revoked', 'too_many_keys', 'key_not_found', 'key_already_revoked']);
 
@@ -46,12 +48,14 @@ test('every $ref in the spec points at something that exists', () => {
 
 test('the activity, exemption and hours limits in the spec match the rule file', () => {
   assert.deepEqual(schemas.Hours.properties.activity.enum, rules.hourActivities.map((a) => a.code));
+  assert.deepEqual(schemas.Hours.properties.activityDescription.enum, rules.activityDescriptions.map((d) => d.code));
   assert.deepEqual(schemas.Exemption.properties.code.enum, rules.exemptions.map((e) => e.code));
   assert.equal(schemas.Hours.properties.hours.maximum, rules.maximumHoursInOneRecord);
 });
 
 test('the Medicaid activity, exemption and hours limits in the spec match the Medicaid rule file', () => {
   assert.deepEqual(schemas.MedicaidHours.properties.activity.enum, medicaidRules.partnerRecords.hourActivities.map((a) => a.code));
+  assert.deepEqual(schemas.MedicaidHours.properties.activityDescription.enum, medicaidRules.partnerRecords.activityDescriptions.map((d) => d.code));
   assert.deepEqual(schemas.MedicaidExemption.properties.code.enum, medicaidRules.partnerRecords.exemptions.map((e) => e.code));
   assert.equal(schemas.MedicaidHours.properties.hours.maximum, medicaidRules.maximumHoursInOneMonth);
 });

@@ -19,7 +19,11 @@ const message = (kind, title, text) => h('div', { class: `message message-${kind
 function problemsFor(row) {
   if (!state.rules) return ['The rules have not loaded.'];
   if (row.kind === 'exemption') return exemptionProblems(row, { codes: state.rules.exemptions.map((e) => e.code).filter((c) => !HELD_BACK.has(c)) });
-  return rowProblems(row, { activities: state.rules.activities.map((a) => a.code), maximumHours: state.rules.maximumHoursInOneRecord });
+  return rowProblems(row, {
+    activities: state.rules.activities.map((a) => a.code),
+    activityDescriptions: (state.rules.activityDescriptions ?? []).map((item) => item.code),
+    maximumHours: state.rules.maximumHoursInOneRecord,
+  });
 }
 
 function addRow(row) {
@@ -81,7 +85,7 @@ function identitySection() {
 function sheetSection() {
   const file = h('input', { class: 'input input-wide', id: 'sheet-file', type: 'file', accept: '.csv,text/csv' });
   const note = h('p', { class: 'section-note', role: 'status' },
-    'Choose a CSV with columns personId, month (YYYY-MM), activity and hours. It is read in this browser; rows are sent only after you review and confirm them.');
+    'Choose a CSV with columns personId, month (YYYY-MM), activity and hours (optional: activityDescription, consentReference). It is read in this browser; rows are sent only after you review and confirm them.');
   file.addEventListener('change', async () => {
     const chosen = file.files[0];
     if (!chosen) return;
@@ -97,16 +101,53 @@ function sheetSection() {
     render();
   });
   const personId = h('input', { class: 'input', id: 'h-person', type: 'text', autocomplete: 'off' });
+  const consentReference = h('input', { class: 'input', id: 'h-consent-reference', type: 'text', autocomplete: 'off', placeholder: 'Optional UUID from consent page' });
   const month = h('input', { class: 'input', id: 'h-month', type: 'month' });
   const activity = h('select', { class: 'input', id: 'h-activity' }, (state.rules?.activities ?? []).map((a) => h('option', { value: a.code }, `${a.label} (${a.code})`)));
+  const activityDescription = h('select', { class: 'input', id: 'h-activity-description' },
+    h('option', { value: '' }, 'None selected'),
+    ...(state.rules?.activityDescriptions ?? []).map((item) => h('option', { value: item.code }, item.label)));
   const hours = h('input', { class: 'input', id: 'h-hours', type: 'number', min: 0, step: 1, inputmode: 'numeric' });
+  const handoffText = h('textarea', { class: 'input input-wide', id: 'h-handoff-packet', rows: '3', spellcheck: 'false' });
+  const handoffStatus = h('p', { class: 'section-note', role: 'status', 'aria-live': 'polite' });
+  const applyHandoff = h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
+    try {
+      const parsed = JSON.parse(handoffText.value);
+      if (!parsed || typeof parsed !== 'object' || typeof parsed.personId !== 'string' || typeof parsed.consentReference !== 'string') {
+        throw new Error('Paste the complete handoff JSON from the person’s consent page.');
+      }
+      if (parsed.partnerId && state.partnerId && parsed.partnerId !== state.partnerId) {
+        throw new Error(`This handoff packet is for organization ${parsed.partnerId}, not ${state.partnerId}.`);
+      }
+      personId.value = parsed.personId;
+      consentReference.value = parsed.consentReference;
+      handoffStatus.textContent = `Prefilled person ID ${parsed.personId} and consent reference.`;
+    } catch (error) {
+      handoffStatus.textContent = error.message;
+    }
+  } }, 'Apply handoff packet');
   const manual = h('form', { class: 'disclosure-body' },
-    h('div', { class: 'form-grid' }, field('h-person', 'Person ID', personId), field('h-month', 'Month', month), field('h-activity', 'Activity', activity), field('h-hours', 'Hours', hours)),
+    h('details', { class: 'disclosure' },
+      h('summary', {}, 'Paste person handoff from consent page'),
+      h('div', { class: 'disclosure-body' },
+        field('h-handoff-packet', 'Handoff JSON packet', handoffText, 'Prefills the person ID and consent reference without storing diagnoses or free text.'),
+        h('div', { class: 'button-row' }, applyHandoff), handoffStatus)),
+    h('div', { class: 'form-grid' },
+      field('h-person', 'Person ID', personId),
+      field('h-consent-reference', 'Consent reference (optional)', consentReference),
+      field('h-month', 'Month', month),
+      field('h-activity', 'Activity', activity),
+      field('h-activity-description', 'Activity description category (optional)', activityDescription, 'Select a controlled category. Do not enter health or personal details.'),
+      field('h-hours', 'Hours', hours)),
     h('div', { class: 'button-row' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Add this row')));
   manual.addEventListener('submit', (event) => {
     event.preventDefault();
-    addRow({ personId: personId.value.trim(), month: month.value, activity: activity.value, hours: hours.value, manual: true });
+    const rowData = { personId: personId.value.trim(), month: month.value, activity: activity.value, hours: hours.value, manual: true };
+    if (activityDescription.value) rowData.activityDescription = activityDescription.value;
+    if (consentReference.value.trim()) rowData.consentReference = consentReference.value.trim();
+    addRow(rowData);
     manual.reset();
+    handoffStatus.textContent = '';
     render();
   });
   return h('section', { class: 'section' }, h('h2', {}, '2. Hours'),
@@ -134,7 +175,9 @@ function exemptionSection() {
 }
 
 function describe(row) {
-  return row.kind === 'exemption' ? `${row.code}, ${row.startsOn} to ${row.endsOn}` : `${row.month}, ${row.activity}, ${row.hours} hours`;
+  if (row.kind === 'exemption') return `${row.code}, ${row.startsOn} to ${row.endsOn}`;
+  const base = `${row.month}, ${row.activity}, ${row.hours} hours`;
+  return row.activityDescription ? `${base} (${row.activityDescription})` : base;
 }
 
 // Step 3: review and send

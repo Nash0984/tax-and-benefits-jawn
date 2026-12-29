@@ -87,10 +87,53 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     }
   }
   const lookups = {
-    snap: { activities: activityByCode, exemptions: exemptionByCode, maximumHours: rules.maximumHoursInOneRecord },
-    medicaid: { activities: medicaidActivityByCode, exemptions: medicaidExemptionByCode, maximumHours: medicaidRules?.maximumHoursInOneMonth },
+    snap: {
+      activities: activityByCode,
+      activityDescriptions: new Map((rules.activityDescriptions ?? []).map((item) => [item.code, item])),
+      exemptions: exemptionByCode,
+      maximumHours: rules.maximumHoursInOneRecord,
+    },
+    medicaid: {
+      activities: medicaidActivityByCode,
+      activityDescriptions: new Map((medicaid?.activityDescriptions ?? []).map((item) => [item.code, item])),
+      exemptions: medicaidExemptionByCode,
+      maximumHours: medicaidRules?.maximumHoursInOneMonth,
+    },
   };
   const programOf = (record) => record.program ?? 'snap';
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const PHONE_PATTERN = /^[0-9+() .-]{7,32}$/;
+
+  function cleanOptionalText(value, maxLength, label) {
+    if (value === undefined || value === null || value === '') return null;
+    if (typeof value !== 'string') throw reject(400, 'invalid_value', `${label} must be text.`);
+    const trimmed = value.trim();
+    if (trimmed === '') return null;
+    if (trimmed.length > maxLength) throw reject(400, 'invalid_value', `${label} is 1 to ${maxLength} characters.`);
+    return trimmed;
+  }
+
+  function cleanPartnerContact({ address, contactName, contactEmail, contactPhone } = {}) {
+    const cleanAddress = cleanOptionalText(address, 300, 'Partner address');
+    const cleanName = cleanOptionalText(contactName, 120, 'Contact name');
+    const cleanEmail = cleanOptionalText(contactEmail, 200, 'Contact email');
+    if (cleanEmail !== null && !EMAIL_PATTERN.test(cleanEmail)) {
+      throw reject(400, 'invalid_value', 'Contact email must be a valid email address.');
+    }
+    const cleanPhone = cleanOptionalText(contactPhone, 32, 'Contact phone');
+    if (cleanPhone !== null && !PHONE_PATTERN.test(cleanPhone)) {
+      throw reject(400, 'invalid_value', 'Contact phone must be 7 to 32 digits or phone punctuation.');
+    }
+    return { address: cleanAddress, contactName: cleanName, contactEmail: cleanEmail, contactPhone: cleanPhone };
+  }
+
+  function pointOfContactFrom(row, prefix = '') {
+    const name = prefix === 'partner_' ? row.partner_contact_name ?? null : row.contact_name ?? null;
+    const email = prefix === 'partner_' ? row.partner_contact_email ?? null : row.contact_email ?? null;
+    const phone = prefix === 'partner_' ? row.partner_contact_phone ?? null : row.contact_phone ?? null;
+    if (name === null && email === null && phone === null) return null;
+    return { name, email, phone };
+  }
 
   // Reads a public key a partner sent. Only an Ed25519 public key is accepted, and a private key is refused outright.
   function parsePartnerKey(publicKeyPem) {
@@ -108,28 +151,67 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     return key;
   }
 
-  function registerPartner({ id, name, partnerType, publicKeyPem }, actor) {
+  function registerPartner({ id, name, partnerType, publicKeyPem, address, contactName, contactEmail, contactPhone }, actor) {
     requireId(id, 'Partner ID');
     if (typeof name !== 'string' || name.trim() === '' || name.length > 200) throw reject(400, 'invalid_value', 'Partner name is 1 to 200 characters.');
     if (!rules.partnerTypes.includes(partnerType)) throw reject(400, 'unknown_partner_type', `Partner type must be one of: ${rules.partnerTypes.join(', ')}.`);
+    const contact = cleanPartnerContact({ address, contactName, contactEmail, contactPhone });
     const key = parsePartnerKey(publicKeyPem);
     const exists = db.prepare('SELECT 1 FROM partners WHERE id = ?').get(id);
     if (exists) throw reject(409, 'partner_exists', 'A partner with that ID is already registered.');
     return withTransaction(db, () => {
       const at = now();
       const pem = key.export({ type: 'spki', format: 'pem' });
-      db.prepare('INSERT INTO partners (id, name, partner_type, public_key_pem, status, registered_at) VALUES (?, ?, ?, ?, ?, ?)').run(
+      db.prepare(
+        `INSERT INTO partners (id, name, partner_type, public_key_pem, status, address, contact_name, contact_email, contact_phone, registered_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).run(
         id,
         name.trim(),
         partnerType,
         pem,
         'approved',
+        contact.address,
+        contact.contactName,
+        contact.contactEmail,
+        contact.contactPhone,
         at,
       );
       db.prepare("INSERT INTO partner_keys (partner_id, public_key_pem, fingerprint, status, added_at, added_by) VALUES (?, ?, ?, 'active', ?, ?)")
         .run(id, pem, keyFingerprint(pem), at, actor ?? 'staff');
       appendAudit(db, { actor, event: 'partner.registered', details: { partnerId: id, partnerType }, at });
-      return { id, name: name.trim(), partnerType, status: 'approved' };
+      const pointOfContact = pointOfContactFrom({
+        contact_name: contact.contactName,
+        contact_email: contact.contactEmail,
+        contact_phone: contact.contactPhone,
+      });
+      return { id, name: name.trim(), partnerType, status: 'approved', address: contact.address, pointOfContact };
+    });
+  }
+
+  function updatePartnerContact(id, contactInput = {}, actor) {
+    requirePartner(id);
+    const contact = cleanPartnerContact(contactInput);
+    return withTransaction(db, () => {
+      const at = now();
+      db.prepare('UPDATE partners SET address = ?, contact_name = ?, contact_email = ?, contact_phone = ? WHERE id = ?')
+        .run(contact.address, contact.contactName, contact.contactEmail, contact.contactPhone, id);
+      const pointOfContact = pointOfContactFrom({
+        contact_name: contact.contactName,
+        contact_email: contact.contactEmail,
+        contact_phone: contact.contactPhone,
+      });
+      appendAudit(db, {
+        actor,
+        event: 'partner.contact_updated',
+        details: {
+          partnerId: id,
+          hasAddress: contact.address !== null,
+          hasPointOfContact: pointOfContact !== null,
+        },
+        at,
+      });
+      return { id, address: contact.address, pointOfContact };
     });
   }
 
@@ -147,8 +229,22 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
   }
 
   function listPartners() {
-    return { partnerTypes: [...rules.partnerTypes],
-      partners: db.prepare('SELECT id, name, partner_type AS partnerType, status, registered_at AS registeredAt FROM partners ORDER BY name, id').all() };
+    const rows = db.prepare(
+      `SELECT id, name, partner_type AS partnerType, status, address, contact_name, contact_email, contact_phone, registered_at AS registeredAt
+       FROM partners ORDER BY name, id`,
+    ).all();
+    return {
+      partnerTypes: [...rules.partnerTypes],
+      partners: rows.map((row) => ({
+        id: row.id,
+        name: row.name,
+        partnerType: row.partnerType,
+        status: row.status,
+        address: row.address ?? null,
+        pointOfContact: pointOfContactFrom(row),
+        registeredAt: row.registeredAt,
+      })),
+    };
   }
 
   const KEY_COLUMNS = `id, fingerprint, status, added_at AS addedAt, added_by AS addedBy,
@@ -280,10 +376,16 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
   }
 
   function checkHours(hours, program) {
-    const { activities, maximumHours } = lookups[program];
+    const { activities, activityDescriptions, maximumHours } = lookups[program];
     if (!hours || !MONTH_PATTERN.test(hours.month ?? '')) throw reject(400, 'invalid_value', 'hours.month must be YYYY-MM.');
     const activity = activities.get(hours.activity);
     if (!activity) throw reject(400, 'unknown_activity', `hours.activity must be one of: ${[...activities.keys()].join(', ')}.`);
+    if (hours.activityDescription !== undefined) {
+      if (typeof hours.activityDescription !== 'string' || !activityDescriptions.has(hours.activityDescription)) {
+        const known = [...activityDescriptions.keys()].join(', ');
+        throw reject(400, 'unknown_activity_description', `hours.activityDescription must be one of: ${known}.`);
+      }
+    }
     if (!Number.isInteger(hours.hours) || hours.hours < 0 || hours.hours > maximumHours) {
       throw reject(400, 'invalid_value', `hours.hours must be a whole number from 0 to ${maximumHours}.`);
     }
@@ -377,8 +479,8 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
       const hours = record.recordType === 'hours' ? record.hours : null;
       const exemption = record.recordType === 'exemption' ? record.exemption : null;
       db.prepare(
-        `INSERT INTO partner_records (partner_id, record_id, person_id, record_type, program, month, activity, hours, exemption_code, starts_on, ends_on,
-          issued_at, received_at, record_json, signature, replaces_record_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO partner_records (partner_id, record_id, person_id, record_type, program, month, activity, activity_description, hours, exemption_code, starts_on, ends_on,
+          consent_reference, issued_at, received_at, record_json, signature, replaces_record_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         record.partnerId,
         record.recordId,
@@ -387,10 +489,12 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
         programOf(record),
         hours?.month ?? null,
         hours?.activity ?? null,
+        hours?.activityDescription ?? null,
         hours?.hours ?? null,
         exemption?.code ?? null,
         exemption?.startsOn ?? null,
         exemption?.endsOn ?? null,
+        record.consentReference ?? null,
         record.issuedAt,
         receivedAt,
         canonicalJson(record),
@@ -516,7 +620,14 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
   }
 
 
-  const summarize = (row) => (row.record_type === 'hours' ? { month: row.month, activity: row.activity, hours: row.hours } : { code: row.exemption_code, startsOn: row.starts_on, endsOn: row.ends_on });
+  const summarize = (row) => (row.record_type === 'hours'
+    ? {
+      month: row.month,
+      activity: row.activity,
+      hours: row.hours,
+      ...(row.activity_description ? { activityDescription: row.activity_description } : {}),
+    }
+    : { code: row.exemption_code, startsOn: row.starts_on, endsOn: row.ends_on });
   const citationFor = (row) => {
     const { activities, exemptions } = lookups[row.program ?? 'snap'];
     return (row.record_type === 'hours' ? activities.get(row.activity)?.citation : exemptions.get(row.exemption_code)?.citation) ?? null;
@@ -527,10 +638,13 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
       partnerId: row.partner_id,
       partnerName: row.partner_name,
       partnerType: row.partner_type,
+      partnerAddress: row.partner_address ?? null,
+      partnerPointOfContact: pointOfContactFrom(row, 'partner_'),
       recordId: row.record_id,
       personId: row.person_id,
       recordType: row.record_type,
       program: row.program ?? 'snap',
+      consentReference: row.consent_reference ?? null,
       detail: summarize(row),
       citation: citationFor(row),
       issuedAt: row.issued_at,
@@ -559,7 +673,10 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     const allowed = reviewPrograms(programs);
     const rows = db
       .prepare(
-        `SELECT r.*, p.name AS partner_name, p.partner_type AS partner_type FROM partner_records r JOIN partners p ON p.id = r.partner_id
+        `SELECT r.*, p.name AS partner_name, p.partner_type AS partner_type,
+           p.address AS partner_address, p.contact_name AS partner_contact_name,
+           p.contact_email AS partner_contact_email, p.contact_phone AS partner_contact_phone
+         FROM partner_records r JOIN partners p ON p.id = r.partner_id
          WHERE (? = 'all' OR r.review_status = ?) AND r.program IN (${allowed.map(() => '?').join(', ')}) AND NOT EXISTS
            (SELECT 1 FROM program_cases c WHERE c.agency_id=? AND c.person_id=r.person_id)
          ORDER BY r.received_at ASC, r.id ASC LIMIT 500`,
@@ -620,9 +737,42 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     });
   }
 
+  function buildConsentHandoff({ personId, partnerId }) {
+    requireId(personId, 'Person ID');
+    requireId(partnerId, 'Partner ID');
+    const row = db
+      .prepare(
+        `SELECT c.consent_reference, c.expires_at, p.name AS partner_name
+         FROM partner_consents c JOIN partners p ON p.id = c.partner_id
+         WHERE c.person_id = ? AND c.partner_id = ? AND ${ACTIVE_CONSENT}
+         ORDER BY c.id DESC LIMIT 1`,
+      )
+      .get(personId, partnerId, now());
+    if (!row) throw reject(404, 'consent_not_found', 'No active consent exists for that organization.');
+    return {
+      schemaVersion: SCHEMA_VERSION,
+      agencyId: agencyId ?? null,
+      personId,
+      partnerId,
+      partnerName: row.partner_name,
+      consentReference: row.consent_reference,
+      expiresAt: row.expires_at,
+      issuedAt: now(),
+    };
+  }
+
   // Partners a person may choose to share with: only those the state has approved and not suspended.
   function listApprovedPartners() {
-    return db.prepare("SELECT id, name, partner_type FROM partners WHERE status = 'approved' ORDER BY name").all().map((row) => ({ id: row.id, name: row.name, partnerType: row.partner_type }));
+    return db
+      .prepare("SELECT id, name, partner_type, address, contact_name, contact_email, contact_phone FROM partners WHERE status = 'approved' ORDER BY name")
+      .all()
+      .map((row) => ({
+        id: row.id,
+        name: row.name,
+        partnerType: row.partner_type,
+        address: row.address ?? null,
+        pointOfContact: pointOfContactFrom(row),
+      }));
   }
 
   // Active consents across all people, so staff can see which ones end soon. Only the newest consent per person and partner counts.
@@ -651,7 +801,10 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     requireId(personId, 'Person ID');
     const rows = db
       .prepare(
-        `SELECT r.*, p.name AS partner_name, p.partner_type AS partner_type, p.status AS partner_status FROM partner_records r JOIN partners p ON p.id = r.partner_id
+        `SELECT r.*, p.name AS partner_name, p.partner_type AS partner_type, p.status AS partner_status,
+           p.address AS partner_address, p.contact_name AS partner_contact_name,
+           p.contact_email AS partner_contact_email, p.contact_phone AS partner_contact_phone
+         FROM partner_records r JOIN partners p ON p.id = r.partner_id
          WHERE r.person_id = ? ORDER BY COALESCE(r.month, r.starts_on) ASC, r.received_at ASC, r.id ASC`,
       )
       .all(personId);
@@ -660,12 +813,24 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     const consentActive = (partnerId) => consents.some((consent) => consent.partnerId === partnerId && consent.status !== 'revoked');
     const entries = rows.map((row) => {
       const flags = [];
+      const partnerPointOfContact = pointOfContactFrom(row, 'partner_');
+      const cmsAuditMissing = row.record_type === 'hours'
+        ? [
+          ...(!row.partner_address ? ['partner_address'] : []),
+          ...(!partnerPointOfContact ? ['partner_point_of_contact'] : []),
+          ...(!row.activity_description ? ['activity_description'] : []),
+        ]
+        : [];
       if (row.review_status === 'pending') flags.push('Waiting for staff review');
       if (row.superseded_by) flags.push(`Replaced by ${row.superseded_by}`);
       if (row.review_status === 'approved' && row.partner_status !== 'approved') flags.push('The sending partner is now suspended. Review this record again.');
       if (row.review_status === 'approved' && (revoked(row.partner_id) || !consentActive(row.partner_id))) flags.push('The person has revoked consent for this partner. Review this record again.');
+      if ((row.program ?? 'snap') === 'medicaid' && row.record_type === 'hours' && row.activity === 'community_service'
+        && row.review_status === 'approved' && cmsAuditMissing.length > 0) {
+        flags.push('Missing partner address, contact or activity description for CMS 91 FR 33400 confirmation.');
+      }
       if (citationFor(row) === null) flags.push('No citation in the rule file');
-      return { ...describeRow(row), flags };
+      return { ...describeRow(row), cmsAuditMissing, flags };
     });
     const spanFor = (program) => {
       const months = [...new Set(rows.filter((row) => (row.program ?? 'snap') === program).map((row) => row.month ?? row.starts_on.slice(0, 7)))].sort();
@@ -679,5 +844,5 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
       monthlyStatus: status, medicaidMonthlyStatus: medicaidStatus };
   }
 
-  return { registerPartner, setPartnerStatus, listPartners, listPartnerKeys, addPartnerKey, revokePartnerKey, grantConsent, revokeConsent, submitRecord, monthlyStatus, medicaidMonthlyStatus, listRecords, reviewRecord, personLedger, listConsents, consentsFor, listApprovedPartners };
+  return { registerPartner, updatePartnerContact, setPartnerStatus, listPartners, listPartnerKeys, addPartnerKey, revokePartnerKey, grantConsent, revokeConsent, buildConsentHandoff, submitRecord, monthlyStatus, medicaidMonthlyStatus, listRecords, reviewRecord, personLedger, listConsents, consentsFor, listApprovedPartners };
 }
