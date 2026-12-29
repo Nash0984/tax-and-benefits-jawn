@@ -32,3 +32,4 @@
 - [White-label agency packs](agency-packs.md) — Use data-driven white-label agency packs across the entire project instead of hard-coding state or agency specifics.
 - [Cross-repository Python test environments](cross-repo-python-environments.md) — Match each repository’s pinned Python and avoid mixing dependency sets in one workspace.
 - [QC production deployment](qc-production-deployment.md) — A commit merged to QC main automatically starts a Railway production deployment; confirm rollout intent before merging.
+- [External deployment triggers](external-deployment-triggers.md) — A default-branch merge can deploy through an external build trigger even when GitHub history does not show it beforehand.
