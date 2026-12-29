@@ -487,7 +487,7 @@ export const RULE_SOURCE_CATALOG = Object.freeze([
     'src/database/agencyPostgresSchema.sql',
     'src/database/postgresAgencyStore.js',
     'rules/medicaid/medicaid-community-engagement-pl119-21.json',
-  ], 'Tracks workspace Medicaid community engagement (91 FR 33400) partner evidence, signed agency determination support reports, and separate PostgreSQL agency RLS storage. Historical jawnarch and JAWNmono1 snapshots above are retained for provenance after post-November-2026 GitHub retirement.'),
+  ], 'Tracks active repository Medicaid community engagement (91 FR 33400) partner evidence, signed agency determination support reports, and separate PostgreSQL agency RLS storage. Historical jawnarch and JAWNmono1 snapshots above are retained for provenance after post-November-2026 GitHub retirement.'),
   candidate('rules-jawn', 'active-rules-api-2026-12', 'rules-jawn read-only rules API (December 2026)', 'rule_data', ['SNAP', 'MEDICAID', 'TANF', 'EITC', 'CTC', 'MULTI'], 'Active GitHub repository (historical alias benefit-and-tax-rules)', [
     'Dockerfile',
   ], 'Active Node 22 rules API repository verified on 2026-12-28. Release publishing writes to Neon staging separately from the stateless read-only API.'),
