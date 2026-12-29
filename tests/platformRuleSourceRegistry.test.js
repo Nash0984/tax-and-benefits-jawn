@@ -37,14 +37,17 @@ test('source registry retains separate repository variants and cannot activate c
   const { pool: db, platform } = database;
   const setup = await platform.issueSetup();
   await platform.claim({ code: setup.code }, OWNER);
-  const result = await platform.listRuleSources(OWNER, { limit: 100 });
-  assert.equal(result.repositories.length, 9);
-  assert.equal(result.sources.length, 86);
+  const firstPage = await platform.listRuleSources(OWNER, { limit: 100, offset: 0 });
+  const secondPage = await platform.listRuleSources(OWNER, { limit: 100, offset: 100 });
+  const allSources = [...firstPage.sources, ...secondPage.sources];
+  const result = { ...firstPage, sources: allSources };
+  assert.equal(result.repositories.length, 18);
+  assert.equal(result.sources.length, 107);
   assert.ok(result.sources.every((source) => source.executable === false
     && source.sourceReviewStatus === 'unreviewed'
     && source.transferStatus === 'not_started'));
   const driveSources = result.sources.filter((source) => source.sourceKind === 'google_drive');
-  assert.equal(driveSources.length, 55);
+  assert.equal(driveSources.length, 67);
   assert.ok(driveSources.every((source) => source.paths.length === 1
     && source.paths[0].location === 'google_drive'
     && source.paths[0].url.startsWith('https://')
@@ -66,7 +69,8 @@ test('source registry retains separate repository variants and cannot activate c
   assert.equal(result.sources.some((source) => source.repository === 'qc_platform'
     && source.category === 'staged_policy_data'), true);
   const currentPortfolioAtlas = result.sources.find((source) => source.repository === 'apsllccode'
-    && source.category === 'portfolio_capability_map');
+    && source.category === 'portfolio_capability_map'
+    && source.title === 'Existing portfolio capability atlas and evidence ledger');
   assert.ok(currentPortfolioAtlas);
   assert.ok(currentPortfolioAtlas.paths.some((path) => path.path.endsWith('/atlas.md')));
   assert.ok(currentPortfolioAtlas.notes.includes('31 unassessed'));
@@ -82,8 +86,9 @@ test('source registry retains separate repository variants and cannot activate c
   assert.equal(emptyScan.paths.length, 0);
   assert.equal((await verifyPostgresAuditLog(db)).ok, true);
 
-  const repeated = await platform.listRuleSources(OWNER, { limit: 100 });
-  assert.equal(repeated.sources.length, result.sources.length);
+  const repeatedFirst = await platform.listRuleSources(OWNER, { limit: 100, offset: 0 });
+  const repeatedSecond = await platform.listRuleSources(OWNER, { limit: 100, offset: 100 });
+  assert.equal(repeatedFirst.sources.length + repeatedSecond.sources.length, result.sources.length);
 });
 
 test('only the platform owner can browse, update, or inspect source history', async (t) => {
@@ -237,7 +242,7 @@ test('source filters are allow-listed, bounded, and return stable pagination', a
 
   const first = await app.call('/api/platform/rule-sources?limit=2&offset=0');
   const second = await app.call('/api/platform/rule-sources?limit=2&offset=2');
-  assert.equal(first.json.total, 86);
+  assert.equal(first.json.total, 107);
   assert.ok(first.json.categories.includes('authority_register'));
   assert.ok(first.json.categories.includes('source_evidence_catalog'));
   assert.ok(first.json.programs.includes('MEDICAID'));

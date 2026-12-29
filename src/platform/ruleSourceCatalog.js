@@ -73,10 +73,98 @@ const repositorySnapshots = [
       snapshotDate: '2026-11-12',
       treeEntries: null,
     },
+  {
+    name: 'tax-and-benefits-jawn',
+    branch: 'main',
+    commit: '5019bdec',
+    sourceKind: 'github',
+    snapshotDate: '2026-12-29',
+    treeEntries: null,
+  },
+  {
+    name: 'rules-jawn',
+    branch: 'main',
+    commit: '11c2102cda53992f053ae8d98537f4e0dec84ae5',
+    sourceKind: 'github',
+    snapshotDate: '2026-12-28',
+    treeEntries: null,
+  },
+  {
+    name: 'vita-tax-preparation',
+    branch: 'main',
+    commit: '798458a7e64dcbabfeca13a6e61aed3552a28aa1',
+    sourceKind: 'github',
+    snapshotDate: '2026-12-28',
+    treeEntries: null,
+  },
+  {
+    name: 'partner-change-reporting',
+    branch: 'main',
+    commit: '08feaa027f8d634fbf2de03122be5a6d114c0127',
+    sourceKind: 'github',
+    snapshotDate: '2026-12-28',
+    treeEntries: null,
+  },
+  {
+    name: 'qc_platform',
+    branch: 'main',
+    commit: '872d2b6ba040ef84c3da95654a889be27b3722eb',
+    sourceKind: 'github',
+    snapshotDate: '2026-12-28',
+    treeEntries: null,
+  },
+  {
+    name: 'tax-benefits-policy-system',
+    branch: 'main',
+    commit: '8721c6805d05ab9b150bf955f440341b3f4330f0',
+    sourceKind: 'github',
+    snapshotDate: '2026-12-28',
+    treeEntries: null,
+  },
+  {
+    name: 'tax-roundtable-companion-site',
+    branch: 'main',
+    commit: '8e1c75200c97403c4817fd6a3e3de104c5fa9202',
+    sourceKind: 'github',
+    snapshotDate: '2026-12-28',
+    treeEntries: null,
+  },
+  {
+    name: 'apsllccode',
+    branch: 'main',
+    commit: '60e0efcd0133858fcf6e4ad087b15c1e5259847f',
+    sourceKind: 'github',
+    snapshotDate: '2026-12-28',
+    treeEntries: null,
+  },
+  {
+    name: 'graham-oneill-website',
+    branch: 'main',
+    commit: 'cba300cb253e2f050a467073fb6247a6ec3eb4c5',
+    sourceKind: 'github',
+    snapshotDate: '2026-12-28',
+    treeEntries: null,
+  },
 ];
 
 const candidate = (repository, id, title, category, programs, jurisdictionScope, paths, notes) => {
   const snapshot = repositorySnapshots.find((entry) => entry.name === repository);
+  return {
+    id: `${repository}:${id}`,
+    repository,
+    branch: snapshot.branch,
+    commit: snapshot.commit,
+    title,
+    category,
+    programs,
+    jurisdictionScope,
+    paths,
+    notes,
+  };
+};
+
+const candidateAt = (repository, commit, id, title, category, programs, jurisdictionScope, paths, notes) => {
+  const snapshot = repositorySnapshots.find((entry) => entry.name === repository && entry.commit === commit);
   return {
     id: `${repository}:${id}`,
     repository,
@@ -190,6 +278,18 @@ const DRIVE_SOURCE_CATALOG = Object.freeze([
   driveArtifact('17rwLctfjYEUDKKt2zMThbI5XjISNMdL8fUAA5cNw9jc', 'SNAP_Medicaid_Master_Register (1)', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:20:04.744Z', 'SNAP and Medicaid master register (copy 1)', 'authority_register', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Separate master-register copy retained for reconciliation; inherited verification is not independent verification.'),
   driveArtifact('1eQUYTxQ8RhA5RoMiMDSaKl4HY-cSMqsfmQpJccvunDk', 'SNAP_Medicaid_Master_Register (2)', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:20:07.872Z', 'SNAP and Medicaid master register (copy 2)', 'authority_register', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Separate master-register copy retained for reconciliation; inherited verification is not independent verification.'),
   driveArtifact('1NFRQ9EbS1GaQzoTOSrI0_Xh9OYkF1PKB', 'conformalScopeConformance.registry.json', 'application/json', '2026-10-06T22:37:14.816Z', 'Conformal scope conformance registry (earlier copy)', 'formal_evidence', ['MULTI'], 'JAWN IEE candidate scopes', 'Separate earlier registry copy retained; donor artifact, not this app runtime.'),
+  driveArtifact('1RTTuS1rnPv7T_I-uryh_y1oQVRq-PqGBz_NImlkXcSI', '00_SSOT_Folder_Index', 'application/vnd.google-apps.document', '2026-12-28T18:36:54.931Z', '00_SSOT_Folder_Index (2026-12-28)', 'ssot_specification', ['MULTI'], 'Portfolio cross-repository SSOT index', 'Metadata index only; points to the December 2026 specification suite without activating policy or certifying compliance.'),
+  driveArtifact('1wsa1HwPxOQKliLJZQ3f5sAyGF283q1ZesznKPw-id4g', '00_SSOT_Folder_Index_Working', 'application/vnd.google-apps.document', '2026-12-28T18:37:24.322Z', '00_SSOT_Folder_Index_Working (2026-12-28)', 'ssot_specification', ['MULTI'], 'Working SSOT folder index', 'Working copy of the December 2026 SSOT folder index; metadata only, not an executable rule source.'),
+  driveArtifact('1pjsiZilRuM4tcBcMF_PQkkSnUMy2vQkEvrGqvPWr-fM', '02_Neurosymbolic_System_Architecture_and_Live_Baseline_Working', 'application/vnd.google-apps.document', '2026-12-28T18:34:53.423Z', '02_Neurosymbolic_System_Architecture_and_Live_Baseline_Working (2026-12-28)', 'architecture_baseline', ['MULTI'], 'Nine-repository architecture baseline', 'Working architecture baseline indexed by metadata only; verify live code and tests before relying on claims.'),
+  driveArtifact('19ScHHmWitddgChavGfmb8UtRVRePX7B7hwcUc1G_vfs', '06_PercepLog_and_QC_Calibration_Specification', 'application/vnd.google-apps.document', '2026-12-28T18:32:47.236Z', '06_PercepLog_and_QC_Calibration_Specification (2026-12-28)', 'technical_specification', ['SNAP', 'MULTI'], 'QC calibration specification', 'Specification metadata only; does not integrate QC runtime or alter eligibility decisions.'),
+  driveArtifact('1UYu3CtHC1RyVKaFz6t1E0XenI_5nnVf1kfKjbjEpi9o', '07_Proof_Carrying_MCP_Oracle_Specification', 'application/vnd.google-apps.document', '2026-12-28T18:33:04.490Z', '07_Proof_Carrying_MCP_Oracle_Specification (2026-12-28)', 'technical_specification', ['MULTI'], 'Proof-carrying MCP oracle specification', 'Specification metadata only; requires direct code and primary-source verification before runtime adoption.'),
+  driveArtifact('1cdJAXegHymyo_JSVdBaE5mZsp5V6BssA7HYYtZMe2ZY', '08_Statutory_Diff_and_Cliff_Simulator_Specification', 'application/vnd.google-apps.document', '2026-12-28T18:33:17.110Z', '08_Statutory_Diff_and_Cliff_Simulator_Specification (2026-12-28)', 'technical_specification', ['MULTI'], 'Statutory diff and cliff simulator specification', 'Specification metadata only; does not certify statutory accuracy or activate simulator logic.'),
+  driveArtifact('1MAeUVzo-37TZ2TXA5eTxe30akXuFQ6QHqS7Q6E0OJ5g', '09_Reference_and_Resource_Catalog', 'application/vnd.google-apps.document', '2026-12-28T18:37:54.348Z', '09_Reference_and_Resource_Catalog (2026-12-28)', 'reference_catalog', ['MULTI'], 'Cross-repository reference catalog', 'Catalog metadata only; verify cited federal and state sources directly before rule encoding.'),
+  driveArtifact('1s_AyCC0mn0c_BqYIecMClFhIz8gHleL9nQASFFjT4Uk', '10_API_MCP_and_Database_Schema_Contracts', 'application/vnd.google-apps.document', '2026-12-28T18:33:23.554Z', '10_API_MCP_and_Database_Schema_Contracts (2026-12-28)', 'contract_specification', ['MULTI'], 'API, MCP, and schema contract spec', 'Contract specification metadata only; runtime contracts remain governed by repository schemas and tests.'),
+  driveArtifact('14rocVPNHlMY4MYxnRBX4lOWnGqkX8pHuYfZrXaytUpU', '11_Canonical_Data_Dictionary_and_Form_to_IR_Mapping', 'application/vnd.google-apps.document', '2026-12-28T18:33:31.367Z', '11_Canonical_Data_Dictionary_and_Form_to_IR_Mapping (2026-12-28)', 'data_dictionary', ['MULTI'], 'Canonical data dictionary and form mapping', 'Data dictionary metadata only; confirm mappings against current code and agency forms.'),
+  driveArtifact('1MrGaI4myCuzVHeYTiPC4R2dj2333ww-7lntmLr9iVbs', '12_Conformance_Vector_and_Test_Traceability_Matrix', 'application/vnd.google-apps.document', '2026-12-28T18:33:45.774Z', '12_Conformance_Vector_and_Test_Traceability_Matrix (2026-12-28)', 'traceability_matrix', ['MULTI'], 'Conformance vector and test traceability', 'Traceability matrix metadata only; does not replace live test execution.'),
+  driveArtifact('1QoVG6_nBWqU8EZiw7vEDihbqktZfj_F8swm9o_QMd8U', '13_Security_FTI_Deployment_Runbook_and_Errata_Log', 'application/vnd.google-apps.document', '2026-12-28T18:33:38.757Z', '13_Security_FTI_Deployment_Runbook_and_Errata_Log (2026-12-28)', 'security_runbook', ['MULTI'], 'Security, FTI, and deployment runbook', 'Runbook metadata only; FTI and IRC 7216/6103 boundaries remain subject to agency and legal review.'),
+  driveArtifact('1Rs-AzTDb3wkKaStlDCLSJaYkG1ttqN33FGzY3APXo-I', 'JAWN 9-Repository Fix Plan and GitHub Issue Checklist (2026-12-26)', 'application/vnd.google-apps.document', '2026-12-28T18:40:37.203Z', 'JAWN 9-Repository Fix Plan and GitHub Issue Checklist (2026-12-26)', 'remediation_plan', ['MULTI'], 'Active 9-repository remediation checklist', 'Cross-repo issue checklist indexed by metadata only; verify each repository state against live GitHub commits.'),
 ]);
 
 // These records identify code/data families found in the full repository trees.
@@ -381,6 +481,37 @@ export const RULE_SOURCE_CATALOG = Object.freeze([
     'src/engine/riskLogic.service.ts',
   ], 'Kept as a separate historical implementation for comparison, not assumed current or correct.'),
   candidate('og2', 'repository-scan', 'og2 repository scan', 'repository_inventory', [], 'No rule-engine scope identified in the scanned tree', [], 'The complete tree contained no matching policy, rule, solver, seed, migration, or SQL paths.'),
+  candidate('tax-and-benefits-jawn', 'cms-partner-and-agency-rls-2026-12', 'JAWN CMS 91 FR 33400 partner evidence and agency RLS schema', 'partner_workflow', ['SNAP', 'MEDICAID'], 'Active primary repository at base main 5019bdec', [
+    'src/partners/partnerService.js',
+    'src/partners/partnerAgencyReport.js',
+    'src/database/agencyPostgresSchema.sql',
+    'src/database/postgresAgencyStore.js',
+    'rules/medicaid/medicaid-community-engagement-pl119-21.json',
+  ], 'Tracks workspace Medicaid community engagement (91 FR 33400) partner evidence, signed agency determination support reports, and separate PostgreSQL agency RLS storage. Historical jawnarch and JAWNmono1 snapshots above are retained for provenance after post-November-2026 GitHub retirement.'),
+  candidate('rules-jawn', 'active-rules-api-2026-12', 'rules-jawn read-only rules API (December 2026)', 'rule_data', ['SNAP', 'MEDICAID', 'TANF', 'EITC', 'CTC', 'MULTI'], 'Active GitHub repository (historical alias benefit-and-tax-rules)', [
+    'Dockerfile',
+  ], 'Active Node 22 rules API repository verified on 2026-12-28. Release publishing writes to Neon staging separately from the stateless read-only API.'),
+  candidate('vita-tax-preparation', 'standalone-vita-2026-12', 'vita-tax-preparation standalone VITA service (December 2026)', 'specialized_engine', ['VITA', 'EITC', 'CTC'], 'Active GitHub repository with isolated vita_tax_prep database', [
+    'package.json',
+  ], 'Active Node 26 standalone VITA preparation, review, and admin repository verified on 2026-12-28. Isolated from jawn_platform under IRC 7216 and IRC 6103.'),
+  candidate('partner-change-reporting', 'active-partner-reporting-2026-12', 'partner-change-reporting API and portal (December 2026)', 'partner_workflow', ['SNAP', 'MEDICAID'], 'Active GitHub repository (Node 26)', [
+    'Dockerfile',
+  ], 'Active Node 26 partner change reporting repository verified on 2026-12-28; separate database and signed submission boundary.'),
+  candidateAt('qc_platform', '872d2b6ba040ef84c3da95654a889be27b3722eb', 'active-qc-refresh-2026-12', 'qc_platform December 2026 refresh', 'qc_rule_prediction', ['SNAP'], 'Active GitHub repository (Node 26 + Python 3.13)', [
+    'server/domain/qc_rules.ts',
+  ], 'December 2026 revision of the dedicated SNAP QC sidecar repository; November 2026 snapshot rows remain preserved above.'),
+  candidate('tax-benefits-policy-system', 'active-policy-system-2026-12', 'tax-benefits-policy-system bi-temporal engine (December 2026)', 'policy_provenance_service', ['SNAP', 'MEDICAID', 'TANF', 'EITC', 'CTC', 'MULTI'], 'Active GitHub repository (Python 3.12)', [
+    'Dockerfile',
+  ], 'Active Python 3.12 bi-temporal policy rule repository verified on 2026-12-28; isolated from applicant and case PII stores.'),
+  candidate('tax-roundtable-companion-site', 'active-companion-site-2026-12', 'tax-roundtable-companion-site public web and API (December 2026)', 'documentation_delivery', ['TAX_PREPARATION', 'TAX_ADMINISTRATION'], 'Active GitHub repository (Node 26)', [
+    'Dockerfile',
+  ], 'Active Node 26 public companion repository verified on 2026-12-28; isolated from benefits case data.'),
+  candidateAt('apsllccode', '60e0efcd0133858fcf6e4ad087b15c1e5259847f', 'active-aps-refresh-2026-12', 'apsllccode December 2026 refresh', 'portfolio_capability_map', ['MULTI'], 'Active GitHub repository (Cloudflare Pages and Workers primary)', [
+    'docs/software-capability-review/atlas.md',
+  ], 'December 2026 revision of apsllccode; November 2026 snapshot rows remain preserved above.'),
+  candidate('graham-oneill-website', 'active-static-site-2026-12', 'graham-oneill-website static site (December 2026)', 'documentation_delivery', ['MULTI'], 'Active GitHub static site repository', [
+    'package.json',
+  ], 'Active public static-site repository verified on 2026-12-28; no backend database or agency case records.'),
   ...DRIVE_SOURCE_CATALOG,
 ]);
 

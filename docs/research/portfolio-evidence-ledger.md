@@ -104,3 +104,38 @@ The live application registry is seeded by `src/platform/ruleSourceCatalog.js`, 
 - **Verification:** 403 tests passed, including actual unique-result Z3 execution of every retained package. Twelve authenticated/public browser workflows covered the source directory, applicant protection, signing/consent, review, decisions, synthetic submission, dated policy testing/activation/rebinding and responsive layouts. Repeat import at the pinned revision produced an identical manifest. These are implementation checks, not legal certification or confirmed filing.
 - **Adjacent donor code inspected:** VITA full-return services depend on donor database and policy contracts; the bracket seed is explicitly a no-op and the actual bracket dataset is in SQL migration `20260724150007`. Tax-credit data transfers do not integrate that return engine. No sibling migration was replayed and no uninspected service is assumed absent.
 - **Useful external evidence:** the existing Drive portfolio design record and inventory metadata were read/reused rather than rescanning the archive collection. Official [SMT-LIB examples](https://smt-lib.org/examples.shtml) were retrieved through Context.dev as an independent syntax/model/proof reference. No connected service was mutated.
+
+## 2026-12-29 Active 9-Repository and Drive SSOT Reconciliation
+
+Read-only verification against GitHub (`Nash0984`) and Google Drive metadata on December 28 and 29, 2026 established the active nine-repository ecosystem below. Earlier November 2026 rows stay preserved above as historical evidence.
+
+| Active repository | Branch `main` revision checked | Runtime / deployment note |
+| --- | --- | --- |
+| `tax-and-benefits-jawn` | `5019bdec` (base before this feature branch) | Node 26 (`FROM node:26-bookworm-slim`), PostgreSQL 16 platform store plus agency RLS schema, CMS 91 FR 33400 partner evidence upgrades |
+| `rules-jawn` | `11c2102cda53992f053ae8d98537f4e0dec84ae5` | Node 22 (`FROM node:22-trixie-slim`); historical alias `benefit-and-tax-rules` |
+| `vita-tax-preparation` | `798458a7e64dcbabfeca13a6e61aed3552a28aa1` | Node 26 (`engines.node: ">=26"`), standalone VITA prep/review/admin isolated in `vita_tax_prep` (IRC 7216 and IRC 6103) |
+| `partner-change-reporting` | `08feaa027f8d634fbf2de03122be5a6d114c0127` | Node 26 (`FROM node:26-slim`) |
+| `qc_platform` | `872d2b6ba040ef84c3da95654a889be27b3722eb` | Node 26 + Python 3.13 |
+| `tax-benefits-policy-system` | `8721c6805d05ab9b150bf955f440341b3f4330f0` | Python 3.12 (`FROM python:3.12-slim`) |
+| `tax-roundtable-companion-site` | `8e1c75200c97403c4817fd6a3e3de104c5fa9202` | Node 26 (`FROM node:26-slim`) |
+| `apsllccode` | `60e0efcd0133858fcf6e4ad087b15c1e5259847f` | Cloudflare Pages + Workers primary; optional GCP fallback |
+| `graham-oneill-website` | `cba300cb253e2f050a467073fb6247a6ec3eb4c5` | Static site assets |
+
+Six repositories are explicitly excluded from deployment targets (`qc_platform_ag`, `og2`, `ogqc1`, `JAWNmono1`, `jawnarch`, and profile repository `Nash0984`). Historical snapshots for `income-verification-screens`, `jawnarch`, `JAWNmono1`, `qc_platform_ag`, `ogqc1`, and `og2` remain in `src/platform/ruleSourceCatalog.js` for provenance; `jawnarch` and `JAWNmono1` are no longer active repositories on `Nash0984` GitHub as of December 2026.
+
+Twelve December 28, 2026 Google Drive SSOT and cross-repository audit documents were indexed in `DRIVE_SOURCE_CATALOG` by file ID, name, MIME type, modified timestamp, and URL only:
+
+- `1RTTuS1rnPv7T_I-uryh_y1oQVRq-PqGBz_NImlkXcSI`: `00_SSOT_Folder_Index`
+- `1wsa1HwPxOQKliLJZQ3f5sAyGF283q1ZesznKPw-id4g`: `00_SSOT_Folder_Index_Working`
+- `1pjsiZilRuM4tcBcMF_PQkkSnUMy2vQkEvrGqvPWr-fM`: `02_Neurosymbolic_System_Architecture_and_Live_Baseline_Working`
+- `19ScHHmWitddgChavGfmb8UtRVRePX7B7hwcUc1G_vfs`: `06_PercepLog_and_QC_Calibration_Specification`
+- `1UYu3CtHC1RyVKaFz6t1E0XenI_5nnVf1kfKjbjEpi9o`: `07_Proof_Carrying_MCP_Oracle_Specification`
+- `1cdJAXegHymyo_JSVdBaE5mZsp5V6BssA7HYYtZMe2ZY`: `08_Statutory_Diff_and_Cliff_Simulator_Specification`
+- `1MAeUVzo-37TZ2TXA5eTxe30akXuFQ6QHqS7Q6E0OJ5g`: `09_Reference_and_Resource_Catalog`
+- `1s_AyCC0mn0c_BqYIecMClFhIz8gHleL9nQASFFjT4Uk`: `10_API_MCP_and_Database_Schema_Contracts`
+- `14rocVPNHlMY4MYxnRBX4lOWnGqkX8pHuYfZrXaytUpU`: `11_Canonical_Data_Dictionary_and_Form_to_IR_Mapping`
+- `1MrGaI4myCuzVHeYTiPC4R2dj2333ww-7lntmLr9iVbs`: `12_Conformance_Vector_and_Test_Traceability_Matrix`
+- `1QoVG6_nBWqU8EZiw7vEDihbqktZfj_F8swm9o_QMd8U`: `13_Security_FTI_Deployment_Runbook_and_Errata_Log`
+- `1Rs-AzTDb3wkKaStlDCLSJaYkG1ttqN33FGzY3APXo-I`: `JAWN 9-Repository Fix Plan and GitHub Issue Checklist (2026-12-26)`
+
+These index entries are evidence metadata only. They do not activate policy, transfer sibling database migrations, or certify legal correctness.
