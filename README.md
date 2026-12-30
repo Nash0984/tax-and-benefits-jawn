@@ -24,7 +24,7 @@ Tax & Benefits JAWN is the application that agency staff and residents use in th
 
 JAWN is a set of products for public benefits and tax agencies. This repository is the one agency staff and residents sign in to. The others:
 
-- **rules-jawn** (formerly benefit-and-tax-rules): the rules source. This repository holds a pinned copy in `rules/shared` at revision 937c67c, 6,596 records. The app never downloads policy. A script imports each new revision.
+- **rules-jawn** (formerly benefit-and-tax-rules): the rules source. This repository holds a pinned copy in `rules/shared` at revision 20a9d35, 7,771 records. The app never downloads policy. A script imports each new revision.
 - **qc_platform:** a separate SNAP quality control product with its own database. This repository accepts its released findings and turns them into correction work for staff.
 - **partner-change-reporting:** a separate product with its own database for signed partner submissions. This repository has its own partner portal, and the two run side by side.
 - **tax-benefits-policy-system (Navigator):** a separate product holding a dated policy rule database, kept apart from case records.
@@ -42,6 +42,8 @@ You need Node.js 26 LTS (26.13.0 or newer in the 26.x line). Check `node --versi
 npm ci
 npm start
 ```
+
+Startup needs PostgreSQL. Set `DATABASE_URL`, `NEON_DATABASE_URL` or `CLOUD_SQL_INSTANCE` first.
 
 Then open:
 
@@ -87,7 +89,6 @@ Tests cover the calculation (expected values were worked out from the tables and
 
 - A supervisor role who can approve a different amount. Today "Send to supervisor" locks the case until someone returns it.
 - A real income data source and the connection to an agency's case system.
-- Notices, appeal rights and interviews.
 - Translations and phone-sized layouts. The pages are fluid but were checked on desktop only.
 - Antivirus scanning for uploaded files, encryption of the data folder and backups.
 - Checking that the audit log has not lost rows from its end. Write down the chain head that "Check audit log" shows and keep it elsewhere.
@@ -109,7 +110,7 @@ Routes: `POST /api/partner/records`, `GET /api/abawd/people/{personId}/months?fr
 
 Medicaid community engagement records use the same channel, signature, consent and staff review. A record that says `"program": "medicaid"` reports hours of work, community service, a work program or an educational program (42 CFR 435.552(a)(1)-(3), (5)), at-least-half-time enrollment (435.552(a)(4)), or dates of being a specified excluded individual (435.554(c)). The codes and partner types live in the `partnerRecords` block of `rules/medicaid/medicaid-community-engagement-pl119-21.json`. Only an agency whose entry in `config/agency-runtime.json` names `medicaidPartnerRuleSetId` takes them; today that is the Pennsylvania demo. Others answer `403 program_not_enabled`. The agency profile's `MEDICAID` setting is the income check connection and does not decide this. The staff review queue shows each reviewer only the programs they are assigned: SNAP records with SNAP access, Medicaid records with Medicaid access. A Medicaid record never changes a SNAP month. Staff with Medicaid access read the month-by-month result at `GET /api/medicaid/people/{personId}/months?from=YYYY-MM&to=YYYY-MM`: excluded, met or short, from approved records only. Facts the agency holds itself (age, Medicare, mandatory groups, SNAP work status, incarceration, income) are not taken from partners.
 
-Not done yet: network access beyond this computer, key rotation, and a government security review. Staff sign-in, the partner web form, the consent screen, consent expiry and rate limits are covered in the sections below.
+Not done yet: network access beyond this computer and a government security review. Staff sign-in, the partner web form, the consent screen, consent expiry and rate limits are covered in the sections below.
 
 ## Cited-rules MCP server
 
@@ -183,7 +184,7 @@ A record from a partner now waits as pending. It counts in the monthly status on
 - A database made before this change keeps counting its old records: they are marked approved by "migration".
 - Routes: `GET /api/admin/partner-records?status=pending|approved|declined|all`, `POST /api/admin/partner-records/{partnerId}/{recordId}/review` with `{decision, note}`, and `GET /api/admin/people/{personId}/ledger`.
 
-Still not built: partner sign-in beyond the signature, key rotation, the earned-income ledger with benefit changes from the Partner Change Reporting sketch, and a security review.
+Still not built: partner sign-in beyond the signature, the earned-income ledger with benefit changes from the Partner Change Reporting sketch, and a security review.
 
 ## Staff sign-in
 
@@ -191,7 +192,6 @@ Every staff route needs a signed-in account. The applicant page, the partner por
 
 - **Identity and first run.** Clerk handles staff signup/sign-in, verified email, passwords, recovery, and session management. Public signup grants no agency privileges. Agency owner setup is unavailable until a supported agency-provisioning workflow exists. Staff invitations are available only for configured agency services and expire after 30 minutes; the code is stored as a hash, while a code-keyed HMAC binds it to the intended primary Clerk email without retaining the address. The app never returns the invitation code to the browser.
 - **Accounts.** Two staff permission roles: `caseworker` (cases, partner review, ledger) and `admin` (also registers and suspends partners and adds staff). One administrator per agency is additionally designated owner, shown in the caseworker header and staff listing. Ownership cannot be granted through normal staff creation, replaced through public setup, or disabled. Manage Clerk-backed staff using the agency staff-management screen when an agency service is configured.
-  For populated Clerk development accounts and the owner’s self-service sign-in codes, see [development account access](docs/development-accounts.md).
 - **Credentials and sessions.** Runtime staff APIs accept only server-verified Clerk identities with an active grant in the selected agency database. Legacy passwords and staff cookies are no longer accepted. Historical password hashes remain untouched for data preservation, not as a login fallback. Clerk's browser SDK keeps staff session cookies current and handles sign-out directly. Disabling a local staff grant immediately removes that agency's access.
 - **Approval.** Staff invitations and owner-grant attempts are rate-limited; issuing another code invalidates the earlier code. No request header, public metadata, or browser field can select its own staff role or grant ownership.
 - **Names on decisions.** The audit log and each decision carry the signed-in person's display name. The `caseworkerName` setting is no longer used.
