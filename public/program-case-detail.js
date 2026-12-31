@@ -1,3 +1,4 @@
+import { counted } from './program-names.js';
 import { residentFactLabel } from './residentFactWords.js';
 import { h } from './shared.js';
 import { programCaseQcEvidence } from './qc-correction-evidence.js';
@@ -91,7 +92,7 @@ function packagePanel(pkg, legalStatuses) {
   return h('details', { class: 'disclosure pc-source-disclosure' },
     h('summary', {}, 'Source package, citations, and provenance'),
     h('div', { class: 'disclosure-body' },
-      h('p', { class: 'pc-muted' }, `${pkg.ruleCount ?? rules.length} named rules · ${pkg.programCode || ''} · ${pkg.jurisdictionCode || ''}`),
+      h('p', { class: 'pc-muted' }, `${counted(pkg.ruleCount ?? rules.length, 'named rule')} · ${pkg.programCode || ''} · ${pkg.jurisdictionCode || ''}`),
       h('p', { class: 'pc-muted' }, `Package status: ${pkg.lifecycleStatus || (pkg.current ? 'active' : 'historical')}.`),
       pkg.traceability?.status === 'review_required' ? h('div', { class: 'message message-warning pc-notice' },
         h('strong', {}, 'Source traceability needs review'),

@@ -62,7 +62,7 @@ function buildSectionContents(section, caseId, data, load) {
     'div',
     { class: 'cd-banner', role: 'status' },
     h('strong', {}, 'Practice mode — no messages leave this app'),
-    h('span', {}, 'Live messaging is disabled. This increment does not include broader email, chat, voice, mail, or contact-center functionality.'),
+    h('span', {}, 'Live messaging is disabled. Email, chat, voice and mail are not available here.'),
   );
   const header = h(
     'div',

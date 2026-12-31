@@ -42,7 +42,7 @@ export function createApplicationService({
           : 'This agency has no active approved document-retention rule supported by this SNAP upload flow. Uploads are unavailable until one is activated.';
     const text = `${snapIncomeConsentText(sourceMode, providerName)} ${rulesDisclosure.enabled
       ? `Rules assistance uses ${rulesDisclosure.providerName ?? rulesDisclosure.providerId} (model ${rulesDisclosure.modelId}) to review minimized test financial facts and rule traces. AI cannot change rules or make final decisions.`
-      : 'LLM rules assistance is off for this agency. Z3 rules checks still run.'} ${retentionNotice}`;
+      : 'AI help with rules is off for this agency. The rule engine still checks every result.'} ${retentionNotice}`;
     const noticeId = createHash('sha256').update(JSON.stringify({
       version: SNAP_INCOME_CONSENT_VERSION, sourceMode, providerId, modelId, text,
     })).digest('hex');

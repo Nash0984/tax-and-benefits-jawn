@@ -1,3 +1,4 @@
+import { programName } from '../../public/program-names.js';
 import { installedSharedRules } from '../rules/shared/release.js';
 import { reviewMark, settingMark } from '../rules/shared/currentness.js';
 import { applicationSourceQuestions } from '../applications/applicationQuestionCatalog.js';
@@ -120,12 +121,12 @@ export async function loadInterviewCatalog({ agencyRegistry, jurisdictionCode, p
   const programs = active.map((registryProgram) => {
     const code = registryProgram.programCode;
     const definition = pack.programs[code] ?? {
-      name: code.toUpperCase(),
+      name: programName(code),
       domain: 'benefits',
       category: `${pack.jurisdictionName} program`,
       sharedRulePrograms: [code],
       questionCatalogCodes: [],
-      summary: `${registryProgram.agencyName} program with confirmed active ${pack.jurisdictionName} authority.`,
+      summary: `A ${pack.jurisdictionName} program run by ${registryProgram.agencyName}.`,
       questions: [],
       guidanceRules: [],
     };

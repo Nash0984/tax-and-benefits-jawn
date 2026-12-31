@@ -75,7 +75,7 @@ test('owner can configure agency task routes and still sign in if provider setti
   assert.equal(before.status, 200);
   assert.equal(before.json.agencyId, 'synthetic-demo');
   assert.equal(before.json.executionAvailable, false);
-  assert.match(before.json.notice, /Z3 rules execution remains required/);
+  assert.match(before.json.notice, /The rule engine still checks every result/);
   assert.match(before.json.notice, /Final eligibility decisions remain with authorized staff/);
   assert.equal(before.json.providers[0].id, 'synthetic-text');
 

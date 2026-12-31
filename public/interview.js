@@ -1,3 +1,4 @@
+import { programName } from './program-names.js';
 import { fieldApplies, interviewFieldsAtStep, nextInterviewStep } from './application-navigation.js';
 import { element, fieldControl } from './application-view.js';
 import { installWorkspaceDestinations } from './workspaceNavigation.js';
@@ -325,8 +326,8 @@ function renderProgramSelector() {
   const container = element('div');
   const label = definition.jurisdictionName || definition.jurisdictionCode;
   const groups = [
-    { domain: 'benefits', heading: `${label} benefit programs (confirmed active authority)` },
-    { domain: 'tax', heading: `${label} tax preparation and credits (confirmed active authority)` },
+    { domain: 'benefits', heading: `${label} benefit programs` },
+    { domain: 'tax', heading: `${label} tax preparation and credits` },
   ];
   for (const group of groups) {
     const programs = (definition.availablePrograms ?? []).filter((program) => program.domain === group.domain);
@@ -388,7 +389,7 @@ function renderProgramSelector() {
     const list = element('ul');
     for (const item of definition.unresolvedPrograms) {
       const li = element('li');
-      li.append(element('strong', `${item.programCode} (${item.agencyName})`));
+      li.append(element('strong', `${programName(item.programCode)} (${item.agencyName})`));
       li.append(element('span', ` — ${item.reason}`));
       list.append(li);
     }

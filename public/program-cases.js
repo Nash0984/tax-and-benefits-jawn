@@ -1,3 +1,4 @@
+import { counted, packageName } from './program-names.js';
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
 import { renderCase } from './program-case-detail.js';
 import { createCaseActions } from './program-case-actions.js';
@@ -261,7 +262,7 @@ function renderStartPanel() {
   const packages = allPackages.filter((pkg) => pkg.current === true);
   const sourceOption = (pkg) => h('option', { value: pkg.id }, pkg.usesVerifiedReferences
     ? `${pkg.title} · verified references`
-    : `${pkg.programCode} · ${pkg.jurisdictionCode}${packagePeriodLabel(pkg, packages)} · ${pkg.ruleCount} named rules${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`);
+    : `${packageName(pkg)}${packagePeriodLabel(pkg, packages)} · ${counted(pkg.ruleCount, 'named rule')}${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`);
   const choices = h('select', { class: 'input input-wide', id: 'package-choice', required: true },
     h('option', { value: '' }, 'Choose a source package'), packages.map(sourceOption));
   if (packages.some((pkg) => pkg.id === preselectedPackageId)) choices.value = preselectedPackageId;
@@ -303,8 +304,8 @@ function renderStartPanel() {
     }, 'Creating a program case…');
   });
   const packageInfo = allPackages.map((pkg) => h('details', { class: 'pc-package-row' },
-    h('summary', {}, `${pkg.programCode} · ${pkg.jurisdictionCode}${pkg.current === false ? ' · historical source' : ''}`),
-    h('p', {}, `${pkg.ruleCount} named rules · ${pkg.requiredFacts?.length || 0} required facts`),
+    h('summary', {}, packageName(pkg)),
+    h('p', {}, `${counted(pkg.ruleCount, 'named rule')} · ${counted(pkg.requiredFacts?.length || 0, 'required fact')}`),
     pkg.scopeIssue ? h('p', { class: 'message message-warning' }, `Scope review needed: ${pkg.scopeIssue}`) : null,
     pkg.executionIssue ? h('p', { class: 'message message-warning' }, `Execution issue: ${pkg.executionIssue}`) : null));
   const panels = [h('section', { class: 'pc-panel' }, form),

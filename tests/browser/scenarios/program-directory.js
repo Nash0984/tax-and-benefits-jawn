@@ -223,7 +223,7 @@ try {
     await send('Page.navigate', { url: `http://${hostname}:${new URL(app.baseUrl).port}/jurisdiction-rules.html?date=2026-11-03` });
     await wait("Boolean(document.querySelector('#rule-context h3'))");
     assert.match(await evaluate("document.querySelector('#rule-context h3').textContent"), new RegExp(`^${stateCode} ·`));
-    assert.match(await evaluate("document.querySelector('#jurisdiction-count').textContent"), /10 test jurisdiction profiles/);
+    assert.match(await evaluate("document.querySelector('#jurisdiction-count').textContent"), /10 test profiles/);
     assert.equal(await evaluate("document.querySelectorAll('#network-list tbody tr').length"), 10);
     await evaluate("document.querySelector('#household-size').focus()");
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
