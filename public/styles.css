@@ -271,6 +271,8 @@ hr { border: 0; border-top: 1px solid var(--line); }
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field label { font-weight: 700; }
 .field .hint { color: var(--ink-soft); }
+/* The USWDS hint gray is 4.45:1 on the page color. WCAG 1.4.3 requires 4.5:1. */
+.usa-hint { color: var(--ink-soft); }
 .input-wide { max-width: none; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; align-items: start; }
 .toggle-row { display: flex; flex-wrap: wrap; gap: 4px 32px; }

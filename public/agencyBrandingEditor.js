@@ -615,11 +615,12 @@ export function mountAgencyBrandingEditor(root) {
           h('span', {}, `Version ${String(item.version)}`),
           h('span', { class: 'chip chip-ready' }, modeLabel(item.mode))),
         h('p', { class: 'ab-history-meta' }, `${cleanText(item.agencyDisplayName, 100) || 'Agency name not set'} · ${formatTimestamp(item.createdAt)}${item.createdBy ? ` · ${cleanText(item.createdBy, 100)}` : ''}`));
+      const active = Number(item.version) === Number(saved.version);
       const restoreButton = h('button', {
-        type: 'button', class: 'usa-button usa-button--outline', disabled: busy || Number(item.version) === Number(saved.version),
-        'aria-label': `Restore branding version ${String(item.version)}`,
+        type: 'button', class: 'usa-button usa-button--outline', disabled: busy || active,
+        'aria-label': active ? `Active branding version ${String(item.version)}` : `Restore branding version ${String(item.version)}`,
         onclick: () => { restoreConfirm = restoreConfirm === item.version ? null : item.version; render(); },
-      }, Number(item.version) === Number(saved.version) ? 'Active' : 'Restore');
+      }, active ? 'Active' : 'Restore');
       row.append(primary, restoreButton);
       if (restoreConfirm === item.version) {
         row.append(h('div', { class: 'ab-history-confirm' },

@@ -32,6 +32,17 @@ export function inspectDesign(expectedWidth) {
     .filter(visible);
   if (inputs.some((input) => !input.labels?.length && !input.getAttribute('aria-label')
     && !input.getAttribute('aria-labelledby'))) errors.push('Visible form control lacks a label');
+  // USWDS hint gray is 4.45:1 on the shared page color, under the 4.5:1 that WCAG 1.4.3 requires.
+  if (usesSharedStyles && [...document.querySelectorAll('.usa-hint')].filter(visible)
+    .some((element) => getComputedStyle(element).color === 'rgb(113, 118, 122)')) {
+    errors.push('Hint text uses the low contrast USWDS gray');
+  }
+  // WCAG 2.5.3: a spoken name has to hold the words a person can see on the button.
+  const unnamed = [...document.querySelectorAll('button[aria-label]')].filter(visible).find((button) => {
+    const shown = text(button.innerText).toLowerCase();
+    return /[a-z]/.test(shown) && !text(button.getAttribute('aria-label')).toLowerCase().includes(shown);
+  });
+  if (unnamed) errors.push(`Button named "${unnamed.getAttribute('aria-label')}" shows "${text(unnamed.innerText)}"`);
   const root = getComputedStyle(document.documentElement);
   const body = getComputedStyle(document.body);
   const font = root.getPropertyValue('--font').trim();
