@@ -164,7 +164,8 @@ function renderIncomePolicies() {
       h('p', {}, revision.documentRetention
         ? `Document retention: ${revision.documentRetention.retentionMonths} calendar months; staff access is blocked after consent withdrawal.`
         : 'No document-retention rule; uploads remain blocked under this version.'),
-      h('p', {}, `Policy SHA-256: ${revision.policyHash}; created by ${revision.createdBy} at ${revision.createdAt}.`),
+      h('details', {}, h('summary', {}, 'Record details'),
+        h('p', {}, `Policy SHA-256: ${revision.policyHash}; created by ${revision.createdBy} at ${revision.createdAt}.`)),
       linkSources(revision.sources),
       h('div', { class: 'policy-actions' }, testButton),
       revision.latestTestId ? h('button', { class: 'button button-secondary', type: 'button',

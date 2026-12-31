@@ -1,3 +1,4 @@
+import { programName } from './program-names.js';
 import { api, h } from '/shared.js';
 import { installWorkspaceDestinations } from '/workspaceNavigation.js';
 
@@ -30,22 +31,28 @@ function evidenceDates(record) {
 
 function scopeCard(scope) {
   return h('li', { class: 'agency-service-scope' },
-    h('h3', {}, scope.programCode || 'Agency-wide scope'),
-    h('p', {}, `${scope.scope} · ${scope.jurisdictionCode}`),
+    h('h3', {}, scope.programCode ? programName(scope.programCode) : 'Whole agency'),
+    h('p', {}, `${roleName(scope.scope)} · ${scope.jurisdictionCode.toUpperCase()}`),
     evidenceDates(scope),
     h('p', {}, scope.citation),
     h('blockquote', {}, scope.sourceQuote),
     sourceLink(scope.sourceUrl));
 }
 
+function roleName(role) {
+  const words = String(role).replaceAll(/[-_]+/g, ' ');
+  if (words === 'program administrator') return 'Runs the program';
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 function programCard(program) {
   const workflowLink = program.workflowEligible && program.interviewRoute
     ? h('p', { class: 'agency-service-workflow' },
-      h('a', { href: program.interviewRoute }, `Start ${program.programCode.toUpperCase()} adaptive interview`))
+      h('a', { href: program.interviewRoute }, `Start the ${programName(program.programCode)} interview`))
     : null;
   return h('li', { class: 'agency-service-scope' },
-    h('h3', {}, program.programCode),
-    h('p', {}, `${program.agencyRole.replaceAll('_', ' ')} · ${program.jurisdictionCode}`),
+    h('h3', {}, programName(program.programCode)),
+    h('p', {}, `${roleName(program.agencyRole)} · ${program.jurisdictionCode.toUpperCase()}`),
     evidenceDates(program),
     h('p', {}, program.citation),
     h('blockquote', {}, program.sourceQuote),
@@ -55,8 +62,8 @@ function programCard(program) {
 
 function unresolvedCard(scope) {
   return h('li', { class: 'agency-service-scope' },
-    h('h3', {}, scope.programCode),
-    h('p', {}, `Authority review open · ${scope.jurisdictionCode} (no workflow connected)`),
+    h('h3', {}, programName(scope.programCode)),
+    h('p', {}, `Authority review open · ${scope.jurisdictionCode.toUpperCase()} (not available here yet)`),
     h('p', {}, scope.reason),
     h('p', {}, scope.citation),
     sourceLink(scope.sourceUrl));
@@ -87,12 +94,12 @@ function render(service) {
         h('ul', { class: 'agency-service-scope-list' }, ...service.authorityScopes.map(scopeCard)))),
     h('section', { class: 'owner-card agency-service-card', 'aria-labelledby': 'agency-service-programs-title' },
       h('div', { class: 'owner-card-content' },
-        h('h2', { id: 'agency-service-programs-title' }, 'Recorded program roles & eligible workflows'),
+        h('h2', { id: 'agency-service-programs-title' }, 'Programs this agency serves'),
         h('ul', { class: 'agency-service-scope-list' }, ...service.programs.map(programCard)))),
     ...unresolvedSection,
     h('aside', { class: 'agency-service-notice', role: 'note' },
       h('strong', {}, 'Authority-scoped preparation'),
-      h('p', {}, 'Adaptive interview workflows connect only to programs with confirmed active agency authority in the registry. Interviews prepare information for review and do not submit an application to a public agency or decide eligibility.')),
+      h('p', {}, 'Interviews are offered only for programs this agency is confirmed to run. They prepare information for review. They do not submit an application or decide eligibility.')),
     h('p', { class: 'agency-service-home' }, h('a', { href: '/' }, 'Return to public entry')),
   );
 }

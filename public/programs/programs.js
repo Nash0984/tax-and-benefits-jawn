@@ -1,3 +1,4 @@
+import { counted } from '../program-names.js';
 import { api, h, applyAgencyBranding } from '/shared.js';
 import { getResidentNextStep, matchesProgramJurisdiction, matchesSourceJurisdiction } from './jurisdiction.js';
 import { filterSourceCoverage, listSourceCoverage, sourceJurisdictionLabel } from './sourceCoverage.js';
@@ -194,7 +195,7 @@ function createFamilyCard(family, familyPrograms) {
   );
   if (family.jurisdictions?.length) {
     card.append(h('details', { class: 'family-jurisdictions' },
-      h('summary', {}, `${family.jurisdictions.length} states or service areas represented`),
+      h('summary', {}, counted(family.jurisdictions.length, 'state or service area', 'states or service areas')),
       h('p', {}, family.jurisdictions.join(', '))));
   }
   if (hasWorkflows && staffDirectory) card.append(sourceWorkflowPicker(family, workflows));
@@ -261,7 +262,7 @@ function renderSourceCoverage() {
   const allStatesAndDc = 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'
     .split(' ');
   const hasEveryState = allStatesAndDc.every((code) => jurisdictions.has(code));
-  sourceCoverageSummary.textContent = `${sourceCoverage.length} current mapped rule-source packages · ${mappedFamilies.size} of ${families.length} program families`;
+  sourceCoverageSummary.textContent = `Rules listed for ${mappedFamilies.size} of ${counted(families.length, 'program')}`;
   sourceCoverageNote.textContent = [
     hasEveryState ? 'The mapped set includes all 50 states and D.C.' : 'The mapped set does not yet include every state and D.C.',
     `${jurisdictions.size} jurisdiction codes appear, including federal or local scopes where mapped.`,

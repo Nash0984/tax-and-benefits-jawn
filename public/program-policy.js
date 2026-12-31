@@ -1,3 +1,4 @@
+import { counted } from './program-names.js';
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
 import { mountProgramReferenceCoverage } from './program-reference-coverage.js';
 import { mountProgramReferenceSuggestions } from './program-reference-suggestions.js';
@@ -65,7 +66,7 @@ function renderSelectedSource() {
   const parameterDefs = parameterDefinitions(item);
   $('selected-source').replaceChildren(
     h('strong', {}, `${item.programCode} · ${item.jurisdictionCode}`),
-    h('span', {}, `${item.ruleCount ?? item.rules?.length ?? 0} named rules · Source ${item.hash || item.sourceRevision || 'hash not supplied'}`),
+    h('span', {}, `${counted(item.ruleCount ?? item.rules?.length ?? 0, 'named rule')} · Source ${item.hash || item.sourceRevision || 'hash not supplied'}`),
     h('span', {}, `${scenarioDefinitions(item).length} non-parameter inputs for test scenarios`),
   );
   parameterFields.replaceChildren(...(parameterDefs.length ? parameterDefs.map((definition) => {
@@ -94,7 +95,7 @@ function renderCatalog() {
       item.scopeIssue ? h('p', { class: 'message message-warning' }, `Scope review needed: ${item.scopeIssue}`) : null);
     return h('article', { class: 'pp-inspect-item' },
       h('h3', {}, `${item.programCode || 'Source'} · ${item.jurisdictionCode || 'Jurisdiction unavailable'}`),
-      h('p', {}, `${current ? 'Current source' : 'Historical source'} · ${item.id} · ${item.ruleCount ?? item.rules?.length ?? 0} named rules`),
+      h('p', {}, `${current ? 'Current source' : 'Past version'} · ${counted(item.ruleCount ?? item.rules?.length ?? 0, 'named rule')} · ID ${item.id}`),
       item.current === false ? h('p', { class: 'pp-muted' }, 'Retained for case history; not offered for new cases or new policy stages.') : null,
       item.usesVerifiedReferences && isAdmin() ? h('a', { href: '#reference-coverage' }, 'Check reference date coverage') : null,
       item.usesVerifiedReferences && !$('reference-publication').hidden

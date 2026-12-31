@@ -305,7 +305,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       index = end;
     }
     if (!selected && expired) {
-      fail('rule_expired', 'The rule’s effective period has ended. Review a current source before proceeding.',
+      fail('rule_expired', `This rule ended on ${expired.version.effective.to}, and no newer version is loaded. Check the current official source before you decide.`,
         { ruleId: id, jurisdiction: expired.record.jurisdiction, through: expired.version.effective.to });
     }
     if (!selected) fail('rule_not_available', 'No active rule covers the requested program, jurisdiction and date.', { ruleId: id });

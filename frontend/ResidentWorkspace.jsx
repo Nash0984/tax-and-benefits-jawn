@@ -398,7 +398,7 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
       ) : (
         <>
           <section className="resident-account-card" aria-labelledby="resident-identity-heading">
-            <p className="resident-kicker">Clerk identity</p>
+            <p className="resident-kicker">Sign-in details</p>
             <h2 id="resident-identity-heading">{identity}</h2>
             <dl className="resident-account-details">
               <div>
@@ -449,7 +449,7 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
             <h2>Session controls</h2>
             <p>
               Signing out ends this session on this device. To change password, email, or other
-              identity details, use Clerk’s secure profile controls above.
+              identity details, use Manage profile and security above.
             </p>
           </section>
           <section className="resident-session-note">

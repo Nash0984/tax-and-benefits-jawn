@@ -1,3 +1,4 @@
+import { counted } from './program-names.js';
 import { api, applyAgencyBranding, dollars, h } from './shared.js';
 
 const date = document.getElementById('application-date');
@@ -68,7 +69,7 @@ try {
   applyAgencyBranding(session, { pageLabel: 'Dated rules' });
   const network = await api('/api/demo/network');
   document.getElementById('network-list').replaceChildren(
-    h('p', { id: 'jurisdiction-count' }, `${network.agencies.length} test jurisdiction profiles available for comparison.`),
+    h('p', { id: 'jurisdiction-count' }, `${counted(network.agencies.length, 'test profile')} available to compare.`),
     h('table', { class: 'jurisdiction-table' },
       h('caption', {}, 'Test agency profiles'),
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Agency'), h('th', { scope: 'col' }, 'Jurisdiction'))),

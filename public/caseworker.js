@@ -154,7 +154,7 @@ function incomeVerificationPanel(detail) {
     ['Rule version', verification.ruleVersion],
     ['Document-extraction action', evidence.aiActionId ?? 'No model extraction was performed'],
     ['Z3 evaluation reference', evidence.rulesEvaluation?.id ?? 'No evaluation was recorded'],
-    ['LLM rules assistance', evidence.rulesEvaluation?.llmStatus ?? 'Not recorded'],
+    ['AI help with rules', evidence.rulesEvaluation?.llmStatus ?? 'Not recorded'],
     ['Consent version', verification.consentId ? 'Recorded for this SNAP source' : 'Not recorded'],
   ];
   const checkLabels = {
