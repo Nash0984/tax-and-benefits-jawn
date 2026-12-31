@@ -110,6 +110,12 @@ try {
           await browser.screenshot(`design-${screen.id}-bottom`);
         }
       }
+      // WCAG 1.4.10: the page also fits a 320 pixel window without scrolling sideways.
+      await browser.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 900, deviceScaleFactor: 1, mobile: true });
+      await delay(80);
+      if (!await browser.evaluate('document.documentElement.scrollWidth <= 321 && innerWidth <= 321')) {
+        failures.push(`${screen.id} 320px: Page overflows the configured viewport`);
+      }
     } catch (error) {
       failures.push(`${screen.id}: ${error.message}`);
     }
