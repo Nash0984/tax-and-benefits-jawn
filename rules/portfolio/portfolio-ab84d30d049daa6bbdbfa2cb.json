@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-ab84d30d049daa6bbdbfa2cb",
+  "programCode": "or_snap",
+  "jurisdictionCode": "or",
+  "rules": [
+    {
+      "id": "fr_or_snap_gross_income_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "or",
+      "programCode": "or_snap",
+      "ruleName": "Oregon SNAP gross income limit: under 200% of the federal poverty level",
+      "description": "The limit is under 200% of the federal poverty level. It applies from January 1, 2022. This limit covers households that qualify through Oregon’s broad-based categorical eligibility. Oregon has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (< (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "OAR 461-135-0505(2)(a)(C); USDA Food and Nutrition Administration, Broad-Based Categorical Eligibility chart (November 2026); 7 CFR 273.2(j)(2)",
+      "effectiveDate": "2022-01-01",
+      "limitNotes": {
+        "application": "This limit covers households that qualify through Oregon’s broad-based categorical eligibility. Oregon has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+        "renewal": "This limit covers households that qualify through Oregon’s broad-based categorical eligibility. Oregon has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit."
+      },
+      "key": "9c37895c71d67893b33b8b00",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "8989724a262b91bff766392d8da2161a29f05f11",
+        "path": "rules/OR/snap/fr-or-snap-gross-income-185fpl.json",
+        "sha256": "b8c3d89144fc057e9c6f7f08d3381973bc80403a9fa19d9ef261a980f0526dea"
+      }
+    },
+    {
+      "id": "fr_or_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "or",
+      "programCode": "or_snap",
+      "ruleName": "Oregon SNAP — Resource Test Waived under BBCE",
+      "description": "Oregon SNAP BBCE policy waives the standard resource test for households with income at or below 185% FPL. Encoded as a formal axiom for audit completeness.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "OAR 461-135-0570; 7 CFR 273.2(j)(2)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "OR_AXIOMS"
+      ],
+      "key": "e4a3e9c6f5722d490f0d2bc4",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/or.rules.ts",
+        "sha256": "3f6f9431f0c7c3b68eb8c3792184bf07c234520882e0113946c690b6f198dc00"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

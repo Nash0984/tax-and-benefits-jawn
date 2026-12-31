@@ -4,8 +4,8 @@
   "former_ids": [
     "drive.fact_register.community_spouse_resource_allowance_minimum_and_maximum_2026.us"
   ],
-  "title": "Community spouse resource allowance, minimum and maximum, 2026",
-  "statement": "Community spouse resource allowance, minimum and maximum, 2026",
+  "title": "Community spouse resource allowance, minimum and maximum",
+  "statement": "Community spouse resource allowance, minimum and maximum",
   "program": "medicaid",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
@@ -41,6 +41,42 @@
       },
       "title": "Community spouse resource allowance, minimum and maximum, 2026",
       "notes": "Indexed each January by CPI-U. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMCS Informational Bulletin, December 9, 2025: 2026 SSI, Spousal Impoverishment, and Medicare Savings Program Resource Standards."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": "Minimum $33,744; maximum $168,720",
+      "legal_basis": [
+        {
+          "citation": "CMCS Informational Bulletin, November 24, 2026: 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "quote": "Community Spouse Resources: Minimum Resource Standard: 33,744.00 Maximum Resource Standard 168,720.00",
+          "quote_sha256": "96ffd9f40d4ca608b99f80691b9d36acc004c6383c16ebf75a38033142f6b857",
+          "retrieved_at": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-31, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-31"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-31, for Graham O'Neill",
+        "at": "2026-12-31",
+        "reason": "The 2027 figure was published. Added so that 2027 dates have an answer."
+      },
+      "title": "Community spouse resource allowance, minimum and maximum"
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": "Minimum $33,744; maximum $168,720"
     }
   ],
   "origin": [

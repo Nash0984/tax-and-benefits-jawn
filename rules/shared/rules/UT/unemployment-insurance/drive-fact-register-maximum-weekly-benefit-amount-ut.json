@@ -79,6 +79,34 @@
       },
       "title": "Maximum weekly benefit amount",
       "notes": "The sheet is effective January 1, 2026 to December 31, 2026. An agency question page says $801, but the sheet, its $20,956 total (26 times $806) and the Labor Department table all fit $806. The 2027 sheet was not found on December 26, 2026. Federal wage data and the published 2027 wage base put the 2027 maximum between $837 and $839, which is too loose to store. Minimum WBA July 2026: $47. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 83800,
+      "legal_basis": [
+        {
+          "citation": "Utah Department of Workforce Services, unemployment insurance questions for job seekers",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/ui/FAQ.html",
+          "quote": "up to $838 for new claims effective on or after January 1, 2027.",
+          "quote_sha256": "dd08878c24cc9cd11073ce9fe9558f96a351154047ba83f9ef89d4f5dbd6a492",
+          "retrieved_at": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-31, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-31"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-31, for Graham O'Neill",
+        "at": "2026-12-31",
+        "reason": "The 2027 figure was published. Added so that 2027 dates have an answer."
+      },
+      "title": "Maximum weekly benefit amount"
     }
   ],
   "tests": [
@@ -93,6 +121,12 @@
       "on": "2026-01-01",
       "facts": {},
       "expect": 80600
+    },
+    {
+      "name": "From 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 83800
     }
   ],
   "origin": [

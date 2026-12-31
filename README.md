@@ -24,7 +24,7 @@ Tax & Benefits JAWN is the application that agency staff and residents use in th
 
 JAWN is a set of products for public benefits and tax agencies. This repository is the one agency staff and residents sign in to. The others:
 
-- **rules-jawn** (formerly benefit-and-tax-rules): the rules source. This repository holds a pinned copy in `rules/shared` at revision 20a9d35, 7,771 records. The app never downloads policy. A script imports each new revision.
+- **rules-jawn** (formerly benefit-and-tax-rules): the rules source. This repository holds a pinned copy in `rules/shared` at revision 8989724, 7,777 records. The app never downloads policy. A script imports each new revision.
 - **qc_platform:** a separate SNAP quality control product with its own database. This repository accepts its released findings and turns them into correction work for staff.
 - **partner-change-reporting:** a separate product with its own database for signed partner submissions. This repository has its own partner portal, and the two run side by side.
 - **tax-benefits-policy-system (Navigator):** a separate product holding a dated policy rule database, kept apart from case records.

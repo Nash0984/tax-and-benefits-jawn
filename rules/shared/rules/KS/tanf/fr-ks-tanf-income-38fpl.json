@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_ks_tanf_income_38fpl"
   ],
-  "title": "Kansas TANF - Income Below 30 Percent of the Federal Poverty Level (Kansas TANF State Plan)",
-  "statement": "Kansas TANF - Income Below 30 Percent of the Federal Poverty Level (Kansas TANF State Plan)",
+  "title": "Kansas TANF income test: countable income must be below the need standard (K.A.R. 30-4-111)",
+  "statement": "A family passes the Kansas TANF income test when its countable income is below the need standard for its size, county and living arrangement. Countable income is after $90 for each worker, child care costs, and, for people already on TANF or on it in the last 4 months, 60 percent of the rest of their pay.",
   "program": "tanf",
   "jurisdiction": "KS",
   "kind": "test",
@@ -14,18 +14,18 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "gross_monthly_income",
+      "fact": "countable_income",
       "unit": "cents"
     },
     {
-      "fact": "federal_poverty_level",
+      "fact": "tanf_need_standard",
       "unit": "cents"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2023-10-01"
+        "from": "2019-05-03"
       },
       "status": "active",
       "logic": {
@@ -33,30 +33,58 @@
           "op": "lt",
           "args": [
             {
-              "op": "mul",
-              "args": [
-                100,
-                {
-                  "fact": "gross_monthly_income"
-                }
-              ]
+              "fact": "countable_income"
             },
             {
-              "op": "mul",
-              "args": [
-                30,
-                {
-                  "fact": "federal_poverty_level"
-                }
-              ]
+              "fact": "tanf_need_standard"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Kansas TANF State Plan, FFY 2024 to 2026",
+          "citation": "K.A.R. 30-4-111, effective May 3, 2019",
           "role": "sets",
+          "url": "https://sos.ks.gov/publications/KAR/2022/2022_KAR_Volumes_Book_3.pdf",
+          "quote": "(1) Ninety dollars for each employed person; (2) the earned income disregard of 60 percent of the remaining income",
+          "quote_sha256": "20b3a339b415d8d7208b72d05eba0f60127cbcc7d61b4cd4877f5d096de1d46f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Kansas Economic and Employment Services Manual 6000 (July 2026)",
+          "role": "sets",
+          "url": "https://content.dcf.ks.gov/EES/KEESM/Current/keesm6000.htm",
+          "quote": "For applications, there shall be ineligibility for cash assistance when there is no budgetary deficit resulting from excess income.",
+          "quote_sha256": "deb96cbadb5282cdd0f23372e7d69a050ceebd9b37301a9da1d8f1a5b9fc792f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Kansas Economic and Employment Services Manual 7500 (July 2026), 7510",
+          "role": "sets",
+          "url": "https://content.dcf.ks.gov/ees/keesm/Current/keesm7500.htm",
+          "quote": "Financial eligibility exists if countable income and resources do not exceed the established limits.",
+          "quote_sha256": "59f6b9dd622e6167988ed300936b9f689b7a13462bba322fadef2b3da73daced",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Kansas Economic and Employment Services Manual 7211 (December 2026)",
+          "role": "sets",
+          "url": "https://content.dcf.ks.gov/EES/KEESM/Current/keesm7200.htm",
+          "quote": "This disregard shall not be applied for initially establishing or re-establishing eligibility for a person unless the person was eligible for and received TANF (including the Work Incentive payment) in Kansas in one of the four preceding months.",
+          "quote_sha256": "6357a573868fa849d7fde3b7977d105536852cc57239c602f2dea2202ac7f57c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Kansas TANF State Plan, FFY 2024 to 2026, Eligibility",
+          "role": "sets",
+          "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/TANF%20State%20Plan%20FFY%202024%20-%202026.pdf",
+          "quote": "TANF eligibility is restricted to those families whose resources and countable income do not exceed budgetary standards.",
+          "quote_sha256": "fec51e45679755b053415819163cb260355a378b1c35a40e77cfb906eaa39293",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Kansas TANF State Plan, FFY 2024 to 2026",
+          "role": "explains",
           "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/TANF%20State%20Plan%20FFY%202024%20-%202026.pdf",
           "locator": "Eligibility",
           "quote": "Eligibility for TANF is limited to families whose income is less than 30% of the Federal Poverty Level.",
@@ -65,54 +93,63 @@
         },
         {
           "citation": "Kansas Legislative Division of Post Audit, Reviewing TANF Eligibility Processes and Spending, Part 1 (April 2026)",
-          "role": "sets",
+          "role": "explains",
           "url": "https://www.kslpa.gov/wp-content/uploads/2026/04/Final-TANF-Draft-pdfa.pdf",
           "locator": "Introduction",
           "quote": "The household’s total income must be less than 30% of the federal poverty line for the size of the household.",
           "quote_sha256": "6fc053c443dfe6f73e9361860a26d3cd5d63b5292fdb51b29be453adc6e448ab",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "Kansas TANF State Plan, FFY 2024 to 2026, cover",
-          "role": "explains",
-          "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/TANF%20State%20Plan%20FFY%202024%20-%202026.pdf",
-          "locator": "Cover",
-          "quote": "Effective October 1, 2023-September 30, 2026",
-          "quote_sha256": "68ad27a31e1065c23525846109a3977eef877f2b9cea75e65351e5e91ccea90c",
-          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The oldest plan read that states the 30 percent test took effect October 1, 2023."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule tested gross income against 30 percent of the poverty level. The regulation and the manual compare countable income with the need standard. The start is the date of the regulation now in force."
       },
-      "title": "Kansas TANF - Income Below 30 Percent of the Federal Poverty Level (Kansas TANF State Plan)",
-      "notes": "Countable income must also be below the need standard, $386 to $429 for three people depending on the county. No state plan for the years after September 30, 2026 was found, so this carries the last published limit. Workbook source file: ks.rules.ts. In effect by October 1, 2023; the true start is not shown and may be earlier."
+      "title": "Kansas TANF income test: countable income must be below the need standard (K.A.R. 30-4-111)",
+      "notes": "The need standards are the amounts in tanf.cash-assistance-figures.ks, by family size, county group and whether the home is shared: $386 to $429 for three people in their own home. Income equal to the standard leaves no deficit, so the family is not eligible. A new applicant does not get the 60 percent deduction in this test. The state plan for October 2023 to September 2026 also describes TANF families as under 30 percent of the poverty level. Every need standard is well below that level, so it is a description and not a second test; the manual has no such step. A family that goes over the standard because of earnings may get the Work Incentive payment. Workbook source file: ks.rules.ts."
     }
   ],
   "tests": [
     {
-      "name": "One cent under 30 percent passes",
-      "on": "2025-10-01",
+      "name": "Three people in a high cost county, own home: $1 under the $429 standard",
+      "on": "2026-12-26",
       "facts": {
-        "gross_monthly_income": 66599,
-        "federal_poverty_level": 222000
+        "countable_income": 42800,
+        "tanf_need_standard": 42900
       },
       "expect": true
     },
     {
-      "name": "Exactly 30 percent fails",
-      "on": "2025-10-01",
+      "name": "Countable income equal to the standard",
+      "on": "2026-12-26",
       "facts": {
-        "gross_monthly_income": 66600,
-        "federal_poverty_level": 222000
+        "countable_income": 42900,
+        "tanf_need_standard": 42900
       },
       "expect": false
+    },
+    {
+      "name": "New applicant earning $600: $510 counts, over $429, though under 30 percent of the poverty level",
+      "on": "2026-12-26",
+      "facts": {
+        "countable_income": 51000,
+        "tanf_need_standard": 42900
+      },
+      "expect": false
+    },
+    {
+      "name": "Already on TANF, earning $800: $284 counts",
+      "on": "2026-12-26",
+      "facts": {
+        "countable_income": 28400,
+        "tanf_need_standard": 40300
+      },
+      "expect": true
     }
   ],
   "origin": [

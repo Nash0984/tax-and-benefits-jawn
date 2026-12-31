@@ -133,6 +133,8 @@ for (const entry of manifest.packages) {
   const next = correctedPackages(pkg);
   replacedBy.set(entry.id, next.map(({ id }) => id));
   for (const value of next) {
+    // Several old packages can turn into the same new one. List it once.
+    if (packages.some(({ id }) => id === value.id)) continue;
     const file = `${value.id}.json`;
     packages.push({ id: value.id, file, programCode: value.programCode, jurisdictionCode: value.jurisdictionCode,
       ruleCount: value.rules.length, sha256: digest(writeJson(`rules/portfolio/${file}`, value)) });
@@ -140,7 +142,7 @@ for (const entry of manifest.packages) {
 }
 if (replacedBy.size) {
   writeJson('rules/portfolio/manifest.json', { ...manifest,
-    currentPackageIds: manifest.currentPackageIds.flatMap((id) => replacedBy.get(id) ?? [id]), packages });
+    currentPackageIds: [...new Set(manifest.currentPackageIds.flatMap((id) => replacedBy.get(id) ?? [id]))], packages });
   // The public application form names its package. Point it at the new one.
   const path = 'config/benefit-application-sources.json';
   let text = readFileSync(join(root, path), 'utf8');

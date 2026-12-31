@@ -1,0 +1,67 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.noncompliance.applies.us",
+  "former_ids": [
+    "medicaid.qc.renewal.noncompliance.applies"
+  ],
+  "title": "Work requirement rules apply in this jurisdiction",
+  "statement": "Work requirement rules apply in this jurisdiction",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.550",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+          "quote": "apply to the 50 States and the District of Columbia. These sections do not apply to the territories.",
+          "quote_sha256": "d80b41a55288ab2309cc8013a016080f9bd3d7e653af9e6087e238c7fdbfee0f",
+          "document_id": "42cfr435-550",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-06",
+          "reviewed_by": "Owner's subject matter expert, approved 2026-12-06",
+          "role_note": "States that the work requirement sections cover the 50 States and DC and not the territories.",
+          "document_sha256": "e7359cb0b9de214e66cc39e92d83e3b7bb0876217e8c4ab48faee6835be2a210"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Owner's subject matter expert, approved 2026-12-06",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Owner's subject matter expert, approved 2026-12-06",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at 3c801e8c."
+      },
+      "notes": "The work requirement sections apply to the 50 States and the District of Columbia. A territory has its own rule below this one."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "3c801e8c",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 17, id medicaid.qc.renewal.noncompliance.applies"
+    }
+  ]
+}
