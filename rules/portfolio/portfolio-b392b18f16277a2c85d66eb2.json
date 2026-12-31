@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b392b18f16277a2c85d66eb2",
+  "programCode": "nm_snap",
+  "jurisdictionCode": "nm",
+  "rules": [
+    {
+      "id": "fr_nm_snap_gross_income_165fpl",
+      "jurisdictionCode": "nm",
+      "programCode": "nm_snap",
+      "ruleName": "New Mexico SNAP gross income limit: under 200% of the federal poverty level",
+      "description": "The limit is under 200% of the federal poverty level. It applies from October 1, 2024. This limit covers households that qualify through New Mexico’s broad-based categorical eligibility. New Mexico has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (< (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "8.139.420.8(A)(2) NMAC; USDA Food and Nutrition Administration, Broad-Based Categorical Eligibility chart (November 2026); 7 CFR 273.2(j)(2)",
+      "effectiveDate": "2024-10-01",
+      "limitNotes": {
+        "application": "This limit covers households that qualify through New Mexico’s broad-based categorical eligibility. New Mexico has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit.",
+        "renewal": "This limit covers households that qualify through New Mexico’s broad-based categorical eligibility. New Mexico has no asset limit for households at or under this limit. A household above this limit with a member who is 60 or older or has a disability can still qualify under the regular rules, which test net income and assets. A household with a member disqualified for an intentional program violation is tested at 130%, not at this limit."
+      },
+      "key": "38b9a67a64411fa23ebf25ca",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "8989724a262b91bff766392d8da2161a29f05f11",
+        "path": "rules/NM/snap/fr-nm-snap-gross-income-165fpl.json",
+        "sha256": "5c016d1f7ca3beb49625f09843bd4c0bc760947ace90c0c16f8012180c6d808c"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

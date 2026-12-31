@@ -5,7 +5,7 @@
     "fr_fed_nslp_school_enrollment"
   ],
   "title": "NSLP School Enrollment in Participating Institution",
-  "statement": "NSLP School Enrollment in Participating Institution",
+  "statement": "A household has at least one school-age child, and the child is enrolled in a school that takes part in the National School Lunch Program.",
   "program": "national-school-lunch-program",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
@@ -20,7 +20,7 @@
     },
     {
       "fact": "schoolAgeChildrenCount",
-      "unit": "bool"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -34,7 +34,13 @@
           "op": "and",
           "args": [
             {
-              "fact": "schoolAgeChildrenCount"
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "schoolAgeChildrenCount"
+                },
+                0
+              ]
             },
             {
               "fact": "enrolledInParticipatingSchool"
@@ -70,16 +76,45 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The January 1, 1997 edition of the federal regulations already limits the program to children enrolled in a school that takes part, as the present rule does."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The number of school-age children was read as yes or no, so a tool that sent a number got no answer. It is now read as a number, one or more."
       },
       "title": "NSLP School Enrollment in Participating Institution",
       "notes": "NSLP benefits are available only to children enrolled in schools that participate in the program. Over 95% of public schools and many private non-profit schools participate. Home-schooled children are not eligible. Residential child care institutions (RCCIs) may also participate under separate provisions. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by January 1, 1997. The true start is not shown and may be earlier."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Two school-age children, enrolled",
+      "on": "2026-12-26",
+      "facts": {
+        "schoolAgeChildrenCount": 2,
+        "enrolledInParticipatingSchool": true
+      },
+      "expect": true
+    },
+    {
+      "name": "No school-age children",
+      "on": "2026-12-26",
+      "facts": {
+        "schoolAgeChildrenCount": 0,
+        "enrolledInParticipatingSchool": true
+      },
+      "expect": false
+    },
+    {
+      "name": "One child, taught at home",
+      "on": "2026-12-26",
+      "facts": {
+        "schoolAgeChildrenCount": 1,
+        "enrolledInParticipatingSchool": false
+      },
+      "expect": false
     }
   ],
   "origin": [

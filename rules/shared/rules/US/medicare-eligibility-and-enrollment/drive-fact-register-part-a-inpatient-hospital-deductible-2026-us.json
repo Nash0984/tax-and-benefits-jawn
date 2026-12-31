@@ -4,8 +4,8 @@
   "former_ids": [
     "drive.fact_register.part_a_inpatient_hospital_deductible_2026.us"
   ],
-  "title": "Part A inpatient hospital deductible, 2026",
-  "statement": "Part A inpatient hospital deductible, 2026",
+  "title": "Part A inpatient hospital deductible",
+  "statement": "Part A inpatient hospital deductible",
   "program": "medicare-eligibility-and-enrollment",
   "jurisdiction": "US",
   "kind": "parameter",
@@ -40,6 +40,66 @@
       },
       "title": "Part A inpatient hospital deductible, 2026",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": "$1,776 per benefit period; $444 per day days 61-90; $888 per lifetime reserve day; $222 per SNF day 21-100",
+      "legal_basis": [
+        {
+          "citation": "CMS, 2027 Medicare Parts A & B Premiums and Deductibles (November 17, 2026)",
+          "role": "sets",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+          "quote": "The Medicare Part A inpatient hospital deductible that beneficiaries pay if admitted to the hospital will be $1,776 in 2027",
+          "quote_sha256": "186784792e380c12b4cb445c1b6d08a7f0aae421a3ebc562ad4436d97f2fc993",
+          "retrieved_at": "2026-12-31"
+        },
+        {
+          "citation": "CMS, 2027 Medicare Parts A & B Premiums and Deductibles (November 17, 2026)",
+          "role": "sets",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+          "quote": "In 2027, beneficiaries must pay a coinsurance amount of $444 per day for the 61st through 90th day of a hospitalization",
+          "quote_sha256": "1cc7c0908c69b8d74b2e36da4d585e7200ec7d4208e3924b7954d3da30ff59f1",
+          "retrieved_at": "2026-12-31"
+        },
+        {
+          "citation": "CMS, 2027 Medicare Parts A & B Premiums and Deductibles (November 17, 2026)",
+          "role": "sets",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+          "quote": "$888 per day for lifetime reserve days",
+          "quote_sha256": "2820752e093bdc0e167c4687f020093293bb9940b2524c88719dec18b8eebe53",
+          "retrieved_at": "2026-12-31"
+        },
+        {
+          "citation": "CMS, 2027 Medicare Parts A & B Premiums and Deductibles (November 17, 2026)",
+          "role": "sets",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+          "quote": "the daily coinsurance for days 21 through 100 of extended care services in a benefit period will be $222 in 2027",
+          "quote_sha256": "e2c0c7d01db9bba156175a0b738f9cff20373e6c515f329c894e6a439dfc9dab",
+          "retrieved_at": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-31, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-31"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-31, for Graham O'Neill",
+        "at": "2026-12-31",
+        "reason": "The 2027 figure was published. Added so that 2027 dates have an answer."
+      },
+      "title": "Part A inpatient hospital deductible"
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": "$1,776 per benefit period; $444 per day days 61-90; $888 per lifetime reserve day; $222 per SNF day 21-100"
     }
   ],
   "origin": [

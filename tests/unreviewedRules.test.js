@@ -55,8 +55,9 @@ test('every current shared rule that only lacks a review can be resolved, and is
   const release = installedSharedRules();
   const asOf = '2026-12-26';
   const { counts } = release.currentness({ asOf, limit: 1 });
-  // The only other unresolved rows are 8 retired rules that record no end date.
-  assert.equal(counts.unresolved, 8);
+  // The only other unresolved rows are 8 retired rules that record no end date, and 11 federal and Utah figures
+  // whose 2027 version had not started on this date.
+  assert.equal(counts.unresolved, 19);
   assert.equal(counts.not_reviewed, 1);
   const refused = new Map();
   let marked = 0;

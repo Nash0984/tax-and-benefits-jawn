@@ -5,7 +5,7 @@
     "fr_or_snap_gross_income_185fpl"
   ],
   "title": "Oregon SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
-  "statement": "Oregon SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
+  "statement": "Oregon SNAP gross income test: income below 200 percent of poverty, under broad-based categorical eligibility",
   "program": "snap",
   "jurisdiction": "OR",
   "kind": "test",
@@ -30,7 +30,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "op": "mul",
@@ -54,6 +54,22 @@
         }
       },
       "legal_basis": [
+        {
+          "citation": "Or. Admin. R. 461-135-0505(2)(a)(C)(ii), effective April 8, 2025",
+          "role": "sets",
+          "url": "https://ch461rules.odhs.oregon.gov/rules/461-135-0505.pdf",
+          "quote": "less than 200 percent of the federal poverty level",
+          "quote_sha256": "2f2e2d59da70fe6db188c1b21c994c24eb7ca915e24c77deab2493c0eea10592",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "7 CFR 273.2(j)(2)(ii)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2",
+          "quote": "requires participants to have a gross monthly income at or below 200 percent of the Federal poverty level.",
+          "quote_sha256": "a82b98e60c9920252e438535d11c788ad336c806fea30dcbb964ebd131b8f133",
+          "retrieved_at": "2026-12-26"
+        },
         {
           "citation": "Or. Admin. R. 461-135-0505, history",
           "role": "sets",
@@ -91,16 +107,36 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The limit took effect on January 1, 2022. The start moves from October 1, 2025."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule let in a household at exactly 200 percent. The regulation says less than 200 percent."
       },
       "title": "Oregon SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
-      "notes": "Workbook source file: or.rules.ts. Before this the limit was 185 percent."
+      "notes": "Workbook source file: or.rules.ts. Before this the limit was 185 percent. Federal rules let an agency set this limit at or below 200 percent of poverty, so the agency's own words decide the household at exactly the limit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One cent under 200 percent",
+      "on": "2026-12-26",
+      "facts": {
+        "gross_monthly_income": 199999,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Exactly 200 percent",
+      "on": "2026-12-26",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
     }
   ],
   "origin": [

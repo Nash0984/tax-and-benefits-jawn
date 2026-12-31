@@ -5,7 +5,7 @@
     "fr_nm_snap_gross_income_165fpl"
   ],
   "title": "New Mexico SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
-  "statement": "New Mexico SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
+  "statement": "New Mexico SNAP gross income test: income below 200 percent of poverty, under broad-based categorical eligibility",
   "program": "snap",
   "jurisdiction": "NM",
   "kind": "test",
@@ -30,7 +30,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "op": "mul",
@@ -54,6 +54,22 @@
         }
       },
       "legal_basis": [
+        {
+          "citation": "8.139.420.8(A)(2) NMAC",
+          "role": "sets",
+          "url": "https://www.srca.nm.gov/parts/title08/08.139.0420.html",
+          "quote": "gross income is less than two hundred percent FPG and the household has received a non-cash TANF/MOE funded benefit or service.",
+          "quote_sha256": "6bdee7d96e698084f8f8bf2616bd164a83519a56832ad87c3a1d2e793da8c35f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "7 CFR 273.2(j)(2)(ii)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2",
+          "quote": "requires participants to have a gross monthly income at or below 200 percent of the Federal poverty level.",
+          "quote_sha256": "a82b98e60c9920252e438535d11c788ad336c806fea30dcbb964ebd131b8f133",
+          "retrieved_at": "2026-12-26"
+        },
         {
           "citation": "New Mexico Health Care Authority, Register Vol. 47 No. 26 (December 10, 2024)",
           "role": "sets",
@@ -91,16 +107,36 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2024. The start moves from October 1, 2025."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule let in a household at exactly 200 percent. The regulation says less than 200 percent."
       },
       "title": "New Mexico SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
-      "notes": "Workbook source file: state-energy.rules.ts. Before this the limit was 165 percent. The permanent rule followed on March 1, 2025."
+      "notes": "Workbook source file: state-energy.rules.ts. Before this the limit was 165 percent. The permanent rule followed on March 1, 2025. Federal rules let an agency set this limit at or below 200 percent of poverty, so the agency's own words decide the household at exactly the limit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One cent under 200 percent",
+      "on": "2026-12-26",
+      "facts": {
+        "gross_monthly_income": 199999,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Exactly 200 percent",
+      "on": "2026-12-26",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
     }
   ],
   "origin": [

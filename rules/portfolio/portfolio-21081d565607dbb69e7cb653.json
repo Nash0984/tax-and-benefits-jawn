@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-21081d565607dbb69e7cb653",
+  "programCode": "SSI",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_ssi_countable_income",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Countable Income Test — Federal Benefit Rate",
+      "description": "Supplemental Security Income: countable income must be less than the Federal Benefit Rate ($967/month for an individual, $1,450 for a couple — FY2025 rates effective January 2025 per SSA 2.5% COLA announcement, 20 CFR § 416.410-416.414). Countable income = gross income minus applicable exclusions (first $20 general exclusion, $65 earned income exclusion, one-half of remaining earned income). 20 CFR 416.1100–416.1124 governs income counting.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (< countableMonthlyIncome federalBenefitRate))",
+      "statutoryCitation": "20 CFR 416.1100; 42 U.S.C. § 1382(a)(1)(A)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "685ad20558736c02688f8128",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_ssi_individual_fbr_fy2025",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI monthly income limit for one person: $994",
+      "description": "The limit is $994. It applies from January 1, 2026 through December 31, 2026.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (< countableMonthlyIncomeCents 99400))",
+      "statutoryCitation": "20 CFR 416.410; Social Security Administration cost-of-living notices, 89 FR 85276, 90 FR 49047 and 91 FR 67380",
+      "effectiveDate": "2026-01-01",
+      "effectiveThrough": "2026-12-31",
+      "key": "1a1c379fbf32488dd590fc45",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "8989724a262b91bff766392d8da2161a29f05f11",
+        "path": "rules/US/ssi/fr-fed-ssi-individual-fbr-fy2025.json",
+        "sha256": "d6db6b6f640d0ca6480193b73ff4a47922cf96bb5205f17729c07d6c4265b4ec"
+      }
+    },
+    {
+      "id": "fr_fed_ssi_couple_fbr_fy2025",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI monthly income limit for a couple: $1,491",
+      "description": "The limit is $1,491. It applies from January 1, 2026 through December 31, 2026.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (< countableMonthlyIncomeCouple 149100))",
+      "statutoryCitation": "20 CFR 416.412; Social Security Administration cost-of-living notices, 89 FR 85276, 90 FR 49047 and 91 FR 67380",
+      "effectiveDate": "2026-01-01",
+      "effectiveThrough": "2026-12-31",
+      "key": "1c0ddffef57802217ff4b0db",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "8989724a262b91bff766392d8da2161a29f05f11",
+        "path": "rules/US/ssi/fr-fed-ssi-couple-fbr-fy2025.json",
+        "sha256": "472de6116cb7bd955bc99501ec0afa183f58f0913b2506845dd864f76d11a687"
+      }
+    },
+    {
+      "id": "fr_fed_ssi_asset_limit",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Resource Test — Effective Individual or Couple Limit",
+      "description": "Countable resources must not exceed the approved, effective federal SSI resource parameter selected for an individual or eligible couple. Excludes: primary home, one vehicle, burial fund up to $1,500, and household goods. 20 CFR 416.1201–416.1266 governs resource counting. ABLE accounts excluded per 26 U.S.C. § 529A (ABLE Act of 2014).",
+      "eligibilityDomain": "assets",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= countableResources ssiResourceLimitCents))",
+      "statutoryCitation": "20 CFR 416.1201; 42 U.S.C. § 1382b",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "06db115cc2c635bfa6e47ede",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_ssi_earned_income_exclusion",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Earned Income Half-Exclusion — Countable Income Derivation",
+      "description": "Supplemental Security Income: the earned income half-exclusion reduces countable earned income by one-half of earned income after the first $65 is subtracted. The simplified formal constraint encodes the dominant halving term as integer division: countableEarnedIncome = floor(earnedIncome / 2). This axiom composes with fr_fed_ssi_countable_income, which tests countableMonthlyIncome < federalBenefitRate. All values in integer cents (ADR-006). 20 CFR 416.1112 governs earned income exclusions; 42 U.S.C. § 1382a(b)(4) is the statutory half-exclusion authority.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= countableEarnedIncome (div earnedIncome 2)))",
+      "statutoryCitation": "20 CFR 416.1112; 42 U.S.C. § 1382a(b)(4)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "e29b8478c5fd2cfa43ce4a83",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_us_ssi_resource_asset_eligible_limit",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Resource Asset Eligible Limit Test (20 CFR § 416.1205)",
+      "description": "Federal SSI resource/asset limit test: countable resources must not exceed the approved, effective individual or couple parameter (20 CFR § 416.1205). Excluded resources include the home used as the principal residence, one automobile, and household goods up to defined limits (20 CFR § 416.1210–416.1230). ABLE accounts excluded per 26 U.S.C. § 529A. Integer cents encoding per ADR-006 uses the effective resource-limit parameter. The resourceEligible predicate is pre-computed by the Hybrid Gateway. Closes Direction A coverage gap for policyengine-us variable ssi_asset_eligible.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents ssiResourceLimitCents))",
+      "statutoryCitation": "20 CFR § 416.1205; 42 U.S.C. § 1382b",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "5815b20235e56c548f3acc5a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_us_ssi_disability_disabled_criterion",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Disability Disabled Determination Criterion (20 CFR § 416.906)",
+      "description": "Federal SSI disability criterion: an individual is disabled if they have a medically determinable physical or mental impairment that results in the inability to do any substantial gainful activity (SGA) and the impairment has lasted or is expected to last for a continuous period of at least 12 months or is expected to result in death (20 CFR § 416.906; 42 U.S.C. § 1382c(a)(3)(A)). SSA applies the five-step sequential evaluation (20 CFR § 416.920). The boolean predicate disabilityDeterminationMet is pre-computed by the Hybrid Gateway from the SSA determination record. Closes Direction A coverage gap for policyengine-us variable ssi_disabled.",
+      "eligibilityDomain": "disability",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= disabilityDeterminationMet true))",
+      "statutoryCitation": "20 CFR § 416.906; 42 U.S.C. § 1382c(a)(3)(A); 20 CFR § 416.920",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "edd759feaa27dc3140d75813",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_us_ssi_statutory_blind_eligibility",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Statutory Blind Eligibility (20 CFR § 416.981)",
+      "description": "Federal SSI statutory blindness criterion: an individual is blind if they have central visual acuity of 20/200 or less in the better eye with the use of a correcting lens, or a visual field limitation such that the widest diameter of the visual field subtends an angle of no greater than 20 degrees (20 CFR § 416.981; 42 U.S.C. § 1382c(a)(2)). Statutory blindness is a categorical basis for SSI eligibility independent of the SGA work disability test. The boolean predicate statutoryBlindnessMet is pre-computed by the Hybrid Gateway from ophthalmological records or SSA determination. Closes Direction A coverage gap for policyengine-us variable ssi_blind.",
+      "eligibilityDomain": "disability",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= statutoryBlindnessMet true))",
+      "statutoryCitation": "20 CFR § 416.981; 42 U.S.C. § 1382c(a)(2)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "29604bce3658761a3c04aa2b",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_us_ssi_age_aged_eligibility_gate",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Age Aged Eligibility Gate (42 U.S.C. § 1382c(a)(1))",
+      "description": "Federal SSI age-based categorical eligibility: an individual aged 65 or older is categorically eligible for SSI on the aged basis without requiring a disability or blindness determination (42 U.S.C. § 1382c(a)(1); 20 CFR § 416.202(a)). The individual must still satisfy the resource and income tests. Age is verified via SSA records or birth certificate. The integer predicate ageYears ≥ 65 is enforced in the Z3 assertion. Closes Direction A coverage gap for policyengine-us variable ssi_aged.",
+      "eligibilityDomain": "age",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= ageYears 65))",
+      "statutoryCitation": "42 U.S.C. § 1382c(a)(1); 20 CFR § 416.202(a)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "fc7d99acdedb1338a3c43f9e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

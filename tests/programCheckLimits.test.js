@@ -115,8 +115,10 @@ test('SNAP gross income limits match the USDA chart of November 2026', async () 
     fr_nh_snap_bbce_185fpl: 200, fr_nm_snap_gross_income_165fpl: 200, fr_or_snap_gross_income_185fpl: 200,
     fr_tx_snap_gross_130fpl: 165, fr_wv_snap_gross_income_130fpl: 200,
   };
+  // New Mexico and Oregon say "less than", so a household at exactly the limit does not meet it.
+  const under = new Set(['fr_nm_snap_gross_income_165fpl', 'fr_or_snap_gross_income_185fpl']);
   await assertLimits(Object.entries(chart).map(([id, percent]) => ({
-    id, fact: 'monthlyGrossIncome', limit: percent * 20, others: { federalPovertyLevel: 2000 } })));
+    id, fact: 'monthlyGrossIncome', limit: percent * 20 - (under.has(id) ? 1 : 0), others: { federalPovertyLevel: 2000 } })));
   const pennsylvania = packagesWith('fr_pa_snap_gross_income_160fpl');
   assert.equal(pennsylvania.length, 2);
   for (const pkg of pennsylvania) assert.match(pkg.rules[0].ruleName, /200% of the federal poverty level/);
@@ -173,11 +175,12 @@ test('cash assistance time limits match each jurisdiction’s law or plan', asyn
 
 test('dollar limits change on the day the law changes them', async () => {
   const cases = [
-    // Social Security Administration notices: 90 FR 49047 and 91 FR 67380.
-    ['fr_fed_ssi_individual_fbr_fy2025', '2026-12-31', { countableMonthlyIncomeCents: 99400 }],
-    ['fr_fed_ssi_individual_fbr_fy2025', '2027-01-01', { countableMonthlyIncomeCents: 102900 }],
-    ['fr_fed_ssi_couple_fbr_fy2025', '2026-12-31', { countableMonthlyIncomeCouple: 149100 }],
-    ['fr_fed_ssi_couple_fbr_fy2025', '2027-01-01', { countableMonthlyIncomeCouple: 154400 }],
+    // Social Security Administration notices: 90 FR 49047 and 91 FR 67380. Income equal to the rate gets no payment
+    // (20 CFR 416.1323), so the last amount that passes is one cent under it.
+    ['fr_fed_ssi_individual_fbr_fy2025', '2026-12-31', { countableMonthlyIncomeCents: 99399 }],
+    ['fr_fed_ssi_individual_fbr_fy2025', '2027-01-01', { countableMonthlyIncomeCents: 102899 }],
+    ['fr_fed_ssi_couple_fbr_fy2025', '2026-12-31', { countableMonthlyIncomeCouple: 149099 }],
+    ['fr_fed_ssi_couple_fbr_fy2025', '2027-01-01', { countableMonthlyIncomeCouple: 154399 }],
     // IRS Notices 2024-80, 2025-67 and 2026-66.
     ['fr_tax_savers_credit_agi_ceiling', '2025-12-31', { adjustedGrossIncome: 7900000 }],
     ['fr_tax_savers_credit_agi_ceiling', '2026-01-01', { adjustedGrossIncome: 8050000 }],

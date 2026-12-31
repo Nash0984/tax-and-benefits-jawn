@@ -4,8 +4,8 @@
   "former_ids": [
     "drive.fact_register.lis_maximum_copayments_2026.us"
   ],
-  "title": "LIS maximum copayments, 2026",
-  "statement": "LIS maximum copayments, 2026",
+  "title": "LIS maximum copayments",
+  "statement": "LIS maximum copayments",
   "program": "part-d-low-income-subsidy",
   "jurisdiction": "US",
   "kind": "parameter",
@@ -40,6 +40,42 @@
       },
       "title": "LIS maximum copayments, 2026",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS HPMS Memo, CY 2026 LIS Resource and Cost-Sharing Limits."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": "Full-benefit duals at or below 100 percent FPL: $1.65 generic, $5.00 brand; others: $5.80 generic, $14.40 brand; institutionalized or HCBS duals $0",
+      "legal_basis": [
+        {
+          "citation": "CMS, Resource and Cost-Sharing Limits for the Part D Low-Income Subsidy, CY 2027",
+          "role": "sets",
+          "url": "https://www.cms.gov/files/document/cy2027-lis-resource-limits-memo-g-pdf.pdf",
+          "quote": "Table 2. CY 2027 Maximum LIS Beneficiary Cost-Sharing Table ... Institutionalized or Receiving Home and Community-Based Services $0 $0 $0 ... income ≤ 100% FPL $0 $1.65 $5.00 ... income between 100% and 150% FPL $0 $5.80 $14.40 ... Non-Full Benefit Dual Eligible $0 $5.80 $14.40",
+          "quote_sha256": "c1ddb357e962abc7e6fea512ea7c7aed1a5693e4c1f6af4b06a4929b31d0d33b",
+          "retrieved_at": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-31, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-31"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-31, for Graham O'Neill",
+        "at": "2026-12-31",
+        "reason": "The 2027 figure was published. Added so that 2027 dates have an answer."
+      },
+      "title": "LIS maximum copayments"
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": "Full-benefit duals at or below 100 percent FPL: $1.65 generic, $5.00 brand; others: $5.80 generic, $14.40 brand; institutionalized or HCBS duals $0"
     }
   ],
   "origin": [

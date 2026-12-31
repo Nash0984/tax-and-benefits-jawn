@@ -4,8 +4,8 @@
   "former_ids": [
     "drive.fact_register.part_b_standard_monthly_premium_2026.us"
   ],
-  "title": "Part B standard monthly premium, 2026",
-  "statement": "Part B standard monthly premium, 2026",
+  "title": "Part B standard monthly premium",
+  "statement": "Part B standard monthly premium",
   "program": "medicare-eligibility-and-enrollment",
   "jurisdiction": "US",
   "kind": "parameter",
@@ -40,6 +40,42 @@
       },
       "title": "Part B standard monthly premium, 2026",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMS Fact Sheet: 2026 Medicare Parts A & B Premiums and Deductibles (November 14, 2025)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 20940,
+      "legal_basis": [
+        {
+          "citation": "CMS, 2027 Medicare Parts A & B Premiums and Deductibles (November 17, 2026)",
+          "role": "sets",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+          "quote": "The standard monthly premium for Medicare Part B enrollees will be $209.40 for 2027",
+          "quote_sha256": "a4d106f2b239f3711c1083e73a0bee3cb48e0d5d6fa1fb8a87a45f8a4bd3fa19",
+          "retrieved_at": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-31, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-31"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-31, for Graham O'Neill",
+        "at": "2026-12-31",
+        "reason": "The 2027 figure was published. Added so that 2027 dates have an answer."
+      },
+      "title": "Part B standard monthly premium"
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 20940
     }
   ],
   "origin": [

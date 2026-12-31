@@ -4,8 +4,8 @@
   "former_ids": [
     "drive.fact_register.qmb_slmb_and_qi_resource_limit_2026.us"
   ],
-  "title": "QMB, SLMB and QI resource limit, 2026",
-  "statement": "QMB, SLMB and QI resource limit, 2026",
+  "title": "QMB, SLMB and QI resource limit",
+  "statement": "QMB, SLMB and QI resource limit",
   "program": "medicare-savings-programs",
   "jurisdiction": "US",
   "kind": "parameter",
@@ -40,6 +40,42 @@
       },
       "title": "QMB, SLMB and QI resource limit, 2026",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CMCS Informational Bulletin, December 9, 2025: 2026 SSI, Spousal Impoverishment, and Medicare Savings Program Resource Standards."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": "Individual $10,320; couple $15,470",
+      "legal_basis": [
+        {
+          "citation": "CMCS Informational Bulletin, November 24, 2026: 2027 SSI and Spousal Impoverishment Standards",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf",
+          "quote": "Effective January 1, 2027, the resource standards for single and married QMBs, SLMBs, and QIs will be, respectively, $10,320 and $15,470.",
+          "quote_sha256": "660b4fde79cac57996543dea454da990e623393940e979fc38ca1351fd775b51",
+          "retrieved_at": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-31, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-31"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-31, for Graham O'Neill",
+        "at": "2026-12-31",
+        "reason": "The 2027 figure was published. Added so that 2027 dates have an answer."
+      },
+      "title": "QMB, SLMB and QI resource limit"
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": "Individual $10,320; couple $15,470"
     }
   ],
   "origin": [

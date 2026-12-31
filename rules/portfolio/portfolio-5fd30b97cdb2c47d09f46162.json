@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-5fd30b97cdb2c47d09f46162",
+  "programCode": "nj_snap",
+  "jurisdictionCode": "nj",
+  "rules": [
+    {
+      "id": "fr_nj_snap_gross_income_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "nj_snap",
+      "ruleName": "New Jersey SNAP gross income limit: under 185% of the federal poverty level",
+      "description": "The limit is under 185% of the federal poverty level. It applies from April 1, 2010. This limit covers households that qualify through New Jersey’s broad-based categorical eligibility. New Jersey has no asset limit for households at or under this limit.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (< (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "N.J.A.C. 10:87-2.36(a); USDA Food and Nutrition Administration, Broad-Based Categorical Eligibility chart (November 2026); 7 CFR 273.2(j)(2)",
+      "effectiveDate": "2010-04-01",
+      "limitNotes": {
+        "application": "This limit covers households that qualify through New Jersey’s broad-based categorical eligibility. New Jersey has no asset limit for households at or under this limit.",
+        "renewal": "This limit covers households that qualify through New Jersey’s broad-based categorical eligibility. New Jersey has no asset limit for households at or under this limit."
+      },
+      "key": "92c990a9ffcb6c6002d37c25",
+      "source": {
+        "repository": "Nash0984/rules-jawn",
+        "revision": "8989724a262b91bff766392d8da2161a29f05f11",
+        "path": "rules/NJ/snap/fr-nj-snap-gross-income-185fpl.json",
+        "sha256": "0d0b7186e33d077d6fc5b2b45d6afe3f0ca58ab0c1d58ba6e337620750fe7551"
+      }
+    },
+    {
+      "id": "fr_nj_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "nj_snap",
+      "ruleName": "New Jersey SNAP — Resource Test Waived under BBCE (N.J.A.C. 10:87-3)",
+      "description": "New Jersey SNAP BBCE policy waives the standard resource test for households with income at or below 185% FPL. Encoded as a formal axiom for audit completeness.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "N.J.A.C. 10:87-3; 7 CFR 273.2(j)(2)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NJ_AXIOMS"
+      ],
+      "key": "ede7f942135f15fcc194a255",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/nj.rules.ts",
+        "sha256": "cf86128bb4dd7bae8f95d553bba01c4caf390087ea0abb11a49d7c0144cd2264"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

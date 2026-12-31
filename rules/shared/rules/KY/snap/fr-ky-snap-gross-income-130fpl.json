@@ -5,7 +5,7 @@
     "fr_ky_snap_gross_income_130fpl"
   ],
   "title": "Kentucky SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
-  "statement": "Kentucky SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
+  "statement": "Kentucky SNAP gross income test: gross income at or below 200 percent of poverty, under broad-based categorical eligibility. The agency's sources disagree. MS 3175 and MS 5200 of its manual and USDA's chart say 200 percent for every household. MS 3160 says 130 percent when no member is older or disabled. Between 130 and 200 percent, such a household should confirm with the agency.",
   "program": "snap",
   "jurisdiction": "KY",
   "kind": "test",
@@ -71,19 +71,63 @@
           "quote": "|Kentucky |All households are eligible (resource guide) |No limit on assets |200% |",
           "quote_sha256": "022f5f48e12ebffbcf0dc5b453d0f2bcc7b2fe56054fcb622502a6dbd8f4719a",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kentucky Operation Manual Volume 2, MS 5200, R. 10/1/26",
+          "role": "explains",
+          "url": "https://www.chfs.ky.gov/agencies/dcbs/dfs/Documents/OMVOLII.pdf",
+          "quote": "200 Percent Federal Poverty Limit (FPL) – This applies to households meeting Expanded Categorical Eligibility (ECE) requirements.",
+          "quote_sha256": "483e840cadf681ddafda434f16c66313cc26c06cd6fab78fd2f3b8bf90f0e03f",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Kentucky Operation Manual Volume 2, MS 3175, R. 6/30/26",
+          "role": "explains",
+          "url": "https://www.chfs.ky.gov/agencies/dcbs/dfs/Documents/OMVOLII.pdf",
+          "quote": "ECE households may not have income in excess of the 200 percent Federal Poverty Level (FPL) income limit",
+          "quote_sha256": "98588a240e2feb0df047f6806360baddee6d2990957d4eaa4b8c66518a24abb8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Kentucky Operation Manual Volume 2, MS 3160, R. 6/30/26",
+          "role": "explains",
+          "url": "https://www.chfs.ky.gov/agencies/dcbs/dfs/Documents/OMVOLII.pdf",
+          "quote": "Non-elderly/non-disabled households with gross income of 130 percent of the Federal Poverty Level (FPL) or less.",
+          "quote_sha256": "9e5b4867ec5e1d5762821b8628e25433de255d735de018324a44594cd093ce30",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The limit took effect on May 4, 2020. The start moves from October 1, 2025."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The answer is unchanged. The statement now says that the sources disagree, which only the notes said before."
       },
       "title": "Kentucky SNAP gross income test (200 percent of poverty, broad-based categorical eligibility)",
-      "notes": "Workbook source file: ky.rules.ts. Before this the limit was 130 percent. One section of the Kentucky manual (MS 3160, June 30, 2026) still prints 130 percent for households with no older or disabled member, while MS 5200 (October 1, 2026) and USDA show 200 percent."
+      "notes": "Workbook source file: ky.rules.ts. Before May 4, 2020 the limit was 130 percent. The 200 percent limit is used because the newest section of the manual (MS 5200, October 1, 2026), MS 3175 and USDA all give it. MS 3160 (June 30, 2026) still prints 130 percent for a household with no older or disabled member, and 200 percent when every member is older or disabled."
+    }
+  ],
+  "tests": [
+    {
+      "name": "At 200 percent",
+      "on": "2026-12-26",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent over 200 percent",
+      "on": "2026-12-26",
+      "facts": {
+        "gross_monthly_income": 200001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
     }
   ],
   "origin": [

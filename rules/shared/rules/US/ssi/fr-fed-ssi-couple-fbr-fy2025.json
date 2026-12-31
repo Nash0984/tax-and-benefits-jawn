@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_fed_ssi_couple_fbr_fy2025"
   ],
-  "title": "SSI couple income test: countable monthly income at or under the federal benefit rate",
-  "statement": "SSI couple income test: countable monthly income at or under the federal benefit rate",
+  "title": "SSI couple income test: countable monthly income below the federal benefit rate",
+  "statement": "SSI couple income test: countable monthly income below the federal benefit rate",
   "program": "ssi",
   "agency": "Social Security Administration",
   "jurisdiction": "US",
@@ -22,13 +22,13 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01",
+        "from": "2025-01-01",
         "to": "2025-12-31"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "fact": "countableMonthlyIncomeCouple"
@@ -39,24 +39,49 @@
       },
       "legal_basis": [
         {
-          "citation": "20 CFR Sec. 416.414; SSA COLA Notice, 89 FR 88130 (Nov 7, 2024)",
+          "citation": "20 CFR 416.414; 89 FR 85276 (Oct. 25, 2024), FR Doc. 2024-24871",
           "role": "sets",
-          "url": "https://www.federalregister.gov/documents/2024/10/25/2024-24871/cost-of-living-increase-and-other-determinations-for-2025",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-10-25/html/2024-24871.htm",
           "quote": "(1) The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2025 under title XVI of the Act will be $967 for an eligible individual; $1,450 for an eligible individual with an eligible spouse; and $484 for an essential person.",
-          "quote_sha256": "291c1311cd7d6006ef86272b82d83d81d08bdd2697cc7440be9d8ce223d69203"
+          "quote_sha256": "291c1311cd7d6006ef86272b82d83d81d08bdd2697cc7440be9d8ce223d69203",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "89 FR 85276 (Oct. 25, 2024), Title XVI Payment Amounts",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-10-25/html/2024-24871.htm",
+          "quote": "will increase by 2.5 percent effective January 2025.",
+          "quote_sha256": "a914c3858a04a22be910d6be7a5db9d24a6efa78b3f9caa72f582218725c2c23",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "20 CFR 416.1323(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "quote": "equals or exceeds the amount of benefits otherwise payable for such month",
+          "quote_sha256": "71fae3e53137f8e696ebd4f86e8c348830d6d0c734f03b5b12fb7a6075a83b6c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "20 CFR 416.1323(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "quote": "with the first month in which a recipient's monthly countable income becomes less than the applicable Federal benefit rate",
+          "quote_sha256": "d9db0d1472bb3881ca1b11633b885b0adf0d7e98c90117c5e779b570ed0bd795",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The 2025 rate had no end date, so the test used it in 2026 too."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The 2025 amounts began January 1, 2025. The rule started October 1, 2025 and cited the wrong page of the Federal Register. A person whose countable income equals the federal rate gets no payment (20 CFR 416.1323), so the test is less than, as in fr-fed-ssi-countable-income."
       },
-      "title": "SSI couple income test: countable monthly income at or under the federal benefit rate",
-      "notes": "Workbook source file: federal-baseline.rules.ts."
+      "title": "SSI couple income test: countable monthly income below the federal benefit rate",
+      "notes": "Workbook source file: federal-baseline.rules.ts. Income equal to the rate leaves no federal payment. A person may still get a state supplement."
     },
     {
       "effective": {
@@ -66,7 +91,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "fact": "countableMonthlyIncomeCouple"
@@ -83,19 +108,35 @@
           "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2026 under title XVI of the Act will be $994 for an eligible individual; $1,491 for an eligible individual with an eligible spouse; and $498 for an essential person.",
           "quote_sha256": "4889c092c4583ceab606696729f94ff3b7b2a2e8fdc4bcfe58838503797b4982",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "20 CFR 416.1323(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "quote": "equals or exceeds the amount of benefits otherwise payable for such month",
+          "quote_sha256": "71fae3e53137f8e696ebd4f86e8c348830d6d0c734f03b5b12fb7a6075a83b6c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "20 CFR 416.1323(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "quote": "with the first month in which a recipient's monthly countable income becomes less than the applicable Federal benefit rate",
+          "quote_sha256": "d9db0d1472bb3881ca1b11633b885b0adf0d7e98c90117c5e779b570ed0bd795",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The 2025 rate had no end date, so the test used it in 2026 too."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A person whose countable income equals the federal rate gets no payment (20 CFR 416.1323), so the test is less than, as in fr-fed-ssi-countable-income."
       },
-      "title": "SSI couple income test: countable monthly income at or under the federal benefit rate",
-      "notes": "Workbook source file: federal-baseline.rules.ts."
+      "title": "SSI couple income test: countable monthly income below the federal benefit rate",
+      "notes": "Workbook source file: federal-baseline.rules.ts. Income equal to the rate leaves no federal payment. A person may still get a state supplement."
     },
     {
       "effective": {
@@ -104,7 +145,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "lt",
           "args": [
             {
               "fact": "countableMonthlyIncomeCouple"
@@ -121,19 +162,85 @@
           "quote": "The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2027 under title XVI of the Act will be $1,029 for an eligible individual; $1,544 for an eligible individual with an eligible spouse; and $516 for an essential person.",
           "quote_sha256": "57e79b6f0ccbbe592118e5ac03681bafb562227cee9c98824eed8eec77fdc5d5",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "20 CFR 416.1323(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "quote": "equals or exceeds the amount of benefits otherwise payable for such month",
+          "quote_sha256": "71fae3e53137f8e696ebd4f86e8c348830d6d0c734f03b5b12fb7a6075a83b6c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "20 CFR 416.1323(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "quote": "with the first month in which a recipient's monthly countable income becomes less than the applicable Federal benefit rate",
+          "quote_sha256": "d9db0d1472bb3881ca1b11633b885b0adf0d7e98c90117c5e779b570ed0bd795",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The 2025 rate had no end date, so the test used it in 2026 too."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A person whose countable income equals the federal rate gets no payment (20 CFR 416.1323), so the test is less than, as in fr-fed-ssi-countable-income."
       },
-      "title": "SSI couple income test: countable monthly income at or under the federal benefit rate",
-      "notes": "Workbook source file: federal-baseline.rules.ts."
+      "title": "SSI couple income test: countable monthly income below the federal benefit rate",
+      "notes": "Workbook source file: federal-baseline.rules.ts. Income equal to the rate leaves no federal payment. A person may still get a state supplement."
+    }
+  ],
+  "tests": [
+    {
+      "name": "2025: one cent under the rate",
+      "on": "2025-06-15",
+      "facts": {
+        "countableMonthlyIncomeCouple": 144999
+      },
+      "expect": true
+    },
+    {
+      "name": "2025: countable income equals the rate",
+      "on": "2025-06-15",
+      "facts": {
+        "countableMonthlyIncomeCouple": 145000
+      },
+      "expect": false
+    },
+    {
+      "name": "2026: one cent under the rate",
+      "on": "2026-06-15",
+      "facts": {
+        "countableMonthlyIncomeCouple": 149099
+      },
+      "expect": true
+    },
+    {
+      "name": "2026: countable income equals the rate",
+      "on": "2026-06-15",
+      "facts": {
+        "countableMonthlyIncomeCouple": 149100
+      },
+      "expect": false
+    },
+    {
+      "name": "2027: one cent under the rate",
+      "on": "2027-06-15",
+      "facts": {
+        "countableMonthlyIncomeCouple": 154399
+      },
+      "expect": true
+    },
+    {
+      "name": "2027: countable income equals the rate",
+      "on": "2027-06-15",
+      "facts": {
+        "countableMonthlyIncomeCouple": 154400
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -42,9 +42,9 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 7771);
-  assert.equal(release.identity.versionCount, 9846);
-  assert.equal(release.identity.revision, '20a9d35e3f07ddeb9143244b326b27e6b03d95c4');
+  assert.equal(release.identity.recordCount, 7777);
+  assert.equal(release.identity.versionCount, 9863);
+  assert.equal(release.identity.revision, '8989724a262b91bff766392d8da2161a29f05f11');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
   assert.equal(listed.records.length, 1);
@@ -192,7 +192,7 @@ test('every dated first-party rule version resolves, except the known unresolved
     }
   }
   assert.deepEqual(outcomes, {
-    'active resolved': 9381, 'active authority_required': 9, 'retired rule_not_available': 405, 'retired rule_expired': 2,
+    'active resolved': 9398, 'active authority_required': 9, 'retired rule_not_available': 405, 'retired rule_expired': 2,
   });
 });
 
@@ -227,7 +227,7 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(result.status, 'completed', result.message);
   assert.deepEqual(result.values, { 'snap.gross-fail': false });
   assert.equal(result.humanDecision, null);
-  assert.equal(result.evidence.release.revision, '20a9d35e3f07ddeb9143244b326b27e6b03d95c4');
+  assert.equal(result.evidence.release.revision, '8989724a262b91bff766392d8da2161a29f05f11');
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
@@ -505,13 +505,14 @@ test('the national TANF immigration answer is held for Texas, where the Texas re
   assert.equal(answer(`${id}-cofa.tx`, 'cofa'), 'U');
 });
 
-test('the business mileage rate follows the day the miles were driven, and has no 2027 answer yet', () => {
+test('the business mileage rate follows the day the miles were driven, and has its own 2027 rate', () => {
   const release = installedSharedRules();
   const id = 'federal.standard-mileage-rate.business-use';
   const on = (day) => ({ program: 'self-employment-tax', jurisdiction: 'US', on: day });
   assert.equal(release.resolve(id, on('2026-06-30')).version.value.cents_per_mile, 72.5);
   assert.equal(release.resolve(id, on('2026-07-01')).version.value.cents_per_mile, 76);
-  assert.throws(() => release.resolve(id, on('2027-01-01')), { code: 'rule_expired' });
+  assert.equal(release.resolve(id, on('2027-01-01')).version.value.cents_per_mile, 76.5);
+  assert.throws(() => release.resolve(id, on('2028-01-01')), { code: 'rule_expired' });
 });
 
 test('a lawsuit never changes the answer, and a court order that covers everyone stops it from its own date', () => {
@@ -642,12 +643,15 @@ test('Oklahoma child care amounts and Texas Medicaid disregards stop until new o
 test('an unemployment amount that ended with 2026 is refused in 2027 until a new one is published', () => {
   const release = installedSharedRules();
   for (const [jurisdiction, figure] of [['IL', 'maximum-weekly-benefit-amount'], ['NE', 'maximum-weekly-benefit-amount'],
-    ['UT', 'maximum-weekly-benefit-amount'], ['NM', 'taxable-wage-base-employer-ui-tax'], ['TN', 'taxable-wage-base-employer-ui-tax']]) {
+    ['NM', 'taxable-wage-base-employer-ui-tax'], ['TN', 'taxable-wage-base-employer-ui-tax']]) {
     const id = `drive.fact-register.${figure}.${jurisdiction.toLowerCase()}`;
     const on = (day) => ({ program: 'unemployment-insurance', jurisdiction, on: day });
     assert.ok(release.resolve(id, on('2026-12-31')).version.value, `${jurisdiction} has a 2026 figure`);
     assert.throws(() => release.resolve(id, on('2027-01-01')), { code: 'rule_expired' }, jurisdiction);
   }
+  const utah = release.resolve('drive.fact-register.maximum-weekly-benefit-amount.ut',
+    { program: 'unemployment-insurance', jurisdiction: 'UT', on: '2027-01-01' });
+  assert.equal(utah.version.value, 83800, 'Utah published its 2027 figure');
 });
 
 test('an expired rule at one jurisdiction level does not block a current rule at another', () => {
@@ -804,7 +808,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 7771);
+  assert.equal(listed.json.release.recordCount, 7777);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });
