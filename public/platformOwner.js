@@ -1,3 +1,4 @@
+import { foldSection } from './folds.js';
 import { api, h, wireSignOut } from '/shared.js';
 import { authorityRegistrySection } from './platform-owner/authorityRegistry.js';
 import { dateTime, notice, text } from './platform-owner/ui.js';
@@ -20,17 +21,16 @@ function setHeader({ signOut = false, signedInLabel = '' } = {}) {
     wireSignOut(button);
   }
 }
-function pageIntro(kicker, title, description) {
+function pageIntro(title, description) {
   return h('section', { class: 'owner-intro' },
     h('div', { class: 'owner-intro-copy' },
-      h('span', { class: 'owner-kicker' }, kicker),
       h('h1', {}, title),
-      h('p', {}, description)));
+      description ? h('p', {}, description) : null));
 }
 
 function showFatal(message) {
   app.replaceChildren(
-    pageIntro('Platform operations', 'Console unavailable', 'The platform access check did not complete.'),
+    pageIntro('Console unavailable', 'The platform access check did not complete.'),
     notice(message),
     h('button', { type: 'button', class: 'button button-secondary owner-retry', onclick: () => load() }, 'Try again'),
   );
@@ -39,13 +39,12 @@ function showFatal(message) {
 function renderSignedOut() {
   setHeader();
   app.replaceChildren(
-    pageIntro('Platform administration', 'Platform owner access', 'Sign in to manage agencies, communication settings and policy sources.'),
+    pageIntro('Platform owner access'),
     h('section', { class: 'owner-card owner-gate-card' },
-      h('div', { class: 'owner-card-index' }, 'OWNER SIGN-IN'),
       h('div', { class: 'owner-card-content' },
         h('h2', {}, 'Use your owner account'),
-        h('p', {}, 'Your platform owner account works across agencies. You do not need a separate agency staff invitation.'),
-        h('a', { class: 'button owner-link-button', href: '/sign-in' }, 'Continue to sign in'))),
+        h('p', {}, 'One account works for every agency.'),
+        h('a', { class: 'button owner-link-button', href: '/sign-in' }, 'Sign in'))),
   );
 }
 
@@ -89,25 +88,23 @@ function renderSetup() {
     h('div', { class: 'field' },
       h('label', { for: 'owner-setup-code' }, 'Private setup code'),
       code,
-      h('span', { class: 'hint', id: 'owner-code-hint' }, 'Enter the one-time code provided by the private setup command. It is never saved in this browser.')),
+      h('span', { class: 'hint', id: 'owner-code-hint' }, 'It works once and is not saved.')),
     h('div', { class: 'owner-form-actions' }, submit),
     status);
 
   app.replaceChildren(
-    pageIntro('First-owner setup', 'Establish platform ownership', 'The first owner is claimed privately and explicitly. This page will never expose or generate a setup secret.'),
+    pageIntro('Establish platform ownership'),
     h('section', { class: 'owner-setup-layout' },
       h('div', { class: 'owner-card owner-setup-card' },
-        h('div', { class: 'owner-card-topline' }, h('span', {}, 'ONE-TIME INITIALIZATION'), h('span', {}, '01 / 01')),
         h('h2', {}, 'Claim the owner role'),
-        h('p', { class: 'owner-card-description' }, 'Run the private setup command on the application host, then enter its code here while signed in with the identity that should own platform operations.'),
+        h('p', { class: 'owner-card-description' }, 'Run this command on the server, then enter the code it gives you.'),
         h('div', { class: 'owner-command' },
-          h('span', { class: 'owner-command-label' }, 'PRIVATE SHELL COMMAND'),
           h('code', {}, 'node scripts/platform-owner.js setup-owner')),
         form),
       h('aside', { class: 'owner-aside owner-aside-amber' },
         h('span', { class: 'owner-aside-mark', 'aria-hidden': 'true' }, '!'),
         h('h2', {}, 'Keep the code private'),
-        h('p', {}, 'Do not paste the code into a URL, message, or shared terminal. The code is accepted only for initial owner setup and is cleared immediately after a successful claim.'))),
+        h('p', {}, 'Don’t put it in a link or a message.'))),
   );
   code.focus();
 }
@@ -115,13 +112,11 @@ function renderSetup() {
 function renderDenied() {
   setHeader({ signOut: true, signedInLabel: 'Signed in' });
   app.replaceChildren(
-    pageIntro('Restricted console', 'Platform owner access required', 'Your identity is signed in, but it does not hold the platform owner role.'),
+    pageIntro('Platform owner access required', 'You are signed in, but this account is not a platform owner.'),
     h('section', { class: 'owner-denied-card' },
-      h('div', { class: 'owner-denied-marker', 'aria-hidden': 'true' }, '×'),
       h('div', {},
-        h('h2', {}, 'No owner privileges granted'),
-        h('p', {}, 'Agency administrator roles cannot grant, disable, or demote the platform owner. If you believe this is an error, contact the platform operator through your approved support channel.'),
-        h('p', { class: 'owner-denied-footnote' }, 'This access check does not change your identity-provider sign-in.'))),
+        h('h2', {}, 'Ask the platform owner'),
+        h('p', {}, 'Agency administrators can’t give this access.'))),
   );
 }
 
@@ -229,11 +224,10 @@ function renderOwner(session) {
     },
   }, 'Clear current agency') : null;
   const currentAgencyPanel = h('section', { class: 'owner-card owner-current-context', 'aria-labelledby': 'owner-current-agency-title' },
-    h('span', { class: 'owner-kicker' }, 'CURRENT AGENCY'),
     h('h2', { id: 'owner-current-agency-title' }, currentAgency ? text(currentAgency.displayName) : 'No agency selected'),
     h('p', { class: 'owner-section-copy' }, currentAgency
-      ? 'Your platform-owner identity is using this agency as its casework context. It is not an agency staff account.'
-      : 'An agency must have active services before platform-owner casework can be opened.'),
+      ? 'You are working in this agency now.'
+      : 'Open an agency below to work in it.'),
     contextAction,
     agencyActionStatus);
 
@@ -275,7 +269,7 @@ function renderOwner(session) {
     'aria-label': 'Rules and source evidence',
     'data-owner-view': 'rules-sources',
     hidden: true,
-  }, ruleCurrentnessSection(), programReferenceCurrentnessSection(), ruleSourceRegistrySection(), authorityRegistrySection());
+  }, h('div', { class: 'folds' }, foldSection(ruleCurrentnessSection(), { open: true }), foldSection(programReferenceCurrentnessSection()), foldSection(ruleSourceRegistrySection()), foldSection(authorityRegistrySection())));
   const historyView = h('section', {
     class: 'owner-task-view',
     id: 'owner-view-access-history',
@@ -285,8 +279,8 @@ function renderOwner(session) {
   },
     h('section', { class: 'owner-card owner-history-card', 'aria-labelledby': 'owner-history-title' },
       h('div', { class: 'owner-section-heading owner-history-heading' },
-        h('div', {}, h('span', { class: 'owner-kicker' }, 'ACCOUNTABILITY RECORD'), h('h2', { id: 'owner-history-title' }, 'Platform activity history'),
-          h('p', { class: 'owner-section-copy' }, 'Review agency-context changes and owner activity. Case details and submitted content are not included.')),
+        h('div', {}, h('h2', { id: 'owner-history-title' }, 'Platform activity history'),
+          h('p', { class: 'owner-section-copy' }, 'Who opened which agency, and when.')),
         historyButton),
       historyContainer));
 
@@ -295,7 +289,7 @@ function renderOwner(session) {
     canManageOwners: session.isInitialPlatformOwner === true,
   });
   app.replaceChildren(
-    pageIntro('Platform owner', 'Platform administration', 'See whether the app is working, then manage agencies, communication defaults and policy sources.'),
+    pageIntro('Platform administration'),
     navigation,
     overviewView,
     agencyContextView,

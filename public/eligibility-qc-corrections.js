@@ -108,7 +108,7 @@ function roleActions(item) {
     if (['accepted', 'returned'].includes(item.status)) {
       const numberInput = (name) => h('input', { id: name, name, class: 'input', type: 'number', min: 0, step: 1, required: true, inputmode: 'numeric' });
       return [action(item, 'submit-evidence', 'Send issuance evidence to supervisor', [
-        h('p', {}, 'Enter amounts actually issued, in cents, as recorded in the payment ledger. Do not copy the authorized or expected amounts from the finding.'),
+        h('p', {}, 'Enter what was really paid, in cents, from the payment ledger.'),
         field('original', 'Original issuance (cents)', numberInput('original')),
         field('supplemental', 'Supplemental issuance (cents)', numberInput('supplemental')),
         field('reference', 'Payment-ledger reference (no household details)', h('input', { id: 'reference', name: 'reference',
@@ -138,7 +138,7 @@ function renderDetail(item) {
       h('p', {}, finding.citation),
       h('p', {}, `The quality-control record shows a send on ${new Date(finding.sendRecordedAt).toLocaleString()}. It does not show federal acceptance.`)),
     item.sourceReview?.regionalReturnAt
-      ? h('p', { class: 'pc-status-error', role: 'status' }, 'The Regional Office returned this review. The original finding and payment evidence are kept as recorded. Reconcile this follow-up with your QC and issuance offices before taking further action.')
+      ? h('p', { class: 'pc-status-error', role: 'status' }, 'The Regional Office returned this review. Check with your QC and issuance offices before you go on.')
       : item.sourceReview?.unavailable
         ? h('p', { role: 'status' }, 'The QC system could not confirm whether this review was returned. Reload the follow-up before continuing.')
         : null,
@@ -172,7 +172,7 @@ function renderQueue(corrections, returnTo) {
     return section;
   });
   content.replaceChildren(h('section', { class: 'pc-panel' }, heading,
-    sections.length ? sections : h('p', {}, 'No SNAP QC corrections are currently assigned to you.')));
+    sections.length ? sections : h('p', {}, 'Nothing is assigned to you.')));
   if (returnTo) (targetLink ?? originSummary ?? heading).focus();
 }
 

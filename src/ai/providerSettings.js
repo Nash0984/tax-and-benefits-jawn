@@ -298,7 +298,7 @@ export function createAiProviderSettings({ db, agencyId, providerRegistry, clock
         capabilities: [...AI_TASKS[taskId].capabilities],
       }])),
       executionAvailable: incomeExtractionAvailable || rulesAssistanceAvailable,
-      notice: `SNAP extraction: ${incomeExtractionAvailable ? 'enabled with named-provider applicant consent' : 'off'}. AI help with rules: ${rulesAssistanceAvailable ? 'enabled' : 'off'}. The rule engine still checks every result. Turning AI help off is explicit and audited; an enabled provider failure does not silently switch it off. Final eligibility decisions remain with authorized staff. Owner sign-in and settings recovery are independent.`,
+      notice: `AI reading of SNAP documents is ${incomeExtractionAvailable ? 'on, with the applicant’s consent' : 'off'}. AI help with rules is ${rulesAssistanceAvailable ? 'on' : 'off'}. Staff always decide.`,
     };
   }
 

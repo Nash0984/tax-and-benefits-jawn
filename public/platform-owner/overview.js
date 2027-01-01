@@ -49,7 +49,7 @@ export function overviewSection() {
   load();
   return h('section', { class: 'owner-card owner-overview-card', 'aria-labelledby': 'owner-overview-title' },
     h('div', { class: 'owner-section-heading' },
-      h('div', {}, h('span', { class: 'owner-kicker' }, 'START HERE'), h('h2', { id: 'owner-overview-title' }, 'Is the app working?')),
+      h('div', {}, h('h2', { id: 'owner-overview-title' }, 'Is the app working?')),
       refresh),
     body);
 }

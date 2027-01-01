@@ -63,8 +63,8 @@ describe('caseworker API', () => {
       assert.match(page.text, /id="page-title"/);
       assert.match(page.text, /family-filter/);
       assert.match(page.text, /Provide SNAP pay information/);
-      assert.match(page.text, /State or service area/);
-      assert.match(page.text, /Listings by state or service area/);
+      assert.match(page.text, /State or area/);
+      assert.match(page.text, /Where to apply/);
       assert.doesNotMatch(page.text, /SNAP income review/);
       assert.doesNotMatch(page.text, /Technical route check|simulation-form|Run route check/);
     }

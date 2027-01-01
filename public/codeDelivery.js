@@ -1,4 +1,5 @@
 import { ApiError, api, formatDateTime, h } from './shared.js';
+import { foldRow } from './folds.js';
 
 const CONSENT_VERSION = 'synthetic-v1';
 const pendingSends = new Map();
@@ -57,36 +58,28 @@ function statusChip(label, tone = '') {
 
 function buildSectionContents(section, caseId, data, load) {
   const policy = data.policy ?? {};
-  const refreshButton = h('button', { type: 'button', class: 'button button-secondary', onclick: () => load() }, 'Refresh statuses');
+  const refreshButton = h('button', { type: 'button', class: 'button button-secondary', onclick: () => load() }, 'Refresh');
   const liveNotice = h(
     'div',
     { class: 'cd-banner', role: 'status' },
-    h('strong', {}, 'Practice mode — no messages leave this app'),
-    h('span', {}, 'Live messaging is disabled. Email, chat, voice and mail are not available here.'),
+    h('strong', {}, 'Practice mode: no messages leave this app'),
   );
-  const header = h(
-    'div',
-    { class: 'cd-heading-row' },
-    h('div', {}, h('h2', { id: `code-delivery-${caseId}-heading` }, 'Applicant code delivery'), h('p', { class: 'section-note' }, 'Manage test contacts and simulate a code dispatch. No plaintext code is returned by this feature.')),
-    refreshButton,
-  );
-  const sectionBody = [header, liveNotice];
+  const sectionBody = [liveNotice];
 
   if (data.mode !== 'synthetic' || data.liveEnabled !== false) {
-    sectionBody.push(h('div', { class: 'message message-warning', role: 'alert' }, h('strong', {}, 'Delivery is unavailable'), h('p', {}, 'The service did not confirm practice mode. No delivery controls are available.')));
+    sectionBody.push(h('div', { class: 'message message-warning', role: 'alert' }, h('strong', {}, 'You can’t send codes right now')));
     section.replaceChildren(...sectionBody);
     return;
   }
 
   const policyRows = h('div', { class: 'cd-policy-facts' },
     h('span', {}, `Policy revision ${policy.revision ?? 'unavailable'}`),
-    h('span', {}, `Agency sender label: ${policy.senderLabel ?? 'not set'}`),
-    h('span', {}, `Code lifetime ${policy.codeLifetimeMinutes ?? '—'} minutes`),
-    h('span', {}, `Test contact lifetime ${policy.retentionDays ?? '—'} days`),
-    h('span', {}, `Cooldown ${policy.cooldownSeconds ?? '—'} seconds`),
-    h('span', {}, `Limits per 15 minutes: ${policy.caseLimit ?? '—'} per case · ${policy.staffLimit ?? '—'} per staff · ${policy.agencyLimit ?? '—'} per agency`),
+    h('span', {}, `Sender name: ${policy.senderLabel ?? 'not set'}`),
+    h('span', {}, `Codes last ${policy.codeLifetimeMinutes ?? 'no set'} minutes`),
+    h('span', {}, `Contacts are kept ${policy.retentionDays ?? 'no set'} days`),
+    h('span', {}, `Wait ${policy.cooldownSeconds ?? 'no set'} seconds between codes`),
+    h('span', {}, `Every 15 minutes: ${policy.caseLimit ?? 'no limit'} per case, ${policy.staffLimit ?? 'no limit'} per staff member, ${policy.agencyLimit ?? 'no limit'} per agency`),
   );
-  sectionBody.push(policyRows);
 
   const addForm = h('form', { class: 'cd-card cd-form' });
   const channel = h('select', { class: 'input', id: `cd-channel-${caseId}`, name: 'channel', required: true },
@@ -94,18 +87,16 @@ function buildSectionContents(section, caseId, data, load) {
     h('option', { value: 'sms' }, 'SMS'),
   );
   const destination = h('input', { class: 'input input-wide', id: `cd-destination-${caseId}`, name: 'destination', required: true, autocomplete: 'off', maxlength: '64', 'aria-describedby': `cd-destination-help-${caseId}` });
-  const destinationHint = h('span', { class: 'hint', id: `cd-destination-help-${caseId}` }, 'Test addresses only: email test-name@example.invalid or SMS +15005550001 through +15005550009.');
+  const destinationHint = h('span', { class: 'hint', id: `cd-destination-help-${caseId}` }, 'Use test-name@example.invalid, or a number from +15005550001 to +15005550009.');
   const addError = h('p', { class: 'cd-inline-error', role: 'alert', hidden: true });
   const addStatus = h('p', { class: 'cd-inline-status', role: 'status', 'aria-live': 'polite' });
   addForm.append(
-    h('h3', {}, 'Add a test contact'),
     h('div', { class: 'cd-form-grid' },
       h('div', { class: 'field' }, h('label', { for: channel.id }, 'Contact method'), channel),
-      h('div', { class: 'field' }, h('label', { for: destination.id }, 'Test destination'), destination, destinationHint),
+      h('div', { class: 'field' }, h('label', { for: destination.id }, 'Email or phone number'), destination, destinationHint),
     ),
-    h('p', { class: 'section-note' }, 'A newly added contact is pending. Verify identity, the destination, and consent before it can be used. Replacing a contact means withdrawing it, then adding a new one; destinations cannot be edited.'),
     addError,
-    h('div', { class: 'button-row' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Add pending contact')),
+    h('div', { class: 'button-row' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Add contact')),
     addStatus,
   );
   addForm.addEventListener('submit', async (event) => {
@@ -129,7 +120,7 @@ function buildSectionContents(section, caseId, data, load) {
     try {
       await api(pathFor(caseId, '/destinations'), { method: 'POST', body: { channel: chosenChannel, destination: rawDestination, syntheticConfirmed: true } });
       destination.value = '';
-      addStatus.textContent = 'Test contact added as pending. No message was sent.';
+      addStatus.textContent = 'Contact added. Verify it before you use it.';
       await load();
     } catch (error) {
       addError.textContent = apiMessage(error);
@@ -137,30 +128,26 @@ function buildSectionContents(section, caseId, data, load) {
       submit.disabled = false;
     }
   });
-  sectionBody.push(addForm);
-
-  const destinationsHeading = h('h3', {}, 'Saved contacts');
+  const contacts = Array.isArray(data.destinations) ? data.destinations : [];
   const destinationList = h('div', { class: 'cd-record-list', 'aria-label': 'Saved test contacts' });
   if (!Array.isArray(data.destinations) || data.destinations.length === 0) {
-    destinationList.append(h('div', { class: 'cd-empty' }, h('strong', {}, 'No test contacts yet'), h('span', {}, 'Add a test email or SMS destination above.')));
+    destinationList.append(h('p', { class: 'section-note' }, 'No contacts yet.'));
   } else {
     for (const item of data.destinations) destinationList.append(destinationCard(item));
   }
-  sectionBody.push(destinationsHeading, destinationList);
+  sectionBody.push(h('h3', {}, 'Contacts'), destinationList, buildSendCard(data, caseId, load));
 
-  const sendCard = buildSendCard(data, caseId, load);
-  sectionBody.push(sendCard);
-
-  const historyHeading = h('h3', {}, 'Delivery history');
   const history = h('div', { class: 'cd-history', 'aria-label': 'Practice delivery history' });
   if (!Array.isArray(data.deliveries) || data.deliveries.length === 0) {
-    history.append(h('div', { class: 'cd-empty' }, h('strong', {}, 'No simulated sends'), h('span', {}, 'Confirmed simulations will appear here with masked destinations and credential status.')));
+    history.append(h('p', { class: 'section-note' }, 'Nothing sent yet.'));
   } else {
     for (const delivery of data.deliveries) history.append(deliveryCard(delivery));
   }
-  sectionBody.push(historyHeading, history);
-
-  if (data.canConfigure) sectionBody.push(policyEditor(policy, load, caseId));
+  sectionBody.push(h('div', { class: 'folds' },
+    foldRow('Add a contact', { open: contacts.length === 0 }, addForm),
+    foldRow('Codes sent', { value: String(data.deliveries?.length ?? 0) }, history),
+    foldRow('Sending limits', {}, policyRows, data.canConfigure ? policyEditor(policy, load, caseId) : null),
+  ), h('div', { class: 'button-row' }, refreshButton));
   section.replaceChildren(...sectionBody);
 
   function destinationCard(item) {
@@ -169,8 +156,7 @@ function buildSectionContents(section, caseId, data, load) {
     const card = h('article', { class: 'cd-record' },
       h('div', { class: 'cd-record-main' },
         h('div', { class: 'cd-record-title' }, h('strong', {}, item.maskedDestination ?? 'Masked destination unavailable'), statusChip(statusText, statusTone)),
-        h('p', { class: 'section-note' }, `${String(item.channel ?? 'contact').toUpperCase()} · Added contact`),
-        h('p', { class: 'cd-meta' }, `Verified ${safeDate(item.verifiedAt)} · Consent ${safeDate(item.consentAt)}`),
+        statusText === 'verified' ? h('p', { class: 'cd-meta' }, `Verified ${safeDate(item.verifiedAt)}`) : null,
       ),
     );
     if (statusText === 'pending') {
@@ -187,18 +173,18 @@ function buildSectionContents(section, caseId, data, load) {
         withdrawError.hidden = true;
         try {
           await api(pathFor(caseId, `/destinations/${encodeURIComponent(item.id)}/withdraw`), { method: 'POST', body: {} });
-          withdrawMessage.textContent = 'Contact withdrawn. Relevant access has been revoked.';
+          withdrawMessage.textContent = 'Contact withdrawn. Its access has ended.';
           await load();
         } catch (error) {
           withdrawError.textContent = apiMessage(error);
           withdrawError.hidden = false;
           withdrawButton.disabled = !withdrawCheck.checked;
         }
-      } }, 'Withdraw contact and revoke access');
+      } }, 'Withdraw contact');
       withdrawCheck.addEventListener('change', () => { withdrawButton.disabled = !withdrawCheck.checked; });
       card.append(
         h('div', { class: 'cd-verify' },
-          h('label', { class: 'check', for: withdrawCheckId }, withdrawCheck, statusText === 'verified' ? 'I understand withdrawing this contact also revokes its relevant access.' : 'I understand this pending contact will be removed from future code delivery.'),
+          h('label', { class: 'check', for: withdrawCheckId }, withdrawCheck, statusText === 'verified' ? 'This also ends any access given through this contact.' : 'Stop using this contact.'),
           h('div', { class: 'button-row' }, withdrawButton),
           withdrawError, withdrawMessage,
         ),
@@ -215,10 +201,10 @@ function buildSectionContents(section, caseId, data, load) {
     const consent = h('input', { type: 'checkbox', id: `${prefix}-consent`, required: true });
     const error = h('p', { class: 'cd-inline-error', role: 'alert', hidden: true });
     form.append(
-      h('p', { class: 'cd-verify-title' }, 'Verify before use'),
-      h('label', { class: 'check', for: identity.id }, identity, 'I verified the applicant’s identity using the agency process.'),
-      h('label', { class: 'check', for: verifiedDestination.id }, verifiedDestination, 'I verified that the applicant controls this destination.'),
-      h('label', { class: 'check', for: consent.id }, consent, 'The applicant gave consent to use this contact for code delivery.'),
+      h('p', { class: 'cd-verify-title' }, 'Verify this contact'),
+      h('label', { class: 'check', for: identity.id }, identity, 'I checked who the applicant is.'),
+      h('label', { class: 'check', for: verifiedDestination.id }, verifiedDestination, 'The applicant controls this email or number.'),
+      h('label', { class: 'check', for: consent.id }, consent, 'The applicant agreed to get codes here.'),
       error,
       h('div', { class: 'button-row' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Verify contact')),
     );
@@ -246,8 +232,7 @@ function buildSectionContents(section, caseId, data, load) {
 function buildSendCard(data, caseId, load) {
   const verified = (data.destinations ?? []).filter((item) => item.status === 'verified');
   const card = h('section', { class: 'cd-card cd-send', 'aria-labelledby': `cd-send-title-${caseId}` },
-    h('h3', { id: `cd-send-title-${caseId}` }, 'Simulate code delivery'),
-    h('p', { class: 'section-note' }, `A send issues a new ${data.policy?.codeLifetimeMinutes ?? '—'}-minute code and records a practice dispatch result. Earlier codes and applicant sessions are cancelled. The response never contains the plaintext code; no message is sent.`),
+    h('h3', { id: `cd-send-title-${caseId}` }, 'Send a practice code'),
   );
   const unresolved = pendingSends.get(String(caseId));
   if (!data.canSend && unresolved) {
@@ -272,34 +257,33 @@ function buildSendCard(data, caseId, load) {
     return card;
   }
   if (!data.canSend) {
-    card.append(h('div', { class: 'message message-info' }, h('strong', {}, 'Sending is not available for this account'), h('p', {}, 'Your current role or policy does not allow this action.')));
+    card.append(h('div', { class: 'message message-info' }, h('strong', {}, 'Sending is not available for this account'), h('p', {}, 'Your role or your agency’s settings don’t allow it.')));
     return card;
   }
   if (verified.length === 0) {
-    card.append(h('div', { class: 'cd-empty' }, h('strong', {}, 'Verify a contact first'), h('span', {}, 'Only verified, consented test contacts can be selected.')));
+    card.append(h('p', { class: 'section-note' }, 'Verify a contact first.'));
     return card;
   }
   const select = h('select', { class: 'input input-wide', id: `cd-send-destination-${caseId}`, required: true },
     ...verified.map((item) => h('option', { value: item.id }, `${item.maskedDestination ?? 'Masked destination'} · ${String(item.channel ?? '').toUpperCase()}`)),
   );
   const scenario = h('select', { class: 'input input-wide', id: `cd-send-scenario-${caseId}`, required: true },
-    h('option', { value: 'delivered' }, 'Simulate delivered'),
-    h('option', { value: 'failure' }, 'Simulate failure'),
-    h('option', { value: 'timeout' }, 'Simulate timeout / unknown'),
+    h('option', { value: 'delivered' }, 'Arrives'),
+    h('option', { value: 'failure' }, 'Fails'),
+    h('option', { value: 'timeout' }, 'Gets no answer'),
   );
   const confirmId = `cd-send-confirm-${caseId}`;
   const confirm = h('input', { type: 'checkbox', id: confirmId, required: true });
   const sendError = h('p', { class: 'cd-inline-error', role: 'alert', hidden: true });
   const sendStatus = h('p', { class: 'cd-inline-status', role: 'status', 'aria-live': 'polite' });
   const retryButton = h('button', { type: 'button', class: 'button button-secondary', hidden: true });
-  const sendButton = h('button', { type: 'submit', class: 'button' }, 'Simulate code delivery');
+  const sendButton = h('button', { type: 'submit', class: 'button' }, 'Send practice code');
   const form = h('form', { class: 'cd-form' },
     h('div', { class: 'cd-form-grid' },
-      h('div', { class: 'field' }, h('label', { for: select.id }, 'Verified destination'), select),
-      h('div', { class: 'field' }, h('label', { for: scenario.id }, 'Simulation result'), scenario),
+      h('div', { class: 'field' }, h('label', { for: select.id }, 'Send to'), select),
+      h('div', { class: 'field' }, h('label', { for: scenario.id }, 'Pretend it'), scenario),
     ),
-    h('label', { class: 'check', for: confirmId }, confirm, 'I verified the test applicant’s identity and confirm the selected verified destination and code-delivery consent. No real message will be sent.'),
-    h('p', { class: 'cd-policy-note' }, `Current revision: ${data.policy?.revision ?? 'unavailable'}. Confirm a fresh send after any policy change or refresh.`),
+    h('label', { class: 'check', for: confirmId }, confirm, 'I checked who the applicant is, and this contact is right. Earlier codes will stop working.'),
     sendError,
     h('div', { class: 'button-row' }, sendButton, retryButton),
     sendStatus,
@@ -393,17 +377,16 @@ function deliveryCard(item) {
     h('div', { class: 'cd-history-meta' },
       h('span', {}, `${String(item.channel ?? 'contact').toUpperCase()} · ${safeDate(item.createdAt)}`),
       h('span', {}, `Code: ${credentialStatus}${item.expiresAt ? ` · Expires ${safeDate(item.expiresAt)}` : ''}`),
-      h('span', {}, `Policy revision ${item.policyRevision ?? 'unavailable'}`),
     ),
     item.reason ? h('p', { class: 'cd-reason' }, normalizeReason(item.reason)) : null,
-    item.status === 'unknown' ? h('p', { class: 'cd-reason' }, 'Unknown is not retried automatically. Refresh status. If the credential needs replacement, use an explicit new send only after reviewing policy limits; withdrawing the contact also revokes relevant access.') : null,
+    item.status === 'unknown' ? h('p', { class: 'cd-reason' }, 'We don’t know if this arrived. Refresh, or send a new code.') : null,
   );
 }
 
 function policyEditor(policy, load, caseId) {
   const allowedChannels = (policy.channels ?? []).filter((item) => CHANNELS.includes(item));
   const allowedRoles = (policy.allowedRoles ?? []).filter((item) => ROLES.includes(item));
-  const form = h('form', { class: 'cd-card cd-policy-form' }, h('h3', {}, 'Practice delivery policy'), h('p', { class: 'section-note' }, 'Administrator settings affect future actions. After saving, refresh statuses and review the new policy revision before confirming another send.'));
+  const form = h('form', { class: 'cd-card cd-policy-form' }, h('h3', {}, 'Change the limits'));
   const inputField = (key, label, min, max, type = 'number') => {
     const input = h('input', { class: 'input', type, id: `cd-policy-${key}-${caseId}`, name: key, value: policy[key] ?? '', min: type === 'number' ? min : undefined, max: type === 'number' ? max : undefined, required: true, ...(type === 'number' ? { step: '1' } : { maxlength: '80' }) });
     return h('div', { class: 'field' }, h('label', { for: input.id }, label), input);
@@ -433,7 +416,7 @@ function policyEditor(policy, load, caseId) {
       inputField('codeLifetimeMinutes', 'Code lifetime (1–10 minutes)', 1, 10),
     ),
     error,
-    h('div', { class: 'button-row' }, h('button', { type: 'submit', class: 'button button-secondary' }, 'Save policy')),
+    h('div', { class: 'button-row' }, h('button', { type: 'submit', class: 'button button-secondary' }, 'Save limits')),
     status,
   );
   form.addEventListener('submit', async (event) => {
@@ -461,7 +444,7 @@ function policyEditor(policy, load, caseId) {
     submit.disabled = true;
     try {
       await api('/api/code-delivery/policy', { method: 'PUT', body: patch });
-      status.textContent = 'Policy saved. Refreshing current settings. Review the new revision and make a fresh send confirmation.';
+      status.textContent = 'Limits saved.';
       await load();
     } catch (requestError) {
       error.textContent = apiMessage(requestError);
@@ -482,12 +465,12 @@ function uncertainError(error) {
 }
 
 export function codeDeliverySection(caseId) {
-  const section = h('section', { class: 'section code-delivery', 'aria-labelledby': `code-delivery-${caseId}-heading` });
+  const section = h('section', { class: 'code-delivery', 'aria-label': 'Send a sign-in code' });
   const loading = h('div', { class: 'cd-loading', role: 'status', 'aria-live': 'polite' },
     h('span', { class: 'cd-skeleton cd-skeleton-heading', 'aria-hidden': 'true' }),
     h('span', { class: 'cd-skeleton', 'aria-hidden': 'true' }),
     h('span', { class: 'cd-skeleton cd-skeleton-short', 'aria-hidden': 'true' }),
-    h('span', {}, 'Loading practice delivery settings…'),
+    h('span', {}, 'Loading…'),
   );
   section.append(loading);
   load();
@@ -498,10 +481,9 @@ export function codeDeliverySection(caseId) {
       const data = await api(pathFor(caseId));
       buildSectionContents(section, caseId, data ?? {}, load);
     } catch (error) {
-      const retry = h('button', { type: 'button', class: 'button button-secondary', onclick: () => load() }, 'Retry loading');
+      const retry = h('button', { type: 'button', class: 'button button-secondary', onclick: () => load() }, 'Try again');
       section.replaceChildren(
-        h('h2', { id: `code-delivery-${caseId}-heading` }, 'Applicant code delivery'),
-        h('div', { class: 'message message-error', role: 'alert' }, h('strong', {}, 'Could not load delivery settings'), h('p', {}, apiMessage(error))),
+        h('div', { class: 'message message-error', role: 'alert' }, h('strong', {}, 'This part did not load'), h('p', {}, apiMessage(error))),
         retry,
       );
     } finally {

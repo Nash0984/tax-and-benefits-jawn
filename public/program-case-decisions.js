@@ -27,8 +27,7 @@ function decisionRow(item, current, applicant) {
 export function decisionHistoryPanel(view, applicant) {
   if (!Array.isArray(view.decisions)) return null;
   return h('section', { class: 'pc-panel pc-decision-history' },
-    h('h3', {}, 'Human decision history'),
-    h('p', { class: 'pc-muted' }, 'A policy rebind can invalidate the current decision. Earlier human reasons remain retained here.'),
+    h('h3', {}, 'Past decisions'),
     view.decisions.length
       ? view.decisions.map((item) => decisionRow(item, view.decision, applicant))
       : h('p', { class: 'pc-empty' }, 'No human decisions have been recorded for this case.'));

@@ -17,33 +17,33 @@
       <a class="banner-link" href="/">Return to home</a>
     </div></header>
     <main class="applicant jurisdiction-workspace" id="jurisdiction-rules-app" tabindex="-1">
-      <h1>Jurisdiction rules and source dates</h1>
-      <p>These are actual published SNAP income tables applied to fictional inputs. A financial screen is not a complete state eligibility decision.</p>
+      <h1>SNAP income limits by date</h1>
       <section class="section" aria-labelledby="date-heading">
-        <h2 id="date-heading">Use the application’s date</h2>
+        <h2 class="visually-hidden" id="date-heading">Limits on a date</h2>
         <form id="date-form" class="jurisdiction-form">
           <div class="field"><label class="usa-label" for="application-date">Application date</label><input class="usa-input input" id="application-date" type="date" required></div>
-          <button class="usa-button button" type="submit">Find dated sources</button>
+          <button class="usa-button button" type="submit">Show limits</button>
         </form>
         <div id="rule-context" aria-live="polite"></div>
       </section>
       <section class="section" aria-labelledby="screen-heading">
-        <h2 id="screen-heading">Try an income screening example</h2>
-        <p>Do not enter real household information. Values are used for this request only, not saved as an application or approval.</p>
+        <h2 id="screen-heading">Try an example</h2>
+        <p>Use made-up numbers. Nothing is saved.</p>
         <form id="screen-form" class="jurisdiction-form">
           <div class="field"><label class="usa-label" for="household-size">Household size</label><input class="usa-input input" id="household-size" type="number" min="1" step="1" value="2" required></div>
-          <div class="field"><label class="usa-label" for="gross-income">Gross monthly income in dollars</label><input class="usa-input input" id="gross-income" type="number" min="0" step="1" value="3608" required></div>
-          <label class="jurisdiction-check"><input id="service-authorized" type="checkbox"> Fictional scenario has authorized TANF-funded benefits or services</label>
-          <label class="jurisdiction-check"><input id="exceptions-cleared" type="checkbox"> Fictional scenario has no disqualifying circumstances</label>
-          <button class="usa-button button" type="submit">Run income screen</button>
+          <div class="field"><label class="usa-label" for="gross-income">Monthly income before taxes</label><input class="usa-input input" id="gross-income" type="number" min="0" step="1" value="3608" required></div>
+          <label class="jurisdiction-check"><input id="service-authorized" type="checkbox"> The household gets a TANF-funded service</label>
+          <label class="jurisdiction-check"><input id="exceptions-cleared" type="checkbox"> Nothing disqualifies the household</label>
+          <button class="usa-button button" type="submit">Check</button>
         </form>
         <div id="screen-result" aria-live="polite"></div>
       </section>
-      <section class="section" aria-labelledby="network-heading">
-        <h2 id="network-heading">Agency sites by jurisdiction</h2>
-        <p>Each agency site keeps its records, address, branding, and policy sources separate. This public list contains no case or staff data. Opening another agency’s cases requires its configured website or authorized platform-owner access.</p>
-        <div id="network-list"></div>
-      </section>
+      <div class="folds">
+        <details class="fold">
+          <summary><h2 class="fold-title" id="network-heading">Agencies</h2></summary>
+          <div class="fold-body" id="network-list"></div>
+        </details>
+      </div>
     </main>
     <footer class="footer"><div class="footer-inner">Test records only. No government affiliation, real case submissions, or live communications.</div></footer>
   </div>

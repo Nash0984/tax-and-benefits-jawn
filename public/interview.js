@@ -6,7 +6,6 @@ import { installWorkspaceDestinations } from './workspaceNavigation.js';
 const bannerTitleNode = document.querySelector('#interview-banner-title');
 const unifiedNavNode = document.querySelector('#interview-unified-nav');
 const titleNode = document.querySelector('#interview-title');
-const kickerNode = document.querySelector('#interview-kicker');
 const subtitleNode = document.querySelector('#interview-subtitle');
 const statusNode = document.querySelector('#interview-status');
 const root = document.querySelector('#interview-content');
@@ -205,7 +204,7 @@ async function persistDraft({ forceNewVersion = false, announce = false } = {}) 
       draftConflict = false;
       draftState = 'saved';
       if (announce) {
-        statusMessage = `Progress saved. Saved answers expire automatically on ${formatDate(draftMeta.expiresAt)}.`;
+        statusMessage = `Saved until ${formatDate(draftMeta.expiresAt)}.`;
         statusNode.textContent = statusMessage;
       }
       updateDraftBar();
@@ -284,7 +283,7 @@ function buildDraftBar() {
     copy.append(
       element(
         'span',
-        'Answers are saved temporarily in this browser and expire automatically after 14 days.',
+        'Your answers are kept in this browser for 14 days.',
         'interview-draft-meta',
       ),
     );
@@ -382,10 +381,10 @@ function renderProgramSelector() {
     const unresolved = element('details', undefined, 'interview-notice-collapse interview-unresolved-collapse');
     const summary = element(
       'summary',
-      `Programs not yet connected to an agency workflow (${definition.unresolvedPrograms.length})`,
+      `Not available yet (${definition.unresolvedPrograms.length})`,
     );
     unresolved.append(summary);
-    unresolved.append(element('p', 'These programs have open authority reviews in the agency registry and are excluded from agency workflows until confirmed.'));
+    unresolved.append(element('p', 'These are not available here yet.'));
     const list = element('ul');
     for (const item of definition.unresolvedPrograms) {
       const li = element('li');
@@ -407,7 +406,7 @@ function renderReviewStep() {
   if (evaluation?.recommendedPrograms?.length) {
     const rec = element('section', undefined, 'interview-recommendations');
     rec.append(element('h3', `Additional ${label} programs matching your answers`));
-    rec.append(element('p', 'Based on your household answers, you may also want to include these active-authority programs:'));
+    rec.append(element('p', 'You may also want to add:'));
     const list = element('ul');
     for (const item of evaluation.recommendedPrograms) {
       const program = definition.availablePrograms.find((candidate) => candidate.code === item.code);
@@ -441,7 +440,7 @@ function renderReviewStep() {
       card.append(element('p', `Responsible agency: ${summary.agencyName} (${summary.agencyRole.replaceAll('_', ' ')})`));
       const ruleInfo = summary.ruleCoverage.totalRuleCount > 0
         ? `Shared rules linked: ${summary.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} and ${summary.ruleCoverage.federalRuleCount} US rules${unreviewedText(summary.ruleCoverage)}.`
-        : 'Uses agency-authority intake questions (no compiled shared rule records installed yet).';
+        : 'No shared rules for this program yet.';
       card.append(element('p', ruleInfo));
       const citations = ruleCitationDisclosure(summary.ruleCoverage);
       if (citations) card.append(citations);
@@ -584,7 +583,7 @@ function render() {
 
   const form = element('form');
   if (step === definition.programSelectionStep) {
-    card.append(element('p', 'Select one or more benefit or tax programs. Follow-up questions adapt automatically based on your answers.'));
+    card.append(element('p', 'Choose one or more.'));
     card.append(renderProgramSelector());
   } else if (step === finalStep) {
     card.append(renderReviewStep());
@@ -592,7 +591,7 @@ function render() {
     const grid = element('div', undefined, 'application-fields-grid');
     const visible = interviewFieldsAtStep(definition, step, selectedPrograms, answers);
     if (!visible.length) {
-      grid.append(element('p', 'No additional questions apply on this step based on your prior answers.'));
+      grid.append(element('p', 'No questions for you on this step.'));
     }
     for (const field of visible) {
       const control = fieldControl(field, answers[field.key], 'interview');
@@ -668,7 +667,7 @@ function render() {
     event.preventDefault();
     if (!form.reportValidity()) return;
     if (step === definition.programSelectionStep && !selectedPrograms.length) {
-      errorMessage = 'Choose at least one benefit or tax program to continue.';
+      errorMessage = 'Choose at least one program.';
       render();
       return;
     }
@@ -720,7 +719,7 @@ async function load() {
       };
       resumedNotice = true;
       draftState = 'saved';
-      statusMessage = `Resumed your saved interview draft. Saved answers expire automatically on ${formatDate(saved.expiresAt)}.`;
+      statusMessage = `Welcome back. Your answers are saved until ${formatDate(saved.expiresAt)}.`;
     } else {
       selectedPrograms = [...(definition.defaultSelectedPrograms ?? [])];
       answers = {};
@@ -737,9 +736,6 @@ async function load() {
     unifiedNavNode.textContent = `Unified ${label} interview`;
     titleNode.textContent = definition.title;
     subtitleNode.textContent = definition.subtitle;
-    kickerNode.textContent = definition.mode === 'standalone'
-      ? `${label} standalone interview · ${definition.program.agency.agencyName}`
-      : `${label} unified benefits & tax interview`;
     render();
     if (saved && step === definition.steps.length - 1) {
       void runEvaluation();

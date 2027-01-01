@@ -4,16 +4,16 @@ const PATH = '/api/admin/staff-invitation-sender';
 const STATUS = {
   missing: 'Invitations are paused until this agency saves and approves a sender.',
   branding_conflict: 'Invitations are paused. Update the sender to use agency-only branding.',
-  provider_not_configured: 'Invitations are paused. Ask email operations to configure this agency’s sending domain and domain verifier.',
-  awaiting_approval: 'Invitations are paused until an authorized approver reviews the saved sender and confirms the reply mailbox.',
-  ready: 'The agency’s invitation sender is approved and configured. Its sending domain is checked before each invitation.',
+  provider_not_configured: 'Invitations are paused. Ask your email team to set up the sending address.',
+  awaiting_approval: 'Invitations are paused until the sender is approved.',
+  ready: 'The sender is approved.',
 };
 
 export async function mountStaffInvitationSender(root, onReadiness) {
   const status = h('p', { id: 'invitation-sender-status', role: 'status', tabindex: '-1' }, 'Loading sender settings…');
   const error = h('p', { role: 'alert', hidden: true });
   const content = h('div', {});
-  root.append(status, error, content);
+  (root.querySelector('.fold-body') ?? root).append(status, error, content);
   root.hidden = false;
   await load();
 

@@ -96,7 +96,7 @@ function render() {
     return;
   }
   if (!settings.availablePrograms.length && !(draft && !draft.receipt)) {
-    root.append(element('p', 'Applications are not configured for this agency. Use the directory for program information and official next steps.'));
+    root.append(element('p', 'This agency doesn’t take applications here yet.'));
     const unresolved = unavailablePrograms(settings);
     if (unresolved) root.append(unresolved);
     return;
@@ -106,7 +106,6 @@ function render() {
     const heading = element('h2', draft ? 'Return to your saved application' : 'Begin without signing in');
     heading.tabIndex = -1;
     card.append(heading);
-    card.append(element('p', 'Your progress is saved in this browser for up to 30 days. Continue later from this browser; no account is created.'));
     const button = element('button', draft ? 'Return to application' : 'Start application', 'application-start');
     button.type = 'button';
     button.disabled = saving;
@@ -146,7 +145,7 @@ function render() {
   let confirmed;
   if (step === settings.programSelectionStep) {
     const programGroup = programOptions(settings, draft);
-    card.append(element('p', 'Each selection is a separate program and jurisdiction boundary.'), programGroup);
+    card.append(programGroup);
     programGroup.addEventListener('change', () => {
       if (!checkedPrograms(programGroup).length) return;
       programGroup.removeAttribute('aria-invalid');
@@ -162,7 +161,7 @@ function render() {
   } else {
     const grid = element('div', undefined, 'application-fields-grid');
     const visible = interviewFieldsAtStep(settings, step, draft.programs ?? [], draft.answers ?? {});
-    if (!visible.length) grid.append(element('p', 'No additional questions are configured for the selected programs.'));
+    if (!visible.length) grid.append(element('p', 'No more questions on this step.'));
     for (const field of visible) {
       const control = fieldControl(field, draft.answers?.[field.key]);
       fields.set(field.key, control.input);
@@ -176,7 +175,7 @@ function render() {
   back.type = 'button';
   back.disabled = step === 0 || saving;
   back.addEventListener('click', () => saveDraft(nextInterviewStep(settings, step, draft.programs ?? [], -1, draft.answers ?? {}), fields));
-  const next = element('button', step === steps.length - 1 ? 'Submit for staff review' : 'Save and continue');
+  const next = element('button', step === steps.length - 1 ? 'Send application' : 'Save and continue');
   next.type = 'submit';
   next.disabled = saving;
   actions.append(back, next);
@@ -332,7 +331,7 @@ async function load() {
     draft = settings.interview;
     render();
   } catch {
-    status.textContent = 'The application could not be opened. Choose the agency handling your application, then try again.';
+    status.textContent = 'The application did not open. Refresh the page.';
   }
 }
 

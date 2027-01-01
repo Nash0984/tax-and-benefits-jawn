@@ -35,12 +35,12 @@ async function residentRequest(path, method = 'GET', body) {
 
 function safeLinkError(error) {
   if ([400, 404, 409, 422].includes(error?.status)) {
-    return 'Those details could not be verified. Check them with the program that issued the link information and try again.';
+    return 'Those details don’t match. Check them and try again.';
   }
   if ([401, 403].includes(error?.status)) {
-    return 'Your secure session could not authorize this change. Sign in again or contact the agency for help.';
+    return 'Sign in again, then try once more.';
   }
-  return 'The link could not be completed right now. Your code was cleared; please try again later.';
+  return 'That did not work. Try again later.';
 }
 
 function formatDate(value) {
@@ -82,60 +82,21 @@ function ApplicationCard({ application, onUnlink, busy }) {
     >
       <div className="resident-app-heading">
         <div>
-          <span className="resident-kind">{isIncome ? 'SNAP application' : 'Program case'}</span>
           <h3 id={`resident-app-${application.kind}-${application.id}`}>
             {application.label || application.program || 'Benefits application'}
           </h3>
           <p className="resident-app-meta">
-            {application.program && application.label ? `${application.program} · ` : ''}
-            {application.jurisdictionCode || 'Service area not listed'}
+            {[isIncome ? 'SNAP application' : 'Program case', application.label ? application.program : '', application.jurisdictionCode].filter(Boolean).join(', ')}
           </p>
         </div>
         <span className="resident-state">{readableValue(application.state)}</span>
       </div>
 
-      <div className="resident-progress-block">
-        <div className="resident-progress-caption">
-          <span>Application progress</span>
-          <strong>
-            {typeof application.progress === 'number'
-              ? `${application.progress}%`
-              : readableValue(application.progress)}
-          </strong>
-        </div>
-        {typeof application.progress === 'number' && (
-          <progress
-            className="resident-progress"
-            max="100"
-            value={Math.min(100, Math.max(0, application.progress))}
-          >
-            {application.progress}%
-          </progress>
-        )}
-      </div>
+      <p className="resident-next"><strong>Next:</strong> {application.nextAction || 'Nothing to do right now.'}</p>
 
-      <div className="resident-app-facts">
-        <section className="resident-fact">
-          <h4>Next action</h4>
-          <p>{application.nextAction || 'No next action is listed.'}</p>
-        </section>
-        {application.consentStatus != null && (
-          <section className="resident-fact">
-            <h4>Permission to use pay information</h4>
-            <p>{readableValue(application.consentStatus)}</p>
-          </section>
-        )}
-        {application.evidenceStatus != null && (
-          <section className="resident-fact">
-            <h4>Case evidence</h4>
-            <p>{readableValue(application.evidenceStatus)}</p>
-          </section>
-        )}
-      </div>
-
-      <section className="resident-records" aria-label="Outstanding requests">
-        <h4>Requests</h4>
-        {Array.isArray(application.requests) && application.requests.length ? (
+      {Array.isArray(application.requests) && application.requests.length > 0 && (
+        <section className="resident-records" aria-label="What the agency asked for">
+          <h4>The agency asked for</h4>
           <ul className="resident-record-list">
             {application.requests.map((request) => (
               <li key={request.id}>
@@ -145,60 +106,63 @@ function ApplicationCard({ application, onUnlink, busy }) {
                       ? request.items.map(readableValue).join(', ')
                       : readableValue(request.items)}
                   </strong>
-                  <span>
-                    {request.dueOn ? `Due ${formatDate(request.dueOn)}` : 'No due date listed'}
-                  </span>
+                  <span>{request.dueOn ? `Due ${formatDate(request.dueOn)}` : ''}</span>
                 </div>
                 <span className="resident-record-status">{readableValue(request.status)}</span>
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="resident-quiet">No outstanding requests are listed.</p>
-        )}
-      </section>
+        </section>
+      )}
 
-      <section className="resident-records" aria-label="Receipts">
-        <h4>Receipts</h4>
-        {Array.isArray(application.receipts) && application.receipts.length ? (
-          <ul className="resident-record-list">
-            {application.receipts.map((receipt) => (
-              <li key={receipt.id}>
-                <div>
-                  <strong>Receipt recorded</strong>
-                  <span>{formatDate(receipt.at)}</span>
-                </div>
-                <span className="resident-record-status">
-                  {receipt.authorityReceipt
-                    ? readableValue(receipt.authorityReceipt)
-                    : 'No receipt from the public agency'}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="resident-quiet">No receipts are listed.</p>
-        )}
-        <p className="resident-receipt-note">
-          This receipt confirms that this system saved your information. It does not confirm
-          that the public agency received or accepted it.
-        </p>
-      </section>
+      <details className="fold resident-more">
+        <summary><span className="fold-title">More about this application</span></summary>
+        <div className="fold-body">
+          <dl className="resident-facts">
+            <div>
+              <dt>Progress</dt>
+              <dd>{typeof application.progress === 'number' ? `${application.progress}%` : readableValue(application.progress)}</dd>
+            </div>
+            {application.consentStatus != null && (
+              <div><dt>Permission to use pay information</dt><dd>{readableValue(application.consentStatus)}</dd></div>
+            )}
+            {application.evidenceStatus != null && (
+              <div><dt>Proof</dt><dd>{readableValue(application.evidenceStatus)}</dd></div>
+            )}
+          </dl>
+          {Array.isArray(application.receipts) && application.receipts.length > 0 && (
+            <section className="resident-records" aria-label="Receipts">
+              <h4>Receipts</h4>
+              <ul className="resident-record-list">
+                {application.receipts.map((receipt) => (
+                  <li key={receipt.id}>
+                    <div><strong>{formatDate(receipt.at)}</strong></div>
+                    <span className="resident-record-status">
+                      {receipt.authorityReceipt ? readableValue(receipt.authorityReceipt) : 'Saved here only'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="resident-receipt-note">A receipt shows that we saved your information. It does not show that a government agency has it.</p>
+            </section>
+          )}
+          <button
+            className="usa-button usa-button--outline button button-secondary"
+            type="button"
+            onClick={() => onUnlink(application)}
+            disabled={busy}
+          >
+            {busy ? 'Removing…' : 'Remove from my account'}
+          </button>
+        </div>
+      </details>
 
       <div className="resident-card-actions">
         {continueUrl && (
           <a className="usa-button button" href={continueUrl}>
-            Continue application
+            Continue
           </a>
         )}
-        <button
-          className="usa-button usa-button--outline button button-secondary"
-          type="button"
-          onClick={() => onUnlink(application)}
-          disabled={busy}
-        >
-          {busy ? 'Removing link…' : 'Remove application link'}
-        </button>
       </div>
     </article>
   );
@@ -232,7 +196,7 @@ function LinkForm({ onLinked, busy, setBusy, setError, setNotice }) {
     try {
       await residentRequest('/api/resident/links', 'POST', body);
       form.reset();
-      setNotice('Your application link was added to your account.');
+      setNotice('Added to your account.');
       await onLinked();
     } catch (error) {
       setError(safeLinkError(error));
@@ -248,20 +212,15 @@ function LinkForm({ onLinked, busy, setBusy, setError, setNotice }) {
     <section className="resident-link-panel" aria-labelledby="resident-link-heading">
       <div className="resident-section-heading">
         <div>
-          <p className="resident-kicker">Secure linking</p>
-          <h2 id="resident-link-heading">Link an existing application or case</h2>
+          <h2 id="resident-link-heading">Add an application you already have</h2>
         </div>
-        <span className="resident-lock-mark" aria-hidden="true">
-          Secure
-        </span>
       </div>
       <p className="resident-quiet">
-        Use the application or case details and one-time code provided by the program. Each program
-        and jurisdiction stays separate.
+        You need the number and the one-time code the agency gave you.
       </p>
       <form onSubmit={submit} className="resident-link-form">
         <div className="resident-field">
-          <label htmlFor="resident-link-kind">What are you linking?</label>
+          <label htmlFor="resident-link-kind">What do you have?</label>
           <select
             id="resident-link-kind"
             value={kind}
@@ -307,7 +266,7 @@ function LinkForm({ onLinked, busy, setBusy, setError, setNotice }) {
           </>
         )}
         <div className="resident-field">
-          <label htmlFor="resident-link-code">One-time link code</label>
+          <label htmlFor="resident-link-code">One-time code</label>
           <input
             id="resident-link-code"
             name="code"
@@ -316,12 +275,9 @@ function LinkForm({ onLinked, busy, setBusy, setError, setNotice }) {
             required
             maxLength={200}
           />
-          <span className="resident-field-hint">
-            The code is sent securely for linking only and is not saved in your account.
-          </span>
         </div>
         <button className="usa-button button" type="submit" disabled={Boolean(busy)}>
-          {busy === 'link' ? 'Verifying link…' : 'Link application'}
+          {busy === 'link' ? 'Checking…' : 'Add to my account'}
         </button>
       </form>
     </section>
@@ -329,7 +285,7 @@ function LinkForm({ onLinked, busy, setBusy, setError, setNotice }) {
 }
 
 function ResidentAccountPage({ account, loading, error, onRetry }) {
-  const { isLoaded, isSignedIn, sessionId } = useAuth();
+  const { isLoaded, isSignedIn } = useAuth();
   const { user } = useUser();
   const clerk = useClerk();
   const [signingOut, setSigningOut] = useState(false);
@@ -359,19 +315,14 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
       return;
     }
     setMessage(
-      'Profile management is not available in this browser session. You can still sign out securely.',
+      'You can’t change your sign-in here. Use the sign-in page.',
     );
   }
 
   return (
     <div className="resident-workspace">
       <header className="resident-intro">
-        <p className="resident-kicker">Your applications · Account</p>
         <h1>Your account</h1>
-        <p className="resident-lead">
-          Manage your sign-in identity and current session. Your benefits applications remain in
-          their own program spaces.
-        </p>
       </header>
       {loading || !isLoaded ? (
         <ResidentSkeleton />
@@ -390,7 +341,6 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
       ) : !isSignedIn ? (
         <section className="resident-state-panel" role="status">
           <h2>Sign in to view account settings</h2>
-          <p>Your account and session details are only available after secure sign-in.</p>
           <a className="usa-button button" href="/sign-in">
             Sign in
           </a>
@@ -398,7 +348,6 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
       ) : (
         <>
           <section className="resident-account-card" aria-labelledby="resident-identity-heading">
-            <p className="resident-kicker">Sign-in details</p>
             <h2 id="resident-identity-heading">{identity}</h2>
             <dl className="resident-account-details">
               <div>
@@ -421,14 +370,10 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
                   <dd>{formatDate(account.createdAt)}</dd>
                 </div>
               )}
-              <div>
-                <dt>Current session</dt>
-                <dd>{sessionId ? 'Active on this device' : 'Active session'}</dd>
-              </div>
             </dl>
             <div className="resident-card-actions">
               <button className="usa-button button" type="button" onClick={openProfile}>
-                Manage profile and security
+                Change my sign-in
               </button>
               <button
                 className="usa-button usa-button--outline button button-secondary"
@@ -436,7 +381,7 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
                 onClick={signOut}
                 disabled={signingOut}
               >
-                {signingOut ? 'Signing out…' : 'Sign out of this session'}
+                {signingOut ? 'Signing out…' : 'Sign out'}
               </button>
             </div>
             {message && (
@@ -445,23 +390,9 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
               </p>
             )}
           </section>
-          <section className="resident-session-note">
-            <h2>Session controls</h2>
-            <p>
-              Signing out ends this session on this device. To change password, email, or other
-              identity details, use Manage profile and security above.
-            </p>
-          </section>
-          <section className="resident-session-note">
-            <h2>Recover account access</h2>
-            <p>
-              Use the password-recovery option on the <a href="/sign-in">secure sign-in page</a>.
-              Resetting your sign-in credentials keeps applications linked to this same account.
-            </p>
-          </section>
-          <div className="resident-account-footer">
-            <a href="/resident">Return to applications</a>
-          </div>
+          <p className="resident-account-footer">
+            Forgot your password? Reset it on the <a href="/sign-in">sign-in page</a>. You keep your applications.
+          </p>
         </>
       )}
     </div>
@@ -498,11 +429,10 @@ export default function ScopedResidentWorkspace() {
     return () => { active = false; };
   }, []);
   if (scopeState === 'loading') return <section role="status" aria-live="polite">
-    <h1>Opening your applications</h1><p>Checking your agency context…</p>
+    <h1>Opening your applications</h1>
   </section>;
   if (scopeState === 'error') return <section role="alert">
-    <h1>Agency options could not be loaded</h1>
-    <p>Choose your agency before opening your applications.</p>
+    <h1>Choose your agency first</h1>
     <a className="usa-button button" href="/home.html?entry=choose-agency&next=%2Fresident">Choose an agency</a>
   </section>;
   return <ResidentWorkspace />;
@@ -641,9 +571,7 @@ function ResidentWorkspace() {
       <div className="resident-workspace" aria-busy="true">
         <ResidentTaskNavigation />
         <header className="resident-intro">
-          <p className="resident-kicker">Your applications</p>
           <h1>Welcome back</h1>
-          <p className="resident-lead">Checking your applications and secure account.</p>
         </header>
         <ResidentSkeleton />
       </div>
@@ -655,21 +583,15 @@ function ResidentWorkspace() {
       <div className="resident-workspace">
         <ResidentTaskNavigation />
         <header className="resident-intro">
-          <p className="resident-kicker">Your applications</p>
-          <h1>Your applications, in one place</h1>
-          <p className="resident-lead">
-            Sign in to securely link and resume your applications. Each program and service area
-            stays separate.
-          </p>
+          <h1>Your applications</h1>
         </header>
         <section className="resident-state-panel">
           <h2>Sign in to continue</h2>
-          <p>Your application links are private and available only to your signed-in account.</p>
           <a className="usa-button button" href="/sign-in">
             Sign in to your account
           </a>
           <p className="resident-account-footer">
-            New to this agency? <a href="/sign-up">Create a resident account</a>.
+            New to this agency? <a href="/sign-up">Create an account</a>.
           </p>
         </section>
       </div>
@@ -681,21 +603,14 @@ function ResidentWorkspace() {
       <ResidentTaskNavigation />
       <header className="resident-intro resident-home-intro">
         <div>
-          <p className="resident-kicker">Your applications</p>
           <h1>Your applications</h1>
-          <p className="resident-lead">
-            Pick up where you left off. Your applications stay organized by program and service area.
-          </p>
         </div>
-        <a className="resident-account-link" href="/resident/account">
-          Account settings
-        </a>
       </header>
 
       {error && (
         <section className="resident-alert resident-alert-error" role="alert">
           <div>
-            <strong>Applications unavailable</strong>
+            <strong>Something went wrong</strong>
             <p>{error}</p>
           </div>
           <button
@@ -715,12 +630,8 @@ function ResidentWorkspace() {
 
       {!account ? (
         <section className="resident-state-panel resident-setup-panel">
-          <p className="resident-kicker">Private account</p>
           <h2>Set up your account</h2>
-          <p>
-            Set up your account to start an application for programs available here or link a case
-            you already have.
-          </p>
+          <p>Then you can apply, or add a case you already have.</p>
           <button
             className="usa-button button"
             type="button"
@@ -732,21 +643,6 @@ function ResidentWorkspace() {
         </section>
       ) : (
         <>
-          <div className="resident-account-strip">
-            <span className="resident-account-mark" aria-hidden="true">
-              R
-            </span>
-            <div>
-              <strong>{account.agencyName || 'Your agency'}</strong>
-              <span>
-                {account.jurisdictionCode
-                  ? `Jurisdiction ${account.jurisdictionCode}`
-                  : 'Your linked applications'}
-              </span>
-            </div>
-            <a href="/resident/account">Account settings</a>
-          </div>
-
           <BenefitInterview key={`${userId}:${account.agencyId}`} request={residentRequest} onFiled={refresh} revision={interviewRevision} />
           <ResidentTaxHelp key={`${userId}:${account.agencyId}:tax-help`} request={residentRequest} />
 
@@ -757,12 +653,8 @@ function ResidentWorkspace() {
             >
               <div className="resident-section-heading">
                 <div>
-                  <p className="resident-kicker">Your saved links</p>
-                  <h2 id="resident-applications-heading">Continue an application</h2>
+                  <h2 id="resident-applications-heading">In progress</h2>
                 </div>
-                <span className="resident-count">
-                  {applications.length} {applications.length === 1 ? 'application' : 'applications'}
-                </span>
               </div>
               {['income', 'program-case'].map((kind) => {
                 const group = applications.filter((application) => application.kind === kind);
@@ -792,16 +684,9 @@ function ResidentWorkspace() {
             </section>
           ) : (
             <section className="resident-empty-state">
-              <span className="resident-empty-index" aria-hidden="true">
-                01
-              </span>
               <div>
-                <p className="resident-kicker">A clear place to begin</p>
-                <h2>No linked applications yet</h2>
-                <p>
-                  Use the secure link details from a program to add an existing application. This
-                  account will show its returned requests and progress.
-                </p>
+                <h2>Nothing here yet</h2>
+                <p>Start an application above, or add one you already have below.</p>
               </div>
             </section>
           )}
@@ -817,11 +702,7 @@ function ResidentWorkspace() {
       )}
 
       <footer className="resident-privacy-note">
-        <strong>Private and program-separated</strong>
-        <span>
-          Only information for your own applications is shown here. Test submissions stay with the
-          agency shown above; tax help does not share your benefits answers.
-        </span>
+        <span>Only you see your applications here. Tax help does not share your answers.</span>
       </footer>
     </div>
   );
@@ -831,15 +712,15 @@ function ResidentTaskNavigation() {
   const pathname = window.location.pathname.replace(/\/$/, '') || '/';
   const items = [
     { href: '/resident', title: 'Your applications', pathname: '/resident' },
-    { href: '/resident/account', title: 'Account settings', pathname: '/resident/account' },
-    { href: '/program-cases.html?applicant=1', title: 'Access a program case' },
-    { href: '/apply.html', title: 'Provide requested pay information' },
-    { href: '/interviews/pa', title: 'Pennsylvania benefits and tax interview' },
+    { href: '/resident/account', title: 'Account', pathname: '/resident/account' },
+    { href: '/program-cases.html?applicant=1', title: 'Use a case code' },
+    { href: '/apply.html', title: 'Send proof of income' },
+    { href: '/interviews/pa', title: 'Check what you may get (Pennsylvania)' },
   ];
 
   return (
     <nav className="resident-task-navigation" aria-label="Resident tasks">
-      <h2>Resident tasks</h2>
+      <h2 className="visually-hidden">Your pages</h2>
       <ul>
         {items.map((item) => (
           <li key={item.href}>

@@ -27,7 +27,7 @@ try {
   await evaluate("document.querySelector('#package-choice').closest('form').requestSubmit()");
   await wait("!!document.querySelector('#fact-magiIncome')");
   await set('fact-magiIncome', '50000'); await set('fact-federalPovertyLevel', '100000');
-  await click('Save program facts');
+  await click('Save facts');
   await wait("/saved/i.test(document.querySelector('#page-status').textContent)");
   const row = (await app.call('/api/program-cases')).json.cases[0];
   const view = (await app.call(`/api/program-cases/${row.id}`)).json;
@@ -42,8 +42,8 @@ try {
   await evaluate("document.querySelector('#person-code').closest('form').requestSubmit()");
   await wait("!!document.querySelector('#fact-magiIncome')");
   assert.equal(await evaluate("document.querySelector('#fact-federalPovertyLevel').readOnly"), true);
-  assert.equal(await evaluate("[...document.querySelectorAll('button')].some(x=>x.textContent==='Record staff decision')"), false);
-  await set('fact-magiIncome', '90000'); await click('Save program facts');
+  assert.equal(await evaluate("[...document.querySelectorAll('button')].some(x=>x.textContent==='Record decision')"), false);
+  await set('fact-magiIncome', '90000'); await click('Save facts');
   await wait("/saved/i.test(document.querySelector('#page-status').textContent)");
   await click('File information for review');
   await wait("document.querySelector('#page-status').textContent === 'Saved.'");
@@ -86,19 +86,19 @@ try {
   await approveEvidence('Resident', 'Compared the applicant report with its source.');
   await approveEvidence('Community partner', 'Reviewed the signed synthetic income source.');
   assert.equal(await evaluate("document.querySelector('#fact-magiIncome').value"), '80000');
-  await click('Run named-rule check');
-  await wait("document.querySelector('.pc-history') && ![...document.querySelectorAll('button')].find(x=>x.textContent==='Run named-rule check')?.disabled");
+  await click('Check the rules');
+  await wait("document.querySelector('.pc-history') && ![...document.querySelectorAll('button')].find(x=>x.textContent==='Check the rules')?.disabled");
   await set('decision-choice', 'approve'); await set('decision-note', 'Reviewed the source encodings, facts, and signed synthetic evidence.');
-  await click('Record staff decision');
-  await wait("document.body.textContent.includes('Recorded staff decision')");
-  await click('Run local packet test');
+  await click('Record decision');
+  await wait("document.body.textContent.includes('Past decisions')");
+  await click('Test the packet');
   await wait("document.body.textContent.includes('SYNTHETIC-')");
   const result = (await app.call(`/api/program-cases/${view.id}`)).json;
   assert.equal(result.state, 'submitted'); assert.ok(result.history[0].solver.proof);
   assert.equal(result.evidence.length, 2);
   assert.ok(result.evidence.every((entry) => entry.status === 'approved'));
   assert.equal(result.submissions[0].authorityReceipt, false);
-  assert.match(await evaluate("document.body.textContent"), /never an authority receipt or confirmation/);
+  assert.match(await evaluate("document.body.textContent"), /A test is never sent to an agency|This case was not sent there/);
   await responsive('Program completed case');
   const cityPackage = packages.find((item) => item.programCode === 'PHL_WAGE_TAX_REFUND'
     && item.jurisdictionCode === 'phl' && item.current);
@@ -117,7 +117,7 @@ try {
   await navigate(`${app.baseUrl}/program-cases.html?case=${cityCreated.json.id}`);
   await wait("document.querySelector('#fact-philadelphiaCityTaxFeeDebtStatus')?.value==='unknown'");
   assert.match(await evaluate("document.body.textContent"), /not a denial/i);
-  await click('Run named-rule check');
+  await click('Check the rules');
   await wait("/Check Philadelphia City records/.test(document.querySelector('#page-status').textContent)");
   const unresolved = (await app.call(`/api/program-cases/${cityCreated.json.id}`)).json;
   assert.equal(unresolved.state, 'draft');

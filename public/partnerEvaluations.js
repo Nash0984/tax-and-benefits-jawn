@@ -97,7 +97,7 @@ function savedResultCheck(path) {
     }
   });
   return h('div', { class: 'pe-verification' },
-    h('p', { class: 'section-note' }, 'Check the result against the rules saved with this evaluation, not today’s rules. This won’t change any records or make a benefits decision.'),
+    h('p', { class: 'section-note' }, 'Uses the rules saved with this check, not today’s. It changes nothing.'),
     button, status, versions);
 }
 
@@ -125,7 +125,7 @@ export function partnerEvaluationsPanel(personId, ledger) {
     if (!evaluations.length) {
       history.append(h('div', { class: 'pe-empty' },
         h('strong', {}, 'No evaluations recorded for this month'),
-        h('span', {}, 'Run one only when you are ready to record an evaluation of approved SNAP partner records.')));
+        h('span', {}, 'Run one when the records are approved.')));
       return;
     }
     const rows = evaluations.map((item) => {
@@ -147,7 +147,7 @@ export function partnerEvaluationsPanel(personId, ledger) {
           h('span', {}, `${item.pendingRecords ?? 0} pending records`)),
         h('div', { class: 'pe-llm' },
           h('strong', {}, `AI assistance: ${aiAssistanceLabel(item.llmStatus)}`),
-          item.llmSummary ? h('p', {}, item.llmSummary) : h('p', {}, 'No AI summary is recorded. The rule engine calculates the result separately.'),
+          item.llmSummary ? h('p', {}, item.llmSummary) : h('p', {}, 'No AI summary.'),
           item.llmFlags?.length ? h('ul', {}, item.llmFlags.map((flag) => h('li', {}, `${flag.ruleId}: ${flag.reasonCode.replaceAll('_', ' ')}. Requires staff review.`))) : null),
         h('button', { type: 'button', class: 'button button-secondary pe-proof-button',
           'aria-label': timestamp ? `View saved evidence for ${item.month}, recorded ${formatDateTime(timestamp)}` : `View saved evidence for ${item.month}` }, 'View saved evidence'));
@@ -200,7 +200,7 @@ export function partnerEvaluationsPanel(personId, ledger) {
       const heading = h('h3', { tabindex: -1 }, `Saved evidence for ${result.month}`);
       proof.replaceChildren(
         heading,
-        h('p', { class: 'section-note' }, 'Opening this record does not rerun the rules, independently verify a proof, or change the partner record or staff decision.'),
+        h('p', { class: 'section-note' }, 'Opening this changes nothing.'),
         h('p', {}, `Original rule check: ${originalRuleResult(evidence.solver?.status)}`),
         h('p', {}, `Different-result check: ${differentRuleResult(evidence.solver?.uniqueness)}`),
         h('p', {}, evidence.solver?.proof ? 'Original Z3 proof saved.' : 'No original Z3 proof is recorded for this check.'),
@@ -265,16 +265,16 @@ export function partnerEvaluationsPanel(personId, ledger) {
 
   section.append(...[
     h('h2', { id: 'pe-title' }, 'SNAP partner rule checks'),
-    h('p', { class: 'section-note' }, 'See what the rules returned for approved partner evidence and verify a saved result without changing it. The check does not approve pending evidence or decide benefits.'),
+    h('p', { class: 'section-note' }, 'Checks approved records against the rules. It does not decide benefits.'),
     evidenceHelp('Which records count in this check?', 'The check uses approved records for the selected month. Pending records are shown separately so staff can see what still needs review.'),
     h('p', {}, ruleEvidenceGuideLink()),
     h('div', { class: 'pe-controls' },
       h('div', { class: 'field pe-month-field' },
         h('label', { for: 'pe-month' }, 'Evaluation month'),
         month,
-        h('span', { class: 'hint', id: 'pe-month-hint' }, 'Starts at the latest month in this person’s ledger.')),
+        h('span', { class: 'hint', id: 'pe-month-hint' }, 'Starts at the latest month on file')),
       evaluate),
-    approvedCount === 0 ? h('p', { class: 'pe-no-approved' }, 'These records still await approval. An evaluation can record what is pending, but it cannot approve the evidence or make a benefits decision.') : null,
+    approvedCount === 0 ? h('p', { class: 'pe-no-approved' }, 'No records are approved yet.') : null,
     notice,
     h('div', { class: 'pe-history-wrap' }, h('h3', {}, 'Evaluation history'), history),
     proof,

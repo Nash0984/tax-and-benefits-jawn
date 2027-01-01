@@ -73,12 +73,6 @@ export function installWorkspaceDestinations(tools, session) {
       label.className = 'workspace-nav-title';
       label.textContent = item.title;
       link.append(label);
-      if (item.description) {
-        const desc = document.createElement('span');
-        desc.className = 'workspace-nav-desc';
-        desc.textContent = item.description;
-        link.append(desc);
-      }
       if (item.id === 'home' && !document.getElementById('choose-workspace-link')) link.id = 'choose-workspace-link';
       if (item.id === 'vita-test') link.id = 'vita-practice-link';
       if (isCurrentDestination(item, location.pathname, location.search)) link.setAttribute('aria-current', 'page');

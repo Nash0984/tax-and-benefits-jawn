@@ -5,12 +5,10 @@
 export const MINIMUM_TEXT_CONTRAST = 4.5;
 
 export const PAGE_SHADES = Object.freeze([
-  { name: 'white', color: '#FFFFFF' },
-  { name: 'the panels', color: '#FBFCF8' },
-  { name: 'the gray page', color: '#EDF2EE' },
-  { name: 'the darkest part of the gray page', color: '#E3ECE6' },
-  { name: 'the soft gray panels', color: '#F3F6F2' },
-  { name: 'the warm panels', color: '#F7F4EB' },
+  { name: 'the white panels', color: '#FFFFFF' },
+  { name: 'the gray page', color: '#F5F7F6' },
+  { name: 'the soft gray panels', color: '#F5F7F6' },
+  { name: 'the warm panels', color: '#FAF7EF' },
   { name: 'the success messages', color: '#E6F1E9' },
   { name: 'the warning messages', color: '#F6F0E1' },
   { name: 'the error messages', color: '#F6EAE5' },

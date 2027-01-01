@@ -7,6 +7,7 @@ import { groupQueueEntries, openQueueGroups, queueGroup } from './review-queue-g
 
 const state = { filter: 'pending', records: [], selected: null, ledger: null, evaluationPanel: null, busy: false };
 const endingSoon = h('section', { class: 'section' });
+const accessTools = h('section', { class: 'section', 'aria-label': 'Partner and person access' });
 const queueList = document.getElementById('queue-list');
 const queueSummary = document.getElementById('queue-summary');
 const detail = document.getElementById('detail');
@@ -32,7 +33,7 @@ function renderQueue() {
   const count = state.records.length;
   const groups = grouped ? groupQueueEntries(state.records, (record) => record.personId) : null;
   queueSummary.textContent = count === 0 ? 'Nothing here.' : `${count} ${count === 1 ? 'record' : 'records'}${grouped
-    ? ` for ${groups.size} ${groups.size === 1 ? 'person' : 'people'}. Groups are ordered by their oldest record in this view.`
+    ? ` for ${groups.size} ${groups.size === 1 ? 'person' : 'people'}.`
     : ', oldest first.'}`;
   const recordButton = (record) => {
     const selected = state.selected && keyOf(state.selected) === keyOf(record);
@@ -49,8 +50,8 @@ function renderQueue() {
     queueGroup(person, `Person ${person} · ${records.length} ${records.length === 1 ? 'record' : 'records'}`,
       records.map(recordButton), { open: openGroups.has(String(person)) || state.selected?.personId === person }))
     : state.records.map(recordButton) : [h('p', { class: 'section-note', role: 'status' }, state.filter === 'pending'
-    ? 'No records are waiting. Partners need the person’s consent before submitting; new records will appear here for human review.'
-    : `No ${state.filter} records are available. Choose another status or check again later.`)];
+    ? 'No records are waiting.'
+    : `No ${state.filter} records.`)];
   queueList.replaceChildren(...rows);
 }
 
@@ -98,12 +99,12 @@ function accessCodeBox(personId) {
   button.addEventListener('click', async () => {
     try {
       const issued = await api(`/api/admin/people/${personId}/access-code`, { method: 'POST', body: {} });
-      out.replaceChildren(messageBox('success', `Access code: ${issued.code}`, `Give it to the person in private, after you check who they are. It works once, ends ${formatDateTime(issued.expiresAt)}, and replaces any earlier code. They sign in at /consent.html.`));
+      out.replaceChildren(messageBox('success', `Access code: ${issued.code}`, `Check who the person is, then give it to them in private. It works once, until ${formatDateTime(issued.expiresAt)}. They sign in at /consent.html.`));
     } catch (error) {
       out.replaceChildren(messageBox('error', 'No code made', error.message));
     }
   });
-  return h('div', {}, h('p', { class: 'section-note' }, 'The person chooses who may send records at the consent page. They need a code from you to sign in.'), h('div', { class: 'button-row' }, button), out);
+  return h('div', {}, h('p', { class: 'section-note' }, 'They use the code to choose who may send records.'), h('div', { class: 'button-row' }, button), out);
 }
 
 function decisionForm(record) {
@@ -126,8 +127,8 @@ function decisionForm(record) {
   approve.addEventListener('click', () => act('approve'));
   decline.addEventListener('click', () => act('decline'));
   return h('section', { class: 'decision' }, h('h2', {}, 'Your decision'),
-    h('p', { class: 'section-note' }, 'The signature, the partner type and the person\'s consent were checked when this arrived. Check what the state already knows about this person first. A partner record fills a gap that state data leaves.'),
-    h('div', { class: 'field' }, h('label', { for: 'review-note' }, 'Note'), note, h('span', { class: 'hint', id: 'note-hint' }, 'Required to decline. Up to 500 characters.')),
+    h('p', { class: 'section-note' }, 'First check what the jurisdiction already knows about this person. The signature and consent were checked when this arrived.'),
+    h('div', { class: 'field' }, h('label', { for: 'review-note' }, 'Note'), note, h('span', { class: 'hint', id: 'note-hint' }, 'Needed if you decline')),
     h('div', { class: 'button-row' }, approve, decline), out);
 }
 
@@ -163,7 +164,7 @@ function signedReportBox(personId, ledger) {
   const from = h('input', { class: 'input', id: 'report-from', type: 'month', required: true, value: defaultMonths[0] ?? '' });
   const to = h('input', { class: 'input', id: 'report-to', type: 'month', required: true, value: defaultMonths.at(-1) ?? '' });
   const output = h('div', { 'aria-live': 'polite' });
-  const generate = h('button', { type: 'submit', class: 'button button-secondary' }, 'Generate signed state report');
+  const generate = h('button', { type: 'submit', class: 'button button-secondary' }, 'Make a signed report');
   let downloadUrl = null;
   const form = h('form', { class: 'disclosure-body', onsubmit: async (event) => {
     event.preventDefault();
@@ -198,7 +199,7 @@ function signedReportBox(personId, ledger) {
     h('div', { class: 'field' }, h('label', { for: 'report-to' }, 'Through month'), to)),
   h('div', { class: 'button-row' }, generate), output);
   return h('details', { class: 'disclosure' },
-    h('summary', {}, 'Generate signed state report'),
+    h('summary', {}, 'Make a signed report'),
     form);
 }
 
@@ -215,8 +216,8 @@ function render() {
   const record = state.selected;
   if (!record) {
     detail.replaceChildren(h('div', { class: 'detail-head' }, h('div', {}, h('h1', {}, 'Partner records'),
-      h('p', {}, 'Pick a record to see where it came from and everything else on file for the person. A record can add hours or show an exemption. It cannot report a failure.'))),
-      endingSoon);
+      h('p', {}, 'Pick a record to review.'))),
+      endingSoon, accessTools);
     return;
   }
   detail.replaceChildren(...[
@@ -232,8 +233,8 @@ function render() {
       record.replaces ? row('Corrects', record.replaces) : null,
       record.reviewedBy ? row('Reviewed by', `${record.reviewedBy}, ${formatDateTime(record.reviewedAt)}`) : null),
     record.reviewStatus === 'pending' ? decisionForm(record) : null,
-    h('section', { class: 'section' }, h('h2', {}, 'Case ledger'),
-      h('p', { class: 'section-note' }, 'Every record for this person, with its source and who reviewed it. Approved records are checked again if the partner is suspended or the person revokes consent.'),
+    h('section', { class: 'section' }, h('h2', {}, 'Everything on file'),
+      h('p', { class: 'section-note' }, 'Every record for this person.'),
       state.ledger ? ledgerSection(state.ledger) : h('p', { class: 'section-note', role: 'status' }, 'Loading...'),
       state.evaluationPanel,
       signedReportBox(record.personId, state.ledger),
@@ -272,8 +273,7 @@ async function loadEndingSoon() {
   try {
     const { consents } = await api('/api/admin/consents?status=ending_soon');
     endingSoon.replaceChildren(h('h2', {}, 'Consents ending within 30 days'),
-      consents.length === 0 ? h('p', { class: 'section-note' }, 'None.') : h('div', { class: 'box' }, consents.map((consent) => row(`${consent.partnerName}, person ${consent.personId}`, `through ${day(consent.expiresAt)}`))),
-      h('p', { class: 'section-note' }, 'After a consent ends the partner can no longer send records for that person. The person can give it again for up to a year.'));
+      consents.length === 0 ? h('p', { class: 'section-note' }, 'None.') : h('div', { class: 'box' }, consents.map((consent) => row(`${consent.partnerName}, person ${consent.personId}`, `through ${day(consent.expiresAt)}`))));
   } catch (error) {
     endingSoon.replaceChildren(messageBox('error', 'Could not load consents', error.message),
       h('button', { type: 'button', class: 'button button-secondary', onclick: loadEndingSoon }, 'Retry consent status'));
@@ -284,8 +284,8 @@ const session = await requireStaff();
 applyAgencyBranding(session, { pageLabel: 'Partner review' });
 document.getElementById('reviewer-name').textContent = session.user.displayName;
 wireSignOut(document.getElementById('sign-out'));
-document.getElementById('page').before(h('section', { class: 'applicant', 'aria-label': 'Partner and person access' },
-  consentAccessEntry(), session.user.role === 'admin' ? partnerAdministration() : null));
+accessTools.append(consentAccessEntry());
+if (session.user.role === 'admin') accessTools.append(partnerAdministration());
 render();
 loadEndingSoon();
 load();

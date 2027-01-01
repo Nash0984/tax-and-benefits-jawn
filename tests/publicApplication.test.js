@@ -31,8 +31,8 @@ test('a person can file a fictional application without creating an account', as
     headers: { host: delaware },
   });
   assert.equal(page.status, 200, page.text);
-  assert.match(page.text, /Apply without an account/);
-  assert.match(page.text, /does not send an application to a government agency/);
+  assert.match(page.text, /You don’t need an account/);
+  assert.match(page.text, /Nothing goes to a government agency/);
 
   const options = await app.call(route, { anonymous: true, headers: { host: delaware } });
   assert.equal(options.status, 200, options.text);

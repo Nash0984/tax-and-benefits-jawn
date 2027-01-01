@@ -263,7 +263,7 @@ function agencyRecord(agency, catalog, onChanged, openAgencyIds) {
         onChanged,
         status,
       },
-    ), 'No source-backed program roles have been recorded.'),
+    ), 'No programs yet.'),
     relationshipPanel('Jurisdiction scope', agency.jurisdictionAuthorities || [], (record) => evidenceListItem(
       record, 'Jurisdiction authority', agency,
       {
@@ -271,7 +271,7 @@ function agencyRecord(agency, catalog, onChanged, openAgencyIds) {
         onChanged,
         status,
       },
-    ), 'No source-backed jurisdiction scopes have been recorded.'),
+    ), 'No places yet.'),
     relationshipPanel('Rule-source attribution', agency.ruleAttributions || [], (record) => evidenceListItem(
       record, `${record.agencyRole.replaceAll('_', ' ')} · ${text(record.ruleId)}`, agency,
       {
@@ -279,7 +279,7 @@ function agencyRecord(agency, catalog, onChanged, openAgencyIds) {
         onChanged,
         status,
       },
-    ), 'No rule-source attribution has been recorded. Rules remain in their existing shared release.'),
+    ), 'No rules linked yet.'),
     relationshipPanel('Unresolved program scope', (agency.unresolvedScopes || []).filter((item) => item.status === 'unresolved'),
       (record) => unresolvedListItem(record, agency, onChanged, status),
       'No unresolved program scopes are recorded.'));
@@ -293,13 +293,13 @@ function agencyRecord(agency, catalog, onChanged, openAgencyIds) {
         required: true,
         maxLength: 80,
         value: service?.serviceKey || '',
-      }), 'Lowercase letters, numbers, and hyphens; the key is stored in the database.', `agency-service-key-${agency.agencyId}`),
+      }), 'Lowercase letters, numbers and hyphens', `agency-service-key-${agency.agencyId}`),
       labelledField('Service name', inputControl({
         id: `agency-service-name-${agency.agencyId}`,
         required: true,
         maxLength: 160,
         value: service?.serviceName || '',
-      }), 'Describe the local information service, not an application workflow.', `agency-service-name-${agency.agencyId}`),
+      }), 'What the service tells people', `agency-service-name-${agency.agencyId}`),
       labelledField('Availability', selectControl(
         `agency-service-status-${agency.agencyId}`,
         ['configured', 'unavailable'],
@@ -324,7 +324,7 @@ function agencyRecord(agency, catalog, onChanged, openAgencyIds) {
     const addProgramEvidence = evidenceControls('program-role');
     const addProgramDetails = h('details', { class: 'owner-agency-add-relationship' },
       h('summary', {}, 'Add program role'),
-      h('p', { class: 'owner-section-copy' }, 'Record only a role and scope supported by the cited source.'),
+      h('p', { class: 'owner-section-copy' }, 'Add only what the source says.'),
       relationshipForm({
         title: 'Program relationship',
         submitLabel: 'Record program role',
@@ -371,7 +371,7 @@ function agencyRecord(agency, catalog, onChanged, openAgencyIds) {
     ];
     const addRuleDetails = h('details', { class: 'owner-agency-add-relationship' },
       h('summary', {}, 'Add rule-source attribution'),
-      h('p', { class: 'owner-section-copy' }, 'This links the agency to a specific installed rule only when the cited source establishes that role.'),
+      h('p', { class: 'owner-section-copy' }, 'Link a rule only when the source says so.'),
       relationshipForm({
         title: 'Rule-source attribution',
         submitLabel: 'Record rule attribution',
@@ -481,7 +481,7 @@ export function agencyRegistrySection() {
   const registration = h('details', { class: 'owner-agency-registration' },
     h('summary', {}, 'Record agency identity'),
     h('p', { class: 'owner-section-copy' },
-      'Create one agency identity. Add each program role, jurisdiction scope, and service as separate database records. This does not create accounts, applications, or case data.'),
+      'Add the agency first. Then add its programs, places and services.'),
     registrationContent);
 
   function renderRegistration() {
@@ -589,10 +589,9 @@ export function agencyRegistrySection() {
   const section = h('section', { class: 'owner-card owner-agencies-card', 'aria-labelledby': 'owner-agencies-title' },
     h('div', { class: 'owner-section-heading' },
       h('div', {},
-        h('span', { class: 'owner-kicker' }, 'ONE AGENCY REGISTRY'),
         h('h2', { id: 'owner-agencies-title' }, 'Agency registry'),
         h('p', { class: 'owner-section-copy' },
-          'Agency identity, program role, geographic scope, rule-source attribution, and local service are separate records. Rule definitions remain in their existing shared release.')),
+          'Each agency, and the programs, places and services it covers.')),
       count),
     registration,
     searchForm,

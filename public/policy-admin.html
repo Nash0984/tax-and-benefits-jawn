@@ -24,55 +24,88 @@
   </header>
   <main class="tool-page policy-page" id="app" tabindex="-1">
     <h1>SNAP policy versions</h1>
-    <p class="policy-warning"><strong>Development controls; not legal approval.</strong>
-      This agency site uses test records and is not connected to a live state system. The editor validates structure and HTTPS citations, not the accuracy of a source, legal interpretation, or federal/state approval. Review primary sources and effective dates before activating.</p>
-    <section aria-labelledby="stage-heading" class="section">
-      <h2 id="stage-heading">Stage a new policy version</h2>
-      <p>Policy values stay in this agency’s versioned policy records, not hard-coded UI rules. Start from a loaded SNAP package, give this version a new ID, and edit its values, dates, jurisdictions, and source citations.</p>
-      <form id="stage-form">
+    <p class="page-lead">Check the official source before you activate a version.</p>
+    <section aria-labelledby="active-heading">
+      <h2 id="active-heading" class="fold-group-title">Benefit rules</h2>
+      <div id="active-rules" class="folds"></div>
+    </section>
+    <div class="folds">
+      <section class="page-part" aria-labelledby="stage-heading">
+        <details class="fold">
+          <summary><h2 class="fold-title" id="stage-heading">Add a benefit rule version</h2></summary>
+          <div class="fold-body">
+            <form id="stage-form">
         <div class="field">
-          <label class="usa-label" for="base-package">Policy package template</label>
+          <label class="usa-label" for="base-package">Start from</label>
           <select id="base-package" class="usa-select input" required></select>
         </div>
         <div class="field">
-          <label class="usa-label" for="policy-json">SNAP policy package (JSON)</label>
+          <label class="usa-label" for="policy-json">Policy file (JSON)</label>
           <textarea id="policy-json" class="usa-textarea input policy-editor" spellcheck="false" required aria-describedby="policy-format-hint"></textarea>
-          <span id="policy-format-hint" class="usa-hint hint">Only SNAP is executable by this engine today. Medicaid, other programs, and ABAWD partner rules remain separate rule systems and cannot be changed here.</span>
+          <span id="policy-format-hint" class="usa-hint hint">Give it a new ID, then change the values, dates and sources.</span>
         </div>
-        <button class="usa-button button" type="submit">Stage policy version</button>
+        <button class="usa-button button" type="submit">Save version</button>
       </form>
-      <div id="stage-message" aria-live="polite"></div>
+            <div id="stage-message" aria-live="polite"></div>
+          </div>
+        </details>
+      </section>
+      <section class="page-part" aria-labelledby="history-heading">
+        <details class="fold">
+          <summary><h2 class="fold-title" id="history-heading">Versions you added</h2></summary>
+          <div class="fold-body">
+            <div id="revision-list" class="policy-list"></div>
+          </div>
+        </details>
+      </section>
+    </div>
+    <section aria-labelledby="income-policy-heading">
+      <h2 id="income-policy-heading" class="fold-group-title">Income and document rules</h2>
+      <div id="income-active-policy" class="folds"></div>
     </section>
-    <section class="section" aria-labelledby="active-heading">
-      <h2 id="active-heading">Rule packages available to this agency</h2>
-      <div id="active-rules" class="policy-list"></div>
-    </section>
-    <section class="section" aria-labelledby="history-heading">
-      <h2 id="history-heading">Staged and activated revisions</h2>
-      <div id="revision-list" class="policy-list"></div>
-    </section>
-    <section class="section" aria-labelledby="income-policy-heading">
-      <h2 id="income-policy-heading">SNAP income and document-retention rules</h2>
-      <p class="policy-warning"><strong>Agency-, program-, and jurisdiction-scoped rules.</strong>
-        Document retention is part of this versioned SNAP policy, not a separate setting. Each version must name this agency’s jurisdiction and include an approved retention rule before uploads are allowed. SNAP records have a federal minimum retention period of three years; state schedules, audit requirements, and legal holds may require longer. A withdrawal blocks staff access immediately, while the file remains retained until its approved expiry.</p>
-      <p>Use primary authorities for the agency’s state and program. <a href="https://www.ecfr.gov/current/title-7/section-272.1" target="_blank" rel="noopener noreferrer">7 CFR 272.1(f)</a> sets the federal SNAP records minimum. <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener noreferrer">NIST SP 800-88 Rev. 2</a> guides secure sanitization; it does not set a retention duration. IRS schedules apply to tax records, not SNAP records.</p>
-      <p class="policy-warning">This app does not determine which state schedule applies or provide legal approval. Review the cited sources with the agency records officer or counsel before activation. Retention periods are stored in calendar months from the month of upload, and deletion occurs only after that period ends. App-level deletion removes the file and metadata; media sanitization and backup expiration must also follow the agency’s NIST SP 800-88 and storage-provider procedures before real records are used.</p>
-      <h3>Policy currently selected for today</h3>
-      <div id="income-active-policy" class="policy-list"></div>
-      <h3>Stage an income-policy version</h3>
-      <p>Use a new version ID, the exact jurisdiction code for this agency, effective dates, a monthly amount limit, and source citations. To enable uploads, set <code>documentRetention</code> to an object containing <code>retentionMonths</code> (at least 36), <code>afterConsentWithdrawal: "restrict_staff_access_until_expiry"</code>, and titled HTTPS sources with a <code>level</code> of <code>federal</code>, <code>state</code>, or <code>local</code>. State-scoped agencies must include both a federal source and an applicable state or local source. Use <code>null</code> only when no retention rule has been approved; uploads will remain blocked. Income tests use fabricated examples only and no case identifiers.</p>
-      <form id="income-policy-stage-form">
+    <div class="folds">
+      <section class="page-part">
+        <details class="fold">
+          <summary><h2 class="fold-title">Add an income rule version</h2></summary>
+          <div class="fold-body">
+            <form id="income-policy-stage-form">
         <div class="field">
-          <label class="usa-label" for="income-policy-json">SNAP income evidence policy (JSON)</label>
+          <label class="usa-label" for="income-policy-json">Income policy file (JSON)</label>
           <textarea id="income-policy-json" class="usa-textarea input policy-editor" spellcheck="false" required aria-describedby="income-policy-format-hint"></textarea>
-          <span id="income-policy-format-hint" class="usa-hint hint">Only the evidence comparison threshold is editable; source verification, exact matching, and staff authority remain mandatory.</span>
+          <span id="income-policy-format-hint" class="usa-hint hint">Only the comparison limit can change.</span>
         </div>
-        <button class="usa-button button" type="submit">Stage income-policy version</button>
+        <button class="usa-button button" type="submit">Save income version</button>
       </form>
-      <div id="income-policy-stage-message" aria-live="polite"></div>
-      <h3>Income-policy history</h3>
-      <div id="income-policy-revisions" class="policy-list"></div>
-    </section>
+            <div id="income-policy-stage-message" aria-live="polite"></div>
+          </div>
+        </details>
+      </section>
+      <section class="page-part">
+        <details class="fold">
+          <summary><h2 class="fold-title">Income versions you added</h2></summary>
+          <div class="fold-body">
+            <div id="income-policy-revisions" class="policy-list"></div>
+          </div>
+        </details>
+      </section>
+      <section class="page-part">
+        <details class="fold">
+          <summary><h2 class="fold-title">How long to keep documents</h2></summary>
+          <div class="fold-body">
+            <ul>
+              <li>Keep SNAP records for at least three years (<a href="https://www.ecfr.gov/current/title-7/section-272.1" target="_blank" rel="noopener noreferrer">7 CFR 272.1(f)</a>). Your state may require longer.</li>
+              <li>Uploads stay blocked until an income version has an approved <code>documentRetention</code> rule.</li>
+              <li>If a person withdraws consent, staff lose access at once. The file stays until its keep date.</li>
+              <li>Ask your records officer before you activate a rule. <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener noreferrer">NIST SP 800-88</a> covers safe deletion.</li>
+            </ul>
+            <details>
+              <summary>Format for the policy file</summary>
+              <p>Set <code>retentionMonths</code> (at least 36), <code>afterConsentWithdrawal: "restrict_staff_access_until_expiry"</code>, and titled HTTPS sources with a <code>level</code> of <code>federal</code>, <code>state</code>, or <code>local</code>. A state agency needs a federal source and a state or local one. Use <code>null</code> when no rule is approved.</p>
+            </details>
+          </div>
+        </details>
+      </section>
+    </div>
   </main>
   <script type="module" src="/policy-admin.js"></script>
 </body>

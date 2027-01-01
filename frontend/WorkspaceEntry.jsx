@@ -142,9 +142,7 @@ export default function WorkspaceEntry() {
     return (
       <div className="workspace-home entry-home" aria-busy="true">
         <div className="workspace-intro">
-          <p className="workspace-eyebrow">Benefits and services</p>
           <h1>Loading your services</h1>
-          <p className="workspace-lead">Checking your account and available services.</p>
         </div>
         <div className="entry-skeleton" role="status" aria-label="Loading services">
           <span />
@@ -159,12 +157,10 @@ export default function WorkspaceEntry() {
     return (
       <div className="workspace-home entry-home">
         <div className="workspace-intro">
-          <p className="workspace-eyebrow">Benefits and services</p>
           <h1>Your services are unavailable</h1>
-          <p className="workspace-lead">We couldn’t check the services connected to this account.</p>
         </div>
         <section className="message message-error entry-error" role="alert" aria-live="assertive">
-          <strong>Service information unavailable</strong>
+          <strong>Something went wrong</strong>
           <p>{error}</p>
           <button className="usa-button usa-button--outline button button-secondary" type="button" onClick={() => setRetry((value) => value + 1)}>
             Try again
@@ -178,11 +174,8 @@ export default function WorkspaceEntry() {
   return (
     <div className={`workspace-home entry-home entry-home--${experience?.kind || 'visitor'}`}>
       <header className="workspace-intro entry-intro">
-        <p className="workspace-eyebrow">
-          {experience?.kind === 'owner' ? 'Platform owner access' : 'Benefits and services'}
-        </p>
         <h1>{experience?.title || 'Benefits and services'}</h1>
-        <p className="workspace-lead">{experience?.description || 'Choose a service to continue.'}</p>
+        {experience?.description && <p className="workspace-lead">{experience.description}</p>}
         {experience?.primaryDestination && (
           <button className="usa-button button entry-primary" type="button" onClick={openPrimary} disabled={Boolean(busy)}>
             {busy.startsWith('destination:') ? 'Opening service…' : experience.primaryDestination.title}
@@ -194,9 +187,8 @@ export default function WorkspaceEntry() {
 
       {entry?.canPublishSharedPolicy && (
         <section className="workspace-entry box entry-owner-control" aria-labelledby="shared-policy-heading">
-          <p className="workspace-entry-label">Platform policy</p>
           <h2 id="shared-policy-heading">Shared reference publishing</h2>
-          <p>Review corrections and confirm the effective dates of shared rule tables before publishing.</p>
+          <p>Publish amounts that every agency uses.</p>
           <a className="usa-button button" href="/platform-reference-publication.html">Open policy publishing</a>
         </section>
       )}
@@ -207,16 +199,15 @@ export default function WorkspaceEntry() {
 
       {entry?.resume && (
         <section className="workspace-entry box entry-resume" aria-labelledby="resume-heading">
-          <p className="workspace-entry-label">Return to an agency</p>
           <h2 id="resume-heading">Resume {entry.resume.displayName}</h2>
-          <p>Continue to this agency. Its services check your access when you open them.</p>
+          
           {supportedUrl(entry.resume.url) ? (
             <button className="usa-button button" type="button" onClick={() => {
               const target = supportedUrl(entry.resume.url);
               if (target) window.location.assign(target);
-            }}>Return to this agency</button>
+            }}>Continue</button>
           ) : (
-            <p className="message message-warning" role="note">This agency’s website is not available right now. Contact the agency for another way to get help.</p>
+            <p className="message message-warning" role="note">This agency’s website is not available right now.</p>
           )}
         </section>
       )}
@@ -235,34 +226,31 @@ export default function WorkspaceEntry() {
           show={agencies.length > 0 && (!entry?.currentAgencyId
             || new URLSearchParams(window.location.search).get('entry') === 'choose-agency')
             && experience?.kind !== 'partner'}
-          forced={new URLSearchParams(window.location.search).get('entry') === 'choose-agency'}
           kind={experience?.kind}
         />
       )}
 
       {entry?.preferenceStatus === 'unavailable' && (
         <section className="message message-info" aria-labelledby="preference-heading">
-          <strong id="preference-heading">Remembered agency unavailable</strong>
-          <p>Ask your agency administrator to confirm your access and the agency website address.</p>
+          <strong id="preference-heading">We can’t open the agency you used last</strong>
+          <p>Ask your agency administrator to check your access.</p>
         </section>
       )}
 
       {(experience?.kind === 'unlinked' || experience?.kind === 'visitor') && (
         <section className="entry-choice-panel" aria-labelledby="entry-choice-heading">
-          <p className="workspace-entry-label">Choose how to continue</p>
-          <h2 id="entry-choice-heading">Use the service that fits your role</h2>
-          <p>These options start separate access processes. Choosing one does not grant an account or agency permission.</p>
+          <h2 id="entry-choice-heading">Who are you?</h2>
           <div className="entry-choice-links">
-            <a href="/resident">Use resident account services</a>
-            <a href="/staff-access">Request or use a staff invitation</a>
-            <a href="/partner.html">Partner access and evidence</a>
+            <a href="/resident">I’m applying for benefits</a>
+            <a href="/staff-access">I work at an agency</a>
+            <a href="/partner.html">I work at a partner organization</a>
           </div>
         </section>
       )}
 
       <p className="workspace-notice message message-warning" role="note">
         <strong>Test records only</strong>
-        <span>Use fictional information. SNAP and Medicaid workflows remain separate.</span>
+        <span>Use made-up information.</span>
       </p>
     </div>
   );

@@ -24,92 +24,90 @@
   </header>
   <p id="settings-loading" role="status">Checking agency authorization…</p>
   <main class="staff-page ai-settings-page" id="settings-page" tabindex="-1" hidden>
-    <section class="staff-intro" aria-labelledby="page-title">
-      <div>
-        <span class="staff-kicker">Agency-controlled AI routing</span>
-        <h1 id="page-title">Provider settings</h1>
-          <p>Choose which available provider, if any, serves each agency task. A provider appears only after its server connection is enabled. SNAP document review is separate and requires applicant notice and staff verification.</p>
-      </div>
-      <a class="staff-top-link" href="/caseworker.html">Return to cases</a>
-    </section>
+    <h1 id="page-title">AI settings</h1>
+    <p id="execution-notice" class="page-lead"></p>
     <div id="settings-notice" class="staff-notice" role="status" aria-live="polite" tabindex="-1"></div>
-    <section class="staff-card" aria-labelledby="owner-boundary-title">
-      <h2 id="owner-boundary-title">What these settings control</h2>
-      <p>These settings control AI task routing for this agency. They do not change sign-in, staff roles, benefit rules, or application submission.</p>
-      <p id="execution-notice"></p>
-    </section>
-    <form id="provider-settings-form" class="staff-card ai-provider-form">
-      <div class="staff-card-head">
-        <div>
-          <h2>Agency configuration</h2>
-          <p>Credentials are managed in protected server configuration, not entered here. Only providers with an enabled server connection appear. The browser cannot supply credentials or a custom service address.</p>
-        </div>
-        <span id="agency-role" class="staff-pill staff-pill-owner"></span>
-      </div>
-      <div class="field">
-        <label class="usa-label" for="client-reference">Active client or contract code (optional)</label>
-        <input class="usa-input input input-wide" id="client-reference" name="clientReference" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,119}" autocomplete="off" aria-describedby="client-reference-hint">
-        <span class="usa-hint hint" id="client-reference-hint">Use a non-personal code only. It selects a matching override below and is not sent to a provider. Never enter applicant data or credentials.</span>
-      </div>
-      <label class="check" for="routing-enabled">
-        <input id="routing-enabled" name="enabled" type="checkbox">
-        <span>Enable configured routes</span>
-      </label>
-      <div id="task-routes" class="ai-task-routes"></div>
-      <section class="ai-overrides" aria-labelledby="overrides-title">
-        <div>
-          <h3 id="overrides-title">Client and contract routes</h3>
-          <p>Overrides apply only when the active code above matches. Unassigned tasks use the agency route.</p>
-        </div>
-        <div class="ai-override-create">
-          <div class="field">
-            <label class="usa-label" for="client-override-reference">New client or contract code</label>
-            <input class="usa-input input" id="client-override-reference" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,119}" autocomplete="off" aria-describedby="client-override-hint">
-            <span id="client-override-hint" class="usa-hint hint">Letters, numbers, dots, underscores, and hyphens only. Do not enter a person’s name or account data.</span>
-          </div>
-          <button class="usa-button usa-button--outline button button-secondary" id="add-client-override" type="button">Add client routes</button>
-        </div>
-        <div id="client-overrides" class="ai-client-overrides"></div>
+    <form id="provider-settings-form" class="ai-provider-form">
+      <section class="staff-card" aria-labelledby="owner-boundary-title">
+        <div class="page-row"><h2 id="owner-boundary-title">Which model does each task</h2><span id="agency-role" class="staff-pill staff-pill-owner"></span></div>
+        <label class="check" for="routing-enabled">
+          <input id="routing-enabled" name="enabled" type="checkbox">
+          <span>Use AI for these tasks</span>
+        </label>
+        <div id="task-routes" class="ai-task-routes"></div>
       </section>
-      <section class="ai-profiles" aria-labelledby="profiles-title">
-        <div>
-          <h3 id="profiles-title">Provider profiles</h3>
-          <p>One agency can configure multiple providers and choose a different profile for each task and client contract.</p>
-        </div>
-        <div id="provider-catalog" class="ai-provider-catalog" role="status"></div>
+      <div class="folds">
+      <section class="ai-profiles page-part" aria-labelledby="profiles-title">
+        <details class="fold">
+          <summary><h2 class="fold-title" id="profiles-title">Models</h2></summary>
+          <div class="fold-body">
+<div id="provider-catalog" class="ai-provider-catalog" role="status"></div>
         <fieldset id="profile-fieldset" class="ai-profile-fieldset" disabled>
-          <legend>Add a provider profile</legend>
+          <legend>Add a model</legend>
           <div class="ai-profile-fields">
             <div class="field">
-              <label class="usa-label" for="profile-id">Profile ID</label>
+              <label class="usa-label" for="profile-id">Short name</label>
               <input class="usa-input input" id="profile-id" maxlength="64" pattern="[a-z0-9][a-z0-9-]{0,62}[a-z0-9]?" autocomplete="off">
             </div>
             <div class="field">
-              <label class="usa-label" for="provider-id">Installed provider adapter</label>
+              <label class="usa-label" for="provider-id">Company</label>
               <select class="usa-select input" id="provider-id"></select>
             </div>
             <div class="field">
-              <label class="usa-label" for="model-id">Model ID</label>
+              <label class="usa-label" for="model-id">Model</label>
               <input class="usa-input input" id="model-id" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}" autocomplete="off">
             </div>
             <label class="check" for="profile-enabled">
               <input id="profile-enabled" type="checkbox">
-              <span>Enable this profile</span>
+              <span>Turn on</span>
             </label>
           </div>
-          <button class="usa-button usa-button--outline button button-secondary" id="add-profile" type="button">Add profile</button>
+          <button class="usa-button usa-button--outline button button-secondary" id="add-profile" type="button">Add model</button>
         </fieldset>
         <div id="provider-profiles" class="ai-provider-profiles"></div>
+          </div>
+        </details>
       </section>
+      <section class="ai-overrides page-part" aria-labelledby="overrides-title">
+        <details class="fold">
+          <summary><h2 class="fold-title" id="overrides-title">Different models for one client</h2></summary>
+          <div class="fold-body">
+            <div class="field">
+              <label class="usa-label" for="client-reference">Client code in use (optional)</label>
+              <input class="usa-input input input-wide" id="client-reference" name="clientReference" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,119}" autocomplete="off" aria-describedby="client-reference-hint">
+              <span class="usa-hint hint" id="client-reference-hint">Never a person’s name.</span>
+            </div>
+            <div class="ai-override-create">
+          <div class="field">
+            <label class="usa-label" for="client-override-reference">Client code</label>
+            <input class="usa-input input" id="client-override-reference" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,119}" autocomplete="off" aria-describedby="client-override-hint">
+            <span id="client-override-hint" class="usa-hint hint">Never a person’s name.</span>
+          </div>
+          <button class="usa-button usa-button--outline button button-secondary" id="add-client-override" type="button">Add client</button>
+        </div>
+        <div id="client-overrides" class="ai-client-overrides"></div>
+          </div>
+        </details>
+      </section>
+      <section class="page-part" aria-labelledby="decision-boundary-title">
+        <details class="fold">
+          <summary><h2 class="fold-title" id="decision-boundary-title">What AI can and cannot do</h2></summary>
+          <div class="fold-body">
+            <ul>
+              <li>It can suggest income facts from a document. A caseworker checks each one.</li>
+              <li>It cannot decide eligibility, calculate benefits or submit an application.</li>
+              <li>If an AI company has a problem, this page tells you. AI is never switched off without a record.</li>
+              <li>Passwords and keys are kept on the server, never on this page.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+      </div>
       <div class="ai-save-row">
-        <button class="usa-button button" id="save-settings" type="submit">Save agency settings</button>
+        <button class="usa-button button" id="save-settings" type="submit">Save</button>
         <span id="settings-revision" class="hint"></span>
       </div>
     </form>
-    <section class="staff-card ai-boundary-note" aria-labelledby="decision-boundary-title">
-      <h2 id="decision-boundary-title">Decision boundary</h2>
-      <p>Document review can suggest income facts only after the applicant notice identifies the selected provider. A caseworker checks the source and monthly amount. AI output cannot decide eligibility, calculate benefits, or submit an application. Cited, versioned SNAP rules and human review guide decisions.</p>
-    </section>
   </main>
   <script type="module" src="/aiProviderSettings.js"></script>
 </body>

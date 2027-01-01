@@ -20,17 +20,14 @@ export function BenefitInterviewReview({
     && answers[field.key] !== undefined);
   return (
     <>
-      <p>Check the answers being sent for staff review. Use Back to make changes before you sign.</p>
+      <p>Use Back to change an answer.</p>
       <dl className="benefit-interview-review">
         <div>
-          <dt>Programs and jurisdictions</dt>
-          <dd>{selected.map(({ name, jurisdictionCode }) => `${name} — ${jurisdictionCode || 'Jurisdiction not specified'}`).join('; ') || 'No programs selected'}</dd>
+          <dt>Programs</dt>
+          <dd>{selected.map(({ name, jurisdictionCode }) => (jurisdictionCode ? `${name} (${jurisdictionCode})` : name)).join(', ') || 'No programs selected'}</dd>
         </div>
-        <div><dt>Applicant identity</dt><dd>{identitySummary}</dd></div>
-        <div><dt>Case handling</dt><dd>{filingSummary}</dd></div>
-        {selected.filter(({ authority }) => authority).map(({ code, authority }) => (
-          <div key={code}><dt>Responsible public agency</dt><dd>{authority.name}. Nothing is sent there.</dd></div>
-        ))}
+        <div><dt>Who it is for</dt><dd>{identitySummary}</dd></div>
+        <div><dt>Cases</dt><dd>{filingSummary}</dd></div>
         {visibleAnswers.map((field) => (
           <div key={field.key}>
             <dt>{field.source?.jurisdictionCode ? `${field.label} (${field.source.jurisdictionCode})` : field.label}</dt>
@@ -52,7 +49,7 @@ export function BenefitInterviewReview({
       </div>
       <label className="benefit-interview-check">
         <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} required />
-        I used fictional information and want to send this application for staff review here.
+        I used made-up information. Send this to agency staff to review.
       </label>
     </>
   );

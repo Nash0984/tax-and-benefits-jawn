@@ -32,7 +32,7 @@ function render(state) {
   } },
   h('div', { class: 'field' }, h('label', { for: 'connection-name' }, 'Name staff see'), label),
   h('label', { class: 'check-row' }, paused, ' Pause new links'),
-  h('p', {}, 'Pausing prevents new links. It does not remove findings or stop work on existing corrections.'),
+  h('p', {}, 'Work already started continues.'),
   save);
   const staff = state.staff.map(({ id, displayName, operator, supervisor, eligible }) => {
     const controls = [
@@ -50,9 +50,9 @@ function render(state) {
     h('div', { class: 'pc-actions' }, ...controls));
   });
   workspace.replaceChildren(h('section', { class: 'pc-panel' }, h('h2', {}, 'Approved connection'),
-    state.configured ? settings : h('p', {}, 'No approved connection is set up. Ask your agency’s systems team to set up the secure source. Do not enter credentials here.')),
+    state.configured ? settings : h('p', {}, 'Not set up yet. Ask your agency’s systems team.')),
   h('section', { class: 'pc-panel' }, h('h2', {}, 'Staff access'),
-    h('p', {}, 'Release operators check case matches and link findings. Follow-up supervisors assign work and verify the recorded payment. Staff need a SNAP assignment before you can grant access.'),
+    h('p', {}, 'Release operators link findings to cases. Follow-up supervisors assign the work and check the payment.'),
     staff.length ? h('ul', { class: 'usa-list' }, ...staff) : h('p', {}, 'No eligible SNAP staff accounts found.')));
 }
 

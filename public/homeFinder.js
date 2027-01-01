@@ -53,87 +53,54 @@ export async function initializeHomeFinder({ defaultStateCode = '' } = {}) {
     const data = await response.json();
     stateSelect.replaceChildren(el('option', { value: '' }, 'Choose your state or area'));
     for (const state of data.states || []) {
-      const tags = [];
-      if (state.hasAdaptiveInterview) tags.push('interactive interview');
-      if (state.hasSnapIncomeTable) tags.push('SNAP income table');
-      const label = tags.length ? `${state.name} (${tags.join(' + ')})` : state.name;
-      stateSelect.append(el('option', { value: state.code }, label));
+      stateSelect.append(el('option', { value: state.code }, state.name));
     }
     if (defaultStateCode && [...stateSelect.options].some((opt) => opt.value === defaultStateCode)) {
       stateSelect.value = defaultStateCode;
     }
   } catch {
-    stateSelect.replaceChildren(el('option', { value: '' }, 'State list unavailable — try refreshing'));
+    stateSelect.replaceChildren(el('option', { value: '' }, 'The list did not load. Refresh the page.'));
     submitButton.disabled = true;
     return;
   }
 
   function renderResults(data) {
     const snap = data.snapScreen;
-    const snapCard = snap?.available
-      ? el('article', { class: `finder-result-card ${snap.withinLimit ? 'finder-card-good' : 'finder-card-warn'}` },
-        el('div', { class: 'finder-card-head' },
-          el('span', { class: `finder-pill ${snap.withinLimit ? 'finder-pill-good' : 'finder-pill-warn'}` },
-            snap.withinLimit ? 'Within published SNAP limit' : 'Above published SNAP limit'),
-          el('span', { class: 'finder-meta' }, `Effective ${snap.effectiveFrom}`)),
-        el('h3', {}, `${data.stateName} SNAP gross monthly income check`),
-        el('p', { class: 'finder-figure' },
-          `${money(snap.incomeLimit)} / month `,
-          el('span', {}, `limit for a household of ${snap.householdSize} (you entered ${money(snap.grossMonthlyIncome)}).`)),
-        snap.notes ? el('p', { class: 'finder-note' }, snap.notes) : null,
-        snap.sources?.length
-          ? el('ul', { class: 'finder-source-list' }, ...snap.sources.map((src) => {
-            const href = safeHttpsUrl(src.url);
-            return href
-              ? el('li', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, `${src.title} (official source)`))
-              : null;
-          }))
-          : null)
-      : el('article', { class: 'finder-result-card' },
-        el('span', { class: 'finder-pill finder-pill-neutral' }, 'No dated SNAP table loaded'),
-        el('h3', {}, `${data.stateName} SNAP income check`),
-        el('p', { class: 'finder-note' }, snap?.reason || 'No dated income table is loaded for this state yet.'));
+    const sources = (snap?.sources ?? []).map((source) => ({ ...source, href: safeHttpsUrl(source.url) })).filter(({ href }) => href);
+    const snapAnswer = snap?.available
+      ? el('div', { class: `finder-answer${snap.withinLimit ? ' finder-answer-good' : ''}` },
+        el('strong', {}, snap.withinLimit ? 'Your income is under the SNAP food limit.' : 'Your income is over the SNAP food limit.'),
+        el('p', {}, `The limit is ${money(snap.incomeLimit)} a month for ${snap.householdSize} ${snap.householdSize === 1 ? 'person' : 'people'}. You entered ${money(snap.grossMonthlyIncome)}.`),
+        el('details', {}, el('summary', {}, 'Where this limit comes from'),
+          el('p', {}, `In effect since ${snap.effectiveFrom}.`),
+          snap.notes ? el('p', {}, snap.notes) : null,
+          sources.map((source) => el('p', {}, el('a', { href: source.href, target: '_blank', rel: 'noopener noreferrer' }, `${source.title} (new tab)`)))))
+      : el('div', { class: 'finder-answer' },
+        el('strong', {}, `We don’t have a SNAP food limit for ${data.stateName} yet.`),
+        el('p', {}, 'You can still apply. The agency will check your income.'));
 
+    const task = (href, title, text, outside = false) => el('li', {},
+      el('a', { class: 'task', href, ...(outside ? { target: '_blank', rel: 'noopener noreferrer' } : {}) },
+        el('strong', {}, title), el('span', {}, text)));
     const interview = data.adaptiveInterview;
-    const interviewCard = interview?.available
-      ? el('article', { class: 'finder-result-card finder-card-highlight' },
-        el('span', { class: 'finder-pill finder-pill-good' }, 'Interactive interview ready'),
-        el('h3', {}, interview.title),
-        interview.recommendedPrograms?.length
-          ? el('ul', { class: 'finder-match-list' }, ...interview.recommendedPrograms.map((item) =>
-            el('li', {},
-              el('strong', {}, item.name),
-              el('span', {}, ` — ${item.reason}`))))
-          : el('p', { class: 'finder-note' }, 'Answer full household questions to check all covered benefit and tax programs.'),
-        el('a', { class: 'action-primary finder-cta', href: interview.interviewRoute }, 'Start full adaptive interview →'))
-      : el('article', { class: 'finder-result-card' },
-        el('span', { class: 'finder-pill finder-pill-neutral' }, `${data.coveredProgramFamilies.length} program rule families mapped`),
-        el('h3', {}, `Program rules tracked in ${data.stateName}`),
-        data.coveredProgramFamilies.length
-          ? el('ul', { class: 'finder-tag-list' }, ...data.coveredProgramFamilies.map((family) =>
-            el('li', {}, family.name)))
-          : el('p', { class: 'finder-note' }, 'Browse the full program directory to explore federal and state options.'),
-        el('a', { class: 'action-secondary finder-cta', href: data.directoryUrl }, `Browse ${data.stateName} in the directory →`));
+    const matches = interview?.available ? interview.recommendedPrograms ?? [] : [];
+    const next = el('section', {}, el('h3', {}, 'Do next'), el('ul', { class: 'tasks' },
+      interview?.available ? task(interview.interviewRoute, 'Answer more questions', 'Check every benefit and tax credit.') : null,
+      task(data.directoryUrl, `All programs in ${data.stateName}`, 'See who runs each one.')));
+    const matchList = matches.length
+      ? el('section', {}, el('h3', {}, 'You may also fit'), el('ul', { class: 'finder-matches' },
+        matches.map((item) => el('li', {}, el('strong', {}, item.name)))))
+      : null;
 
-    const listings = (data.matchedListings || []).slice(0, 6);
+    const listings = (data.matchedListings || []).map((item) => ({ ...item, href: safeHttpsUrl(item.actionUrl) })).filter(({ href }) => href).slice(0, 6);
     const listingsBlock = listings.length
-      ? el('section', { class: 'finder-listings' },
-        el('div', { class: 'finder-listings-head' },
-          el('h3', {}, `Official next steps in ${data.stateName}`),
-          el('a', { class: 'text-link', href: data.directoryUrl }, `See all ${data.matchedListings.length} listings →`)),
-        el('div', { class: 'finder-listing-grid' }, ...listings.map((item) => {
-          const href = safeHttpsUrl(item.actionUrl);
-          return el('article', { class: 'finder-listing-card' },
-            el('span', { class: 'finder-listing-cat' }, item.category),
-            el('h4', {}, item.name),
-            el('p', {}, item.summary),
-            href ? el('a', { class: 'text-link', href, target: '_blank', rel: 'noopener noreferrer' }, `${item.actionLabel} ↗`) : null);
-        })))
+      ? el('section', {}, el('h3', {}, 'Apply with the agency'),
+        el('ul', { class: 'tasks' }, listings.map((item) => task(item.href, item.name, item.actionLabel, true))))
       : null;
 
     const resetButton = el('button', {
       type: 'button',
-      class: 'action-secondary finder-reset',
+      class: 'usa-button usa-button--outline finder-reset',
       onclick: () => {
         resultsSection.hidden = true;
         stateSelect.focus();
@@ -143,16 +110,11 @@ export async function initializeHomeFinder({ defaultStateCode = '' } = {}) {
     const title = el('h2', { id: 'finder-results-title', tabindex: '-1' },
       `Your results for ${data.stateName}`);
 
-    resultsBody.replaceChildren(
-      el('div', { class: 'finder-results-header' },
-        el('div', {},
-          el('p', { class: 'eyebrow' }, `Household of ${data.householdSize} · ${money(data.grossMonthlyIncome)}/month gross income`),
-          title),
-        resetButton),
-      el('div', { class: 'finder-results-grid' }, snapCard, interviewCard),
-      listingsBlock,
-      el('p', { class: 'finder-disclaimer' }, data.disclaimer),
-    );
+    resultsBody.replaceChildren(...[
+      el('div', { class: 'finder-results-header' }, title, resetButton),
+      snapAnswer, matchList, next, listingsBlock,
+      el('p', { class: 'finder-note' }, 'This is not a decision. The agency decides.'),
+    ].filter(Boolean));
     resultsSection.hidden = false;
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     requestAnimationFrame(() => title.focus({ preventScroll: true }));
@@ -162,13 +124,13 @@ export async function initializeHomeFinder({ defaultStateCode = '' } = {}) {
     event.preventDefault();
     showError('');
     if (!stateSelect.value) {
-      showError('Choose a state or District of Columbia first.');
+      showError('Choose your state or area.');
       stateSelect.focus();
       return;
     }
     submitButton.disabled = true;
     const originalLabel = submitButton.textContent;
-    submitButton.textContent = 'Checking programs…';
+    submitButton.textContent = 'Checking…';
     try {
       const response = await fetch('/api/finder/screen', {
         method: 'POST',

@@ -51,9 +51,8 @@ function SignInCard({ mode = 'signin' }) {
   if (auth.isSignedIn) {
     return (
       <section className="workspace-entry box">
-        <p className="workspace-entry-label">Signed in</p>
         <h1>You are already signed in</h1>
-        <p>{auth.email || auth.name || 'Your OpenID Connect session is active.'}</p>
+        <p>{auth.email || auth.name || ''}</p>
         <div className="actions">
           <a className="usa-button button" href="/">Continue</a>
           <button type="button" className="usa-button usa-button--outline button button-secondary" onClick={() => void signOutStaff()}>
@@ -65,11 +64,10 @@ function SignInCard({ mode = 'signin' }) {
   }
   return (
     <section className="workspace-entry box">
-      <p className="workspace-entry-label">OpenID Connect sign-in</p>
-      <h1>{mode === 'signup' ? 'Create or connect your account' : 'Sign in with your identity provider'}</h1>
-      <p>Sign in using your organization’s OpenID Connect identity provider. Signing in alone does not grant staff or owner access.</p>
-      <a className="usa-button button" href={loginHref}>Continue to sign in →</a>
-      <p className="footnote"><a href="/">Return to the public home page</a></p>
+      <h1>{mode === 'signup' ? 'Create your account' : 'Sign in'}</h1>
+      <p>You will use your organization’s sign-in page.</p>
+      <a className="usa-button button" href={loginHref}>Continue</a>
+      <p className="footnote"><a href="/">Home</a></p>
     </section>
   );
 }
@@ -90,9 +88,8 @@ function StaffAccess({ setup = false }) {
   if (setup) {
     return (
       <>
-        <h1>Agency owner setup is unavailable</h1>
-        <p>This deployment has no configured agency service or supported owner-provisioning workflow. Staff access cannot be enabled here.</p>
-        <a className="usa-button button" href="/platform-owner.html">Open the platform-owner console</a>
+        <h1>No agency is set up here yet</h1>
+        <a className="usa-button button" href="/platform-owner.html">Platform owner sign in</a>
       </>
     );
   }
@@ -100,10 +97,8 @@ function StaffAccess({ setup = false }) {
   if (session?.isPlatformOwner) {
     return (
       <section className="workspace-entry box">
-        <p className="workspace-entry-label">Platform owner</p>
         <h1>Your owner console is ready</h1>
-        <p>Manage agencies, communication defaults, policy sources, and access history.</p>
-        <a className="usa-button button" href="/platform-owner.html">Open owner console</a>
+                <a className="usa-button button" href="/platform-owner.html">Open owner console</a>
       </section>
     );
   }
@@ -111,9 +106,8 @@ function StaffAccess({ setup = false }) {
     return (
       <>
         <h1>Choose your agency first</h1>
-        <p>Agency owners and staff belong to a specific agency. No agency has been selected on this site.</p>
-        <a className="usa-button button" href="/">Choose an agency</a>
-        <p><a href="/platform-owner.html">Open the independent platform-owner console</a></p>
+                <a className="usa-button button" href="/">Choose an agency</a>
+        <p><a href="/platform-owner.html">Platform owner sign in</a></p>
       </>
     );
   }
@@ -137,7 +131,7 @@ function StaffAccess({ setup = false }) {
   return (
     <>
       <h1>Connect your staff account</h1>
-      <p>Agency: <strong>{session?.agencyName || 'Checking agency…'}</strong>. Enter the one-time access code provided by your administrator.</p>
+      <p>Agency: <strong>{session?.agencyName || 'Checking agency…'}</strong>. Enter the code your administrator gave you.</p>
       {error && <div className="message message-error" role="alert">{error}</div>}
       <form onSubmit={submit} className="staff-link-form">
         <label htmlFor="staff-link-code">One-time access code</label>

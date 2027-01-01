@@ -1,3 +1,4 @@
+import { foldSection } from './folds.js';
 import { api, applyAgencyBranding, h, requireStaff, wireSignOut } from './shared.js';
 
 const loading = document.getElementById('support-loading');
@@ -8,7 +9,7 @@ const state = { session: null, data: null, detail: null, replyContent: null, rep
 const labels = {
   category: { general: 'General', private_case: 'Private case', legal_notice: 'Legal notice' },
   queue: { general: 'General', casework: 'Casework', notices: 'Notices', escalation: 'Escalation' },
-  status: { open: 'Open', awaiting_human: 'Awaiting a person', escalated: 'Escalated', resolved: 'Resolved' },
+  status: { open: 'Open', awaiting_human: 'Waiting for a person', escalated: 'Escalated', resolved: 'Resolved' },
   channel: { email: 'Email', sms: 'SMS', chat: 'Chat', phone: 'Phone', mail: 'Mail' },
   language: { en: 'English', es: 'Spanish', fr: 'French', other: 'Other' },
   accessibility: { standard: 'Standard', large_print: 'Large print', screen_reader: 'Screen reader', relay: 'Relay' },
@@ -88,7 +89,6 @@ async function loadWorkspace() {
   } catch (error) {
     state.loading = false;
     root.replaceChildren(h('section', { class: 'support-card support-error-page', role: 'alert' },
-      h('span', { class: 'support-eyebrow' }, 'Contact center unavailable'),
       h('h1', {}, 'The contact center could not be opened'),
       h('p', { class: 'support-muted' }, error.message || 'Try again in a moment.'),
       button('Retry loading contact center', loadWorkspace, 'support-button support-button-secondary')));
@@ -113,7 +113,6 @@ async function loadDetail(id) {
     state.detail = null;
     state.view = 'overview';
     root.replaceChildren(h('section', { class: 'support-card support-error-page', role: 'alert' },
-      h('span', { class: 'support-eyebrow' }, 'Interaction unavailable'),
       h('h1', {}, 'No interaction details are shown'),
       h('p', { class: 'support-muted' }, error.message || 'This record could not be loaded.'),
       button('Return to queue', () => pushInteraction(null), 'support-button support-button-secondary'),
@@ -137,25 +136,22 @@ function banner() {
   return h('div', { class: 'support-layout' },
     h('aside', { class: 'support-rail', 'aria-label': 'Contact center navigation and safety' },
       h('section', { class: 'support-brand-card' },
-        h('span', { class: 'eyebrow' }, 'Agency support'),
-        h('h2', {}, state.data?.agencyName || state.session?.agencyName || 'Support'),
-        h('p', {}, 'Shared queue for agency support and follow-up.')),
+        h('h2', {}, state.data?.agencyName || state.session?.agencyName || 'Support')),
       h('nav', { class: 'support-nav', 'aria-label': 'Contact center' },
-        navButton('Overview & queue', 'overview'),
-        navButton('Contact center', 'contact-center'),
+        navButton('Requests', 'overview'),
+        navButton('By channel', 'contact-center'),
         navButton('Appointments', 'appointments'),
-        navButton('Scripts & FAQ', 'guidance'),
-        navButton('Compliance', 'compliance'),
-        navButton('Performance', 'performance'),
-        ...(state.data?.canConfigure && isAdmin() ? [navButton('Contact center settings', 'policy')] : [])),
+        navButton('Scripts and questions', 'guidance'),
+        navButton('Approvals and safety', 'compliance'),
+        navButton('Counts', 'performance'),
+        ...(state.data?.canConfigure && isAdmin() ? [navButton('Settings', 'policy')] : [])),
       h('section', { class: 'support-safety', 'aria-label': 'Test records and contact status' },
         h('strong', {}, mode ? 'Test records only' : 'No live contact'),
-        h('p', {}, 'Records use fictional information. Live contact is not enabled.'),
-        h('details', { class: 'support-safety-details' },
-          h('summary', {}, 'Provider and delivery details'),
+                h('details', { class: 'support-safety-details' },
+          h('summary', {}, 'What is connected'),
           h('p', {}, `Email provider: ${providerStatus(providers.email?.status)}; staff invitations only.`),
           h('p', {}, `SMS: ${providerStatus(providers.sms?.status)}. Voice: ${providerStatus(providers.voice?.status)}.`),
-          h('p', {}, 'This contact center uses test records for email, SMS, chat, voice, and postal mail. Live delivery and calls are disabled. Audio and transcripts are not captured; notices are not mailed.'),
+          h('p', {}, 'Nothing is sent, called, recorded or mailed from here.'),
           policy ? h('p', { class: 'support-hours' }, `Hours shown in ${policy.timeZone}: ${shortDays(policy.days)} · ${policy.opens}–${policy.closes}`) : null))));
 }
 function navButton(title, view) {
@@ -164,14 +160,14 @@ function navButton(title, view) {
 function shortDays(days = []) { return weekdayNames.filter((day) => days.includes(day.value)).map((day) => day.label.slice(0, 3)).join(', ') || 'No days set'; }
 function topHead(title, subtitle, actions = []) {
   return h('section', { class: 'support-workspace-head' },
-    h('div', {}, h('span', { class: 'support-eyebrow' }, 'Agency support'), h('h1', {}, title), h('p', {}, subtitle)),
+    h('div', {}, h('h1', {}, title), subtitle ? h('p', {}, subtitle) : null),
     actions.length ? h('div', { class: 'support-head-actions' }, ...actions) : null);
 }
 function counts() {
   const rows = state.data?.interactions || [];
   const count = (status) => rows.filter((item) => item.status === status).length;
   return h('div', { class: 'support-metrics', 'aria-label': 'Queue summary' },
-    metric('All interactions', rows.length), metric('Open', count('open')), metric('Awaiting a person', count('awaiting_human')), metric('Escalated', count('escalated')));
+    metric('All', rows.length), metric('Open', count('open')), metric('Waiting for a person', count('awaiting_human')), metric('Escalated', count('escalated')));
 }
 function metric(label, value) { return h('div', { class: 'support-metric' }, h('span', {}, label), h('strong', {}, String(value))); }
 function createForm() {
@@ -196,8 +192,8 @@ function createForm() {
       }
     } catch (error) { showNotice('error', 'Could not create interaction', error.message || 'Try again.'); submit.disabled = false; }
   } },
-    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Start a practice interaction'), h('p', {}, 'No real contact details or message text are collected.'))),
-    h('div', { class: 'support-panel-warning' }, 'Credentials and applicant codes are blocked here. Use the dedicated ', h('a', { href: '/caseworker.html#code-delivery' }, 'applicant code workflow'), ' for code delivery.'),
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'New practice request'))),
+    h('div', { class: 'support-panel-warning' }, 'Don’t enter passwords or codes here. ', h('a', { href: '/caseworker.html#code-delivery' }, 'Send a sign-in code'), ' from the SNAP case instead.'),
     h('div', { class: 'support-form-grid' },
       field('Channel', h('select', { class: 'input', id: 'new-channel', name: 'channel', required: true }, ...(state.data.channels || []).map((item) => option(item, textVal({ channel: item }, 'channel'))))),
       field('Category', h('select', { class: 'input', id: 'new-category', name: 'category', required: true },
@@ -206,9 +202,9 @@ function createForm() {
       field('Accessibility', h('select', { class: 'input', id: 'new-accessibility', name: 'accessibility', required: true }, ...Object.entries(labels.accessibility).map(([value, label]) => option(value, label)))),
       field('Test contact', h('select', { class: 'input', id: 'new-fixture', name: 'contactFixture', required: true },
         option('none', 'No test contact'), option('email_fixture', 'Test email contact'), option('phone_fixture', 'Test phone contact'), option('mail_fixture', 'Test mail contact')),
-        'Fixtures do not connect to a real person.'),
+        'Not a real person'),
     ),
-    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Create interaction'), button('Cancel', () => { state.createOpen = false; render(); }, 'support-button support-button-secondary')));
+    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Create request'), button('Cancel', () => { state.createOpen = false; render(); }, 'support-button support-button-secondary')));
   return form;
 }
 function queuePanel() {
@@ -226,11 +222,11 @@ function queuePanel() {
   filter.addEventListener('change', () => { state.filter = filter.value; render(); });
   const list = rows.length ? h('div', { class: 'support-record-list' }, ...rows.map(recordRow)) :
     h('div', { class: 'support-empty' },
-      h('strong', {}, (state.data.interactions || []).length ? 'No matches in this view' : 'The support queue is clear'),
-      h('p', {}, (state.data.interactions || []).length ? 'Adjust your status filter or search term.' : 'Create a practice interaction to rehearse a safe, template-based support flow.'),
-      !(state.data.interactions || []).length ? button('Create practice interaction', () => { state.createOpen = true; render(); }) : null);
+      h('strong', {}, (state.data.interactions || []).length ? 'No matches in this view' : 'No requests yet'),
+      h('p', {}, (state.data.interactions || []).length ? 'Change the status or the search.' : 'Create a practice request to try it out.'),
+      !(state.data.interactions || []).length ? button('Create a practice request', () => { state.createOpen = true; render(); }) : null);
   return h('section', { class: 'support-card' },
-    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Interaction queue'), h('p', {}, `${rows.length} ${rows.length === 1 ? 'record' : 'records'} in this view`)), button('Refresh', loadWorkspace, 'support-button support-button-secondary')),
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Requests'), h('p', {}, `${rows.length} shown`)), button('Refresh', loadWorkspace, 'support-button support-button-secondary')),
     h('div', { class: 'support-toolbar' }, field('Search', search), field('Status', filter)),
     list);
 }
@@ -244,13 +240,13 @@ function recordRow(item) {
     button('Open record', () => pushInteraction(item.id), 'support-button support-button-secondary'));
 }
 function overview() {
-  const actions = [button(state.createOpen ? 'Close form' : 'New interaction', () => { state.createOpen = !state.createOpen; render(); })];
+  const actions = [button(state.createOpen ? 'Close form' : 'New request', () => { state.createOpen = !state.createOpen; render(); })];
   return h('div', { class: 'support-main' },
-    topHead('Contact center', 'Manage requests, coordinate appointments and referrals, and follow up with clear ownership.', actions),
+    topHead('Contact center', '', actions),
     counts(),
     state.createOpen ? createForm() : null,
     queuePanel(),
-    h('p', { class: 'support-footer' }, 'Practice mode is enforced by the service. Do not enter credentials, applicant codes, or free-text message content.'));
+    h('p', { class: 'support-footer' }, 'Practice only. Don’t enter passwords, codes or messages.'));
 }
 function contactCenterView() {
   let rows = state.data?.interactions || [];
@@ -271,7 +267,7 @@ function contactCenterView() {
   });
   const search = h('input', {
     class: 'input input-wide', id: 'contact-center-search', type: 'search',
-    value: state.contactSearch, placeholder: 'Search practice record ID or test contact',
+    value: state.contactSearch, placeholder: 'Record ID or test contact',
     'aria-label': 'Search practice contact-center interactions',
   });
   search.addEventListener('input', () => {
@@ -283,31 +279,30 @@ function contactCenterView() {
   const channelCounts = stats.interactionsByChannel || {};
   const channels = state.data?.channels || [];
   return h('div', { class: 'support-main' },
-    topHead('Contact center', 'One agency queue for email, SMS, chat, phone, and postal mail. Practice records and outcomes are shown here.'),
+    topHead('Requests by channel', 'Practice only. Nothing is sent, called or mailed.'),
     h('div', { class: 'support-metrics', 'aria-label': 'Practice contact-center summary' },
-      metric('All-channel records', stats.totalInteractions ?? 0),
-      metric('Awaiting a person', stats.awaitingHuman ?? 0),
-      metric('Assigned staff', stats.assignedStaff ?? 0),
-      metric('Practice voice calls', stats.activePracticeCalls ?? 0)),
+      metric('All', stats.totalInteractions ?? 0),
+      metric('Waiting for a person', stats.awaitingHuman ?? 0),
+      metric('Staff with work', stats.assignedStaff ?? 0),
+      metric('Practice calls', stats.activePracticeCalls ?? 0)),
     h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Practice records by channel'), h('p', {}, 'These counts describe the current agency’s practice records, not live contacts.'))),
+      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'By channel'))),
       h('ul', { class: 'support-channel-summary', 'aria-label': 'Practice interactions by channel' },
         ...channels.map((channel) => h('li', {},
           h('span', {}, textVal({ channel }, 'channel')),
           h('strong', {}, String(channelCounts[channel] ?? 0)))))),
     h('section', { class: 'support-card' },
       h('div', { class: 'support-card-head' },
-        h('div', {}, h('h2', {}, 'All-channel interaction queue'), h('p', {}, `Showing up to ${rows.length} recent practice records across the selected channel and search.`)),
+        h('div', {}, h('h2', {}, 'Requests')),
         button('Refresh', loadWorkspace, 'support-button support-button-secondary')),
       h('div', { class: 'support-toolbar' },
-        field('Channel', channelFilter, 'Filter the shared queue by contact method.'),
-        field('Find a practice interaction', search, 'This does not search applicant cases or live contact details.')),
+        field('Channel', channelFilter),
+        field('Search', search)),
       rows.length
         ? h('div', { class: 'support-record-list' }, ...rows.map(recordRow))
         : h('div', { class: 'support-empty' },
-          h('strong', {}, state.contactSearch || state.contactChannel !== 'all' ? 'No matching interactions' : 'No interactions yet'),
-          h('p', {}, 'Create a practice interaction from Overview & queue to practice assignment and handoff across channels.'))),
-    h('div', { class: 'support-panel-warning' }, 'The queue does not send messages, open a live chat, place calls, or dispatch mail. Voice controls are practice-only; call recording and transcription remain off.'));
+          h('strong', {}, state.contactSearch || state.contactChannel !== 'all' ? 'No matches' : 'No requests yet'),
+          h('p', {}, 'Create one from Requests.'))));
 }
 function localDateTime(value) {
   const date = new Date(value);
@@ -330,15 +325,14 @@ function callbackPanel(item) {
   if (appointment) {
     return h('section', { class: 'support-card', 'aria-labelledby': 'callback-heading' },
       h('div', { class: 'support-card-head' },
-        h('div', {}, h('h2', { id: 'callback-heading' }, 'Callback reminder'), h('p', {}, 'Practice staff reminder only; no notification or phone call is placed.')),
+        h('div', {}, h('h2', { id: 'callback-heading' }, 'Callback reminder')),
         chip('Scheduled')),
       h('div', { class: 'support-facts' },
         fact('Scheduled for', dateTime(appointment.scheduledAt)),
         fact('Assigned to', safeName(appointment.assignedTo))),
       !allowed ? h('p', { class: 'support-panel-warning', style: 'margin-top:14px' }, blockedReason) : null,
       h('div', { class: 'support-actions', style: 'margin-top:14px' },
-        button('Cancel reminder', () => updateCallback(item, 'cancel'), 'support-button support-button-secondary', !allowed)),
-      h('p', { class: 'support-muted support-call-note' }, 'The reminder contains no callback number, notes, or case details and expires with the practice interaction.'));
+        button('Cancel reminder', () => updateCallback(item, 'cancel'), 'support-button support-button-secondary', !allowed)));
   }
 
   const input = h('input', {
@@ -360,11 +354,10 @@ function callbackPanel(item) {
     h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button', disabled: !allowed || state.busy }, 'Schedule practice reminder')));
   return h('section', { class: 'support-card', 'aria-labelledby': 'callback-heading' },
     h('div', { class: 'support-card-head' },
-      h('div', {}, h('h2', { id: 'callback-heading' }, 'Callback reminder'), h('p', {}, 'Schedule a practice staff reminder without collecting a destination.')),
+      h('div', {}, h('h2', { id: 'callback-heading' }, 'Callback reminder')),
       chip('Not scheduled')),
     blockedReason ? h('p', { class: 'support-panel-warning' }, blockedReason) : null,
-    form,
-    h('p', { class: 'support-muted support-call-note' }, 'This does not send a message, schedule an external service, or place a phone call.'));
+    form);
 }
 async function updateCallback(item, action, scheduledAt) {
   try {
@@ -381,15 +374,13 @@ function appointmentsView() {
   const rows = (state.data?.interactions || []).filter((item) => item.channel === 'phone' && item.appointment?.status === 'scheduled')
     .sort((a, b) => a.appointment.scheduledAt.localeCompare(b.appointment.scheduledAt));
   return h('div', { class: 'support-main' },
-    topHead('Appointments', 'Practice callback reminders tied to phone interactions; no destination or notification is stored.'),
+    topHead('Appointments', 'Reminders for staff to call someone back. No one else is notified.'),
     h('div', { class: 'support-metrics', 'aria-label': 'Callback reminder summary' },
       metric('Scheduled reminders', state.data?.contactCenterStats?.scheduledCallbacks ?? 0),
-      metric('Shown here', rows.length),
-      metric('Maximum horizon', '6 days'),
-      metric('Notifications sent', 0)),
+      metric('Shown here', rows.length)),
     h('section', { class: 'support-card' },
       h('div', { class: 'support-card-head' },
-        h('div', {}, h('h2', {}, 'Upcoming callback reminders'), h('p', {}, 'Only the most recent 200 support interactions are loaded into this view.')),
+        h('div', {}, h('h2', {}, 'Coming up')),
         button('Refresh', loadWorkspace, 'support-button support-button-secondary')),
       rows.length
         ? h('div', { class: 'support-record-list' }, ...rows.map((item) => h('article', { class: 'support-record' },
@@ -402,8 +393,7 @@ function appointmentsView() {
           button('Open record', () => pushInteraction(item.id), 'support-button support-button-secondary'))))
         : h('div', { class: 'support-empty' },
           h('strong', {}, 'No callback reminders scheduled'),
-          h('p', {}, 'Open an assigned practice phone interaction to create a staff-only practice reminder.'))),
-    h('div', { class: 'support-panel-warning' }, 'Reminder records expire with their practice interaction after seven days. Live callback operations and caller contact details are not enabled.'));
+          h('p', {}, 'Open a phone request that is assigned to you to add one.'))));
 }
 function guidanceView() {
   const items = state.data?.guidance || [];
@@ -411,35 +401,35 @@ function guidanceView() {
   const guidanceCards = items.filter((item) => item.latestApproved).map((item) => guidanceCard(item, item.latestApproved, false));
   const adminCards = canManage ? items.map((item) => guidanceCard(item, item.latestApproved, true)) : [];
   return h('div', { class: 'support-main' },
-    topHead('Scripts & FAQ', 'Review generic practice examples and agency-published call guidance.',
+    topHead('Scripts and questions', '',
       canManage ? [button('Add agency guidance', () => {
         state.guidanceEditor = { id: null, values: { kind: 'script', title: '', jurisdiction: '', sourceTitle: '', sourceUrl: '', reviewedOn: '', content: '', replacesGuidanceId: '' } };
         render();
       })] : []),
-    h('div', { class: 'support-panel-warning' }, 'Generic examples below are not agency-approved scripts or benefit policy. Only the separately labeled approved guidance has passed an independent agency administrator review.'),
+    h('div', { class: 'support-panel-warning' }, 'The examples below are not your agency’s policy.'),
     state.guidanceEditor ? guidanceEditor(state.guidanceEditor) : null,
     h('section', { class: 'support-card' },
       h('div', { class: 'support-card-head' }, h('div', {},
         h('h2', {}, 'Agency-approved guidance'),
-        h('p', {}, canManage ? 'Published versions are available to staff; pending, withdrawn, and prior revisions are shown to administrators only.' : 'Use only the approved version shown here. Sources and review dates are included with each item.'))),
+        h('p', {}, canManage ? 'Staff see only approved versions.' : 'Use only the approved version shown here.'))),
       canManage ? (adminCards.length ? adminCards : h('div', { class: 'support-empty' },
         h('strong', {}, 'No agency guidance yet'),
-        h('p', {}, 'Add a script or reference article, then have a different agency administrator review it.')))
+        h('p', {}, 'Add one, then ask another administrator to review it.')))
         : (guidanceCards.length ? guidanceCards : h('div', { class: 'support-empty' },
           h('strong', {}, 'No approved agency guidance yet'),
           h('p', {}, 'Ask an agency administrator to publish reviewed call guidance.')))),
     h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Practice scripts'), h('p', {}, 'General examples only; they do not replace local procedures.'))),
+      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Practice scripts'), h('p', {}, 'Examples only'))),
       ...CALL_SCRIPTS.map((script) => h('details', { class: 'support-reference' },
         h('summary', {}, script.title),
         h('ol', {}, ...script.steps.map((step) => h('li', {}, step)))))),
     h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Frequently asked questions'), h('p', {}, 'Answers describe the contact center, not program eligibility.'))),
+      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Frequently asked questions'), h('p', {}, 'About the contact center, not about benefits'))),
       ...SUPPORT_FAQ.map((entry) => h('details', { class: 'support-reference' },
         h('summary', {}, entry.question), h('p', {}, entry.answer)))),
     h('section', { class: 'support-card' },
       h('h2', {}, 'Knowledge base'),
-      h('p', { class: 'support-muted', style: 'margin-top:8px' }, 'Generic FAQs describe the contact center only. Do not use them to answer program eligibility or legal-rights questions.')));
+      h('p', { class: 'support-muted', style: 'margin-top:8px' }, 'Don’t use these to answer questions about benefits or legal rights.')));
 }
 function guidanceEditor(edit) {
   const values = edit.values || {};
@@ -510,8 +500,7 @@ function guidanceCard(item, revision, adminView) {
   const editSource = revision || item.revisions?.[0];
   const renderRevision = (version, status, actions = []) => h('article', { class: 'support-guidance-item' },
     h('div', { class: 'support-card-head' },
-      h('div', {}, h('span', { class: 'support-eyebrow' }, version.kind === 'reference_article' ? 'Reference article' : 'Call script'),
-        h('h3', {}, version.title), h('p', {}, version.jurisdiction)),
+      h('div', {}, h('h3', {}, version.title), h('p', {}, version.jurisdiction)),
       h('div', { class: 'support-actions' },
         chip(status === 'approved' ? 'Approved' : status === 'withdrawn' ? 'Withdrawn' : 'Pending review',
           status === 'approved' ? 'support-chip-good' : 'support-chip-warn'),
@@ -684,8 +673,7 @@ function complianceView() {
   const channelStatusCard = h('section', { class: 'support-card' },
     h('div', { class: 'support-card-head' },
       h('div', {},
-        h('h2', {}, 'Channel capability and provider status'),
-        h('p', {}, 'Provider connection, app capability, agency approvals, and live authorization are separate.'))),
+        h('h2', {}, 'What each channel can do'))),
     h('div', { class: 'support-table-wrap' },
       h('table', { class: 'support-status-table' },
         h('thead', {},
@@ -699,14 +687,11 @@ function complianceView() {
     h('ul', { class: 'support-gate-list' },
       ...channels
         .filter((channel) => channelCapabilities[channel.key]?.detail)
-        .map((channel) => h('li', {}, `${channel.label}: ${channelCapabilities[channel.key].detail}`))),
-    h('p', { class: 'support-muted', style: 'margin-top:12px' },
-      `Contact-center source: ${comms.contactCenter?.source || 'not configured'}; mode: ${comms.contactCenter?.mode || 'unavailable'}.`));
+        .map((channel) => h('li', {}, `${channel.label}: ${channelCapabilities[channel.key].detail}`))));
   const deliveryGateCard = h('section', { class: 'support-card' },
     h('div', { class: 'support-card-head' },
       h('div', {},
-        h('h2', {}, 'Live delivery gates'),
-        h('p', {}, 'All external contact remains disabled until every applicable approval is recorded.'))),
+        h('h2', {}, 'What still blocks real messages'))),
     h('ul', { class: 'support-gate-list' },
       ...(comms.liveDeliveryBlockedBy || []).map((item) => h('li', {}, item))),
     h('p', { class: 'support-muted' },
@@ -714,8 +699,7 @@ function complianceView() {
   const recordingCard = h('section', { class: 'support-card' },
     h('div', { class: 'support-card-head' },
       h('div', {},
-        h('h2', {}, 'Recording and data boundaries'),
-        h('p', {}, 'The current implementation is practice-only.'))),
+        h('h2', {}, 'Recording and what is kept'))),
     h('ul', { class: 'support-gate-list' },
       h('li', {}, `Call recording enabled: ${comms.callRecordingEnabled === true ? 'Yes' : 'No'}.`),
       h('li', {}, `Call transcription enabled: ${comms.callTranscriptionEnabled === true ? 'Yes' : 'No'}.`),
@@ -724,17 +708,13 @@ function complianceView() {
       h('li', {}, 'Agency consent, retention, sender/caller identity, and operations review remain separate release gates.')),
     h('div', { class: 'support-card-head', style: 'margin-top:18px' },
       h('div', {},
-        h('h3', {}, 'Voice authorization gates'),
-        h('p', {}, 'Voice operations are blocked independently from other channels.'))),
+        h('h3', {}, 'What still blocks real calls'))),
     h('ul', { class: 'support-gate-list' },
       ...(comms.liveCallingBlockedBy || []).map((item) => h('li', {}, item))));
 
   return h('div', { class: 'support-main' },
-    topHead('Compliance & safety', 'Current connection state and controls for the contact center.'),
-    liveContactApprovalRegister(),
-    channelStatusCard,
-    deliveryGateCard,
-    recordingCard);
+    topHead('Approvals and safety', 'Nothing is sent or called until every approval is recorded.'),
+    h('div', { class: 'folds' }, foldSection(liveContactApprovalRegister(), { open: true }), foldSection(channelStatusCard), foldSection(deliveryGateCard), foldSection(recordingCard)));
 }
 function liveContactApprovalRegister() {
   const records = state.data?.liveContactApprovals || [];
@@ -854,12 +834,11 @@ function liveContactApprovalRegister() {
     field('Evidence reference', evidenceReference, 'Use an agency record reference, not personal data.'),
     h('div', { class: 'support-actions' },
       h('button', { type: 'submit', class: 'support-button', disabled: state.busy }, 'Save agency approval status')));
-  })() : h('p', { class: 'support-muted' }, 'Staff can review these records; only an agency administrator can update them.');
+  })() : h('p', { class: 'support-muted' }, 'Only an administrator can change these.');
   return h('section', { class: 'support-card' },
     h('div', { class: 'support-card-head' },
       h('div', {},
-        h('h2', {}, 'This agency’s live-contact approval register'),
-        h('p', {}, 'Each channel and purpose has separate consent, retention, sender/caller identity, and operations records.'))),
+        h('h2', {}, 'Your agency’s approvals'))),
     h('div', { class: 'support-table-wrap' },
       h('table', { class: 'support-status-table' },
         h('thead', {}, h('tr', {},
@@ -870,7 +849,7 @@ function liveContactApprovalRegister() {
     form,
     historyView,
     h('p', { class: 'support-panel-warning' },
-      'These agency records do not turn on live messaging or calling. Provider selection, connection checks, and live delivery remain separate.'));
+      'Recording an approval does not turn on real messages or calls.'));
 }
 async function updateLiveContactApproval(input) {
   setBusy(true);
@@ -889,18 +868,18 @@ function performanceView() {
   const recent = state.data?.interactions || [];
   const statuses = ['open', 'awaiting_human', 'escalated', 'resolved'];
   return h('div', { class: 'support-main' },
-    topHead('Performance', 'Counts from practice all-channel support records only; these are not live service-level metrics or staff ratings.'),
+    topHead('Counts', 'Practice records only. Don’t use them to rate staff.'),
     h('div', { class: 'support-metrics', 'aria-label': 'Practice contact-center metrics' },
-      metric('All-channel records', stats.totalInteractions ?? 0),
-      metric('Voice practice calls', stats.activePracticeCalls ?? 0),
-      metric('Awaiting a person', stats.awaitingHuman ?? 0),
+      metric('All', stats.totalInteractions ?? 0),
+      metric('Practice calls', stats.activePracticeCalls ?? 0),
+      metric('Waiting for a person', stats.awaitingHuman ?? 0),
       metric('Scheduled reminders', stats.scheduledCallbacks ?? 0)),
     h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Recent all-channel records by status'), h('p', {}, `Counts below use the ${recent.length} most recently updated records in the current view.`))),
+      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'By status'))),
       h('div', { class: 'support-facts' },
         ...statuses.map((status) => fact(textVal({ status }, 'status'), recent.filter((item) => item.status === status).length)),
         fact('Staff with assigned work', stats.assignedStaff ?? 0))),
-    h('div', { class: 'support-panel-warning' }, 'Do not use practice metrics to assess staff performance, public service levels, or agency compliance.'));
+    h('div', { class: 'support-panel-warning' }, 'Practice counts only.'));
 }
 function detailView(item) {
   if (!item) return h('section', { class: 'support-card support-loading', role: 'status' }, h('span', { class: 'support-skeleton support-skeleton-title' }), h('span', { class: 'support-skeleton' }), h('span', { class: 'visually-hidden' }, 'Loading interaction detail'));
@@ -908,7 +887,7 @@ function detailView(item) {
   const adminLegal = item.category === 'legal_notice';
   const verify = sensitive ? verificationPanel(item, adminLegal) : null;
   return h('div', { class: 'support-main' },
-    h('div', { class: 'support-detail-head' }, h('div', {}, h('span', { class: 'support-eyebrow' }, `Interaction / ${textVal(item, 'queue')}`), h('h1', {}, interactionTitle(item)), h('p', { class: 'support-muted' }, `Record ${item.id}`)),
+    h('div', { class: 'support-detail-head' }, h('div', {}, h('h1', {}, interactionTitle(item)), h('p', { class: 'support-muted' }, `Record ${item.id}`)),
       button('Back to queue', () => pushInteraction(null), 'support-button support-button-secondary')),
     h('section', { class: 'support-card' },
       h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Interaction overview'), h('p', {}, item.source === 'provider_inbound'
@@ -918,7 +897,7 @@ function detailView(item) {
         fact('Status', textVal(item, 'status')), fact('Channel', textVal(item, 'channel')), fact('Category', textVal(item, 'category')),
         fact('Queue', textVal(item, 'queue')), fact('Assigned to', safeName(item.assignedTo)), fact('Language', textVal(item, 'language')),
         fact('Accessibility', textVal(item, 'accessibility')), fact('Created', dateTime(item.createdAt)), fact('Updated', dateTime(item.updatedAt))),
-      h('div', { class: 'support-panel-warning', style: 'margin-top:14px' }, 'Simulation only. No messages are sent or calls placed. Calls are not recorded. No legal notice is delivered.')),
+      h('div', { class: 'support-panel-warning', style: 'margin-top:14px' }, 'Practice only. Nothing is sent, called or recorded.')),
     verify,
     item.source === 'provider_inbound' ? inboundReplyPanel(item) : null,
     item.channel === 'phone' ? phoneCallPanel(item) : null,
@@ -998,7 +977,7 @@ function verificationPanel(item, adminLegal) {
     h('label', { class: 'check', for: 'verify-authority' }, authority, h('span', {}, 'I verified the case authorization.')),
     verifyButton);
   return h('section', { class: 'support-card' },
-    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Staff verification'), h('p', {}, 'Private case details and messages require staff-specific verification.'))),
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Staff verification'), h('p', {}, 'Confirm who you are before you see private details.'))),
     adminLegal && !isAdmin() ? h('div', { class: 'support-panel-warning' }, 'Legal notice verification requires an administrator.') : null,
     active ? h('p', { class: 'support-panel-warning' }, `Verification is active${expires ? ` until ${expires}` : ''}. Use it only for this staff member and this practice interaction.`) :
       h('div', {}, h('p', { class: 'support-muted' }, 'This attestation confirms test identity and case authorization. It expires after 10 minutes.'), form));
@@ -1054,7 +1033,7 @@ function messagePanel(item) {
     item.category === 'legal_notice' ? h('p', { class: 'support-panel-warning' },
       'This simulated support interaction is not a case notice. For a program-case notice draft and independent staff review, use ',
       h('a', { href: '/program-cases.html' }, 'Program cases'), '. No notice is delivered there either.') : null,
-    h('p', { class: 'support-muted' }, 'Never enter real contact information, credentials, codes, or message text.'),
+    h('p', { class: 'support-muted' }, 'Don’t enter real contact details, passwords, codes or messages.'),
     form);
 }
 function phoneCallPanel(item) {
@@ -1088,14 +1067,14 @@ function phoneCallPanel(item) {
       : assignmentBlocked ? 'Assign this phone interaction to yourself before starting or controlling its practice call.' : null;
   return h('section', { class: 'support-card', 'aria-labelledby': 'practice-call-heading' },
     h('div', { class: 'support-card-head' },
-      h('div', {}, h('h2', { id: 'practice-call-heading' }, 'Phone controls'), h('p', {}, 'Practice-only call controls; no live calls are placed.')),
+      h('div', {}, h('h2', { id: 'practice-call-heading' }, 'Phone controls'), h('p', {}, 'Practice only')),
       chip(stateText, active ? 'support-chip-warn' : '')),
     reason ? h('p', { class: 'support-panel-warning' }, reason) : null,
     active && call?.state === 'practice_connected'
       ? h('div', { class: 'support-form-grid support-call-transfer' }, field('Warm transfer to', recipient, 'Transfers ownership to another active staff member.'))
       : null,
     h('div', { class: 'support-actions' }, ...actions),
-    h('p', { class: 'support-muted support-call-note' }, 'No provider is connected. These controls do not dial, hold, transfer, or end a real call. No audio, transcript, phone number, or caller identity is collected.'));
+    h('p', { class: 'support-muted support-call-note' }, 'No real call is made.'));
 }
 async function practiceCallAction(item, action, assignedTo) {
   try {
@@ -1119,7 +1098,7 @@ function assignmentPanel(item) {
     patchInteraction(item, { action: 'handoff', assignedTo: Number(select.value) });
   }, 'support-button support-button-secondary');
   return h('section', { class: 'support-card' },
-    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Ownership & handoff'), h('p', {}, 'Keep the next responsible person visible. Escalations require an administrator to assign or resolve.'))),
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Ownership & handoff'))),
     h('div', { class: 'support-toolbar' }, field('Assign to', select), h('div', { class: 'support-actions' }, assign, handoff)));
 }
 function preferencesPanel(item) {
@@ -1166,7 +1145,7 @@ function historyPanel(item) {
     if (!item.contentLocked && entry.templateId) details.push(`Template: ${(state.data.templates || []).find((t) => t.id === entry.templateId)?.label || entry.templateId}`);
     if (entry.outcome) details.push(textVal(entry, 'outcome'));
     return h('li', {}, h('time', { datetime: entry.at || '' }, dateTime(entry.at)), h('strong', {}, labels.event[entry.event] || entry.event || 'Activity'), h('small', {}, details.join(' · ')));
-  })) : h('div', { class: 'support-empty' }, h('strong', {}, 'No history yet'), h('p', {}, 'Recorded actions appear here; reply text is never copied into history or audit records.'));
+  })) : h('div', { class: 'support-empty' }, h('strong', {}, 'No history yet'), h('p', {}, 'Actions show here. Reply text does not.'));
   return h('section', { class: 'support-card' }, h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'History'), h('p', {}, item.contentLocked ? 'Template details are hidden for this locked interaction.' : 'Audit events only; reply text is kept separate.'))), list);
 }
 function policyView() {
@@ -1203,16 +1182,15 @@ function policyView() {
       state.view = 'policy'; render();
     } catch (error) { showNotice('error', 'Could not save contact center settings', error.message || 'Check the values and try again.'); submit.disabled = false; }
   } },
-    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Response hours'), h('p', {}, 'These are staff response windows only; they do not activate a live contact center.'))),
-    h('div', { class: 'support-form-grid' }, field('Time zone', tz, 'Use a valid IANA time-zone name, such as America/Chicago.'), field('Opens', opens), field('Closes', closes)),
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Response hours'))),
+    h('div', { class: 'support-form-grid' }, field('Time zone', tz, 'For example, America/Chicago'), field('Opens', opens), field('Closes', closes)),
     h('hr', { class: 'support-section-divider' }),
-    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Agency guidance review'), h('p', {}, 'Approved guidance is flagged overdue after this many days from its source review date.'))),
-    field('Review interval (days)', reviewInterval, 'Choose a whole number from 1 to 3650 days. A newly approved revision starts a new interval.'),
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'How often to review scripts'))),
+    field('Review interval (days)', reviewInterval, 'From 1 to 3650 days'),
     h('hr', { class: 'support-section-divider' }), days, roles,
-    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Save contact center settings')));
+    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Save settings')));
   return h('div', { class: 'support-main' },
-    topHead('Contact center settings', 'Administrator controls for response hours and agency guidance review.'),
-    h('div', { class: 'support-panel-warning' }, 'Practice mode is fixed. This setting does not enable external contact, recording, or actual legal notice delivery.'),
+    topHead('Settings', ''),
     form,
     replyContentPolicyPanel());
 }
@@ -1247,7 +1225,7 @@ function replyContentPolicyPanel() {
   } },
     h('div', { class: 'support-card-head' }, h('div', {},
       h('h2', {}, 'Inbound reply content and retention'),
-      h('p', {}, 'Message bodies are off by default. A second agency administrator must approve the purpose, permitted roles, and expiry schedule.'))),
+      h('p', {}, 'Off unless a second administrator approves it.'))),
     !policy.encryptionAvailable ? h('div', { class: 'support-panel-warning' }, 'Reply retention is unavailable because the server encryption key is not configured.') : null,
     policy.active ? h('div', { class: 'support-facts' },
       fact('Status', 'Approved'),
@@ -1275,7 +1253,7 @@ function replyContentPolicyPanel() {
         } catch (error) { showNotice('error', 'Retention was not disabled', error.message || 'Try again.'); }
       }, 'support-button support-button-secondary')) : null,
     h('hr', { class: 'support-section-divider' }),
-    h('p', { class: 'support-muted' }, 'Only encrypted inbound reply text is retained. Sender and destination numbers, raw webhook payloads, and message text are never copied to audit records.'),
+    h('p', { class: 'support-muted' }, 'Replies are kept encrypted. Phone numbers are never kept.'),
     h('div', { class: 'support-form-grid' },
       field('Approved purpose', purpose, 'State why staff need the inbound message content.'),
       field('Retention schedule (days)', retentionDays, 'Choose a maximum from 1 to 3650 days. Expiration is calculated from receipt.')),
@@ -1315,7 +1293,6 @@ async function start() {
     loading.hidden = true;
     page.hidden = false;
     root.replaceChildren(h('section', { class: 'support-role-block', role: 'alert' },
-      h('span', { class: 'support-eyebrow' }, 'Staff session unavailable'),
       h('h1', {}, 'Sign-in is required'),
       h('p', {}, error.message || 'Refresh the page or sign in again.')));
     return;

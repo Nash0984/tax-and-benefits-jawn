@@ -33,9 +33,8 @@ export default function PartnerAccess() {
 
   if (!isSignedIn) {
     return <section className="workspace-entry box">
-      <p className="workspace-entry-label">Community partner access</p>
       <h1>Sign in to accept your invitation</h1>
-      <p>Use the account with the same verified work email that received the invitation. After signing in, return here and enter the one-time code.</p>
+      <p>Use the work email that got the invitation.</p>
       <div className="button-row">
         <a className="usa-button button" href={accountLink('/sign-in', agencyId)}>Sign in</a>
         <a className="usa-button usa-button--outline button button-secondary" href={accountLink('/sign-up', agencyId)}>Create an account</a>
@@ -45,9 +44,8 @@ export default function PartnerAccess() {
 
   if (!AGENCY_ID_PATTERN.test(agencyId)) {
     return <section className="workspace-entry box">
-      <p className="workspace-entry-label">Community partner access</p>
       <h1>Open your agency’s invitation link</h1>
-      <p>The invitation is tied to the agency that issued it. Ask that agency to send you its partner access link.</p>
+      <p>Ask the agency to send you the link.</p>
     </section>;
   }
 
@@ -74,9 +72,7 @@ export default function PartnerAccess() {
   }
 
   return <section className="workspace-entry box">
-    <p className="workspace-entry-label">Community partner access</p>
     <h1>Accept your partner invitation</h1>
-    <p>Your account is linked to the partner organization that invited you. The organization’s signing key separately verifies evidence sent through the portal.</p>
     {error && <p className="message message-error" role="alert">{error}</p>}
     {success ? <div className="message message-success" role="status">
       <p>{success}</p>
@@ -85,12 +81,12 @@ export default function PartnerAccess() {
       <div className="field">
         <label className="usa-label" htmlFor="partner-access-name">Your name</label>
         <input className="usa-input input input-wide" id="partner-access-name" name="displayName" autoComplete="name" required maxLength={100} />
-        <span className="usa-hint hint">This name appears in your partner organization’s access list.</span>
+        <span className="usa-hint hint">Your organization will see this name.</span>
       </div>
       <div className="field">
         <label className="usa-label" htmlFor="partner-access-code">One-time invitation code</label>
         <input className="usa-input input input-wide" id="partner-access-code" name="code" type="password" autoComplete="off" inputMode="text" required maxLength={43} pattern="[A-Za-z0-9_-]{43}" />
-        <span className="usa-hint hint">The code expires after 30 minutes and works once. It must match the verified email on your account.</span>
+        <span className="usa-hint hint">It works once, for 30 minutes.</span>
       </div>
       <button className="usa-button" type="submit" disabled={busy}>
         {busy ? 'Checking invitation…' : 'Accept invitation'}

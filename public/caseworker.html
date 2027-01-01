@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Review submitted income verification cases, documents, and Cited SNAP Rule checks.">
-  <title>Case manager</title>
+  <meta name="description" content="Review reported income, documents and SNAP rule checks.">
+  <title>SNAP income</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/portfolio-proof-help.css">
@@ -18,15 +18,13 @@
         <span id="caseworker-name"></span>
         <a class="banner-link" href="/programs/index.html">Program directory</a>
         <a class="banner-link" href="/program-cases.html">Program cases</a>
-        <a class="banner-link" id="vita-practice-link" href="/vita-practice" hidden>VITA test workflow</a>
-        <a class="banner-link" id="ai-provider-settings-link" href="/ai-provider-settings.html" hidden>AI provider settings</a>
+        <a class="banner-link" id="vita-practice-link" href="/vita-practice" hidden>VITA practice</a>
+        <a class="banner-link" id="ai-provider-settings-link" href="/ai-provider-settings.html" hidden>AI settings</a>
         <a class="banner-link" href="/support.html">Contact center</a>
-        <a class="banner-link" id="staff-management-link" href="/staff-management.html" hidden>Staff management</a>
+        <a class="banner-link" id="staff-management-link" href="/staff-management.html" hidden>Staff</a>
         <a class="banner-link" href="/review.html">Partner review</a>
-        <a class="banner-link" id="policy-control-link" href="/policy-admin.html" hidden>Policy control</a>
-        <a class="banner-link" href="/program-policy.html">Program policy versions</a>
-        <button type="button" class="usa-button usa-button--outline usa-button--inverse banner-button" id="verify-audit">Check audit log</button>
-        <span id="audit-status" role="status"></span>
+        <a class="banner-link" id="policy-control-link" href="/policy-admin.html" hidden>SNAP policy</a>
+        <a class="banner-link" href="/program-policy.html">Program policy</a>
         <button type="button" class="usa-button usa-button--outline usa-button--inverse banner-button" id="sign-out">Sign out</button>
       </div>
     </div>
@@ -38,6 +36,10 @@
         <p id="queue-summary"></p>
       </div>
       <div id="queue-list"></div>
+      <div class="queue-foot">
+        <button type="button" class="usa-button usa-button--unstyled" id="verify-audit">Check the audit log</button>
+        <span id="audit-status" role="status"></span>
+      </div>
     </nav>
     <main class="detail" id="detail" tabindex="-1"></main>
   </div>

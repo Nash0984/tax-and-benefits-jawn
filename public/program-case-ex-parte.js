@@ -187,7 +187,7 @@ export function renderExParteStarter(view, context) {
 
   const submit = h('button', { type: 'submit', class: 'button' }, 'Run Medicaid ex parte renewal review');
   const form = h('form', { class: 'pc-form pc-ex-parte-form' },
-    h('p', { class: 'pc-muted' }, 'Checks case-scoped information and staff-verified agency sources under 42 CFR § 435.916 before requesting information from the resident. This never records an automatic approval or denial.'),
+    h('p', { class: 'pc-muted' }, 'Checks what the agency already holds before asking the resident (42 CFR § 435.916). Staff still decide.'),
     h('div', { class: 'pc-field-grid' },
       field(pathway.id, 'Medicaid pathway', pathway),
       field(effectiveOn.id, 'Renewal effective date', effectiveOn)),
@@ -286,7 +286,7 @@ export function renderRenewalOperationsReport() {
     h('div', { class: 'pc-panel-head' },
       h('div', {},
         h('h3', {}, 'Renewal operations report'),
-        h('p', { class: 'pc-muted' }, 'Measured counts and elapsed processing times from recorded agency renewal events. No projected savings or inferred staff hours are shown.')),
+        h('p', { class: 'pc-muted' }, 'Counts and times from renewals recorded in this app.')),
       refreshButton),
     status,
     body);

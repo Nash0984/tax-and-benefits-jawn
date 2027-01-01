@@ -17,11 +17,9 @@ async function start() {
         h('strong', {}, 'Agency administrator access required'),
         h('p', {}, session.isPlatformOwner
           ? 'Platform owner access allows casework but does not replace an agency administrator for this change.'
-          : 'Only this agency’s administrators can change its public identity. Ask an agency administrator if you need help.')));
+          : 'Ask your agency administrator to make this change.')));
       return;
     }
-    document.getElementById('agency-branding-admin-note').textContent =
-      'These settings apply only to this agency. Names, logos, and colors do not change access permissions, program identifiers, rules, or case records.';
     await mountAgencyBrandingEditor(root);
   } catch (error) {
     loading.hidden = true;

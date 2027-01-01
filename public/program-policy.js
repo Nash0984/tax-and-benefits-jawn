@@ -1,4 +1,5 @@
-import { counted } from './program-names.js';
+import { counted, packageName } from './program-names.js';
+import { foldRow } from './folds.js';
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
 import { mountProgramReferenceCoverage } from './program-reference-coverage.js';
 import { mountProgramReferenceSuggestions } from './program-reference-suggestions.js';
@@ -59,52 +60,60 @@ function fieldControl(definition, prefix) {
 function renderSelectedSource() {
   const item = selectedPackage();
   if (!item) {
-    $('selected-source').textContent = 'Select a source package to inspect its declared inputs.';
+    $('selected-source').hidden = true;
     parameterFields.replaceChildren();
     return;
   }
   const parameterDefs = parameterDefinitions(item);
-  $('selected-source').replaceChildren(
-    h('strong', {}, `${item.programCode} · ${item.jurisdictionCode}`),
-    h('span', {}, `${counted(item.ruleCount ?? item.rules?.length ?? 0, 'named rule')} · Source ${item.hash || item.sourceRevision || 'hash not supplied'}`),
-    h('span', {}, `${scenarioDefinitions(item).length} non-parameter inputs for test scenarios`),
-  );
+  $('selected-source').hidden = false;
+  $('selected-source').textContent = counted(item.ruleCount ?? item.rules?.length ?? 0, 'rule');
   parameterFields.replaceChildren(...(parameterDefs.length ? parameterDefs.map((definition) => {
     const { inputId, control } = fieldControl(definition, 'parameter');
-    return h('div', { class: 'field' }, h('label', { for: inputId }, `${fieldLabel(definition.name)} · ${definition.type}`),
-      control, h('span', { class: 'hint' }, `Source symbol: ${definition.name}. Enter a source-backed value in its declared unit; none is inferred.`));
-  }) : [h('p', { class: 'pp-empty' }, 'This package declares no policy parameters. Only those explicitly marked policy_parameter are editable here.')]));
+    return h('div', { class: 'field' }, h('label', { for: inputId }, fieldLabel(definition.name)),
+      control, h('span', { class: 'hint' }, 'Use the unit in the source.'));
+  }) : [h('p', { class: 'pp-empty' }, 'This program has no values to change here.')]));
 }
 
 function renderCatalog() {
   const all = Array.isArray(catalog.packages) ? catalog.packages : [];
   const eligible = all.filter((item) => packageCurrent(item) && !item.usesVerifiedReferences);
-  packageSelect.replaceChildren(h('option', { value: '' }, eligible.length ? 'Choose a current mapped package' : 'No current mapped packages available'),
-    ...eligible.map((item) => h('option', { value: item.id }, `${item.programCode} · ${item.jurisdictionCode}${packagePeriodLabel(item, eligible)} · ${item.ruleCount ?? item.rules?.length ?? 0} rules`)));
+  packageSelect.replaceChildren(h('option', { value: '' }, eligible.length ? 'Choose a program' : 'No programs available'),
+    ...eligible.map((item) => h('option', { value: item.id }, `${packageName(item)}${packagePeriodLabel(item, eligible)}`)));
   const requested = new URLSearchParams(location.search).get('package');
   if (eligible.some((item) => item.id === requested)) packageSelect.value = requested;
   packageSelect.disabled = !eligible.length || !session?.user || !isAdmin();
   $('stage-button').disabled = packageSelect.disabled;
-  catalogList.replaceChildren(...(all.length ? all.map((item) => {
-    const current = item.current === true;
-    const packageDisclosure = h('details', { class: 'pp-evidence' }, h('summary', {}, 'Required facts and package disclosures'),
-      h('p', {}, `Required facts: ${requiredFields(item).map((field) => `${field.name} (${field.type}, ${field.role}${field.minimum !== undefined ? `, minimum ${field.minimum}` : ''})`).join('; ') || 'None listed.'}`),
-      item.manualRules?.length ? h('ul', {}, item.manualRules.map((rule) => h('li', {}, `${rule.ruleName || rule.key || 'Manual review'} — ${rule.reason || 'Reason not supplied.'}`))) : null,
-      item.rules?.length ? h('div', {}, item.rules.map((rule) => h('p', {}, `${rule.ruleName || rule.key || 'Named rule'} · ${rule.statutoryCitation || 'Citation not supplied'} · Effective ${rule.effectiveDate || 'not supplied'}${rule.effectiveThrough ? ` through ${rule.effectiveThrough}` : ''}`))) : null,
-      item.executionIssue ? h('p', { class: 'message message-warning' }, `Execution issue: ${item.executionIssue}`) : null,
-      item.scopeIssue ? h('p', { class: 'message message-warning' }, `Scope review needed: ${item.scopeIssue}`) : null);
-    return h('article', { class: 'pp-inspect-item' },
-      h('h3', {}, `${item.programCode || 'Source'} · ${item.jurisdictionCode || 'Jurisdiction unavailable'}`),
-      h('p', {}, `${current ? 'Current source' : 'Past version'} · ${counted(item.ruleCount ?? item.rules?.length ?? 0, 'named rule')} · ID ${item.id}`),
-      item.current === false ? h('p', { class: 'pp-muted' }, 'Retained for case history; not offered for new cases or new policy stages.') : null,
-      item.usesVerifiedReferences && isAdmin() ? h('a', { href: '#reference-coverage' }, 'Check reference date coverage') : null,
-      item.usesVerifiedReferences && !$('reference-publication').hidden
-        ? h('p', {}, h('a', { href: '#reference-publication' }, 'Review and publish this agency’s tables')) : null,
-      item.usesVerifiedReferences ? h('p', {}, h('a', { href: '#reference-suggestions' }, 'Suggest a rule correction')) : null,
-      item.scopeIssue ? h('p', { class: 'message message-warning' }, `Review needed: ${item.scopeIssue}`) : null,
-      packageDisclosure);
-  }) : [h('div', { class: 'pp-empty' }, 'No source packages were returned by the catalog.')]));
+  drawCatalog();
   renderSelectedSource();
+}
+
+/** One program's rules, in full, for the person who opens it. */
+function catalogRow(item) {
+  const facts = requiredFields(item).map((field) => `${fieldLabel(field.name)}${field.minimum !== undefined ? `, at least ${field.minimum}` : ''}`);
+  return foldRow(packageName(item), { value: item.scopeIssue || item.executionIssue ? 'Needs review' : item.current === true ? 'In use' : 'Past version' },
+    item.scopeIssue ? h('p', { class: 'message message-warning' }, `Needs review: ${item.scopeIssue}`) : null,
+    item.executionIssue ? h('p', { class: 'message message-warning' }, `Cannot run: ${item.executionIssue}`) : null,
+    item.rules?.length ? h('ul', {}, item.rules.map((rule) => h('li', {}, h('strong', {}, rule.ruleName || rule.key || 'Rule'),
+      ` ${rule.statutoryCitation || 'No citation.'}${rule.effectiveDate ? ` From ${rule.effectiveDate}${rule.effectiveThrough ? ` through ${rule.effectiveThrough}` : ''}.` : ''}`))) : null,
+    item.manualRules?.length ? h('div', {}, h('h3', {}, 'Staff must check'), h('ul', {}, item.manualRules.map((rule) =>
+      h('li', {}, h('strong', {}, rule.ruleName || rule.key || 'Manual review'), ` ${rule.reason || ''}`)))) : null,
+    h('p', {}, h('strong', {}, 'Facts needed: '), facts.join('; ') || 'None.'),
+    item.usesVerifiedReferences ? h('p', {}, isAdmin() ? [h('a', { href: '#reference-coverage' }, 'Check dates'), '. '] : null,
+      $('reference-publication').hidden ? null : [h('a', { href: '#reference-publication' }, 'Publish tables'), '. '],
+      h('a', { href: '#reference-suggestions' }, 'Report a problem'), '.') : null,
+    h('p', { class: 'pp-muted' }, item.id));
+}
+
+const CATALOG_SHOWN = 25;
+/** Hundreds of programs are drawn only when someone opens the list, and only the ones that match. */
+function drawCatalog() {
+  if (!$('rule-catalog').querySelector('details').open) return;
+  const all = Array.isArray(catalog.packages) ? catalog.packages : [];
+  const words = $('catalog-search').value.trim().toLowerCase().split(/[\s,]+/).filter(Boolean);
+  const matching = all.filter((item) => words.every((word) => `${packageName(item)} ${item.programCode} ${item.jurisdictionCode} ${item.title ?? ''}`.toLowerCase().includes(word)))
+    .sort((a, b) => Number(b.current === true) - Number(a.current === true));
+  $('catalog-count').textContent = matching.length > CATALOG_SHOWN ? `Showing ${CATALOG_SHOWN} of ${matching.length}. Type a program or place to narrow the list.` : `${matching.length} found.`;
+  catalogList.replaceChildren(...matching.slice(0, CATALOG_SHOWN).map(catalogRow));
 }
 
 function scenarioRow(index, definitions) {
@@ -115,17 +124,17 @@ function scenarioRow(index, definitions) {
     return { definition, control, inputId };
   });
   const facts = h('div', { class: 'pp-field-grid' }, factsControls.map(({ definition, control, inputId }) =>
-    h('div', { class: 'field' }, h('label', { for: inputId }, `${fieldLabel(definition.name)} · ${definition.type}`), control)));
+    h('div', { class: 'field' }, h('label', { for: inputId }, fieldLabel(definition.name)), control)));
   const expected = h('select', { class: 'input input-wide', required: true, 'aria-label': `Scenario ${index + 1} expected outcome` },
-    h('option', { value: '' }, 'Choose expected outcome'),
-    h('option', { value: '0' }, '0 · All encoded checks met'),
-    h('option', { value: '1' }, '1 · One or more checks not met'));
-  const remove = h('button', { type: 'button', class: 'button button-secondary' }, 'Remove scenario');
+    h('option', { value: '' }, 'Choose'),
+    h('option', { value: '0' }, 'All checks met'),
+    h('option', { value: '1' }, 'One or more checks not met'));
+  const remove = h('button', { type: 'button', class: 'button button-secondary' }, 'Remove');
   return { name, expected, factsControls, node: h('div', { class: 'pp-scenario' },
-    h('div', {}, h('label', { class: 'pp-row-label' }, `Scenario ${index + 1}`, h('span', { class: 'hint' }, 'Boundary test case')),
+    h('div', {}, h('label', { class: 'pp-row-label' }, `Example ${index + 1}`),
       name, remove),
-    h('div', {}, h('span', { class: 'pp-row-label' }, 'Non-parameter source facts'), facts),
-    h('div', {}, h('label', { class: 'pp-row-label' }, 'Expected outcome'), expected)) };
+    h('div', {}, h('span', { class: 'pp-row-label' }, 'Facts'), facts),
+    h('div', {}, h('label', { class: 'pp-row-label' }, 'Expected result'), expected)) };
 }
 
 function scenarioPayload(form, rowData) {
@@ -221,7 +230,7 @@ function renderPolicy(item) {
         if (scenarios.length >= 20) return;
         scenarios.push({});
         drawScenarios();
-      } }, 'Add test scenario');
+      } }, 'Add an example');
     function drawScenarios() {
       rows.length = 0;
       rows.push(...scenarios.map((_, index) => scenarioRow(index, scenarioDefinitions(pkg))));
@@ -237,8 +246,8 @@ function renderPolicy(item) {
       });
     }
     drawScenarios();
-    testForm.append(h('h3', {}, 'Boundary test scenarios'), scenarioContainer, addScenario,
-      h('button', { class: 'button button-secondary', type: 'submit' }, 'Run Z3 boundary test'));
+    testForm.append(h('h3', {}, 'Test with examples'), scenarioContainer, addScenario,
+      h('button', { class: 'button button-secondary', type: 'submit' }, 'Run the test'));
     testForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (scenarios.length < 2 || scenarios.length > 20) return;
@@ -250,11 +259,11 @@ function renderPolicy(item) {
       }
       const button = testForm.querySelector('button[type="submit"]');
       button.disabled = true;
-      setStatus('Running exact-package tests. No policy is activated by this step.');
+      setStatus('Running the test…');
       try {
         await api(`/api/admin/program-policies/${encodeURIComponent(item.id)}/test`, { method: 'POST', body: { scenarios: payload } });
         await loadPolicies();
-        setStatus('Test response saved. Review each solver result before activation.');
+        setStatus('Test saved. Check each result before you activate.');
       } catch (error) {
         button.disabled = false;
         report(testTarget, 'error', 'Boundary test did not complete', error.message);
@@ -266,35 +275,35 @@ function renderPolicy(item) {
   if (isAdmin() && item.status === 'tested' && latest?.passed && latest.contentHash === item.contentHash) {
     if (sameStartActive.length && (!priorActive || priorSequenceUnavailable)) {
       controls.push(h('p', { class: 'message message-warning' },
-        'An active version already has this package and effective date, but its activation sequence is unavailable. The prior version cannot be safely identified for correction.'));
+        'A version with this start date is already in use, and we can’t tell which one it would replace.'));
     } else {
       const review = h('input', { type: 'checkbox', required: true, id: `review-${item.id}` });
       const correctionReview = priorActive
         ? h('label', { class: 'check', for: `correction-${item.id}` },
           h('input', { type: 'checkbox', id: `correction-${item.id}`, required: true }),
-          h('span', {}, `I confirm this is a same-effective-date correction and explicitly supersedes ${priorActive.label} (${priorActive.id}), active sequence ${priorActive.activation.sequence}.`))
+          h('span', {}, `This corrects and replaces ${priorActive.label} (${priorActive.id}), which has the same start date.`))
         : null;
-      const activate = h('button', { type: 'submit', class: 'button' }, 'Explicitly activate this version');
+      const activate = h('button', { type: 'submit', class: 'button' }, 'Start using this version');
       const form = h('form', { class: 'pp-form', onsubmit: async (event) => {
         event.preventDefault();
         if (!review.checked) { review.focus(); return; }
         const correction = priorActive ? $(`correction-${item.id}`) : null;
         if (priorActive && !correction.checked) { correction.focus(); return; }
         activate.disabled = true;
-        setStatus('Activating the exact tested content hash…');
+        setStatus('Starting…');
         const body = { contentHash: item.contentHash };
         if (priorActive) body.supersedesPolicyId = priorActive.id;
         try {
           await api(`/api/admin/program-policies/${encodeURIComponent(item.id)}/activate`, { method: 'POST', body });
           await loadPolicies();
-          setStatus('Policy activated. The prior version remains in the supersession history.');
+          setStatus('This version is now in use. The one before it is kept.');
         } catch (error) {
           activate.disabled = false;
-          report(testTarget, 'error', 'Activation did not complete', error.message);
+          report(testTarget, 'error', 'The version did not start', error.message);
           setStatus(error.message, true);
         }
       } }, correctionReview,
-      h('label', { class: 'check', for: review.id }, review, h('span', {}, 'I reviewed the primary citation, source scope, effective dates, test results, proof, and manual requirements. This is human review, not legal approval.')),
+      h('label', { class: 'check', for: review.id }, review, h('span', {}, 'I checked the source, the dates, the test results and anything staff must do by hand. This is a staff review, not legal approval.')),
       activate);
       controls.push(form);
     }
@@ -302,22 +311,20 @@ function renderPolicy(item) {
   const supersededPolicy = policies.find((policy) => policy.id === item.activation?.supersedesPolicyId);
   const supersedingVersions = policies.filter((policy) => policy.activation?.supersedesPolicyId === item.id)
     .sort((a, b) => Number(b.activation?.sequence || 0) - Number(a.activation?.sequence || 0));
-  return h('article', { class: 'pp-version' },
-    h('div', { class: 'pp-version-head' }, h('h3', {}, item.label || 'Policy version'), h('span', { class: 'pp-status-chip', 'data-status': item.status }, item.status || 'status unavailable')),
-    h('p', {}, `${item.packageId} · ${pkg?.programCode || 'Source unavailable'} · ${pkg?.jurisdictionCode || 'Jurisdiction unavailable'}`),
-    h('p', {}, `Effective ${item.effectiveFrom || 'date unavailable'} through ${dateLabel(item.effectiveTo)} · Created ${item.createdAt ? new Date(item.createdAt).toLocaleString() : 'time unavailable'}`),
-    h('p', { class: 'pp-muted' }, `Staged by ${actorLabel(item.stagedBy)}.`),
-    h('p', {}, `Source citation: ${item.citation || 'Not supplied'}`),
-    h('p', {}, `Reason: ${item.note || 'Not supplied'}`),
-    h('p', { class: 'pp-muted' }, `Package hash: ${item.packageHash || 'Not supplied'} · Content hash: ${item.contentHash || 'Not supplied'}`),
-    !current ? h('p', { class: 'message message-warning' }, 'The exact source package is no longer current or available. This version remains visible for history, but cannot be tested or activated.') : null,
-    h('details', { class: 'pp-evidence' }, h('summary', {}, 'Exact policy parameters'),
+  return foldRow(item.label || 'Policy version', { note: pkg ? packageName(pkg) : '',
+    value: h('span', { class: 'pp-status-chip', 'data-status': item.status }, String(item.status || 'status unavailable').replaceAll('_', ' ')), open: item.status !== 'active' },
+    h('p', {}, `${item.effectiveFrom || 'Date unavailable'} through ${dateLabel(item.effectiveTo)}`),
+    h('p', {}, h('strong', {}, 'Source: '), item.citation || 'Not supplied'),
+    h('p', {}, h('strong', {}, 'Reason: '), item.note || 'Not supplied'),
+    !current ? h('p', { class: 'message message-warning' }, 'These rules are no longer in use, so this version cannot be tested or activated.') : null,
+    h('details', { class: 'pp-evidence' }, h('summary', {}, 'Values and record'),
+      h('p', { class: 'pp-muted' }, `Added by ${actorLabel(item.stagedBy)}${item.createdAt ? `, ${new Date(item.createdAt).toLocaleString()}` : ''}. Rules ${item.packageHash || 'not supplied'}. Content ${item.contentHash || 'not supplied'}.`),
       h('pre', {}, JSON.stringify(item.parameters || {}, null, 2))),
-    h('details', { class: 'pp-evidence' }, h('summary', {}, 'Activation and retained supersession history'),
-      item.activation ? h('p', {}, `Activated by ${actorLabel(item.activation.actor)} · sequence ${item.activation.sequence ?? 'not supplied'}${supersededPolicy ? ` · explicitly supersedes ${supersededPolicy.label} (${supersededPolicy.id})` : item.activation.supersedesPolicyId ? ` · supersedes policy ${item.activation.supersedesPolicyId}` : ''}.`)
-        : h('p', {}, 'This version has not been activated.'),
-      supersedingVersions.length ? h('div', {}, h('strong', {}, 'Later same-date corrections'),
-        supersedingVersions.map((policy) => h('p', {}, `${policy.label || policy.id} · activation sequence ${policy.activation?.sequence ?? 'not supplied'} · prior version retained.`)))
+    h('details', { class: 'pp-evidence' }, h('summary', {}, 'When it started'),
+      item.activation ? h('p', {}, `Started by ${actorLabel(item.activation.actor)}, number ${item.activation.sequence ?? 'not supplied'}.${supersededPolicy ? ` Replaces ${supersededPolicy.label} (${supersededPolicy.id}).` : item.activation.supersedesPolicyId ? ` Replaces ${item.activation.supersedesPolicyId}.` : ''}`)
+        : h('p', {}, 'Not in use yet.'),
+      supersedingVersions.length ? h('div', {}, h('strong', {}, 'Corrected later by'),
+        supersedingVersions.map((policy) => h('p', {}, `${policy.label || policy.id}, number ${policy.activation?.sequence ?? 'not supplied'}`)))
         : null),
     item.tests?.map(renderTest),
     ...controls,
@@ -329,8 +336,8 @@ async function loadPolicies() {
   try {
     const result = await api('/api/program-cases/policies');
     policies = Array.isArray(result?.policies) ? result.policies : [];
-    policyList.replaceChildren(...(policies.length ? policies.map(renderPolicy) : [h('div', { class: 'pp-empty' },
-      'No program policy versions have been staged for this agency. Stage a source-backed version to begin.')]));
+    policyList.replaceChildren(policies.length ? h('div', { class: 'folds' }, policies.map(renderPolicy))
+      : h('p', { class: 'pp-empty' }, 'No versions yet.'));
     policyList.setAttribute('aria-busy', 'false');
   } catch (error) {
     policyList.replaceChildren(h('div', { class: 'message message-error', role: 'alert' }, h('strong', {}, 'Policy versions could not be loaded'),
@@ -348,7 +355,7 @@ async function load() {
     wireSignOut($('sign-out'));
     if (!isAdmin()) {
       $('stage-form').hidden = true;
-      setStatus('Administrator access is required to stage, test, or activate policy versions. Staff may inspect policy history below.');
+      setStatus('Only an administrator can add or activate a version.');
     } else {
       mountProgramReferenceCoverage($('reference-coverage'), $('reference-coverage-content'));
     }
@@ -363,7 +370,7 @@ async function load() {
         $('agency-policy-publishers').hidden = false;
         mountReferencePublishers($('agency-policy-publishers-content'), referencePublication);
       } else {
-        setStatus('Your agency has granted you reviewed table publishing. Other policy versions still require an administrator.');
+        setStatus('You can publish tables. Only an administrator can add other versions.');
       }
     }
     mountProgramReferenceSuggestions($('reference-suggestions'), $('reference-suggestions-content'),
@@ -380,6 +387,8 @@ async function load() {
 }
 
 packageSelect.addEventListener('change', renderSelectedSource);
+$('catalog-search').addEventListener('input', drawCatalog);
+$('rule-catalog').querySelector('details').addEventListener('toggle', drawCatalog);
 $('stage-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const pkg = selectedPackage();
@@ -396,19 +405,19 @@ $('stage-form').addEventListener('submit', async (event) => {
   if (to && to < from) { $('effective-to').focus(); report($('stage-feedback'), 'error', 'Date range is invalid', 'Effective through must be the same date or later than effective from.'); return; }
   const button = $('stage-button');
   button.disabled = true;
-  setStatus('Staging a new immutable version…');
+  setStatus('Saving the version…');
   try {
     const item = await api('/api/admin/program-policies', { method: 'POST', body: {
       packageId: pkg.id, label: $('policy-label').value.trim(), effectiveFrom: from, effectiveTo: to,
       parameters, citation: $('citation').value.trim(), note: $('stage-reason').value.trim(),
     } });
-    report($('stage-feedback'), 'success', 'Policy version staged', `${item.label} is saved as ${item.status}. A passing test and explicit human activation are still required.`);
+    report($('stage-feedback'), 'success', 'Version saved', 'Test it, then activate it.');
     $('stage-form').reset();
     renderSelectedSource();
     await loadPolicies();
-    setStatus('Version staged. Review its exact hash, test evidence, and source before activation.');
+    setStatus('Version saved.');
   } catch (error) {
-    report($('stage-feedback'), 'error', 'Policy version was not staged', error.message);
+    report($('stage-feedback'), 'error', 'The version was not saved', error.message);
     setStatus(error.message, true);
   } finally { button.disabled = false; }
 });

@@ -182,8 +182,7 @@ function showRestrictedAccess(message) {
   state.loading = false;
   document.getElementById('staff-page').replaceChildren(
     h('section', { class: 'staff-role-block', role: 'alert', tabindex: '-1', id: 'staff-restricted' },
-      h('span', { class: 'staff-kicker' }, 'Restricted access'),
-      h('h1', {}, 'Staff management is for agency admins'),
+      h('h1', {}, 'Only agency administrators can open this page'),
       h('p', {}, message),
       h('p', {}, h('a', { href: '/caseworker.html' }, 'Return to cases')),
     ),
@@ -235,7 +234,7 @@ async function start() {
     return;
   }
 
-  applyAgencyBranding(session, { pageLabel: 'Staff management' });
+  applyAgencyBranding(session, { pageLabel: 'Staff' });
   state.actor = session.user;
   document.getElementById('staff-loading').hidden = true;
   document.getElementById('staff-page').hidden = false;

@@ -36,7 +36,7 @@ function addRow(row) {
 // Step 1: select an organization already linked to this person's account.
 function identitySection() {
   const status = h('p', { class: 'section-note', role: 'status' }, state.keyNotice || (state.key
-    ? 'Organization key loaded in this tab. It is not uploaded. Clear it before leaving a shared device.' : 'No organization key loaded.'));
+    ? 'Key ready. It stays on this device. Clear it when you finish.' : 'No organization key loaded.'));
   const partnerId = h('select', { class: 'input input-wide', id: 'partner-id', name: 'partnerId', required: true },
     state.memberships.map((membership) => h('option', { value: membership.partnerId }, membership.partnerName)));
   partnerId.value = state.partnerId;
@@ -51,7 +51,7 @@ function identitySection() {
     state.batchId = newBatchId();
     state.nextLine = 1;
     keyFile.value = '';
-    state.keyNotice = 'Organization changed. Load the matching organization signing key.';
+    state.keyNotice = 'Now load this organization’s key.';
     status.textContent = state.keyNotice;
     render();
   });
@@ -63,7 +63,7 @@ function identitySection() {
     if (!file) { status.textContent = 'No organization key loaded.'; render(); return; }
     try {
       state.key = await importPrivateKey(await file.text());
-      status.textContent = 'Organization key loaded in this tab. It is not uploaded. Clear it before leaving a shared device.';
+      status.textContent = 'Key ready. It stays on this device. Clear it when you finish.';
     } catch (error) {
       state.keyNotice = error.message;
       status.textContent = error.message;
@@ -72,8 +72,8 @@ function identitySection() {
   });
   return h('section', { class: 'section' }, h('h2', {}, '1. Your partner organization'),
     h('div', { class: 'form-grid' },
-      field('partner-id', 'Organization', partnerId, 'Only organizations that granted your account access appear here.'),
-      field('key-file', 'Organization signing key', keyFile, 'Use the private key provided by your organization. It signs evidence but does not sign you in.')),
+      field('partner-id', 'Organization', partnerId, ''),
+      field('key-file', 'Organization signing key', keyFile, 'The private key file your organization gave you')),
     status, h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
       state.key = null; state.keyNotice = ''; state.partnerId = ''; state.rows = []; state.confirmed = false;
       keyFile.value = ''; partnerId.value = state.memberships[0]?.partnerId ?? ''; state.partnerId = partnerId.value;
@@ -85,7 +85,7 @@ function identitySection() {
 function sheetSection() {
   const file = h('input', { class: 'input input-wide', id: 'sheet-file', type: 'file', accept: '.csv,text/csv' });
   const note = h('p', { class: 'section-note', role: 'status' },
-    'Choose a CSV with columns personId, month (YYYY-MM), activity and hours (optional: activityDescription, consentReference). It is read in this browser; rows are sent only after you review and confirm them.');
+    'A CSV file with personId, month (YYYY-MM), activity and hours. You can add activityDescription and consentReference. Nothing is sent until you confirm.');
   file.addEventListener('change', async () => {
     const chosen = file.files[0];
     if (!chosen) return;
@@ -130,14 +130,14 @@ function sheetSection() {
     h('details', { class: 'disclosure' },
       h('summary', {}, 'Paste person handoff from consent page'),
       h('div', { class: 'disclosure-body' },
-        field('h-handoff-packet', 'Handoff JSON packet', handoffText, 'Prefills the person ID and consent reference without storing diagnoses or free text.'),
+        field('h-handoff-packet', 'Handoff JSON packet', handoffText, 'Fills in the person ID and consent reference'),
         h('div', { class: 'button-row' }, applyHandoff), handoffStatus)),
     h('div', { class: 'form-grid' },
       field('h-person', 'Person ID', personId),
       field('h-consent-reference', 'Consent reference (optional)', consentReference),
       field('h-month', 'Month', month),
       field('h-activity', 'Activity', activity),
-      field('h-activity-description', 'Activity description category (optional)', activityDescription, 'Select a controlled category. Do not enter health or personal details.'),
+      field('h-activity-description', 'Activity description category (optional)', activityDescription, 'No health or personal details'),
       field('h-hours', 'Hours', hours)),
     h('div', { class: 'button-row' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Add this row')));
   manual.addEventListener('submit', (event) => {
@@ -162,8 +162,8 @@ function exemptionSection() {
   const startsOn = h('input', { class: 'input', id: 'x-start', type: 'date' });
   const endsOn = h('input', { class: 'input', id: 'x-end', type: 'date' });
   const form = h('form', { class: 'disclosure-body' },
-    h('div', { class: 'form-grid' }, field('x-person', 'Person ID', personId), field('x-code', 'Exemption', code, 'A category and dates only. Never enter a diagnosis.'), field('x-start', 'From', startsOn), field('x-end', 'Through', endsOn)),
-    message('info', 'Held back for now', 'Drug or alcohol treatment program records are not offered here until they have a legal review under 42 CFR Part 2. Exemptions removed by Pub. L. 119-21 (homeless, veteran, former foster youth) are no longer accepted.'),
+    h('div', { class: 'form-grid' }, field('x-person', 'Person ID', personId), field('x-code', 'Exemption', code, 'A reason and dates only. Never enter a diagnosis.'), field('x-start', 'From', startsOn), field('x-end', 'Through', endsOn)),
+    message('info', 'Held back for now', 'You can’t send drug or alcohol treatment records here (42 CFR Part 2). Homeless, veteran and former foster youth exemptions ended under Pub. L. 119-21.'),
     h('div', { class: 'button-row' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Add this exemption')));
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -231,11 +231,11 @@ function reviewSection() {
     }))));
   const approveAll = h('button', { class: 'button button-secondary', type: 'button' }, 'Approve every row that passes');
   approveAll.addEventListener('click', () => { for (const row of rows) if (!row.result?.ok && problemsFor(row).length === 0) row.approved = true; render(); });
-  return h('section', { class: 'section' }, h('h2', {}, '3. Review and submit for agency review'),
-    h('p', { class: 'section-note' }, 'Rows with a problem cannot be approved. Remove and re-enter a row, or fix the sheet and load it again. The agency checks the organization signature, partner authority, consent and rules. Staff review the received evidence and make any final case decision.'),
+  return h('section', { class: 'section' }, h('h2', {}, '3. Check and send'),
+    h('p', { class: 'section-note' }, 'Fix or remove any row with a problem. Agency staff review what you send.'),
     table,
     h('div', { class: 'button-row' }, approveAll),
-    h('label', { class: 'check' }, confirm, 'These rows come from our own records, and the people named agreed to share them with us.'),
+    h('label', { class: 'check' }, confirm, 'These are our own records, and each person agreed to share them.'),
     h('div', { class: 'button-row' }, sendButton), progress);
 }
 
@@ -257,24 +257,22 @@ async function loadPartnerPortal() {
     }
     if (!session.agencyId) {
       sections.replaceChildren(message('info', 'Open your agency’s partner link',
-        'Use the partner access link provided by the agency that invited your organization.'));
-      if (status) status.textContent = 'Your agency could not be identified from this address.';
+        'Use the link the agency sent you.'));
+      if (status) status.textContent = '';
       return false;
     }
     if (!session.clerkSignedIn) {
       const returnTo = encodeURIComponent('/partner.html');
-      sections.replaceChildren(message('info', 'Sign in to your partner account',
-        'Your partner account is separate from the organization signing key. Sign in with the account your agency invited.'),
-      h('a', { class: 'button', href: `/sign-in?redirect_url=${returnTo}` }, 'Sign in'));
-      if (status) status.textContent = 'Sign in is required before you can use partner services.';
+      sections.replaceChildren(h('a', { class: 'button', href: `/sign-in?redirect_url=${returnTo}` }, 'Sign in'));
+      if (status) status.textContent = 'Use the account your agency invited.';
       return false;
     }
     if (session.partnerSignedIn !== true || !Array.isArray(session.partnerMemberships) || session.partnerMemberships.length === 0) {
       const access = `/partner-access?agency=${encodeURIComponent(session.agencyId)}`;
       sections.replaceChildren(message('warning', 'Partner access is not linked to this account',
-        'Ask the agency administrator to issue a one-time invitation for your verified work email.'),
+        'Ask the agency to send an invitation to your work email.'),
       h('a', { class: 'button button-secondary', href: access }, 'Accept an invitation'));
-      if (status) status.textContent = 'No partner organization is linked to this account.';
+      if (status) status.textContent = '';
       return false;
     }
     state.memberships = session.partnerMemberships;

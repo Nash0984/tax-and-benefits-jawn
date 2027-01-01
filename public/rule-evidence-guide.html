@@ -7,95 +7,100 @@
   <meta name="robots" content="noindex">
   <title>What a benefits rule check can prove</title>
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/rule-evidence-guide.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <main id="main-content" class="evidence-guide" tabindex="-1">
-    <header>
-      <p class="eyebrow">Civic-tech review brief · Fictional example</p>
-      <h1>What a benefits rule check can prove</h1>
-      <p class="lede">A reviewer should be able to inspect a calculation without having to trust the software that produced it. The person affected should still be able to challenge the facts, the rule, or the agency’s decision.</p>
-      <nav aria-label="On this page">
-        <a href="#demo">Try the example</a>
-        <a href="#review">Use the reviewer guide</a>
-        <a href="#field">See work in the field</a>
-      </nav>
-    </header>
+  <header class="banner">
+    <div class="banner-inner">
+      <a class="banner-title" href="/">Benefits and Services</a>
+      <nav class="banner-tools" aria-label="Main navigation"><a class="banner-link" href="/rules.html">Rules</a></nav>
+    </div>
+  </header>
+  <main id="main-content" class="content-shell evidence-guide" tabindex="-1">
+    <h1>What a benefits rule check can prove</h1>
+    <p class="page-lead">A check can prove that the math followed the rules. It can’t prove that the facts were true or that the rules were complete.</p>
 
-    <section class="guide-section" id="demo" aria-labelledby="demo-title">
-      <h2 id="demo-title">Try three certificate checks</h2>
-      <p>A fictional program checks whether a household lives in the service area and has monthly income at or below 60% of $2,500. The example household lives in the area and reports $1,500—exactly at the limit. The two encoded checks were met. These are made-up rules, not SNAP policy or an eligibility decision.</p>
-      <p>The certificate addresses a narrow question: <strong>could a different result fit those exact inputs and rules?</strong> Predict what the checker should do in each trial, then reveal its recorded result.</p>
-      <div class="cases">
-        <article class="trial">
-          <h3>1. Original certificate</h3>
-          <p>Give the checker the certificate and the exact inputs and rules it was made for.</p>
-          <details>
-            <summary>Reveal the recorded result</summary>
-            <p><strong>Accepted.</strong> Ethos checked the proof steps. A different result cannot fit these exact constraints.</p>
-          </details>
-        </article>
-        <article class="trial">
-          <h3>2. Changed proof step</h3>
-          <p>Keep the inputs and rules the same. Replace one inference rule in the certificate.</p>
-          <details>
-            <summary>Reveal the recorded result</summary>
-            <p><strong>Rejected.</strong> The fingerprint still matched the target, but Ethos did not accept the proof steps.</p>
-          </details>
-        </article>
-        <article class="trial">
-          <h3>3. Different input, same answer</h3>
-          <p>Change the income to $1,499.99. Both rules are still met. Try the original certificate on this new input.</p>
-          <details>
-            <summary>Reveal the recorded result</summary>
-            <p><strong>Rejected.</strong> The certificate was for a different set of inputs. Changing its fingerprint to match the new inputs still did not make the proof pass.</p>
-          </details>
-        </article>
+    <section aria-labelledby="demo-title">
+      <h2 class="fold-group-title" id="demo-title">Try an example</h2>
+      <p>A made-up program helps people with income up to $1,500 a month. Our household earns exactly $1,500. Could any other answer be right? Guess, then open each one.</p>
+      <div class="folds">
+        <details class="fold">
+          <summary><h3 class="fold-title">1. We check the real proof</h3></summary>
+          <div class="fold-body">
+            <p><strong>Accepted.</strong> No other answer fits these facts and rules.</p>
+          </div>
+        </details>
+        <details class="fold">
+          <summary><h3 class="fold-title">2. We change one step in the proof</h3></summary>
+          <div class="fold-body">
+            <p><strong>Rejected.</strong> The steps no longer add up.</p>
+          </div>
+        </details>
+        <details class="fold">
+          <summary><h3 class="fold-title">3. We change the income to $1,499.99</h3></summary>
+          <div class="fold-body">
+            <p><strong>Rejected.</strong> The answer is the same, but this proof was made for different facts.</p>
+          </div>
+        </details>
       </div>
-      <p class="note"><strong>This page reveals recorded results from an offline run.</strong> It does not run a checker in your browser. There are no household records to upload and no verdict is saved to a case. <a href="/rule-evidence-demo.json" download="fictional-rule-check.json">Download the fictional inputs, certificates, and results</a>.</p>
-      <details class="trial">
-        <summary>How to check the example independently</summary>
-        <p>The example was generated with <a href="https://github.com/cvc5/cvc5/releases/tag/cvc5-1.4.2">cvc5 1.4.2</a>, then checked with <a href="https://github.com/cvc5/ethos/releases/tag/ethos-0.2.5">Ethos 0.2.5</a> and the <a href="https://github.com/cvc5/cvc5/tree/cvc5-1.4.2/proofs/eo/cpc">matching CPC rules</a>. The checker compares the proof with a separately supplied reference system, not just the fingerprint.</p>
-        <p>In a copy of <code>tax-and-benefits-jawn</code>, open <code>docs/engineering/portfolio-proof-certificates.md</code> for setup, the offline command, and instructions for checking the downloaded files.</p>
-      </details>
+      <p class="guide-small">These are saved results, not a live check. <a href="/rule-evidence-demo.json" download="fictional-rule-check.json">Download the example files</a>.</p>
     </section>
 
-    <section class="guide-section" id="review" aria-labelledby="review-title">
-      <h2 id="review-title">What should a reviewer check next?</h2>
-      <dl>
-        <dt>Facts and coverage</dt>
-        <dd>Check whether the facts are supported and whether the rule package covers the right jurisdiction, date, and exceptions. A proof cannot resolve a missing fact or an omitted rule.</dd>
-        <dt>Calculation</dt>
-        <dd>Read the result and the inputs it used. A saved proof is the engine’s record. Replay runs the saved calculation again. An independent certificate check examines proof steps instead. These are separate kinds of evidence.</dd>
-        <dt>Agency action</dt>
-        <dd>Read the staff decision, reasons, and applicable review instructions separately. A notice shown in an account is not proof of outside delivery. A quality-control finding is not proof that a payment was issued.</dd>
-      </dl>
-      <p class="note"><strong>How to read an older case:</strong> The original engine records remain available. A native Z3 proof whose format cannot be independently checked remains unavailable for that check. This does not mean the result was disproved or that an appeal was decided.</p>
+    <section aria-labelledby="review-title">
+      <h2 class="fold-group-title" id="review-title">What a person still has to check</h2>
+      <div class="folds">
+        <details class="fold">
+          <summary><h3 class="fold-title">The facts</h3></summary>
+          <div class="fold-body">
+            <p>Is there proof for each fact? Do the rules cover this place, this date and any exception?</p>
+          </div>
+        </details>
+        <details class="fold">
+          <summary><h3 class="fold-title">The math</h3></summary>
+          <div class="fold-body">
+            <p>Look at the answer and the facts it used. A replay runs the math again. An independent check reads the proof instead. They are different kinds of evidence.</p>
+          </div>
+        </details>
+        <details class="fold">
+          <summary><h3 class="fold-title">What the agency did</h3></summary>
+          <div class="fold-body">
+            <p>Read the decision and the reasons. A notice in an account doesn’t prove that it was mailed. A quality control finding doesn’t prove that a payment was made.</p>
+          </div>
+        </details>
+        <details class="fold">
+          <summary><h3 class="fold-title">Older cases</h3></summary>
+          <div class="fold-body">
+            <p>The saved record is still there. Some older proofs are in a format that no one can check independently. That doesn’t mean the answer was wrong.</p>
+          </div>
+        </details>
+      </div>
     </section>
 
-    <section class="guide-section" id="field" aria-labelledby="field-title">
-      <h2 id="field-title">Where this fits with work already under way</h2>
-      <p>These are publicly documented examples, not integrations or endorsements. Each points to a different question worth testing with fictional records.</p>
-      <div class="references">
-        <article class="reference">
-          <h3>PolicyEngine</h3>
-          <p>Its <a href="https://github.com/PolicyEngine/policyengine-snapscreener-validation">SNAP Screener validation tool</a> compares calculations to find discrepancies. For a boundary case where two tools disagree, what single input or rule accounts for the difference?</p>
-        </article>
-        <article class="reference">
-          <h3>Code for America</h3>
-          <p>Its <a href="https://codeforamerica.org/news/anthropic-partnership">SNAP Policy Navigator announcement</a> describes supplying caseworkers with policy information across levels of government. Can a worker find the source for a rule and tell where interpretation still requires judgment?</p>
-        </article>
-        <article class="reference">
-          <h3>Georgetown’s Policy2Code</h3>
-          <p>The <a href="https://digitalgovernmenthub.org/publications/policy2code-demo-day-recap">Digital Benefits Network and Massive Data Institute recap</a> describes experiments translating policy into logic and code. Can a reviewer find a case where the translation omitted an exception, even if the code has a valid proof?</p>
-        </article>
-        <article class="reference">
-          <h3>Better Government Lab</h3>
-          <p>Its <a href="https://www.bettergovernmentlab.org/resources/snap-error-flagging-rules-state-specific-excel-workbooks">state-specific SNAP workbooks</a> help agencies choose which cases to review. Can staff distinguish a flag that deserves review from a confirmed error and from evidence of a corrected payment?</p>
-        </article>
+    <section aria-labelledby="field-title">
+      <h2 class="fold-group-title" id="field-title">More</h2>
+      <div class="folds">
+        <details class="fold">
+          <summary><h3 class="fold-title">Check the example yourself</h3></summary>
+          <div class="fold-body">
+            <p>We made the proof with <a href="https://github.com/cvc5/cvc5/releases/tag/cvc5-1.4.2">cvc5 1.4.2</a> and checked it with <a href="https://github.com/cvc5/ethos/releases/tag/ethos-0.2.5">Ethos 0.2.5</a> and its <a href="https://github.com/cvc5/cvc5/tree/cvc5-1.4.2/proofs/eo/cpc">matching rules</a>.</p>
+            <p>The steps are in <code>docs/engineering/portfolio-proof-certificates.md</code> in the project’s files.</p>
+          </div>
+        </details>
+        <details class="fold">
+          <summary><h3 class="fold-title">Related work by others</h3></summary>
+          <div class="fold-body">
+            <p>We are not connected to these groups.</p>
+            <ul>
+              <li><a href="https://github.com/PolicyEngine/policyengine-snapscreener-validation">PolicyEngine</a> compares two SNAP calculators to find differences.</li>
+              <li><a href="https://codeforamerica.org/news/anthropic-partnership">Code for America</a> helps caseworkers find SNAP policy.</li>
+              <li><a href="https://digitalgovernmenthub.org/publications/policy2code-demo-day-recap">Georgetown’s Policy2Code</a> tested turning policy into code.</li>
+              <li><a href="https://www.bettergovernmentlab.org/resources/snap-error-flagging-rules-state-specific-excel-workbooks">Better Government Lab</a> helps agencies choose which SNAP cases to review.</li>
+            </ul>
+          </div>
+        </details>
       </div>
-      <p><strong>A useful joint exercise:</strong> Pick one public rule and one fictional household near its boundary. Record the expected result and its source before either tool runs. Preserve any disagreement and ask a policy reviewer which reading the authority supports.</p>
     </section>
   </main>
 </body>

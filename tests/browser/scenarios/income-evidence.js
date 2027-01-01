@@ -101,7 +101,7 @@ try {
   await send('DOM.setFileInputFiles', { nodeId: fileNode.nodeId, files: [uploadPath] });
   await wait("document.querySelector('.file-list')?.textContent.includes('Added')");
   await evaluate("document.querySelector('#app form').requestSubmit()");
-  await wait("document.querySelector('#app h1')?.textContent==='Review the information before sending'");
+  await wait("document.querySelector('#app h1')?.textContent==='Check and send'");
   await evaluate("document.querySelector('#app form').requestSubmit()");
   await wait("document.querySelector('#app h1')?.textContent==='Your pay information was saved for staff review'");
   await evaluate("[...document.querySelectorAll('#app button')].find(b=>b.textContent==='Withdraw processing permission').click()");
@@ -115,12 +115,12 @@ try {
   assert.equal(detail.json.incomeVerification.evidence.rulesEvaluation.llmStatus, 'completed');
   await setCookie(staff.cookie);
   await send('Page.navigate', { url: `${app.baseUrl}/caseworker.html#case-${caseId}` });
-  await wait("document.querySelector('#detail')?.textContent.includes('Candidate')");
+  await wait("document.querySelector('#detail')?.textContent.includes('AI suggestions, not verified')");
   assert.match(await evaluate("document.querySelector('#detail').textContent"), /not verified|unverified/i);
   await checkWidths();
   await evaluate("document.querySelector('#income-evidence-attested').click();document.querySelector('#statement-amount').closest('form').requestSubmit()");
   await wait("document.querySelector('#detail')?.textContent.includes('Ready to decide')");
-  await evaluate("[...document.querySelectorAll('#detail button')].find(b=>b.textContent==='Evaluate rules and configured AI assistance').click()");
+  await evaluate("[...document.querySelectorAll('#detail button')].find(b=>b.textContent==='Check the rules').click()");
   await wait("document.querySelector('#rules-engine-status')?.textContent.includes('AI assistance: Summary recorded')");
   assert.match(await evaluate("document.querySelector('#rules-engine-status').textContent"), /Different-result check: No different result was possible/);
   assert.equal(await evaluate("document.querySelector('#policy-control-link')?.hidden"), false);
@@ -138,19 +138,19 @@ try {
     input.value=JSON.stringify(policy);input.dispatchEvent(new Event('input',{bubbles:true}));
     document.querySelector('#stage-form').requestSubmit();
   })()`);
-  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — staged')");
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test: staged')");
   await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Run impact test').click()");
   // The impact test solves every example in Z3 for both versions, so allow a slow machine a minute.
-  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — tested')", 1200);
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test: tested')", 1200);
   await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Open latest test evidence').click()");
   await wait("document.querySelector('#revision-list')?.textContent.includes('Impact test completed')");
   await evaluate(`(() => {
-    const card=[...document.querySelectorAll('.policy-card')].find(c=>c.textContent.includes('snap-fy2028-browser-test — tested'));
+    const card=[...document.querySelectorAll('.policy-card')].find(c=>c.textContent.includes('snap-fy2028-browser-test: tested'));
     card.querySelector('input[type=checkbox]').click();
     card.querySelector('textarea').value='Reviewed the policy sources and approved the synthetic scenario results.';
     card.querySelector('form').requestSubmit();
   })()`);
-  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — activated')");
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test: activated')");
   await mkdir('generated-artifacts', { recursive: true });
   const screenshot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 75 });
   await writeFile('generated-artifacts/income-staff-review.jpg', Buffer.from(screenshot.data, 'base64'));

@@ -43,19 +43,18 @@ function renderCatalog() {
   if (!state.providers.length) {
     providerCatalog.replaceChildren(
       h('strong', {}, 'No compatible model provider is available to this app yet.'),
-      h('p', {}, 'A compatible provider adapter must be installed and configured in protected server settings by the system administrator. Never enter provider credentials on this agency settings page.'),
+      h('p', {}, 'Your system administrator connects one on the server.'),
     );
     return;
   }
   providerCatalog.replaceChildren(
     h('strong', {}, `${state.providers.length} server-side provider${state.providers.length === 1 ? '' : 's'} available`),
-    h('p', {}, 'Only server-side providers are selectable. Browser input cannot supply an endpoint or credential; model output is checked against the required schema.'),
   );
 }
 
 function renderProfiles() {
   if (!state.profiles.length) {
-    profilesRoot.replaceChildren(h('p', { class: 'ai-empty' }, 'No provider profiles configured for this agency.'));
+    profilesRoot.replaceChildren(h('p', { class: 'ai-empty' }, 'No models yet.'));
     return;
   }
   profilesRoot.replaceChildren(...state.profiles.map((profile) => {
@@ -100,7 +99,7 @@ function renderProfiles() {
 
 function renderRoutes() {
   const rows = Object.entries(state.tasks).map(([taskId, task]) => {
-    const options = [h('option', { value: '' }, 'No provider assigned')];
+    const options = [h('option', { value: '' }, 'None')];
     const usable = state.profiles.filter((profile) => {
       const provider = providerFor(profile.providerId);
       return provider?.connected && provider.tasks.includes(taskId);
@@ -127,14 +126,14 @@ function renderRoutes() {
     return h('div', { class: 'ai-task-route' },
       h('label', { for: select.id }, task.label),
       select,
-      h('p', {}, `Required capabilities: ${task.capabilities.join(', ')}`));
+      null);
   });
   routesRoot.replaceChildren(...rows);
 }
 
 function renderClientOverrides() {
   if (!state.clientOverrides.length) {
-    overridesRoot.replaceChildren(h('p', { class: 'ai-empty' }, 'No client-specific routes configured.'));
+    overridesRoot.replaceChildren(h('p', { class: 'ai-empty' }, 'None.'));
     return;
   }
   const optionsForTask = (taskId, selected) => {
@@ -285,7 +284,7 @@ form.addEventListener('submit', async (event) => {
       taskRoutes: { ...item.taskRoutes },
     }));
     render();
-    showNotice('success', 'Agency settings saved', 'SNAP extraction runs only through an enabled server-side adapter after the applicant notice names the provider. Provider settings never change sign-in or eligibility rules.');
+    showNotice('success', 'Agency settings saved', 'They apply from now on.');
   } catch (error) {
     showNotice('error', 'Settings were not saved', error.message);
   } finally {
@@ -305,7 +304,7 @@ if (session.user.role !== 'admin') {
   page.replaceChildren(
     h('section', { class: 'staff-role-block' },
       h('h1', {}, 'Administrator access required'),
-      h('p', {}, 'Provider settings are controlled by this agency’s administrators. Your account and caseworker access remain unchanged.'),
+      h('p', {}, 'Only an administrator can change these.'),
       h('p', {}, h('a', { href: '/caseworker.html' }, 'Return to the Case Manager'))),
   );
 } else {

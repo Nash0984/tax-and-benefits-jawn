@@ -12,20 +12,15 @@
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="home-header">
-    <div class="home-header-inner">
-      <a class="brand" href="/" aria-label="Benefits and Services home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span id="home-brand-name">Benefits <i>&amp;</i> Services</span>
+  <header class="banner">
+    <div class="banner-inner">
+      <a class="brand banner-title" href="/" aria-label="Benefits and Services home">
+        <span id="home-brand-name">Benefits and Services</span>
       </a>
-      <nav class="header-nav" aria-label="Main navigation">
-        <a href="/programs/">Program directory</a>
-        <a href="/rules.html">Rule sources</a>
-        <a href="/jurisdiction-rules.html">Jurisdiction rules</a>
-        <a href="#service-map">How it works</a>
-        <a href="#for-partners" data-requires-agency hidden>Community partners</a>
-        <a class="header-staff-link" href="/staff-auth.html" data-staff-sign-in data-requires-agency hidden>Agency staff <span aria-hidden="true">↗</span></a>
-        <a class="header-staff-link" href="/platform-owner.html">Platform owner <span aria-hidden="true">↗</span></a>
+      <nav class="banner-tools" aria-label="Main navigation">
+        <a href="/programs/">Programs</a>
+        <a href="#service-map">Applications</a>
+        <a href="#role-access">Sign in</a>
       </nav>
     </div>
   </header>
@@ -33,40 +28,23 @@
   <main id="main-content">
     <p class="entry-continuation-status" id="entry-continuation-status" role="status" aria-live="polite" hidden></p>
     <section class="entry-continuation" id="entry-continuation" aria-labelledby="entry-continuation-title" hidden>
-      <div class="entry-continuation-inner">
-        <div class="entry-continuation-heading">
-          <p class="eyebrow">Continue where you left off</p>
-          <h2 id="entry-continuation-title">Your available next steps</h2>
-          <p>These links reflect access available for this agency and browser session. Choosing one is always up to you.</p>
-        </div>
-        <div class="entry-continuation-content">
-          <ul class="entry-continuation-list" id="entry-continuation-list"></ul>
-        </div>
-      </div>
+      <h2 id="entry-continuation-title">Pick up where you left off</h2>
+      <ul class="entry-continuation-list" id="entry-continuation-list"></ul>
     </section>
 
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-inner hero-grid">
+      <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow" id="hero-eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> Guided benefits &amp; tax finder</p>
-          <h1 id="hero-title">See what help<br><em>fits your household.</em></h1>
-          <p class="hero-lede" id="hero-lede">Answer a few quick questions to check published state income limits, see matching benefit and tax programs, and get direct official next steps — no account required.</p>
-          <div class="hero-actions">
-            <a class="action-secondary" href="/programs/">Browse full program directory <span aria-hidden="true">→</span></a>
-            <a class="action-secondary" href="/resident" data-requires-agency hidden>Return to your resident account <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="hero-note"><span class="note-symbol" aria-hidden="true">i</span> Nothing you enter here is saved or sent to an agency.</p>
-          <p class="jurisdiction-context" id="jurisdiction-context" role="status" aria-live="polite">
-            Checks real published state income tables and program rules.
-          </p>
+          <h1 id="hero-title">See what help fits your household.</h1>
+          <p class="hero-lede" id="hero-lede">Food, health coverage, cash, child care and tax credits. No account needed, and nothing is saved.</p>
+          <p class="jurisdiction-context" id="jurisdiction-context" role="status" aria-live="polite" hidden></p>
+          <p><a href="/programs/">Browse all programs</a></p>
         </div>
-
         <section class="finder-card" aria-labelledby="finder-heading">
-          <h2 id="finder-heading">Start a quick check</h2>
-          <p class="finder-card-sub">Takes under a minute. Uses published rules for your state.</p>
+          <h2 id="finder-heading">Quick check</h2>
           <form id="eligibility-finder-form" class="finder-form" novalidate>
             <div class="filter-field">
-              <label for="finder-state">State or jurisdiction</label>
+              <label for="finder-state">State or area</label>
               <select class="usa-select" id="finder-state" name="stateCode" required>
                 <option value="">Loading states…</option>
               </select>
@@ -77,19 +55,19 @@
                 <input class="usa-input" id="finder-household-size" name="householdSize" type="number" min="1" max="20" step="1" value="2" required>
               </div>
               <div class="filter-field">
-                <label for="finder-monthly-income">Gross monthly income ($)</label>
+                <label for="finder-monthly-income">Monthly income before taxes ($)</label>
                 <input class="usa-input" id="finder-monthly-income" name="grossMonthlyIncome" type="number" min="0" max="1000000" step="1" value="2800" required>
               </div>
             </div>
             <fieldset class="finder-checks">
-              <legend>Household situation (optional)</legend>
-              <label class="finder-check"><input type="checkbox" id="finder-child-under-5"> <span>Child under 5 or pregnant</span></label>
-              <label class="finder-check"><input type="checkbox" id="finder-older-disability"> <span>Age 60+ or living with a disability</span></label>
-              <label class="finder-check"><input type="checkbox" id="finder-not-employed"> <span>Currently not employed</span></label>
-              <label class="finder-check"><input type="checkbox" id="finder-housing" checked> <span>Rent or own your home</span></label>
+              <legend>Anything that fits (optional)</legend>
+              <label class="finder-check"><input type="checkbox" id="finder-child-under-5"> <span>A child under 5, or someone is pregnant</span></label>
+              <label class="finder-check"><input type="checkbox" id="finder-older-disability"> <span>Someone is 60 or older, or has a disability</span></label>
+              <label class="finder-check"><input type="checkbox" id="finder-not-employed"> <span>No one is working</span></label>
+              <label class="finder-check"><input type="checkbox" id="finder-housing" checked> <span>You pay rent or a mortgage</span></label>
             </fieldset>
             <p class="finder-error" id="finder-error" role="alert" hidden></p>
-            <button class="action-primary finder-submit" id="finder-submit" type="submit">Check matching programs →</button>
+            <button class="usa-button finder-submit" id="finder-submit" type="submit">See programs</button>
           </form>
         </section>
       </div>
@@ -99,68 +77,22 @@
       <div class="finder-results-inner" id="finder-results-body"></div>
     </section>
 
-    <section class="start-section" id="service-map" aria-labelledby="start-title">
-      <div class="section-heading" id="resident-section-heading">
-        <p class="eyebrow">A clear place to begin</p>
-        <h2 id="start-title">Find a program. Know what comes next.</h2>
-        <p>Browse the public directory first. If you already have a case or agency access details, use the specific path below when it is available.</p>
-      </div>
-      <div class="path-list">
-        <article class="path-item path-featured">
-          <span class="path-number" aria-hidden="true">01</span>
-          <div class="path-content">
-            <p class="path-audience">For residents and families · no sign-in needed</p>
-            <h3>Find benefits and local services</h3>
-            <p>Browse public listings, compare program information, and find official next steps in your state or local area.</p>
-            <a href="/programs/" class="text-link">Open the public program directory <span aria-hidden="true">→</span></a>
-            <a href="/application.html" class="text-link" data-requires-agency hidden>Start an application without an account <span aria-hidden="true">→</span></a>
-          </div>
-          <span class="path-stamp" aria-hidden="true">Public information<br>open to everyone</span>
-        </article>
-        <article class="path-item" data-requires-agency hidden>
-          <span class="path-number" aria-hidden="true">02</span>
-          <div class="path-content">
-            <p class="path-audience">Already connected to a program?</p>
-            <h3>Return to your account or case</h3>
-            <p>Each program case is linked separately. Sign in to see cases linked to your account, or use access details for the specific case you need.</p>
-            <div class="resident-return-choice">
-              <h4>Sign in with a resident account</h4>
-              <p>See cases you have linked to your account. To add another, use the details and one-time code from the agency: an application number and code for an existing SNAP application, or a case ID, person ID, and code for another program case. Signing in alone does not link every case.</p>
-              <a href="/resident" class="text-link">Sign in to your resident account <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="resident-return-choice">
-              <h4>Continue with an agency-issued case code</h4>
-              <p>Use the person ID and one-time access code given to you by agency staff. Have the name of the agency that issued them; choose that agency before entering your details. This route shows cases linked to that sign-in.</p>
-              <a href="/program-cases.html?applicant=1" class="text-link">Continue with a case access code <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="resident-return-choice">
-              <h4>Choose what a community partner may share</h4>
-              <p>Review your consent choices for partner-provided evidence.</p>
-              <a href="/consent.html" class="text-link">Manage partner consent <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="path-item" data-requires-agency hidden>
-          <span class="path-number" aria-hidden="true">03</span>
-          <div class="path-content">
-            <p class="path-audience">For an existing SNAP application</p>
-            <h3>Share pay information the agency requested</h3>
-            <p>Use the application number and one-time code from the agency to share pay information or documents for staff review.</p>
-            <a href="/apply.html" class="text-link">Continue with your application number and code <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      </div>
-      <aside class="jurisdiction-note">
-        <span class="note-index">A note about local programs</span>
-        <p>Program listings vary by state or local area. The agency that runs each program decides who qualifies and what to do next.</p>
-      </aside>
+    <section class="home-part" id="service-map" aria-labelledby="start-title">
+      <div id="resident-section-heading"><h2 id="start-title">What do you need to do?</h2></div>
+        <ul class="tasks">
+          <li><a class="task" href="/programs/"><strong>Find a program</strong><span>See who runs it and how to apply.</span></a></li>
+          <li data-requires-agency hidden><a class="task" href="/application.html"><strong>Start an application</strong><span>You don’t need an account.</span></a></li>
+          <li data-requires-agency hidden><a class="task" href="/resident"><strong>See your applications</strong><span>Sign in to your account.</span></a></li>
+          <li data-requires-agency hidden><a class="task" href="/program-cases.html?applicant=1"><strong>Use a case code</strong><span>For a code your agency gave you.</span></a></li>
+          <li data-requires-agency hidden><a class="task" href="/apply.html"><strong>Send proof of income</strong><span>For a SNAP application you already sent.</span></a></li>
+          <li data-requires-agency hidden><a class="task" href="/consent.html"><strong>Choose who can share your records</strong><span>Say yes or no to each organization.</span></a></li>
+        </ul>
     </section>
 
-    <section class="agency-route" aria-labelledby="agency-route-title" data-requires-agency hidden>
+    <section class="home-part agency-route" aria-labelledby="agency-route-title" data-requires-agency hidden>
       <div class="agency-route-copy">
-        <p class="eyebrow">Continuing with an agency</p>
-        <h2 id="agency-route-title">Choose the agency that gave you access.</h2>
-        <p id="agency-route-guidance">Choose the agency named in your access message. Instructions depend on the service you selected.</p>
+        <h2 id="agency-route-title">Go to your agency</h2>
+        <p id="agency-route-guidance"></p>
       </div>
       <form id="agency-route-form" class="agency-route-form">
         <div class="filter-field">
@@ -183,83 +115,29 @@
             <option value="/staff-auth.html" data-auth-provider="clerk" disabled hidden>Agency staff sign in</option>
           </select>
         </div>
-        <button class="action-primary" id="agency-continue" type="submit" disabled>Continue to agency</button>
-        <p class="agency-route-status" id="agency-route-status" role="status" aria-live="polite">
-          Public program listings are available without choosing an agency.
-        </p>
+        <button class="usa-button" id="agency-continue" type="submit" disabled>Go to agency</button>
+        <p class="agency-route-status" id="agency-route-status" role="status" aria-live="polite"></p>
       </form>
     </section>
 
-    <section class="partner-section" id="for-partners" aria-labelledby="partner-title" data-requires-agency hidden>
-      <div class="partner-inner">
-        <div class="partner-services">
-          <p class="eyebrow">Partner services</p>
-          <ul class="partner-capabilities">
-            <li>Submit resident-authorized income or work evidence.</li>
-            <li>Provide supporting exemption evidence.</li>
-            <li>Follow the review of a partner submission.</li>
-          </ul>
-        </div>
-        <div class="partner-copy">
-          <p class="eyebrow">For community partners</p>
-          <h2 id="partner-title">Support residents<br>with their permission.</h2>
-          <p>Registered community partners can securely contribute supporting information when a resident has authorized it.</p>
-          <a href="/partner.html" class="action-light">Partner sign in <span aria-hidden="true">→</span></a>
-          <p class="small-print">Partner access is for registered organizations. This link does not grant access.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="access-section" id="role-access" aria-labelledby="access-title">
-      <div class="access-intro" data-requires-agency hidden>
-        <p class="eyebrow">Separate, authorized access</p>
-        <h2 id="access-title">Services for the people who run them.</h2>
-        <p>Agency services and platform operations have their own sign-in paths. Access is granted separately to authorized people.</p>
-      </div>
-      <div class="access-options">
-        <article class="access-option" data-requires-agency hidden>
-          <div class="access-icon agency-icon" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div>
-            <p class="access-label">Agency staff tools</p>
-            <h3>Agency staff and administrators</h3>
-            <p>Staff review income, documents, cases, partner evidence, and SNAP QC follow-up. Agency administrators also manage staff access, branding, rule sources, policy versions, and AI-provider settings within their agency.</p>
-            <a href="/staff-auth.html" class="text-link" data-staff-sign-in>Staff and platform administrator sign in <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="access-option access-option-owner">
-          <div class="access-icon owner-icon" aria-hidden="true"><span></span><span></span></div>
-          <div>
-            <p class="access-label">Separate platform access</p>
-            <h3>Platform owner</h3>
-            <p>Platform owner access is platform-wide, separate from every agency account and agency administrator role, and requires its own explicit grant.</p>
-            <a href="/platform-owner.html" class="text-link">Platform owner sign in <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="closing-strip" aria-label="A useful reminder">
-      <span class="closing-mark" aria-hidden="true">i</span>
-      <p>Not sure where to begin? <a href="/programs/">Explore the public directory.</a> It is open to everyone.</p>
+    <section class="home-part" id="role-access" aria-labelledby="access-title">
+      <h2 id="access-title">Sign in to work</h2>
+        <ul class="tasks">
+          <li data-requires-agency hidden><a class="task" data-staff-sign-in href="/staff-auth.html"><strong>Agency staff</strong><span>Cases, rules and settings.</span></a></li>
+          <li id="for-partners" data-requires-agency hidden><a class="task" href="/partner.html"><strong>Community partners</strong><span>Send records a person agreed to share.</span></a></li>
+          <li><a class="task" href="/platform-owner.html"><strong>Platform owner</strong><span>Manage every agency.</span></a></li>
+        </ul>
     </section>
   </main>
 
   <footer class="home-footer">
     <div class="footer-inner">
-      <a class="brand footer-brand" href="/" aria-label="Benefits and Services home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>Benefits <i>&amp;</i> Services</span>
-      </a>
-      <p>Public information and pathways to local support.</p>
+      <p>The agency that runs each program decides who qualifies.</p>
       <nav aria-label="Footer navigation">
-        <a href="/programs/">Program directory</a>
-        <a href="/rules.html">Rule sources</a>
-        <a href="/jurisdiction-rules.html">Jurisdiction rules</a>
-        <a href="/partner.html" data-requires-agency hidden>Community partners</a>
-        <a href="/staff-auth.html" data-staff-sign-in data-requires-agency hidden>Agency staff</a>
-        <a href="/platform-owner.html">Platform owner</a>
+        <a href="/rules.html">Rules</a>
+        <a href="/jurisdiction-rules.html">Income limits by state</a>
+        <a href="/rule-evidence-guide.html">How rules are checked</a>
       </nav>
-      <span class="footer-note">Public program information. Local decisions stay local.</span>
     </div>
   </footer>
   <script type="module" src="/home.js"></script>

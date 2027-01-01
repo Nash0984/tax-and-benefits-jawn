@@ -43,17 +43,16 @@ export function InterviewQuestion({ field, value, onChange }) {
 export function UnavailablePrograms({ programs = [] }) {
   if (!programs.length) return null;
   return (
-    <section className="benefit-interview-unavailable" aria-labelledby="interview-unavailable-heading">
-      <h4 id="interview-unavailable-heading">Programs not available to select</h4>
-      <p>These program and jurisdiction configurations are unresolved. This does not indicate eligibility or ineligibility.</p>
-      <ul>
-        {programs.map((program, index) => (
-          <li key={`${program.programCode}-${program.jurisdictionCode}-${index}`}>
-            <strong>{program.name || program.programCode}</strong>
-            {' · '}{program.jurisdictionCode}: {program.reason}
-          </li>
-        ))}
-      </ul>
-    </section>
+    <details className="fold fold-alone benefit-interview-unavailable">
+      <summary><span className="fold-title">Not available here yet ({programs.length})</span></summary>
+      <div className="fold-body">
+        <p>You may still qualify. Ask the agency how to apply.</p>
+        <ul>
+          {programs.map((program, index) => (
+            <li key={`${program.programCode}-${program.jurisdictionCode}-${index}`}>{program.name || program.programCode}</li>
+          ))}
+        </ul>
+      </div>
+    </details>
   );
 }

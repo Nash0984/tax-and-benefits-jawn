@@ -60,7 +60,7 @@ try {
 
   // Partner contact display and Ed25519 signed state determination support report.
   assert.equal(await evaluate("document.body.innerText.includes('Partner contact')"), true, 'Partner review shows Partner contact row');
-  await evaluate("Array.from(document.querySelectorAll('details.disclosure summary')).find((s) => s.textContent === 'Generate signed state report').click()");
+  await evaluate("Array.from(document.querySelectorAll('details.disclosure summary')).find((s) => s.textContent === 'Make a signed report').click()");
   await wait("document.querySelector('#report-from') && document.querySelector('#report-to')");
   assert.equal(await evaluate("document.querySelector('#report-from').value"), '2026-11');
   assert.equal(await evaluate("document.querySelector('#report-to').value"), '2026-11');

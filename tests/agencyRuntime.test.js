@@ -90,10 +90,10 @@ test('named demo hosts and legacy aliases return the correct public agency metad
   }
 });
 
-test('test-data notice identifies jurisdiction context without trusting arbitrary state markup', () => {
-  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'MD' }), /MD jurisdiction.*Test information only/);
-  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'PA' }), /PA jurisdiction/);
-  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: '<img>' }), /US jurisdiction/);
+test('the test-data notice shows only in a test environment and never repeats session text', () => {
+  const notice = agencyDemoNotice({ environment: 'synthetic', stateCode: 'PA' });
+  assert.match(notice, /Test information only\. Do not enter real applicant information\. This is not an official government website\./);
+  assert.equal(agencyDemoNotice({ environment: 'synthetic', stateCode: '<img>', agencyName: '<img>' }), notice);
   assert.equal(agencyDemoNotice({ environment: 'live', stateCode: 'MD' }), '');
   assert.equal(agencyDemoNotice(null), '');
 });
