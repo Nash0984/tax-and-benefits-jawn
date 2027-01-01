@@ -1,3 +1,4 @@
+import { foldRow } from './folds.js';
 import { h, api, applyAgencyBranding } from './shared.js';
 import { aiAssistanceLabel, differentRuleResult, evidenceHelp, originalRuleResult, ruleEvidenceGuideLink } from './evidence-help.js';
 
@@ -104,19 +105,16 @@ function showIncomeTest(target, run) {
     summary, ...evidence);
 }
 
+const dayText = (day) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+
 function renderIncomePolicies() {
   const policy = incomePage.activePolicy;
   const retention = policy.documentRetention;
-  incomeActive.replaceChildren(h('article', { class: 'policy-card' },
-    h('h4', {}, policy.id),
-    h('p', {}, `SNAP · ${policy.jurisdictionCode ?? incomePage.jurisdictionCode}; effective ${policy.effective.from} through ${policy.effective.to}; maximum monthly amount $${policy.maximumMonthlyAmount.toLocaleString('en-US')}.`),
-    h('p', {}, retention
-      ? `Document retention: ${retention.retentionMonths} calendar months. Staff access is blocked when consent is withdrawn; expired files and metadata are deleted.`
-      : 'Document retention is not approved in this policy version. Applicant uploads are blocked.'),
-    linkSources(policy.sources),
-    retention ? linkSources(retention.sources) : null,
-    h('details', {}, h('summary', {}, 'View exact active income policy'),
-      h('pre', { class: 'policy-editor-output' }, JSON.stringify(policy, null, 2)))));
+  incomeActive.replaceChildren(foldRow('In use today', { note: policy.id, value: `${dayText(policy.effective.from)} to ${dayText(policy.effective.to)}` },
+    h('p', {}, `Staff can use monthly amounts up to $${policy.maximumMonthlyAmount.toLocaleString('en-US')}.`),
+    h('p', {}, retention ? `Documents are kept for ${retention.retentionMonths} months.` : 'No document rule is approved, so uploads are blocked.'),
+    linkSources(policy.sources), retention ? linkSources(retention.sources) : null,
+    h('details', {}, h('summary', {}, 'Policy file'), h('pre', { class: 'policy-editor-output' }, JSON.stringify(policy, null, 2)))));
   if (!incomeEditor.dataset.initialized) {
     incomeEditor.value = JSON.stringify(policy, null, 2);
     incomeEditor.dataset.initialized = 'true';
@@ -155,17 +153,15 @@ function renderIncomePolicies() {
         message(document.getElementById(testTargetId), 'error', 'Income rules not activated', error.message);
       }
     } }, h('div', { class: 'field' }, h('label', { for: sourceReview.id }, sourceReview,
-      ' I reviewed the cited source and effective dates. This is a human attestation, not automated legal approval.')),
+      ' I checked the official source and the dates.')),
     h('div', { class: 'field' }, h('label', {}, 'Reason for activation'), reason), activateButton);
     const target = h('div', { id: testTargetId, 'aria-live': 'polite' });
     return h('article', { class: 'policy-card' },
-      h('h4', {}, `${revision.policyId} — ${revision.status}`),
-      h('p', {}, `Jurisdiction ${revision.jurisdictionCode}; effective ${revision.effective.from} through ${revision.effective.to}; maximum monthly amount $${revision.maximumMonthlyAmount.toLocaleString('en-US')}.`),
-      h('p', {}, revision.documentRetention
-        ? `Document retention: ${revision.documentRetention.retentionMonths} calendar months; staff access is blocked after consent withdrawal.`
-        : 'No document-retention rule; uploads remain blocked under this version.'),
+      h('h3', {}, `${revision.policyId}: ${revision.status}`),
+      h('p', {}, `${dayText(revision.effective.from)} to ${dayText(revision.effective.to)}. Monthly amounts up to $${revision.maximumMonthlyAmount.toLocaleString('en-US')}. ${revision.documentRetention
+        ? `Documents kept for ${revision.documentRetention.retentionMonths} months.` : 'Uploads stay blocked.'}`),
       h('details', {}, h('summary', {}, 'Record details'),
-        h('p', {}, `Policy SHA-256: ${revision.policyHash}; created by ${revision.createdBy} at ${revision.createdAt}.`)),
+        h('p', {}, `Added by ${revision.createdBy}, ${revision.createdAt}. SHA-256 ${revision.policyHash}.`)),
       linkSources(revision.sources),
       h('div', { class: 'policy-actions' }, testButton),
       revision.latestTestId ? h('button', { class: 'button button-secondary', type: 'button',
@@ -180,9 +176,8 @@ function renderIncomePolicies() {
 }
 
 function renderPolicies() {
-  active.replaceChildren(...page.activeRuleSets.map((item) => h('article', { class: 'policy-card' },
-    h('h3', {}, item.id), h('p', {}, `${item.area}; ${item.stateCodes.length} jurisdictions; effective ${item.effective.from} through ${item.effective.to}.`),
-    linkSources(item.sources), h('details', {}, h('summary', {}, 'View loaded rule package'),
+  active.replaceChildren(...page.activeRuleSets.map((item) => foldRow(`${dayText(item.effective.from)} to ${dayText(item.effective.to)}`, { value: `${item.stateCodes.length} jurisdictions` },
+    h('p', {}, `${item.area}. ${item.id}`), linkSources(item.sources), h('details', {}, h('summary', {}, 'Policy file'),
       h('pre', { class: 'policy-editor-output' }, JSON.stringify(item.ruleSet, null, 2))))));
   templates.replaceChildren(...page.activeRuleSets.map((item) => h('option', { value: item.id }, `${item.id} (${item.effective.from}–${item.effective.to})`)));
   if (!templates.dataset.initialized && page.activeRuleSets.length) {
@@ -196,7 +191,7 @@ function renderPolicies() {
     const testButton = h('button', { class: 'button button-secondary', type: 'button', disabled: !['staged', 'tested'].includes(revision.status),
       onclick: async () => {
         testButton.disabled = true;
-        message(testBox, 'info', 'Running impact tests', 'Comparing the prior version and this candidate with the independent calculation and Z3.');
+        message(testBox, 'info', 'Running impact tests', 'Comparing it with the version in use.');
         try {
           const result = await api(`/api/admin/policies/${revision.id}/test`, { method: 'POST', body: {} });
           await refresh();
@@ -216,21 +211,21 @@ function renderPolicies() {
         await api(`/api/admin/policies/${revision.id}/activate`, { method: 'POST',
           body: { sourceReviewed: sourceReview.checked, reason: reason.value } });
         await refresh();
-        message(testBox, 'success', 'Policy version activated', 'This package is now used for cases in its effective date range. Historical decisions and audit records were preserved.');
+        message(testBox, 'success', 'Policy version activated', 'Cases in its date range now use it.');
       } catch (error) {
         activateButton.disabled = false;
         message(testBox, 'error', 'Policy not activated', error.message);
       }
     } }, h('div', { class: 'field' }, h('label', { for: sourceReview.id }, sourceReview,
-      ' I reviewed the linked primary sources, jurisdiction, and effective dates. This is my attestation, not an automated legal review.')),
+      ' I checked the official sources, the place and the dates.')),
     h('div', { class: 'field' }, h('label', { for: reason.id }, 'Reason for activation'), reason),
     activateButton);
     return h('article', { class: 'policy-card' },
-      h('h3', {}, `${revision.ruleSetId} — ${revision.status}`),
-      h('p', {}, `${revision.area}; effective ${revision.effective.from} through ${revision.effective.to}. Created by ${revision.createdBy} at ${revision.createdAt}.`),
-      h('p', {}, `Content SHA-256: ${revision.policyHash}`),
+      h('h3', {}, `${revision.ruleSetId}: ${revision.status}`),
+      h('p', {}, `${revision.area}, ${dayText(revision.effective.from)} to ${dayText(revision.effective.to)}`),
       linkSources(revision.sources),
-      h('details', {}, h('summary', {}, 'Review the exact staged package'),
+      h('details', {}, h('summary', {}, 'Policy file and record'),
+        h('p', {}, `Added by ${revision.createdBy}, ${revision.createdAt}. SHA-256 ${revision.policyHash}.`),
         h('pre', { class: 'policy-editor-output' }, JSON.stringify(revision.ruleSet, null, 2))),
       h('div', { class: 'policy-actions' }, testButton),
       revision.latestTestId ? h('button', { class: 'button button-secondary', type: 'button',

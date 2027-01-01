@@ -76,6 +76,6 @@ applyAgencyBranding(session, { pageLabel: 'Staff sign in' });
 if (session.user && !session.user.mustChangePassword) navigateToReturnPage();
 else if (session.user) await showChange(undefined);
 else app.replaceChildren(h('h1', {}, 'Staff sign in'), signInForm(), ...(session.ownerSetupRequired ? [
-  h('section', { class: 'section' }, h('h2', {}, 'Agency owner setup is unavailable'),
-    h('p', {}, 'This deployment has no configured agency service or supported owner-provisioning workflow. Staff access cannot be enabled here.')),
+  h('section', { class: 'section' }, h('h2', {}, 'First time here?'),
+    h('p', {}, 'No agency is set up here yet.')),
 ] : []));

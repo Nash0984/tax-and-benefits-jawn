@@ -1,5 +1,6 @@
 // The rules page. Each form calls one cited-rules tool over HTTP and shows the answer with its citations.
 // A citation marked "not yet verified" is shown that way and never hidden.
+import { foldSection } from './folds.js';
 import { h, api, applyAgencyBranding, dollars } from './shared.js';
 
 // SNAP limits, allotments and agency choices differ by jurisdiction, so every calculation sends one. An agency page
@@ -33,7 +34,7 @@ function field(id, label, input, hint) {
 const numberInput = (id, value = '', props = {}) => h('input', { class: 'input', id, name: id, type: 'number', min: 0, step: 1, inputmode: 'numeric', value, ...props });
 
 function panel(title, note, form, resultBox) {
-  return h('section', { class: 'section' }, h('h2', {}, title), h('p', { class: 'section-note' }, note), form, resultBox);
+  return foldSection(h('section', { class: 'page-part' }, h('h2', {}, title), note ? h('p', { class: 'section-note' }, note) : null, form, resultBox));
 }
 
 function showError(box, error) {
@@ -61,13 +62,13 @@ chosenJurisdiction = session.stateCode ?? '';
 
 function jurisdictionPanel() {
   if (session.stateCode) {
-    return h('p', { class: 'section-note' }, `Answers are for ${session.stateCode}, this agency's jurisdiction. Alaska, Hawaii, Guam and the U.S. Virgin Islands have their own tables, which are not loaded yet.`);
+    return h('p', { class: 'section-note' }, `Answers are for ${session.stateCode}.`);
   }
   const select = h('select', { class: 'input', id: 'jurisdiction', name: 'jurisdiction', required: true },
     h('option', { value: '' }, 'Choose a jurisdiction'), ...JURISDICTIONS.map((code) => h('option', { value: code }, code)));
   select.addEventListener('change', () => { chosenJurisdiction = select.value; });
   return h('section', { class: 'section' }, h('h2', {}, 'Jurisdiction'),
-    h('p', { class: 'section-note' }, 'The 48 states and the District of Columbia are covered. Alaska, Hawaii, Guam and the U.S. Virgin Islands have their own tables, which are not loaded yet.'),
+    h('p', { class: 'section-note' }, 'Not available yet for Alaska, Hawaii, Guam and the U.S. Virgin Islands.'),
     field('jurisdiction', 'Jurisdiction', select));
 }
 
@@ -75,7 +76,7 @@ function limitsPanel() {
   const box = h('div', { 'aria-live': 'polite' });
   const form = h('form', { class: 'form-grid' },
     field('limits-size', 'Household size', numberInput('householdSize', 1, { min: 1, required: true, id: 'limits-size' })),
-    field('limits-date', 'Date', h('input', { class: 'input', id: 'limits-date', name: 'date', type: 'date' }), 'Leave blank for today.'),
+    field('limits-date', 'Date', h('input', { class: 'input', id: 'limits-date', name: 'date', type: 'date' }), 'Blank means today'),
     h('div', { class: 'button-row' }, h('button', { class: 'button', type: 'submit' }, 'Look up limits')));
   wire(form, box, async (data) => {
     const result = await callTool('snap_limits', compact({ householdSize: Number(data.get('householdSize')), date: data.get('date') || undefined }));
@@ -89,18 +90,18 @@ function limitsPanel() {
       citationList(result.citations.map((c) => ({ item: c.item, citation: c.citation }))),
     ];
   });
-  return panel('Income limits', 'Limits and maximum allotment for a household size on a date.', form, box);
+  return panel('Income limits', '', form, box);
 }
 
 function benefitPanel() {
   const box = h('div', { 'aria-live': 'polite' });
-  const money = (name, label) => field(`b-${name}`, label, numberInput(name, '', { id: `b-${name}` }), 'Dollars a month. Blank means 0.');
+  const money = (name, label) => field(`b-${name}`, label, numberInput(name, '', { id: `b-${name}` }), 'Dollars a month');
   const toggle = (name, label) => h('label', { class: 'check' }, h('input', { type: 'checkbox', name }), label);
   const form = h('form', { class: 'disclosure-body' },
     h('div', { class: 'form-grid' },
       field('b-size', 'Household size', numberInput('householdSize', 1, { id: 'b-size', min: 1, required: true })),
-      field('b-date', 'Date', h('input', { class: 'input', id: 'b-date', name: 'date', type: 'date' }), 'Blank means today.'),
-      money('earnedIncome', 'Earned income'), money('unearnedIncome', 'Unearned income'), money('dependentCare', 'Dependent care'),
+      field('b-date', 'Date', h('input', { class: 'input', id: 'b-date', name: 'date', type: 'date' }), 'Blank means today'),
+      money('earnedIncome', 'Income from work'), money('unearnedIncome', 'Other income'), money('dependentCare', 'Dependent care'),
       money('medicalExpenses', 'Medical expenses'), money('shelterCosts', 'Shelter costs')),
     h('div', { class: 'toggle-row' }, toggle('hasElderlyOrDisabledMember', 'Elderly or disabled member'), toggle('categoricallyEligible', 'Categorically eligible'), toggle('initialMonth', 'First month of benefits')),
     h('div', { class: 'button-row' }, h('button', { class: 'button', type: 'submit' }, 'Work out the benefit')));
@@ -120,7 +121,7 @@ function benefitPanel() {
         h('div', { class: 'step-body' }, h('span', {}, step.calculation), h('span', {}, `Rule: ${step.rule}`), h('span', { class: 'step-cite' }, step.cite))))),
     ];
   });
-  return panel('SNAP benefit', 'Every calculation step with its rule and regulation citation.', form, box);
+  return panel('SNAP benefit', '', form, box);
 }
 
 const STATUS_LABEL = { met: 'Met the hours', short: 'Short of the hours', exempt: 'Exempt', not_subject: 'Not subject to the limit', unknown: 'Unknown' };
@@ -143,7 +144,7 @@ function abawdStatusPanel() {
   addRow('2026-01', 20);
   addRow('2026-02', 80);
   const form = h('form', { class: 'disclosure-body' },
-    field('s-age', 'Age', numberInput('age', '', { id: 's-age', max: 120 }), 'Optional. Outside 18 to 64 the person is not subject to the time limit.'),
+    field('s-age', 'Age', numberInput('age', '', { id: 's-age', max: 120 }), 'Optional. The time limit covers ages 18 to 64.'),
     rows,
     h('div', { class: 'button-row' },
       h('button', { class: 'button button-secondary', type: 'button', onClick: () => addRow() }, 'Add a month'),
@@ -174,12 +175,12 @@ function abawdStatusPanel() {
       showError(box, error);
     }
   });
-  return panel('ABAWD month check', 'Hours and exemptions in, status by month out. It does not decide whether the person received SNAP that month. The state decides that from the case file.', form, box);
+  return panel('SNAP work hours and time limit', 'See whether each month counts toward the limit.', form, box);
 }
 
 function rulesInForcePanel() {
   const box = h('div', { 'aria-live': 'polite' });
-  const button = h('button', { class: 'button button-secondary', type: 'button' }, 'Show the rules and what is still unverified');
+  const button = h('button', { class: 'button button-secondary', type: 'button' }, 'Show the rules');
   button.addEventListener('click', async () => {
     try {
       const rules = await callTool('abawd_rules', {});
@@ -196,9 +197,11 @@ function rulesInForcePanel() {
       showError(box, error);
     }
   });
-  return panel('Rules in force', 'The time-limit rules after Pub. L. 119-21. Open items from the research are shown, not hidden: the age maximum (statute "over 65" against FNS 18 to 64), state implementation dates, and the Indian definitions.', h('div', { class: 'button-row' }, button), box);
+  return panel('Time limit rules in force', 'Time limit rules after Pub. L. 119-21. Some points are still open: the top age, state start dates and the definition of Indian.', h('div', { class: 'button-row' }, button), box);
 }
 
 const agencySession = await api('/api/session');
 applyAgencyBranding(agencySession, { pageLabel: 'Cited rules' });
-document.getElementById('panels').append(jurisdictionPanel(), limitsPanel(), benefitPanel(), abawdStatusPanel(), rulesInForcePanel());
+const limits = limitsPanel();
+limits.querySelector('.fold').open = true;
+document.getElementById('panels').append(jurisdictionPanel(), h('div', { class: 'folds' }, limits, benefitPanel(), abawdStatusPanel(), rulesInForcePanel()));

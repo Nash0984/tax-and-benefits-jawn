@@ -1,4 +1,4 @@
-import { counted } from '../program-names.js';
+import { foldRow } from '/folds.js';
 import { api, h, applyAgencyBranding } from '/shared.js';
 import { getResidentNextStep, matchesProgramJurisdiction, matchesSourceJurisdiction } from './jurisdiction.js';
 import { filterSourceCoverage, listSourceCoverage, sourceJurisdictionLabel } from './sourceCoverage.js';
@@ -15,7 +15,6 @@ const jurisdictionFilter = document.getElementById('jurisdiction-filter');
 const categoryFilter = document.getElementById('category-filter');
 const count = document.getElementById('result-count');
 const sourceCoverageDetails = document.getElementById('source-coverage-details');
-const sourceCoverageSummary = document.getElementById('source-coverage-summary');
 const sourceCoverageNote = document.getElementById('source-coverage-note');
 const sourceCoverageCount = document.getElementById('source-coverage-count');
 const sourceCoverageList = document.getElementById('source-coverage-list');
@@ -78,53 +77,23 @@ function formatDate(value) {
 
 function createCard(program) {
   const isSourceReview = program.workflowStatus === 'source-review';
-  const card = h('article', { class: `program-card${isSourceReview ? ' source-review' : ''}` });
-  const headingRow = h('div', { class: 'card-topline' },
-    h('h3', {}, program.name),
-    h('span', { class: 'short-name' }, program.shortName));
-  const tags = h('div', { class: 'tags', 'aria-label': 'Program details' },
-    program.familyName ? h('span', { class: 'tag family-tag' }, `Family: ${program.familyName}`) : null,
-    h('span', { class: 'tag' }, program.jurisdiction),
-    h('span', { class: 'tag' }, program.category));
-  const left = h('div', {},
-    headingRow,
-    h('p', { class: 'card-summary' }, program.summary),
-    tags);
-  const status = h('p', { class: 'status-line' }, program.statusLabel);
-  const authority = h('p', { class: 'authority' },
-    h('strong', {}, isSourceReview ? 'Responsible authority' : 'Decision-maker'), program.authority);
-  const side = h('div', { class: 'card-side' }, status, authority);
   const nextStep = getResidentNextStep(program);
-  const nextStepLink = nextStep && safeExternalLink(
-    nextStep.url,
-    `${nextStep.label} (opens in a new tab)`,
-    'action-link',
-  );
-  if (nextStepLink) {
-    nextStepLink.setAttribute('aria-label',
-      `Next step for ${nextStep.programName} in ${nextStep.jurisdiction}: ${nextStep.label} (opens in a new tab)`);
-    side.append(h('section', {
-      class: 'resident-next-step',
-      'aria-label': `Next step for ${nextStep.programName} in ${nextStep.jurisdiction}`,
-    },
-    h('strong', {}, `Next step for ${program.shortName || program.name}`),
-    h('p', {}, 'Continue on the linked site. This directory listing does not submit an application or decide eligibility.'),
-    nextStepLink));
-    if (program.workflowStatus === 'synthetic-review') {
-      side.append(h('p', { class: 'snap-note' },
-        'If the agency asked for pay information, use ', h('a', { href: '/apply.html' }, 'your application number and code'),
-        ` to share it for staff review. To apply for ${program.shortName || program.name}, use the official application link above.`));
-    }
-  } else {
-    side.append(h('section', { class: 'resident-next-step is-unavailable', 'aria-label': 'Next step unavailable' },
-      h('strong', {}, 'No verified next step available'),
-      h('p', {}, `A verified destination is not available for ${program.name} in ${program.jurisdiction}. Check the listed source before acting.`)));
-  }
-  if (program.sourceUrl && program.sourceLabel) {
-    const sourceLink = safeExternalLink(program.sourceUrl, `Review source: ${program.sourceLabel} (opens in a new tab)`);
-    if (sourceLink) side.append(sourceLink);
-  }
-  card.append(left, side);
+  const nextStepLink = nextStep && safeExternalLink(nextStep.url, `${nextStep.label} (new tab)`, 'usa-button action-link');
+  nextStepLink?.setAttribute('aria-label',
+    `Next step for ${nextStep.programName} in ${nextStep.jurisdiction}: ${nextStep.label} (opens in a new tab)`);
+  const source = program.sourceUrl && program.sourceLabel
+    ? safeExternalLink(program.sourceUrl, `${program.sourceLabel} (new tab)`) : null;
+  const card = foldRow(program.name, { note: program.shortName !== program.name ? program.shortName : '', value: program.jurisdiction },
+    h('p', {}, program.summary),
+    h('p', {}, `${program.authority} decides who qualifies.`),
+    program.familyName ? h('p', { class: 'directory-small' }, `Part of ${program.familyName}`) : null,
+    nextStepLink ? h('p', {}, nextStepLink)
+      : h('p', { class: 'next-step-missing' }, 'We don’t have a checked link for this one. Look at the source first.'),
+    nextStepLink && program.workflowStatus === 'synthetic-review'
+      ? h('p', { class: 'directory-small' }, 'Already applied? ', h('a', { href: '/apply.html' }, 'Send proof of income')) : null,
+    source ? h('p', { class: 'directory-small' }, 'Source: ', source) : null);
+  card.classList.add('program-card');
+  if (isSourceReview) card.classList.add('source-review');
   return card;
 }
 
@@ -158,17 +127,14 @@ function familyMatchesText(family, query) {
 }
 
 function createFamilyCard(family, familyPrograms) {
-  const available = familyPrograms.length > 0;
   const workflows = Array.isArray(family.sourceWorkflows) ? family.sourceWorkflows : [];
-  const hasWorkflows = workflows.length > 0;
-  const actualCount = familyPrograms.length;
-  const card = h('article', { class: `family-card${available ? '' : ' family-card-config'}` });
-  const status = available ? 'Local listings available' : hasWorkflows ? 'Source workflows available' : 'Jurisdiction setup needed';
-  const action = available
-    ? h('button', {
-      class: 'family-view-button',
+  const total = familyPrograms.length;
+  const card = foldRow(family.name, { note: family.category, value: total ? `${total} ${total === 1 ? 'place' : 'places'} to apply` : '' },
+    h('p', {}, family.summary),
+    total ? h('p', {}, h('button', {
+      class: 'usa-button usa-button--outline family-view-button',
       type: 'button',
-      'aria-label': `Show all listings for ${family.name}`,
+      'aria-label': `Show where to apply for ${family.name}`,
       onclick: () => {
         familyFilter.value = family.id;
         searchInput.value = '';
@@ -178,27 +144,10 @@ function createFamilyCard(family, familyPrograms) {
         listingHeading.focus({ preventScroll: true });
         listingHeading.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       },
-    }, `View ${actualCount} ${actualCount === 1 ? 'listing' : 'listings'}`)
-    : h('span', { class: 'family-no-action' }, 'No local listing yet');
-  card.append(
-    h('div', { class: 'family-card-top' },
-      h('span', { class: 'family-category' }, family.category),
-      h('span', { class: `family-status${available || hasWorkflows ? ' is-available' : ''}` }, status)),
-    h('h3', {}, family.name),
-    h('p', { class: 'family-summary' }, family.summary),
-    h('p', { class: 'family-coverage' }, family.coverageNote),
-    h('div', { class: 'family-card-bottom' },
-      h('span', { class: 'family-listing-count' },
-        available ? `${actualCount} directory ${actualCount === 1 ? 'listing' : 'listings'}`
-          : hasWorkflows ? `${workflows.length} current source ${workflows.length === 1 ? 'workflow' : 'workflows'}` : 'Directory coverage only'),
-      action),
-  );
-  if (family.jurisdictions?.length) {
-    card.append(h('details', { class: 'family-jurisdictions' },
-      h('summary', {}, counted(family.jurisdictions.length, 'state or service area', 'states or service areas')),
-      h('p', {}, family.jurisdictions.join(', '))));
-  }
-  if (hasWorkflows && staffDirectory) card.append(sourceWorkflowPicker(family, workflows));
+    }, 'Show where to apply')) : h('p', { class: 'directory-small' }, 'Ask your local agency how to apply.'),
+    family.jurisdictions?.length ? h('p', { class: 'directory-small' }, `Rules on file for ${family.jurisdictions.join(', ')}`) : null,
+    workflows.length && staffDirectory ? sourceWorkflowPicker(family, workflows) : null);
+  card.classList.add('family-card');
   return card;
 }
 
@@ -208,10 +157,10 @@ function sourceWorkflowPicker(family, workflows) {
   const scopeId = `workflow-scope-${family.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   const sourceId = `workflow-source-${family.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   const scope = h('select', { class: 'filter-input', id: scopeId, required: true },
-    h('option', { value: '' }, 'Choose a state or service area'), jurisdictions.map((value) => h('option', { value }, value.toUpperCase())));
+    h('option', { value: '' }, 'Choose'), jurisdictions.map((value) => h('option', { value }, value.toUpperCase())));
   const source = h('select', { class: 'filter-input', id: sourceId, required: true, disabled: true },
-    h('option', { value: '' }, 'Choose a state or service area first'));
-  const launch = h('a', { class: 'family-view-button family-source-link', href: '/program-cases.html', 'aria-disabled': 'true',
+    h('option', { value: '' }, 'Choose a place first'));
+  const launch = h('a', { class: 'usa-button family-source-link', href: '/program-cases.html', 'aria-disabled': 'true',
     onclick: (event) => {
       if (!source.value || !validPackageId(source.value)) {
         event.preventDefault();
@@ -220,12 +169,12 @@ function sourceWorkflowPicker(family, workflows) {
       }
       rememberPackageSelection(source.value);
       launch.href = `/program-cases.html?package=${encodeURIComponent(source.value)}`;
-    } }, 'Open staff case workflow');
+    } }, 'Start a case');
   const updateSource = () => {
     const matches = workflows.filter((item) => item.jurisdictionCode === scope.value);
-    source.replaceChildren(h('option', { value: '' }, matches.length ? 'Choose a source workflow' : 'No workflow for this jurisdiction'),
+    source.replaceChildren(h('option', { value: '' }, matches.length ? 'Choose' : 'None for this place'),
       ...matches.map((item) => h('option', { value: item.id },
-        `${item.programCode} · ${item.jurisdictionCode.toUpperCase()}${item.effectiveFrom ? ` · source date ${item.effectiveFrom}` : ''}${item.manualReviewRequired ? ' · manual review' : ''} · …${item.id.slice(-8)}`)));
+        `${item.programCode}, ${item.jurisdictionCode.toUpperCase()}${item.effectiveFrom ? `, from ${item.effectiveFrom}` : ''}${item.manualReviewRequired ? ', staff review' : ''} (${item.id.slice(-8)})`)));
     source.disabled = matches.length === 0;
     source.value = '';
     launch.setAttribute('aria-disabled', 'true');
@@ -237,13 +186,10 @@ function sourceWorkflowPicker(family, workflows) {
     if (validPackageId(source.value)) launch.href = `/program-cases.html?package=${encodeURIComponent(source.value)}`;
   });
   return h('section', { class: 'family-source-workflow', 'aria-label': `${family.name} staff source workflows` },
-    h('strong', {}, 'Agency staff · source-bound case workflow'),
-    h('p', {}, family.category === 'Tax credits'
-      ? 'Tax-credit review uses source-bound staff cases and development receipts. Keep the credit’s evidence and decision distinct from the tax return and its filing receipt.'
-      : 'Choose an exact source jurisdiction and package. A case is created only after staff submit the separate case form.'),
+    h('h3', {}, 'For staff: start a case'),
     h('div', { class: 'family-workflow-controls' },
-      h('div', { class: 'filter-field' }, h('label', { for: scopeId }, 'Source jurisdiction'), scope),
-      h('div', { class: 'filter-field' }, h('label', { for: sourceId }, 'Source package'), source)),
+      h('div', { class: 'filter-field' }, h('label', { for: scopeId }, 'Place'), scope),
+      h('div', { class: 'filter-field' }, h('label', { for: sourceId }, 'Rules'), source)),
     launch);
 }
 
@@ -262,22 +208,15 @@ function renderSourceCoverage() {
   const allStatesAndDc = 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'
     .split(' ');
   const hasEveryState = allStatesAndDc.every((code) => jurisdictions.has(code));
-  sourceCoverageSummary.textContent = `Rules listed for ${mappedFamilies.size} of ${counted(families.length, 'program')}`;
-  sourceCoverageNote.textContent = [
-    hasEveryState ? 'The mapped set includes all 50 states and D.C.' : 'The mapped set does not yet include every state and D.C.',
-    `${jurisdictions.size} jurisdiction codes appear, including federal or local scopes where mapped.`,
-    'A package is not a complete eligibility workflow or an application pathway.',
-  ].join(' ');
-  if (familiesWithoutSources.length) {
-    sourceCoverageNote.textContent += ` No current mapped source package is listed for: ${familiesWithoutSources.map((family) => family.name).join(', ')}. This is a gap in this catalog, not evidence those programs do not exist.`;
-  }
+  sourceCoverageNote.textContent = `We have rules for ${mappedFamilies.size} of ${families.length} programs${hasEveryState ? ', in every state and D.C.' : ''}${
+    familiesWithoutSources.length ? ` Still missing: ${familiesWithoutSources.map((family) => family.name).join(', ')}.` : ''}`;
   const matches = filterSourceCoverage(sourceCoverage, families, {
     query: searchInput.value,
     familyId: familyFilter.value,
     jurisdiction: jurisdictionFilter.value,
     category: categoryFilter.value,
   });
-  sourceCoverageCount.textContent = `${matches.length} of ${sourceCoverage.length} mapped source packages match the current filters.`;
+  sourceCoverageCount.textContent = `Showing ${matches.length} of ${sourceCoverage.length}`;
   if (!sourceCoverageDetails.open) {
     sourceCoverageList.replaceChildren();
     return;
@@ -288,13 +227,12 @@ function renderSourceCoverage() {
       h('span', { class: 'source-coverage-code' }, entry.programCode)),
     h('p', {}, sourceJurisdictionLabel(entry.jurisdictionCode)),
     h('p', { class: 'source-coverage-meta' },
-      `Latest rule date: ${entry.effectiveFrom || 'not recorded'} · ${
-        entry.manualReviewRequired ? 'some rules need staff review' : 'no additional manual-review flag recorded'}`))));
+      `${entry.effectiveFrom ? `From ${entry.effectiveFrom}` : 'No start date'}${entry.manualReviewRequired ? '. Some rules need staff review.' : ''}`))));
 }
 
 function showEmpty(title, message, withReset) {
   statePanel.replaceChildren(h('h3', {}, title), h('p', {}, message));
-  if (withReset) statePanel.append(h('button', { class: 'clear-button', type: 'button', onclick: resetFilters }, 'Clear filters'));
+  if (withReset) statePanel.append(h('button', { type: 'button', class: 'button button-secondary', onclick: resetFilters }, 'Clear filters'));
   statePanel.hidden = false;
 }
 
@@ -338,18 +276,14 @@ function render() {
   list.replaceChildren(...matches.map(createCard));
   list.hidden = matches.length === 0;
   listingHeading.hidden = matches.length === 0;
-  count.textContent = `${familyCards.length} ${familyCards.length === 1 ? 'program group' : 'program groups'} in view · ${matches.length} of ${programs.length} state or service-area listings shown`;
+  document.getElementById('family-part').hidden = familyCards.length === 0;
+  count.textContent = `${familyCards.length} ${familyCards.length === 1 ? 'program' : 'programs'}. ${matches.length} of ${programs.length} places to apply.`;
   const context = document.getElementById('directory-context');
-  context.textContent = jurisdiction
-    ? `Showing: ${jurisdiction}. The agency may have additional local requirements.`
-    : 'Choose a state or service area below, or explore all listings.';
   if (jurisdiction) context.dataset.jurisdiction = jurisdiction;
   else delete context.dataset.jurisdiction;
 
   if (!matches.length && !familyCards.length) {
-    showEmpty('No programs match those filters', 'Try another search term or remove one of the filters. Program families and local listings are shown separately.', true);
-  } else if (!matches.length) {
-    showEmpty('No local listing in this view', 'The program groups above may still describe broader information. They are not applications; use a local listing when one is available.', false);
+    showEmpty('Nothing matches', 'Try another word, or clear the filters.', true);
   } else {
     statePanel.hidden = true;
   }
@@ -363,9 +297,9 @@ function populateFilter(select, values, firstLabel) {
 }
 
 function populateFamilyFilter() {
-  familyFilter.replaceChildren(h('option', { value: '' }, 'All program families'));
+  familyFilter.replaceChildren(h('option', { value: '' }, 'All'));
   [...families].sort((a, b) => a.name.localeCompare(b.name)).forEach((family) => {
-    const countLabel = Number.isFinite(family.instanceCount) ? ` · ${family.instanceCount} listings` : '';
+    const countLabel = Number.isFinite(family.instanceCount) && family.instanceCount ? ` (${family.instanceCount})` : '';
     familyFilter.append(h('option', { value: family.id }, `${family.name}${countLabel}`));
   });
 }
@@ -374,11 +308,13 @@ function showLoadError(error) {
   programs = [];
   families = [];
   familyList.replaceChildren();
+  document.getElementById('family-part').hidden = true;
+  listingHeading.hidden = true;
   list.hidden = true;
   list.setAttribute('aria-busy', 'false');
   count.textContent = 'Directory unavailable';
-  showEmpty('We could not load the program directory', error.message || 'Please check your connection and try again.', false);
-  statePanel.append(h('button', { class: 'clear-button', type: 'button', onclick: loadDirectory }, 'Try again'));
+  showEmpty('The list did not load', error.message || 'Please check your connection and try again.', false);
+  statePanel.append(h('button', { type: 'button', class: 'button button-secondary', onclick: loadDirectory }, 'Try again'));
 }
 
 searchInput.addEventListener('input', () => changeFilters(true));
@@ -386,7 +322,7 @@ searchInput.addEventListener('change', () => changeFilters());
 familyFilter.addEventListener('change', () => changeFilters());
 jurisdictionFilter.addEventListener('change', () => changeFilters());
 categoryFilter.addEventListener('change', () => changeFilters());
-  sourceCoverageDetails.addEventListener('toggle', renderSourceCoverage);
+sourceCoverageDetails.addEventListener('toggle', renderSourceCoverage);
 window.addEventListener('popstate', () => { if (directoryLoaded) { restoreFilters(); render(); } });
 clearButton.addEventListener('click', resetFilters);
 filtersForm.addEventListener('submit', (event) => event.preventDefault());
@@ -395,7 +331,7 @@ async function loadDirectory() {
   directoryLoaded = false;
   list.setAttribute('aria-busy', 'true');
   statePanel.hidden = true;
-  count.textContent = 'Loading directory…';
+  count.textContent = 'Loading…';
   try {
     const [directory, session] = await Promise.all([api('/api/programs'), api('/api/session')]);
     if (!directory || !Array.isArray(directory.programs) || !Array.isArray(directory.families)) {
@@ -415,21 +351,20 @@ async function loadDirectory() {
     const jurisdiction = /^[A-Z]{2}$/.test(session?.stateCode ?? '') ? session.stateCode : '';
     agencyJurisdiction = jurisdiction;
     document.getElementById('directory-context').dataset.agencyJurisdiction = jurisdiction;
-    document.getElementById('disclaimer').textContent = directory.disclaimer || 'Family coverage is informational. Use an actual listing to confirm current requirements and follow the responsible authority’s instructions.';
+    document.getElementById('disclaimer').textContent = directory.disclaimer || '';
     const reviewed = formatDate(directory.reviewedOn);
-    document.getElementById('review-meta').textContent = `Local listings reviewed ${reviewed}`;
-    document.getElementById('footer-review').textContent = `Local-source review date: ${reviewed}. This is not confirmation that all national sources have been reviewed.`;
+    document.getElementById('review-meta').textContent = `Places to apply were last checked ${reviewed}.`;
     document.getElementById('coverage-note').textContent = directory.coverageNote || '';
     populateFamilyFilter();
     populateFilter(jurisdictionFilter, [
       ...(jurisdiction ? [jurisdiction] : []),
       ...programs.map((program) => program.jurisdiction),
       ...families.flatMap((family) => family.jurisdictions || []),
-    ], 'All states and service areas');
+    ], 'All');
     if (jurisdiction && [...jurisdictionFilter.options].some((option) => option.value === jurisdiction)) {
       jurisdictionFilter.value = jurisdiction;
     }
-    populateFilter(categoryFilter, [...programs, ...families].map((entry) => entry.category), 'All categories');
+    populateFilter(categoryFilter, [...programs, ...families].map((entry) => entry.category), 'All');
     list.setAttribute('aria-busy', 'false');
     directoryLoaded = true;
     restoreFilters();

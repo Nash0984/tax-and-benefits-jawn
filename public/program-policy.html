@@ -26,76 +26,86 @@
     </div>
   </header>
   <main id="policy-main" class="policy-control-page" tabindex="-1">
-    <section class="pp-intro">
-      <div>
-        <p class="pp-kicker">AGENCY POLICY ADMINISTRATION · HUMAN-REVIEWED RULES</p>
-        <h1>Program policy versions</h1>
-        <p>Use a cited source to stage a dated version. Test named examples, review the evidence, then have an administrator activate it.</p>
-      </div>
-      <aside class="pp-callout"><strong>A person reviews every version.</strong> A test checks only the examples entered. It does not confirm legal accuracy, cover every situation, or decide eligibility.</aside>
-    </section>
+    <h1>Program policy versions</h1>
     <p class="pp-status" id="page-status" role="status" aria-live="polite"></p>
-    <section id="reference-coverage" class="pp-panel pp-coverage" hidden aria-labelledby="reference-coverage-heading">
-      <h2 id="reference-coverage-heading">Check reference date coverage</h2>
-      <p>Preview what happens if one of this agency’s published reference tables changes dates. Tables without source-review evidence cannot drive new case checks. This preview does not save or publish a change.</p>
-      <div id="reference-coverage-content"></div>
+    <section class="pp-versions" aria-labelledby="history-heading">
+      <h2 id="history-heading" class="fold-group-title">Your versions</h2>
+      <div id="policy-list" aria-live="polite" aria-busy="true"><div class="pp-empty">Loading policy versions…</div></div>
     </section>
-    <section id="reference-publication" class="pp-panel pp-coverage" hidden aria-labelledby="reference-publication-heading">
-      <h2 id="reference-publication-heading">Review and publish this agency’s tables</h2>
-      <p>Add a new period or replace a reviewed state or local table for this agency only. Once you publish, shared updates won’t replace your agency’s schedule for that table. For cross-agency tables, use <a href="/platform-reference-publication.html">shared reference publishing</a>.</p>
-      <div id="reference-publication-content"></div>
-      <details id="agency-policy-publishers" class="pp-evidence" hidden>
-        <summary>Manage agency policy publishers</summary>
-        <p>Grant table publishing to a staff member without making them an administrator.</p>
-        <div id="agency-policy-publishers-content"></div>
-      </details>
-    </section>
-    <section id="reference-suggestions" class="pp-panel pp-coverage" hidden aria-labelledby="reference-suggestions-heading">
-      <h2 id="reference-suggestions-heading">Report reference issues</h2>
-      <p>Report a possible error to your agency’s policy reviewers, or send a correction about a shared table to platform policy reviewers. Include only policy information, never case or household details.</p>
-      <div id="reference-suggestions-content"></div>
-      <section id="my-coverage-gap-reports" aria-labelledby="my-coverage-gap-reports-heading">
-        <h3 id="my-coverage-gap-reports-heading">My coverage gap reports</h3>
-        <p>Only reports you submitted to this agency appear here. An acknowledgment means a reviewer read your report. It does not restore coverage. Coverage is checked separately for the policy date you reported.</p>
-        <div id="my-coverage-gap-reports-content"></div>
-      </section>
-      <div id="reference-suggestions-queue" hidden></div>
-    </section>
-    <div class="pp-grid">
-      <section class="pp-column" aria-label="Stage policy">
-        <div class="pp-panel">
-          <h2>1 · Stage a version</h2>
-          <p class="pp-muted">Choose a current, mapped, executable source. Older source packages remain visible in history but cannot start new policy versions.</p>
-          <form id="stage-form" class="pp-form">
+    <h2 class="fold-group-title">What you can do</h2>
+    <div class="folds">
+      <section class="pp-part">
+        <details class="fold">
+          <summary><h2 class="fold-title">Add a version</h2></summary>
+          <div class="fold-body">
+            <form id="stage-form" class="pp-form">
             <div class="field">
-              <label class="usa-label" for="package-select">Current source package</label>
+              <label class="usa-label" for="package-select">Program</label>
               <select class="usa-select input input-wide" id="package-select" required></select>
             </div>
-            <div id="selected-source" class="pp-package-note" aria-live="polite">Select a source package to inspect its declared inputs.</div>
+            <div id="selected-source" class="pp-package-note" aria-live="polite"></div>
             <div class="pp-field-grid">
-              <div class="field"><label class="usa-label" for="policy-label">Version label</label><input class="usa-input input input-wide" id="policy-label" required minlength="3" maxlength="120"></div>
-              <div class="field"><label class="usa-label" for="effective-from">Effective from</label><input class="usa-input input input-wide" id="effective-from" type="date" required></div>
-              <div class="field"><label class="usa-label" for="effective-to">Effective through (optional)</label><input class="usa-input input input-wide" id="effective-to" type="date"></div>
+              <div class="field"><label class="usa-label" for="policy-label">Name</label><input class="usa-input input input-wide" id="policy-label" required minlength="3" maxlength="120"></div>
+              <div class="field"><label class="usa-label" for="effective-from">Starts</label><input class="usa-input input input-wide" id="effective-from" type="date" required></div>
+              <div class="field"><label class="usa-label" for="effective-to">Ends (optional)</label><input class="usa-input input input-wide" id="effective-to" type="date"></div>
             </div>
             <div id="parameter-fields" class="pp-field-grid"></div>
-            <div class="field"><label class="usa-label" for="citation">Source citation</label><textarea class="usa-textarea input input-wide" id="citation" minlength="10" maxlength="1500" required aria-describedby="citation-hint"></textarea><span class="usa-hint hint" id="citation-hint">Identify the primary source and relevant provision. Do not treat the citation as independently verified.</span></div>
-            <div class="field"><label class="usa-label" for="stage-reason">Reason for this version</label><textarea class="usa-textarea input input-wide" id="stage-reason" minlength="10" maxlength="1500" required></textarea><span class="usa-hint hint">Describe why the policy basis is being staged. This reason is retained with the version.</span></div>
-            <button class="usa-button button" id="stage-button" type="submit">Stage policy version</button>
+            <div class="field"><label class="usa-label" for="citation">Source</label><textarea class="usa-textarea input input-wide" id="citation" minlength="10" maxlength="1500" required aria-describedby="citation-hint"></textarea><span class="usa-hint hint" id="citation-hint">The official source and section.</span></div>
+            <div class="field"><label class="usa-label" for="stage-reason">Reason</label><textarea class="usa-textarea input input-wide" id="stage-reason" minlength="10" maxlength="1500" required></textarea></div>
+            <button class="usa-button button" id="stage-button" type="submit">Save version</button>
           </form>
-          <div id="stage-feedback" aria-live="polite"></div>
-        </div>
-        <section class="pp-panel pp-inspect" aria-labelledby="catalog-heading">
-          <h2 id="catalog-heading">Source catalog</h2>
-          <p class="pp-muted">Packages are shown as returned, including sources that need scope or execution review.</p>
-          <div id="catalog-list" class="pp-inspect-list" aria-live="polite"></div>
-        </section>
+            <div id="stage-feedback" aria-live="polite"></div>
+          </div>
+        </details>
       </section>
-      <section class="pp-column" aria-labelledby="history-heading">
-        <div class="pp-panel">
-          <h2 id="history-heading">2 · Test and activate</h2>
-          <p class="pp-muted">Use 2–20 named test examples, including one expected result of 0 and one of 1. Enter only the facts defined by the source; dated policy values are added automatically.</p>
-          <div id="policy-list" aria-live="polite" aria-busy="true"><div class="pp-empty">Loading policy versions…</div></div>
-        </div>
+      <section id="reference-coverage" class="pp-part" hidden>
+        <details class="fold">
+          <summary><h2 class="fold-title" id="reference-coverage-heading">Check dates before a change</h2></summary>
+          <div class="fold-body">
+            <p>See what happens if a published table changes dates. Nothing is saved.</p>
+            <div id="reference-coverage-content"></div>
+          </div>
+        </details>
+      </section>
+      <section id="reference-publication" class="pp-part" hidden>
+        <details class="fold">
+          <summary><h2 class="fold-title" id="reference-publication-heading">Publish your agency’s tables</h2></summary>
+          <div class="fold-body">
+            <p>Tables you publish here replace the shared ones for this agency. For every agency, use <a href="/platform-reference-publication.html">shared reference publishing</a>.</p>
+            <div id="reference-publication-content"></div>
+            <details id="agency-policy-publishers" class="pp-evidence" hidden>
+              <summary>Who can publish</summary>
+              <div id="agency-policy-publishers-content"></div>
+            </details>
+          </div>
+        </details>
+      </section>
+      <section id="reference-suggestions" class="pp-part" hidden>
+        <details class="fold">
+          <summary><h2 class="fold-title" id="reference-suggestions-heading">Report a problem with a rule</h2></summary>
+          <div class="fold-body">
+            <p>Describe the policy only. Leave out case and household details.</p>
+            <div id="reference-suggestions-content"></div>
+            <section id="my-coverage-gap-reports" aria-labelledby="my-coverage-gap-reports-heading">
+              <h3 id="my-coverage-gap-reports-heading">My coverage gap reports</h3>
+              <div id="my-coverage-gap-reports-content"></div>
+            </section>
+            <div id="reference-suggestions-queue" hidden></div>
+          </div>
+        </details>
+      </section>
+      <section id="rule-catalog" class="pp-part">
+        <details class="fold">
+          <summary><h2 class="fold-title" id="catalog-heading">Programs and their rules</h2></summary>
+          <div class="fold-body">
+            <div class="field">
+              <label class="usa-label" for="catalog-search">Find a program</label>
+              <input class="usa-input input" id="catalog-search" type="search" maxlength="100" placeholder="SNAP, Colorado">
+            </div>
+            <p id="catalog-count" role="status"></p>
+            <div id="catalog-list" class="folds"></div>
+          </div>
+        </details>
       </section>
     </div>
   </main>

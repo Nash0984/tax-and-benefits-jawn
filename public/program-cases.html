@@ -28,24 +28,20 @@
   </header>
   <main id="main-content" class="pc-layout" tabindex="-1">
     <section class="pc-intro" aria-labelledby="page-title">
-      <div>
-        <p class="pc-kicker" id="mode-kicker">CASE MANAGEMENT · SOURCE-BASED REVIEW</p>
-        <h1 id="page-title">Program cases</h1>
-        <p class="pc-lede" id="page-description">A separate record for each program, with staff making every final decision.</p>
-      </div>
+      <h1 id="page-title">Program cases</h1>
       <div class="pc-intro-actions">
-        <button id="lifecycle-queue-toggle" type="button" class="button button-secondary usa-button usa-button--outline" hidden>Renewal and change queue</button>
+        <button id="lifecycle-queue-toggle" type="button" class="button button-secondary usa-button usa-button--outline" hidden>Renewals and changes</button>
         <button id="emergency-orders-toggle" type="button" class="button button-secondary usa-button usa-button--outline" hidden>Emergency orders</button>
-        <p class="pc-scope-note">Rule checks support review; staff make every final decision.</p>
       </div>
     </section>
     <p class="pc-live" id="page-status" role="status" aria-live="polite"></p>
     <div class="pc-workspace" id="workspace">
       <aside class="pc-rail" id="case-rail" aria-labelledby="case-rail-heading">
         <div class="pc-rail-head">
-          <h2 id="case-rail-heading">Case queue</h2>
+          <h2 id="case-rail-heading">Cases</h2>
+          <p id="case-rail-status" role="status"></p>
           <div class="field pc-rail-filter" id="case-policy-review-filter" hidden>
-            <label for="case-policy-review">Rule release review</label>
+            <label for="case-policy-review">Policy</label>
             <select class="input" id="case-policy-review">
               <option value="all">All cases</option>
               <option value="needs_review">Needs policy review</option>
@@ -54,13 +50,12 @@
             </select>
           </div>
           <div class="field pc-rail-filter" id="case-evidence-review-filter" hidden>
-            <label for="case-evidence-review">Submitted evidence</label>
+            <label for="case-evidence-review">Evidence</label>
             <select class="input" id="case-evidence-review">
               <option value="all">All cases</option>
               <option value="pending">Awaiting staff review</option>
             </select>
           </div>
-          <p id="case-rail-status" role="status"></p>
         </div>
         <div class="pc-case-list" id="case-rail-list"></div>
       </aside>

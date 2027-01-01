@@ -101,10 +101,6 @@ function addContinuationItem(list, item) {
   const link = document.createElement('a');
   link.href = item.href;
   link.textContent = item.title;
-  const arrow = document.createElement('span');
-  arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '→';
-  link.append(arrow);
   const detail = document.createElement('span');
   detail.className = 'usa-sr-only';
   detail.textContent = ` ${item.description}`;

@@ -12,8 +12,7 @@ export default function EntryIdentity({ identity, onSwitch, busy }) {
     return (
       <section className="entry-identity" role="status" aria-label="Account access">
         <div>
-          <p className="workspace-entry-label">Account</p>
-          <p className="entry-identity-title">Loading signed-in account details…</p>
+          <p className="entry-identity-title">Loading your account…</p>
         </div>
       </section>
     );
@@ -22,9 +21,7 @@ export default function EntryIdentity({ identity, onSwitch, busy }) {
   return (
     <section className="entry-identity" aria-label="Signed-in account">
       <div>
-        <p className="workspace-entry-label">Signed in as</p>
-        <p className="entry-identity-title">{displayIdentity(identity)}</p>
-        <p className="entry-identity-note">On a shared device, sign out when you finish.</p>
+        <p className="entry-identity-title">Signed in as {displayIdentity(identity)}</p>
       </div>
       <button
         className="usa-button usa-button--outline button button-secondary"

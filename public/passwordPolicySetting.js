@@ -6,7 +6,7 @@ const PATH = '/api/admin/settings/password-minimum-length';
 export async function mountPasswordPolicySetting(root) {
   const status = h('p', { id: 'password-length-status', role: 'status', tabindex: '-1' }, 'Loading…');
   const content = h('div', {});
-  root.append(status, content);
+  (root.querySelector('.fold-body') ?? root).append(status, content);
   root.hidden = false;
   try {
     render(await api(PATH));
@@ -27,7 +27,7 @@ export async function mountPasswordPolicySetting(root) {
         h('label', { for: 'password-minimum-length', class: 'usa-label' }, 'Minimum password length'),
         input,
         h('span', { class: 'usa-hint hint', id: 'password-minimum-length-hint' },
-          `Applies to new and changed passwords only, from ${settings.floor} to ${settings.ceiling} characters.`)),
+          `For new passwords. ${settings.floor} to ${settings.ceiling} characters.`)),
       h('div', { class: 'staff-actions' }, save));
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

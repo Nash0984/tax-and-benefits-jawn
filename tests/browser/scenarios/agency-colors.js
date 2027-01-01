@@ -9,7 +9,7 @@ const browser = await browserDriver();
 const { send, evaluate, wait, navigate, responsive } = browser;
 const setColor = (value) => evaluate(`(() => {const input=document.getElementById('ab-primary-color');
   input.focus();input.value=${JSON.stringify(value)};input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
-const save = () => evaluate(`[...document.querySelectorAll('button')].find((item) => item.textContent.trim() === 'Save public identity').click()`);
+const save = () => evaluate(`[...document.querySelectorAll('button')].find((item) => item.textContent.trim() === 'Save changes').click()`);
 const saved = async () => (await app.call('/api/admin/agency-branding')).json;
 try {
   const { cookie } = await app.signIn('tester');
@@ -23,7 +23,7 @@ try {
   await setColor('#767676');
   await wait("document.querySelector('#ab-primary-color-problem')");
   assert.match(await evaluate("document.querySelector('#ab-primary-color-problem').textContent"),
-    /too faint to read on the darkest part of the gray page.*3\.7:1.*at least 4\.5:1.*Choose a darker color/);
+    /too faint to read on the error messages.*3\.8:1.*at least 4\.5:1.*Choose a darker color/);
   assert.equal(await evaluate("document.querySelector('#ab-primary-color').getAttribute('aria-invalid')"), 'true');
   assert.match(await evaluate("document.querySelector('#ab-primary-color').getAttribute('aria-describedby')"), /ab-primary-color-problem/);
   await save();
@@ -35,7 +35,7 @@ try {
   await setColor('#1a4480');
   await wait("!document.querySelector('#ab-primary-color-problem')");
   await save();
-  await wait("document.querySelector('.ab-notice')?.textContent.includes('Public identity saved')");
+  await wait("document.querySelector('.ab-notice')?.textContent.includes('Branding saved')");
   assert.equal((await saved()).primaryColor, '#1A4480');
   assert.deepEqual(browser.exceptions, []);
 } finally {

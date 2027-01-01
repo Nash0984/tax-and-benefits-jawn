@@ -159,6 +159,7 @@ try {
   await key('Enter', 'Enter', 13);
   assert.equal(await evaluate("document.activeElement.id"), 'staff-page', 'The staff-management skip link focuses its main content');
   await wait("document.querySelectorAll('.staff-history-entry').length === 50");
+  await evaluate("document.querySelectorAll('#staff-page details:not([open]) > summary').forEach((summary) => summary.click())");
   await evaluate("Array.from(document.querySelectorAll('#staff-history button')).find(b=>b.textContent==='Load older entries').focus()");
   await key('Enter', 'Enter', 13);
   await wait("document.querySelectorAll('.staff-history-entry').length > 50");

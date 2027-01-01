@@ -5,8 +5,8 @@ try {
   const session = await api('/api/session');
   applyAgencyBranding(session, { pageLabel: 'Owner setup' });
   app.replaceChildren(
-    h('h1', {}, 'Agency owner setup is unavailable'),
-    h('p', {}, 'This deployment has no configured agency service or supported owner-provisioning workflow. Staff access cannot be enabled here.'),
+    h('h1', {}, 'No agency is set up here yet'),
+    h('p', {}, h('a', { href: '/platform-owner.html' }, 'Platform owner sign in')),
     h('a', { href: '/signin.html' }, 'Back to staff sign-in'),
   );
 } catch {

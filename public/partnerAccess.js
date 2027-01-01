@@ -26,19 +26,19 @@ export function consentAccessEntry() {
       output.replaceChildren(h('p', { role: 'alert' }, error.message));
     } finally { submit.disabled = false; }
   } },
-  field('consent-access-person', 'Person ID for consent access', person, 'Use the agency’s verified person ID, not an application number or diagnosis.'),
-  h('label', { class: 'check', for: 'consent-access-verified' }, verified, 'I verified this person’s identity under the agency’s process.'),
+  field('consent-access-person', 'Person ID for consent access', person, 'Not an application number'),
+  h('label', { class: 'check', for: 'consent-access-verified' }, verified, 'I checked who this person is, using my agency’s process.'),
   submit, output);
   return h('details', { class: 'disclosure' }, h('summary', {}, 'Help a person manage partner consent'),
     h('div', { class: 'disclosure-body' },
-      h('p', {}, 'Start here before a partner sends evidence. A code grants access to consent choices; it does not grant consent or decide benefits.'),
+      h('p', {}, 'The code lets the person choose who may send records about them.'),
       form));
 }
 
 export function partnerAdministration() {
   const content = h('div', { class: 'disclosure-body' });
   const root = h('details', { class: 'disclosure', id: 'partner-administration' },
-    h('summary', {}, 'Register or suspend community partners'), content);
+    h('summary', {}, 'Add or pause partners'), content);
   let loaded = false;
   root.addEventListener('toggle', () => { if (root.open && !loaded) load(); });
 
@@ -84,18 +84,18 @@ export function partnerAdministration() {
           });
           form.reset();
           await load();
-          content.prepend(h('p', { role: 'status', class: 'message message-success' }, 'Partner registered. The person must give consent before evidence can be submitted. Staff review is still required.'));
+          content.prepend(h('p', { role: 'status', class: 'message message-success' }, 'Partner added. It can send records once a person agrees.'));
         } catch (error) { status.replaceChildren(h('p', { role: 'alert' }, error.message)); }
         finally { save.disabled = false; }
       } }, h('h3', {}, 'Register an organization'),
       field('register-partner-id', 'Partner ID', id), field('register-partner-name', 'Organization name', name),
       field('register-partner-type', 'Verified partner type', type),
-      field('partner-address', 'Street address (optional)', address, 'Supports CMS 91 FR 33400 organization confirmation.'),
+      field('partner-address', 'Street address (optional)', address, 'Used for the federal check in 91 FR 33400'),
       field('partner-contact-name', 'Point of contact name (optional)', contactName),
       field('partner-contact-email', 'Point of contact email (optional)', contactEmail),
       field('partner-contact-phone', 'Point of contact phone (optional)', contactPhone),
-      field('register-partner-key', 'Ed25519 public key in PEM format', key, 'Ask the organization for its public key. Its private signing key must stay with the organization.'),
-      h('label', { class: 'check', for: 'register-partner-verified' }, attested, 'I verified this organization’s identity, authority and public-key ownership under agency procedures.'),
+      field('register-partner-key', 'Ed25519 public key in PEM format', key, 'Never ask for the private key.'),
+      h('label', { class: 'check', for: 'register-partner-verified' }, attested, 'I checked this organization, its authority and that this key is its own.'),
       save, status);
       const list = h('ul', { class: 'file-list' });
       for (const partner of data.partners) {
@@ -155,8 +155,7 @@ export function partnerAdministration() {
           contactSummary ? h('span', { class: 'section-note' }, contactSummary) : null),
         change, output, contactEditor, members, partnerKeys));
       }
-      content.replaceChildren(h('p', {}, 'Administrator-only agency access. Organization registration is not individual consent, staff approval of evidence, or a benefit determination.'),
-        data.partners.length ? list : h('p', { role: 'status' }, 'No partners registered. Verify an organization and register its public key below.'),
+      content.replaceChildren(data.partners.length ? list : h('p', { role: 'status' }, 'No partners yet.'),
         form, h('button', { type: 'button', class: 'button button-secondary', onclick: load }, 'Refresh partner access'));
       loaded = true;
     } catch (error) {

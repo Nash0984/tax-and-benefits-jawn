@@ -4,16 +4,13 @@
 }
 
 .application-shell h1 {
-  margin: 0.25rem 0 0.75rem;
-  color: #183b32;
-  font-size: clamp(2rem, 6vw, 3rem);
-  line-height: 1.08;
+  margin: 0 0 0.75rem;
 }
 
 .application-intro {
   max-width: 42rem;
   margin: 0 0 1.5rem;
-  color: #34443f;
+  color: var(--ink-mid);
   font-size: 1.1rem;
   line-height: 1.6;
 }
@@ -23,194 +20,9 @@
 .application-review,
 .application-receipt,
 .application-unresolved {
-  margin: 1rem 0;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid #d2ddd8;
-  border-radius: 0.5rem;
-  background: #fff;
-}
-
-.application-boundary {
-  border-left: 0.35rem solid #a14b26;
-  background: #fbf7f3;
-}
-
-.application-boundary strong {
-  display: block;
-  color: #392119;
-  font-size: 1.05rem;
-}
-
-.application-boundary p,
-.application-card p,
-.application-receipt p {
-  line-height: 1.6;
-}
-
-.application-boundary a {
-  display: inline-block;
-  margin-top: 0.25rem;
-  font-weight: 700;
-}
-
-#application-status {
-  min-height: 1.5rem;
-  margin: 1rem 0;
-  color: #34443f;
-}
-
-.application-error {
-  padding: 0.75rem 1rem;
-  border: 1px solid #a4262c;
-  border-radius: 0.35rem;
-  background: #fff4f4;
-  color: #7b171d;
-}
-
-.application-error:focus {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.application-retry {
-  min-height: 2.75rem;
-  margin-top: 0.5rem;
-  padding: 0.55rem 0.8rem;
-  border: 1px solid #7b171d;
-  border-radius: 0.25rem;
-  background: #fff;
-  color: #7b171d;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.application-retry:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.application-progress {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  color: #34443f;
-}
-
-.application-progress progress {
-  width: 100%;
-  min-height: 0.85rem;
-  accent-color: #176b54;
-}
-
-.application-card h2,
-.application-receipt h2 {
-  margin-top: 0;
-  color: #183b32;
-  line-height: 1.25;
-}
-
-.application-field {
-  display: grid;
-  gap: 0.4rem;
-  margin: 1rem 0;
-}
-
-.application-field label,
-.application-program-option {
-  font-weight: 700;
-}
-
-.application-field input,
-.application-field select {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.6rem 0.7rem;
-  border: 1px solid #67756f;
-  border-radius: 0.25rem;
-  background: #fff;
-  color: #17231f;
-  font: inherit;
-}
-
-.application-field input:focus-visible,
-.application-field select:focus-visible,
-.application-program-option input:focus-visible,
-.application-actions button:focus-visible,
-.application-start:focus-visible,
-.application-boundary a:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.application-help {
-  color: #465851;
-  font-size: 0.92rem;
-  line-height: 1.45;
-}
-
-.application-program-list {
-  display: grid;
-  gap: 0.75rem;
-  margin: 1rem 0;
-  min-inline-size: 0;
+  margin: 0.5rem 0 0;
   padding: 0;
-  border: 0;
-}
-
-.application-program-list legend {
-  margin-bottom: 0.75rem;
-  font-weight: 700;
-}
-
-.application-program-option {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
-  min-height: 2.75rem;
-  padding: 0.9rem;
-  border: 1px solid #c4d1cb;
-  border-radius: 0.35rem;
-  cursor: pointer;
-}
-
-.application-program-option:focus-within {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.application-program-option input {
-  flex: 0 0 auto;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0.1rem 0 0;
-  accent-color: #176b54;
-}
-
-.application-program-copy {
-  display: grid;
-  gap: 0.25rem;
-  line-height: 1.45;
-}
-
-.application-program-boundary {
-  color: #34443f;
-}
-
-.application-unresolved {
-  margin: 0.25rem 0 0;
-  border-left: 0.3rem solid #8a4b08;
-  background: #fbf5e9;
-}
-
-.application-unresolved h3 {
-  margin-top: 0;
-}
-
-.application-unresolved li {
-  margin: 0.55rem 0;
+  font-weight: 400;
 }
 
 .application-review dl {
@@ -221,7 +33,7 @@
 }
 
 .application-review dt {
-  color: #34443f;
+  color: var(--ink-mid);
   font-weight: 700;
 }
 
@@ -240,9 +52,9 @@
 .application-start {
   min-height: 2.75rem;
   padding: 0.7rem 1rem;
-  border: 1px solid #176b54;
+  border: 1px solid var(--primary);
   border-radius: 0.25rem;
-  background: #176b54;
+  background: var(--primary);
   color: #fff;
   font: inherit;
   font-weight: 700;
@@ -251,7 +63,7 @@
 
 .application-actions button.secondary {
   background: #fff;
-  color: #164d3f;
+  color: var(--primary-dark);
 }
 
 .application-actions button:disabled,
@@ -273,12 +85,12 @@
   width: 1.2rem;
   height: 1.2rem;
   margin-top: 0.15rem;
-  accent-color: #176b54;
+  accent-color: var(--primary);
 }
 
 .application-receipt {
-  border-color: #176b54;
-  background: #f4faf6;
+  border-color: var(--primary);
+  background: var(--paper);
 }
 
 .application-receipt ul {

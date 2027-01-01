@@ -1,5 +1,6 @@
 import { counted } from './program-names.js';
 import { residentFactLabel } from './residentFactWords.js';
+import { foldList, foldSection } from './folds.js';
 import { h } from './shared.js';
 import { programCaseQcEvidence } from './qc-correction-evidence.js';
 import { policyBindingPanel } from './program-case-policy.js';
@@ -62,17 +63,16 @@ function factControl(fact, value, applicant, policyParameter = false) {
 function caseHeader(view) {
   return h('div', { class: 'pc-panel pc-case-heading' },
     h('div', { class: 'pc-panel-head' },
-      h('div', {}, h('p', { class: 'pc-kicker' }, `${view.programCode} · ${view.jurisdictionCode}`),
-        h('h2', {}, view.reference || 'Program case')),
+      h('div', {}, h('h2', {}, `${view.programCode}, ${String(view.jurisdictionCode).toUpperCase()}`),
+        h('p', { class: 'pc-case-reference' }, view.reference || 'Program case')),
       h('span', { class: 'pc-pill' }, String(view.workflowState || view.state || 'in progress').replaceAll('_', ' '))),
-    h('div', { class: 'pc-meta' }, h('span', {}, `Case ${view.id}`), h('span', {}, `Version ${view.version}`),
-      h('span', {}, `Updated ${time(view.updatedAt)}`), h('span', {}, `Policy date ${day(view.policyDate)}`)));
+    h('p', { class: 'pc-meta' }, `Policy date ${day(view.policyDate)}`));
 }
 
 function residentInterviewPanel(interview) {
   return h('section', { class: 'pc-panel', id: 'filed-resident-interview', tabindex: '-1' },
-    h('h3', {}, 'Filed resident interview'),
-    h('p', { class: 'pc-muted' }, 'Information reported by the resident in the test application. These answers are not staff-verified facts or a state submission.'),
+    h('h3', {}, 'Resident’s answers'),
+    h('p', { class: 'pc-muted' }, 'The resident reported these answers. Staff have not verified them.'),
     h('p', {}, `Signed by ${interview.signedName} · ${time(interview.signedAt)}`),
     h('dl', {}, interview.answers.flatMap(({ label, value }) => [
       h('dt', {}, h('strong', {}, label)), h('dd', {}, String(value)),
@@ -89,19 +89,18 @@ function packagePanel(pkg, legalStatuses) {
     h('p', { class: 'pc-source' }, `Effective date: ${rule.effectiveDate || 'Not supplied'}${rule.effectiveThrough ? ` through ${rule.effectiveThrough}` : ''}${sourceLine(rule.source) ? ` · ${sourceLine(rule.source)}` : ''}`),
     legalStatuses ? recordedStatusMark(legalStatuses[rule.id]) : null));
   const manual = (pkg.manualRules || []).map((rule) => h('li', {}, h('strong', {}, rule.ruleName || rule.key || 'Manual review'), ` — ${rule.reason || 'Reason not supplied.'}`));
-  return h('details', { class: 'disclosure pc-source-disclosure' },
-    h('summary', {}, 'Source package, citations, and provenance'),
-    h('div', { class: 'disclosure-body' },
+  return h('details', { class: 'fold pc-source-disclosure' },
+    h('summary', {}, h('h3', { class: 'fold-title' }, 'Rules used'), h('span', { class: 'fold-value' }, counted(pkg.ruleCount ?? rules.length, 'rule'))),
+    h('div', { class: 'fold-body' },
       h('p', { class: 'pc-muted' }, `${counted(pkg.ruleCount ?? rules.length, 'named rule')} · ${pkg.programCode || ''} · ${pkg.jurisdictionCode || ''}`),
       h('p', { class: 'pc-muted' }, `Package status: ${pkg.lifecycleStatus || (pkg.current ? 'active' : 'historical')}.`),
       pkg.traceability?.status === 'review_required' ? h('div', { class: 'message message-warning pc-notice' },
         h('strong', {}, 'Source traceability needs review'),
-        h('p', {}, 'The package is retained. Missing source, scope, date, or explanation details are shown here rather than filled in by assumption.'),
+        h('p', {}, 'Some source details are missing.'),
         h('ul', { class: 'pc-list' }, pkg.traceability.issues.slice(0, 8).map((issue) => h('li', {}, issue))),
         pkg.traceability.issues.length > 8 ? h('p', {}, `${pkg.traceability.issues.length - 8} more traceability gaps.`) : null) : null,
       pkg.executionIssue ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Execution issue'), h('p', {}, pkg.executionIssue)) : null,
       manual.length ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Manual rules require staff review'), h('ul', { class: 'pc-list' }, manual)) : null,
-      h('p', { class: 'pc-muted' }, 'Named source encodings are not comprehensive legal determinations. Citations may be inherited by the source package; their presence does not certify current legal coverage.'),
       legalStatuses && rules.length ? legalStatusSummary((pkg.rules || []).map(({ id }) => legalStatuses[id])) : null,
       h('div', {}, rules.length ? rules : h('p', { class: 'pc-empty' }, 'No named rules were provided for this package.'))));
 }
@@ -114,24 +113,23 @@ function factsPanel(view, applicant, actions, status) {
     const savedValue = policyParameter && Object.hasOwn(parameters, fact.name) ? parameters[fact.name] : view.facts?.[fact.name];
     const value = savedValue ?? fact.defaultValue;
     const editable = !policyParameter && (!applicant || fact.editableByApplicant === true);
-    const originLabel = policyParameter ? ' — bound policy parameter (read-only)'
-      : applicant && !editable ? ' — staff-supplied policy/verified input (read-only)' : '';
-    const roleHint = fact.reviewGuidance || fact.helpText || (policyParameter ? 'Value comes only from the bound, dated policy version.'
-      : fact.role === 'policy_parameter' ? 'Staff must verify this source-typed policy input; a dated version can bind maintained parameter values.'
-        : fact.role === 'staff_verified_input' ? 'Staff-verified input.' : 'Reported case fact.');
+    const originLabel = policyParameter ? ' (set by policy)'
+      : applicant && !editable ? ' (staff fill this in)' : '';
+    const roleHint = fact.reviewGuidance || fact.helpText || (policyParameter ? 'Comes from the policy version.'
+      : fact.role === 'policy_parameter' ? 'Check this against the policy.'
+        : fact.role === 'staff_verified_input' ? applicant ? '' : 'Verify this before you save.' : '');
     const missingOrigin = applicant && !editable && (value === undefined || value === null || value === '');
     const control = factControl(fact, value, applicant, policyParameter);
     const label = view.intakePolicy && fact.name === 'monthlyGrossIncome'
       ? 'Reported gross income per month (whole dollars)' : applicant ? residentFactLabel(fact) : fact.label || factLabel(fact.name);
     return h('div', { class: 'pc-fact' }, field(`fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
       `${label}${originLabel}`, control,
-      applicant ? `${roleHint}${missingOrigin ? ' Staff will complete this value. You can still save and file your information.' : ''} Use the stated source units.`
-      : `Source symbol: ${fact.name} · Type: ${fact.type} · ${roleHint} Use the source's stated unit and meaning; do not infer a unit.`));
+      missingOrigin ? 'Staff will fill this in.' : roleHint));
   });
   const formStatus = h('div', { class: 'pc-fact-status', 'aria-live': 'polite' });
   const form = h('form', { class: 'pc-form' },
     h('div', { class: 'pc-field-grid' }, controls.length ? controls : h('p', { class: 'pc-empty' }, 'This package lists no required facts.')),
-    h('div', { class: 'pc-actions' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Save program facts')),
+    h('div', { class: 'pc-actions' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Save facts')),
     formStatus);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -164,8 +162,7 @@ function factsPanel(view, applicant, actions, status) {
     }
     await actions.saveFacts({ version: view.version, facts }, form);
   });
-  return h('section', { class: 'pc-panel' }, h('h3', {}, applicant ? 'Your program facts' : 'Program facts'),
-    h('p', { class: 'pc-muted' }, 'Facts belong only to this program case. They are not copied from household or other program records.'),
+  return h('section', { class: 'pc-panel' }, h('h3', {}, applicant ? 'Your facts' : 'Facts'),
     form);
 }
 
@@ -174,32 +171,31 @@ function staffActions(view, actions, status) {
   const pendingInformation = (view.informationRequests || []).some((item) => item.status === 'open');
   const currentSnap = view.history?.find((item) => item.current)?.snapCalculation?.calculation;
   const evaluate = h('button', { class: 'button button-secondary', type: 'button' },
-    view.package?.caseWorkflow === 'snap-benefit' ? 'Calculate SNAP benefit and prove it' : 'Run named-rule check');
+    view.package?.caseWorkflow === 'snap-benefit' ? 'Calculate the SNAP benefit' : 'Check the rules');
   evaluate.addEventListener('click', () => actions.evaluate({ version: view.version }, evaluate));
   const decision = h('select', { class: 'input', id: 'decision-choice', required: true },
-    h('option', { value: '' }, 'Choose a staff decision'),
+    h('option', { value: '' }, 'Choose'),
     h('option', { value: 'approve', disabled: pendingEvidence || (view.package?.caseWorkflow === 'snap-benefit'
       && currentSnap && currentSnap.eligible !== true) }, 'Approve'),
     h('option', { value: 'deny', disabled: pendingEvidence }, 'Deny'));
   const note = h('textarea', { class: 'input input-wide', id: 'decision-note', minlength: '10', maxlength: '1500', required: true });
   const reviewed = h('input', { type: 'checkbox', id: 'manual-reviewed' });
   const hasManual = (view.package?.manualRules || []).length > 0 || Boolean(view.package?.scopeIssue);
-  const submitDecision = h('button', { class: 'button', type: 'button', disabled: pendingInformation }, 'Record staff decision');
+  const submitDecision = h('button', { class: 'button', type: 'button', disabled: pendingInformation }, 'Record decision');
   submitDecision.addEventListener('click', () => actions.decide({
     version: view.version, decision: decision.value, note: note.value.trim(), manualRulesReviewed: reviewed.checked,
   }, submitDecision));
-  const decisionBox = h('div', { class: 'pc-panel' }, h('h3', {}, 'Staff decision'),
-    h('p', { class: 'pc-muted' }, 'A named-rule check never makes this decision. A staff member must explicitly record the outcome and a reason.'),
+  const decisionBox = h('div', { class: 'pc-panel' }, h('h3', {}, 'Decision'),
     view.staffReviewReasons?.length ? h('div', { class: 'message message-warning pc-notice', id: 'staff-review-reasons' },
       h('strong', {}, 'Staff must check this before deciding'),
       view.staffReviewReasons.map((reason) => h('p', {}, `${reason.criterion} ${reason.detail}`))) : null,
-    pendingInformation ? h('p', { class: 'message message-warning' }, 'Information is still outstanding. Receive and review the response before recording a determination.') : null,
-    pendingEvidence ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Pending case evidence'),
-      h('p', {}, 'Review every pending resident and partner submission before recording a final approve or deny decision. Requesting information remains available.')) : null,
+    pendingInformation ? h('p', { class: 'message message-warning' }, 'Wait for the information you asked for before you decide.') : null,
+    pendingEvidence ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Evidence is waiting'),
+      h('p', {}, 'Review it before you approve or deny.')) : null,
     view.package?.caseWorkflow === 'snap-benefit' && currentSnap?.eligible === false
-      ? h('p', { class: 'message message-warning' }, 'The current calculation does not support approval. Review the complete case and record a reasoned decision.') : null,
+      ? h('p', { class: 'message message-warning' }, 'The calculation does not support approval.') : null,
     h('div', { class: 'pc-field-grid' }, field('decision-choice', 'Decision', decision),
-      field('decision-note', 'Decision note (10–1,500 characters)', note, 'Explain the basis or the information needed.')),
+      field('decision-note', 'Reason', note, 'At least 10 characters.')),
     hasManual ? h('label', { class: 'check' }, reviewed, h('span', {}, 'I reviewed the package’s manual rules.')) : null,
     h('div', { class: 'pc-actions' }, evaluate, submitDecision), status);
   return decisionBox;
@@ -277,10 +273,10 @@ function historyEntry(item, legalStatuses) {
 }
 
 function historyPanel(history = [], showReviewGuide = false, legalStatuses = undefined) {
-  return h('section', { class: 'pc-panel' }, h('h3', {}, 'Rule check history'),
+  return h('section', { class: 'pc-panel' }, h('h3', {}, 'Rule checks'),
     showReviewGuide ? h('p', {}, ruleEvidenceGuideLink()) : null,
     history.length ? history.map((item) => historyEntry(item, legalStatuses)) :
-      h('p', { class: 'pc-muted' }, 'No rule checks are shown for this case.'));
+      h('p', { class: 'pc-muted' }, 'No checks yet.'));
 }
 
 function snapBenefitPolicyPanel(view, applicant, actions, status) {
@@ -325,51 +321,76 @@ function snapCalculationPanel(value) {
 }
 
 function closingSections(view, applicant, actions, status) {
-  const sections = [];
-  if (view.decision && view.decision.decision !== 'request_information') sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Recorded staff decision'),
+  const sections = {};
+  if (view.decision && view.decision.decision !== 'request_information') sections.decision = h('section', { class: 'pc-panel' }, h('h3', {}, 'Current decision'),
     h('p', {}, `${view.decision.decision || 'Decision'} · ${view.decision.note || 'No note supplied'}`),
     h('p', { class: 'pc-muted' }, applicant ? `Recorded ${time(view.decision.at)}`
-      : `Recorded by ${view.decision.actor || 'staff'} · ${time(view.decision.at)} · Manual rules reviewed: ${view.decision.manualRulesReviewed ? 'Yes' : 'No'}`)));
-  const decisionHistory = decisionHistoryPanel(view, applicant);
-  if (decisionHistory) sections.push(decisionHistory);
+      : `Recorded by ${view.decision.actor || 'staff'} · ${time(view.decision.at)} · Manual rules reviewed: ${view.decision.manualRulesReviewed ? 'Yes' : 'No'}`));
+  sections.decisionHistory = decisionHistoryPanel(view, applicant);
   if (!applicant && view.id) {
     const issue = h('button', { class: 'button button-secondary', type: 'button' }, 'Issue applicant access code');
     issue.addEventListener('click', () => actions.issueCode(issue));
     const canSubmit = view.state === 'decided' && view.decision?.decision === 'approve';
-    const submit = h('button', { class: 'button', type: 'button', disabled: !canSubmit }, 'Run local packet test');
+    const submit = h('button', { class: 'button', type: 'button', disabled: !canSubmit }, 'Test the packet');
     submit.addEventListener('click', () => actions.submit({ version: view.version, idempotencyKey: crypto.randomUUID() }, submit));
-    sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Applicant access and local filing'),
-      h('p', { class: 'pc-muted' }, 'The access code is displayed once. Applicant access is limited to this person’s bound program cases.'),
-      h('p', { class: 'pc-muted' }, 'Internal filing and staff review are separate from sending a packet to an authority. No verified agency-specific authority interface is connected here.'),
-      !canSubmit ? h('p', { class: 'pc-muted' }, 'A local packet test is available only after the case is decided and staff explicitly approves it.') : null,
-      h('div', { class: 'pc-actions' }, issue, h('a', { class: 'button button-secondary', href: `/consent.html` }, 'Optional partner-specific consent'), submit),
-      status));
+    sections.access = h('section', { class: 'pc-panel' }, h('h3', {}, 'Applicant access'),
+      h('p', { class: 'pc-muted' }, 'The code shows once and opens only this person’s cases.'),
+      !canSubmit ? h('p', { class: 'pc-muted' }, 'You can test the packet after the case is approved. A test is never sent to an agency.') : null,
+      h('div', { class: 'pc-actions' }, issue, h('a', { class: 'button button-secondary', href: `/consent.html` }, 'Partner consent'), submit),
+      status);
   }
   const submissions = view.submissions || [];
-  sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Submissions'),
-    h('p', { class: 'pc-muted' }, 'Local packet tests produce test receipts, never an authority receipt or confirmation that an application reached an agency system.'),
+  sections.submissions = h('section', { class: 'pc-panel' }, h('h3', {}, 'Submissions'),
     submissions.length ? submissions.map((item) => h('article', { class: 'pc-rule' },
       h('strong', {}, `${item.status || 'Submission'} · ${item.environment || 'Environment not supplied'}`),
       h('p', {}, `Receipt ${item.receiptId || 'not supplied'} · ${time(item.submittedAt)}`),
       h('p', { class: 'pc-source' }, `Packet hash: ${item.packetHash || 'Not supplied'}`))) :
-      h('p', { class: 'pc-muted' }, 'No submission recorded.')));
+      h('p', { class: 'pc-muted' }, 'Nothing sent yet. Test receipts are not agency receipts.'));
   return sections;
+}
+
+const many = (count, word) => (count ? `${count} ${word}${count === 1 ? '' : 's'}` : 'None yet');
+const factsMissing = (view) => (view.package?.requiredFacts ?? []).filter(({ name }) => [undefined, null, ''].includes(view.facts?.[name])).length;
+
+/** The one part of a case that needs work now. It starts open, and everything else waits on its own line. */
+function partToOpen(view, applicant) {
+  if ((view.informationRequests ?? []).some(({ status }) => status === 'open')) return '';
+  if (applicant) return ['draft', 'provided'].includes(view.state) ? 'facts' : '';
+  if (hasPendingCaseEvidence(view)) return 'evidence';
+  if (factsMissing(view)) return 'facts';
+  return view.decision ? '' : 'decision';
 }
 
 export function renderCase(view, { applicant = false, actions, status } = {}) {
   const snapWorkflow = view.package?.caseWorkflow === 'snap-benefit';
-  const policyPanel = snapWorkflow ? snapBenefitPolicyPanel(view, applicant, actions, status)
-    : policyBindingPanel(view, applicant, actions, status);
-  const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions),
-    ...(!applicant && view.informationOnFile ? [informationOnFilePanel(view, actions)] : []), policyPanel, factsPanel(view, applicant, actions, status)];
-  children.splice(1, 0, ...(applicant ? [] : staffNoteBoxes(view.staffNotes)), ...reviewMarkNote(view).filter(Boolean));
-  if (!applicant && view.qcCorrections?.length) children.splice(1, 0, programCaseQcEvidence(view.qcCorrections));
-  children.push(renderCaseEvidence(view, { applicant, actions }));
-  if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));
-  if (!applicant && (!view.intakePolicy || snapWorkflow)) children.push(staffActions(view, actions, status));
-  if (!view.intakePolicy || snapWorkflow) children.push(...noticeAppealPanels(view, applicant, actions),
-    ...closingSections(view, applicant, actions, status), packagePanel(view.package, view.legalStatuses));
-  if (!applicant) children.push(historyPanel(view.history, true, view.legalStatuses));
-  else if (Array.isArray(view.history)) children.push(historyPanel(view.history));
-  return children;
+  const full = !view.intakePolicy || snapWorkflow;
+  const now = partToOpen(view, applicant);
+  const missing = factsMissing(view);
+  const part = (section, value, name) => (section ? foldSection(section, { value, open: Boolean(name) && name === now }) : null);
+  const evidenceWaiting = (view.evidence ?? []).filter(({ status: state }) => state === 'pending').length;
+  const [notices, appeals] = full ? noticeAppealPanels(view, applicant, actions) : [];
+  const closing = full ? closingSections(view, applicant, actions, status) : {};
+  const policy = part(snapWorkflow ? snapBenefitPolicyPanel(view, applicant, actions, status)
+    : policyBindingPanel(view, applicant, actions, status));
+  const onFile = !applicant && view.informationOnFile ? view.informationOnFile : null;
+  return [caseHeader(view),
+    ...(!applicant && view.qcCorrections?.length ? [programCaseQcEvidence(view.qcCorrections)] : []),
+    ...(applicant ? [] : staffNoteBoxes(view.staffNotes)), ...reviewMarkNote(view).filter(Boolean),
+    caseLifecyclePanel(view, applicant, actions),
+    foldList('', [
+      view.residentInterview ? part(residentInterviewPanel(view.residentInterview), 'Filed') : null,
+      onFile ? part(informationOnFilePanel(view, actions), onFile.counts.missing ? `${onFile.counts.missing} missing` : 'Complete') : null,
+      part(factsPanel(view, applicant, actions, status), missing ? `${missing} to fill in` : 'Filled in', 'facts'),
+      part(renderCaseEvidence(view, { applicant, actions }), evidenceWaiting ? `${evidenceWaiting} waiting` : many(view.evidence?.length, 'item'), 'evidence'),
+      !applicant && full ? part(staffActions(view, actions, status), view.decision?.decision ? 'Recorded' : 'Not decided', 'decision') : null,
+      part(notices, many(view.notices?.length, 'notice')),
+      part(appeals, many(view.appeals?.length, 'request')),
+    ], 'case-work'),
+    foldList(applicant ? 'Record' : 'Record and rules', [
+      part(closing.decision), part(closing.decisionHistory), snapWorkflow ? null : policy,
+      Array.isArray(view.history) || !applicant ? part(historyPanel(view.history, !applicant, applicant ? undefined : view.legalStatuses), many(view.history?.length, 'check')) : null,
+      full ? packagePanel(view.package, view.legalStatuses) : null,
+      part(closing.submissions, many(view.submissions?.length, 'test')), part(closing.access),
+    ], 'case-record'),
+    ...(snapWorkflow ? [foldList('SNAP review', [policy])] : [])].filter(Boolean);
 }

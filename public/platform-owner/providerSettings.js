@@ -37,8 +37,7 @@ function providerRecord(provider) {
     h('dl', { class: 'owner-provider-facts' },
       h('div', {}, h('dt', {}, 'Candidate channel coverage'), h('dd', {}, coveredChannels)),
       h('div', {}, h('dt', {}, 'App adapter readiness'), h('dd', {}, appAdapter)),
-      h('div', {}, h('dt', {}, 'Application connection'), h('dd', { class: `owner-provider-connection is-${status}` }, providerStatusLabel(provider.appConnectionStatus)),
-        h('span', { class: 'owner-provider-connection-note' }, text(provider.appConnectionLabel, 'Application status only; a separate assistant integration does not connect this application.'))),
+      h('div', {}, h('dt', {}, 'Application connection'), h('dd', { class: `owner-provider-connection is-${status}` }, providerStatusLabel(provider.appConnectionStatus))),
       h('div', {}, h('dt', {}, 'Contact-center enablement'), h('dd', {}, provider.enablesContactCenter === true
         ? 'Enabled'
         : provider.enablesContactCenter === false ? 'Not enabled' : 'Not reported'))));
@@ -83,8 +82,7 @@ function providerChannelRecord(channel, onSave) {
     h('div', { class: 'owner-provider-controls' },
       h('div', { class: 'field' },
         h('label', { for: selectId }, `Default for ${text(channel.label, channel.id)}`),
-        select,
-        h('span', { class: 'hint', id: `${selectId}-hint` }, 'This reusable platform preference does not authorize an agency to contact anyone.')),
+        select),
       save),
     status,
     options.length
@@ -102,9 +100,7 @@ export function contactCenterProviderSection() {
     'aria-busy': 'true',
   },
   h('div', { class: 'owner-section-heading owner-provider-heading' },
-    h('div', {}, h('span', { class: 'owner-kicker' }, 'REUSABLE PLATFORM DEFAULTS'),
-      h('h2', { id: 'owner-provider-title' }, 'Provider preferences'),
-      h('p', { class: 'owner-section-copy' }, 'Set platform-wide provider preferences for each communication channel.')),
+    h('div', {}, h('h2', { id: 'owner-provider-title' }, 'Provider preferences')),
     h('span', { class: 'owner-count' }, 'OWNER ONLY')));
   const content = h('div', { class: 'owner-provider-content', role: 'region', 'aria-label': 'Provider preference settings' });
 
@@ -121,7 +117,7 @@ export function contactCenterProviderSection() {
         h('div', { class: 'owner-provider-readiness-title' },
           h('span', { class: 'owner-provider-readiness-mark', 'aria-hidden': 'true' }, 'i'),
           h('div', {}, h('strong', {}, 'Service status'),
-            h('p', {}, 'Saving a default does not connect a provider or enable messaging, calls or recording. Agency delivery approvals remain separate.'))),
+            h('p', {}, 'Saving a default does not connect a provider. Each agency still approves its own messages.'))),
         h('dl', { class: 'owner-provider-flags' },
           ...[
             ['Live delivery', report?.liveDeliveryEnabled],
@@ -163,7 +159,7 @@ export function contactCenterProviderSection() {
 
       const technicalDetails = h('details', { class: 'owner-provider-technical' },
         h('summary', {}, 'Technical status definitions'),
-        h('p', {}, 'A saved preference is not a live service. Connection labels describe this application only; they do not confirm a provider account or successful delivery.'),
+        h('p', {}, 'A saved default is not a live service.'),
         source, scope, coverageNote);
       content.replaceChildren(readiness, technicalDetails,
         channels.length

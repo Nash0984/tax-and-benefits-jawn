@@ -63,7 +63,7 @@ try {
   await evaluate(`document.querySelector('#username').value='tester';document.querySelector('#password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('form').requestSubmit();`);
   await wait("!!document.querySelector('.queue-row')");
   const caseId = app.caseIdFor('4826');
-  await evaluate("Array.from(document.querySelectorAll('.queue-row')).find((row) => row.textContent.includes('Application 4826'))?.click()");
+  await evaluate("Array.from(document.querySelectorAll('.queue-row')).find((row) => row.textContent.includes('4826, due'))?.click()");
   const destinationId = `cd-destination-${caseId}`;
   await wait(`!!document.getElementById(${JSON.stringify(destinationId)}) && !!document.querySelector('.cd-policy-form')`);
   assert.equal(await evaluate("document.querySelector('.cd-banner').textContent.includes('no messages leave this app')"), true);
@@ -78,6 +78,7 @@ try {
   await evaluate(`document.querySelector('#cd-policy-cooldownSeconds-${caseId}').value='1';document.querySelector('.cd-policy-form').requestSubmit();`);
   await wait("document.querySelector('.cd-policy-facts')?.textContent.includes('Policy revision 2')");
   // Toggle the confirmation using a real keyboard action and verify visible focus.
+  await evaluate("document.querySelector('.code-delivery').closest('details').open=true;");
   await evaluate(`document.querySelector('#cd-send-confirm-${caseId}').focus();`);
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });

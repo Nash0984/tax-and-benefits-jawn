@@ -98,7 +98,7 @@ function ruleVersion(row) {
         ? h('ul', { class: 'owner-currentness-sources' }, ...row.controllingSources.map(sourceDetails))
         : h('p', {}, 'No controlling source citation is recorded.'),
       h('p', { class: 'owner-currentness-caveat' },
-        '“Effective and reviewed” means the recorded effective period covers the selected date and the release contains reviewer/date evidence. It does not prove the source remains legally controlling.')));
+        '“Effective and reviewed” means the rule covers this date and someone reviewed its source. It does not prove the law is unchanged.')));
 }
 
 export function ruleCurrentnessSection() {
@@ -167,9 +167,9 @@ export function ruleCurrentnessSection() {
     load();
   } },
     labelledField('Search rule, title, or citation', search, null, search.id),
-    labelledField('Program code', program, 'Optional; use the code present in the rule release.', program.id),
-    labelledField('Jurisdiction code', jurisdiction, 'Optional; use the code present in the rule release.', jurisdiction.id),
-    labelledField('Date to assess', asOf, 'Leave blank to use the platform date.', asOf.id),
+    labelledField('Program code', program, 'Optional', program.id),
+    labelledField('Jurisdiction code', jurisdiction, 'Optional', jurisdiction.id),
+    labelledField('Date to assess', asOf, 'Blank means today', asOf.id),
     labelledField('Currentness status', statusSelect, null, statusSelect.id),
     h('div', { class: 'owner-form-actions' }, h('button', { type: 'submit', class: 'button' }, 'Apply filters')));
   previous.addEventListener('click', () => { offset = Math.max(0, offset - limit); load(); });
@@ -178,17 +178,16 @@ export function ruleCurrentnessSection() {
   const section = h('section', { class: 'owner-card owner-currentness', 'aria-labelledby': 'owner-currentness-title' },
     h('div', { class: 'owner-section-heading owner-currentness-heading' },
       h('div', {},
-        h('span', { class: 'owner-kicker' }, 'INSTALLED RULE RELEASE'),
         h('h2', { id: 'owner-currentness-title' }, 'Rule currentness'),
         h('p', { class: 'owner-section-copy' },
-          'Review program and jurisdiction scope, effective dates, controlling citations, and recorded source-review evidence for each installed version.')),
+          'When each rule starts, ends and was last reviewed.')),
       h('span', { class: 'owner-count' }, 'READ ONLY')),
     h('div', { class: 'owner-rule-note owner-currentness-note' },
       h('strong', {}, 'No shared review interval is assumed'),
-      h('span', {}, 'A rule is marked current only when its effective period covers the selected date and its release includes valid reviewer/date evidence. A deadline is due only when the rule records one. A rule with no review record can be used and is labelled not yet reviewed. A setting an app chose, which no law sets, is labelled as an app setting. An owner review does not itself change or publish a rule.')),
+      h('span', {}, 'A rule is current when it covers this date and its source was reviewed. A rule with no review can still be used and says so.')),
     h('p', { class: 'owner-section-copy owner-currentness-publish-link' },
       h('a', { href: '/platform-reference-publication.html' }, 'Publish shared reviewed reference tables'),
-      ' · This separate publication workflow does not change the installed rule release shown here.'),
+      ''),
     form,
     totals,
     count,
@@ -267,9 +266,9 @@ export function programReferenceCurrentnessSection() {
     load();
   } },
     labelledField('Search reference or citation', search, null, search.id),
-    labelledField('Program code', program, 'Optional; use the code present in the reference.', program.id),
-    labelledField('Jurisdiction code', jurisdiction, 'Optional; use the jurisdiction present in the reference.', jurisdiction.id),
-    labelledField('Date to assess', asOf, 'Leave blank to use the platform date.', asOf.id),
+    labelledField('Program code', program, 'Optional', program.id),
+    labelledField('Jurisdiction code', jurisdiction, 'Optional', jurisdiction.id),
+    labelledField('Date to assess', asOf, 'Blank means today', asOf.id),
     labelledField('Currentness status', statusSelect, null, statusSelect.id),
     h('div', { class: 'owner-form-actions' }, h('button', { type: 'submit', class: 'button' }, 'Apply filters')));
   previous.addEventListener('click', () => { offset = Math.max(0, offset - limit); load(); });
@@ -278,14 +277,13 @@ export function programReferenceCurrentnessSection() {
   const section = h('section', { class: 'owner-card owner-currentness', 'aria-labelledby': 'owner-program-reference-currentness-title' },
     h('div', { class: 'owner-section-heading owner-currentness-heading' },
       h('div', {},
-        h('span', { class: 'owner-kicker' }, 'PUBLISHED PROGRAM REFERENCES'),
         h('h2', { id: 'owner-program-reference-currentness-title' }, 'Program reference currentness'),
         h('p', { class: 'owner-section-copy' },
-          'Review source citations, dated values, reviewer evidence, and conflicts for shared program reference tables.')),
+          'Shared amounts, their sources and who reviewed them.')),
       h('span', { class: 'owner-count' }, 'READ ONLY')),
     h('div', { class: 'owner-rule-note owner-currentness-note' },
       h('strong', {}, 'Tables with no review record are used and labelled not yet reviewed'),
-      h('span', {}, 'Publishing a reviewed version records the authorized reviewer and publication date. No shared review interval is assumed. A review does not change the source record until the reviewer publishes a new version.')),
+      h('span', {}, 'A review changes nothing until a new version is published.')),
     h('p', { class: 'owner-section-copy owner-currentness-publish-link' },
       h('a', { href: '/platform-reference-publication.html' }, 'Review and publish shared reference tables')),
     form,

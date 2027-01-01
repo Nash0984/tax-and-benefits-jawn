@@ -10,13 +10,13 @@ const endpoint = '/api/resident/benefit-interview';
 function InterviewReceipt({ receipt }) {
   return (
     <section aria-label="Application confirmation" className="resident-alert resident-alert-success benefit-interview-receipt">
-      <h3>Application recorded for staff review</h3>
-      <p>Each program and jurisdiction has its own case. Repeat applications are recorded as new filings in the existing case, with prior history retained. Nothing was sent to a public agency or tax service. This is not an eligibility decision or a payment.</p>
+      <h3>We have your application</h3>
+      <p>Agency staff will review it. This is a test, so nothing went to a government agency.</p>
       <ul>
         {receipt.cases.map(({ id, program, reference, receiptId, reused }) => (
           <li key={id}>
-            <a href={`/program-cases.html?applicant=1&resident=1&case=${encodeURIComponent(id)}`}>{program} · {reference}</a>
-            <span>{reused ? 'New filing added to the existing case for fresh staff review.' : 'New case recorded for staff review.'} Local test receipt: {receiptId}</span>
+            <a href={`/program-cases.html?applicant=1&resident=1&case=${encodeURIComponent(id)}`}>{program}: {reference}</a>
+            <span>{reused ? 'Added to your existing case.' : 'New case.'} Receipt {receiptId}</span>
           </li>
         ))}
       </ul>
@@ -78,8 +78,8 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
       : cause?.code === 'benefit_interview_policy_unavailable' ? cause.message
       : cause?.code === 'benefit_interview_identity_unverified' ? cause.message
       : cause?.code === 'benefit_interview_not_configured'
-        ? 'Applications are not available for this agency right now. Browse the directory for official program information.'
-      : cause?.code === 'benefit_interview_changed' ? 'This draft has changed. Reopen the saved version to continue.'
+        ? 'You can’t apply here right now.'
+      : cause?.code === 'benefit_interview_changed' ? 'This draft has changed. Open the saved one to go on.'
         : fallback);
   }
 
@@ -119,7 +119,7 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
         setNotice('Your application is saved. You can return to it here.');
       }
     } catch (cause) {
-      showError(cause, 'Your latest answers could not be saved. Keep this page open and try again.');
+      showError(cause, 'Your answers were not saved. Keep this page open and try again.');
     } finally {
       setSaving(false);
     }
@@ -143,7 +143,7 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
       setOpen(false);
       void onFiled();
     } catch (cause) {
-      showError(cause, 'We could not confirm this submission. Try again here to check the result without creating duplicate cases.');
+      showError(cause, 'We’re not sure that went through. Try again here. It won’t make a second case.');
     } finally {
       setSaving(false);
     }
@@ -152,17 +152,15 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
   if (!settings && !error) return null;
   if (settings && !(settings.availablePrograms ?? []).length && !draft) return (
     <section className="resident-state-panel benefit-interview" aria-labelledby="benefit-interview-heading">
-      <h2 id="benefit-interview-heading">Applications are not available here yet</h2>
-      <p>Browse the directory for programs in your area and their official application steps.</p>
+      <h2 id="benefit-interview-heading">You can’t apply here yet</h2>
       <UnavailablePrograms programs={settings.unavailablePrograms} />
-      <a className="usa-button button" href="/programs/">Find programs and services</a>
+      <a className="usa-button button" href="/programs/">Find a program</a>
     </section>
   );
   const steps = settings?.steps ?? [];
   const step = draft?.step ?? 0;
   const finalStep = step === steps.length - 1;
   const fields = settings ? interviewFieldsAtStep(settings, step, programs, answers) : [];
-  const stateCode = settings?.stateCode;
   const setAnswer = (key, value) => setAnswers((prior) => ({ ...prior, [key]: value }));
   const identities = settings?.verifiedIdentities ?? [];
   const selectedIdentity = identities.find(({ identityProofCaseId: id }) => id === identityProofCaseId);
@@ -174,19 +172,18 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
     return existingCase ? [{ program, existingCase }] : [];
   }) : [];
   const identitySummary = identityChoiceUnavailable
-    ? 'The saved applicant record needs a current verified case link'
+    ? 'Not chosen'
     : selectedIdentity
-    ? `Use the existing applicant record, ${verifiedIdentityLabel(selectedIdentity)}`
-    : 'Start a new applicant record for these separate cases';
+    ? verifiedIdentityLabel(selectedIdentity)
+    : 'Someone new';
   const filingSummary = repeatedCases.length
-    ? `Add a new filing to ${repeatedCases.map(({ program, existingCase }) => `${program.name} case ${existingCase.reference}`).join('; ')}. Prior history stays in the case and staff must review the new filing.${selectedPrograms.length > repeatedCases.length ? ' Other selected programs receive separate cases.' : ''}`
-    : 'Create a separate case for each selected program and jurisdiction.';
+    ? `This adds to ${repeatedCases.map(({ program, existingCase }) => `${program.name} case ${existingCase.reference}`).join(', ')}.${selectedPrograms.length > repeatedCases.length ? ' Your other programs each get a new case.' : ''}`
+    : 'Each program gets its own case.';
   return (
     <section className="resident-state-panel benefit-interview" aria-labelledby="benefit-interview-heading">
       <div>
-        <p className="resident-kicker">{stateCode ? `Jurisdiction · ${stateCode}` : 'Jurisdiction not specified'} · Test application</p>
         <h2 id="benefit-interview-heading" ref={!open ? heading : null} tabIndex={-1}>Apply for benefits</h2>
-        <p>Answer household questions once, choose programs, and send separate test cases for staff review. Use fictional answers only.</p>
+        {!open && <p>Answer once for every program. Use made-up answers.</p>}
       </div>
       {notice && <p role="status">{notice}</p>}
       {error && <div className="resident-alert resident-alert-error" role="alert">
@@ -215,19 +212,19 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
       </div>}
       {!open && draft?.receipt && <InterviewReceipt receipt={draft.receipt} />}
       {!open && (settings?.availablePrograms ?? []).length > 0 && <div><button type="button" className="usa-button button" disabled={saving} onClick={begin}>
-        {saving ? 'Opening…' : draft && !draft.receipt ? 'Continue test application' : draft?.receipt ? 'Start another test application' : 'Start test application'}
+        {saving ? 'Opening…' : draft && !draft.receipt ? 'Continue' : draft?.receipt ? 'Start another' : 'Start'}
       </button></div>}
       {!open && settings && !(settings.availablePrograms ?? []).length && draft && !draft.receipt && (
         <div role="status">
-          <p>Your draft is saved. You can continue when the dated program rules are available.</p>
+          <p>Your answers are saved. You can’t go on right now.</p>
           <UnavailablePrograms programs={settings.unavailablePrograms} />
-          <a href="/programs/">Review program information</a>
-          <button type="button" className="usa-button usa-button--outline button button-secondary" disabled={saving} onClick={begin}>Return to saved application</button>
+          <a href="/programs/">Find a program</a>
+          <button type="button" className="usa-button usa-button--outline button button-secondary" disabled={saving} onClick={begin}>Open my answers</button>
         </div>
       )}
       {open && (
         <form onSubmit={advance} className="benefit-interview-form">
-          <p className="resident-kicker">Step {step + 1} of {steps.length}</p>
+          <p className="benefit-interview-step">Step {step + 1} of {steps.length}</p>
           <h3 ref={heading} tabIndex={-1}>{steps[step]}</h3>
           <progress aria-label="Application steps" className="resident-progress" value={step + 1} max={steps.length} />
           <fieldset disabled={saving} className="benefit-interview-fields">
@@ -235,18 +232,18 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
             {fields.map((field) => (
               <InterviewQuestion key={field.key} field={field} value={answers[field.key]} onChange={setAnswer} />
             ))}
-            {step === 6 && !fields.length && <p>No additional questions are configured for the selected programs.</p>}
+            {step === 6 && !fields.length && <p>No more questions on this step.</p>}
             {step === settings.programSelectionStep && <BenefitInterviewPrograms
               settings={settings} programs={programs} setPrograms={setPrograms} identities={identities}
               identityProofCaseId={identityProofCaseId} identityChoiceUnavailable={identityChoiceUnavailable}
               chooseIdentity={(id) => { setIdentityProofCaseId(id); setError(''); }}
               filingSummary={filingSummary} hasRepeatedCases={repeatedCases.length > 0} />}
-            {step === 7 && <p>Do not upload real documents. You can send this test application without attachments; staff can request more information after they review the case.</p>}
+            {step === 7 && <p>You don’t need to send documents now. Staff will ask if they need any.</p>}
             {finalStep && identityChoiceUnavailable && <div className="resident-alert resident-alert-error" role="alert">
-              <p>The saved person link is no longer verified. Review the applicant identity before continuing.</p>
+              <p>Choose who this application is for before you go on.</p>
               <button type="button" className="usa-button usa-button--outline button button-secondary"
                 onClick={() => { setError(''); setDraft((current) => ({ ...current, step: settings.programSelectionStep })); }}>
-                Review applicant identity
+                Choose the person
               </button>
             </div>}
             {finalStep && <BenefitInterviewReview answers={answers} programs={programs} settings={settings}
@@ -254,7 +251,7 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
               signature={signature} setSignature={setSignature} confirmed={confirmed} setConfirmed={setConfirmed} />}
           </fieldset>
           <div className="benefit-interview-actions">
-            <button type="submit" className="usa-button button" disabled={saving || identityChoiceUnavailable}>{saving ? 'Working…' : finalStep ? 'Submit test application' : 'Save and continue'}</button>
+            <button type="submit" className="usa-button button" disabled={saving || identityChoiceUnavailable}>{saving ? 'Working…' : finalStep ? 'Send application' : 'Save and continue'}</button>
             {step > 0 && <button type="button" className="usa-button usa-button--outline button button-secondary" disabled={saving} onClick={() => save(nextInterviewStep(settings, step, programs, -1, answers))}>Back</button>}
             <button type="button" className="usa-button usa-button--outline button button-secondary" disabled={saving} onClick={() => save(step, true)}>Save and exit</button>
           </div>

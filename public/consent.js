@@ -23,8 +23,8 @@ function signInView() {
   const out = h('div', { 'aria-live': 'polite' });
   const personId = h('input', { class: 'input input-wide', id: 'person-id', type: 'text', autocomplete: 'off', required: true });
   const code = h('input', { class: 'input input-wide', id: 'code', type: 'text', autocomplete: 'one-time-code', autocapitalize: 'characters', required: true, placeholder: 'ABCD-EFGH-JKLM' });
-  const form = h('form', {}, field('person-id', 'Your person ID', personId, 'The ID on your notice from the agency.'),
-    field('code', 'Your access code', code, 'A staff member gives you this code. It works once and ends after 24 hours.'),
+  const form = h('form', {}, field('person-id', 'Your person ID', personId, 'It is on your notice from the agency.'),
+    field('code', 'Your access code', code, 'Agency staff give you this. It works once, for 24 hours.'),
     h('div', { class: 'button-row' }, h('button', { class: 'button', type: 'submit' }, 'Continue')), out);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -37,7 +37,7 @@ function signInView() {
     }
   });
   app.replaceChildren(h('h1', {}, 'Who can send your information'),
-    h('p', { class: 'section-note' }, 'Sign in to choose which organizations may send the state your work hours or an exemption. Nobody can send anything about you until you say yes here.'),
+    h('p', { class: 'section-note' }, 'Nobody can send records about you until you say yes here.'),
     form);
 }
 
@@ -88,7 +88,7 @@ function consentRow(consent, refresh) {
   const reference = live ? h('div', { class: 'field' },
     h('strong', {}, 'Consent reference'),
     h('code', {}, consent.consentReference),
-    h('p', { class: 'hint' }, 'This identifies your active grant. It does not authorize a partner on its own; the partner must still be approved and sign each submission.'),
+    h('p', { class: 'hint' }, 'The organization needs this to send your records.'),
     h('div', { class: 'button-row' }, copyReference, copyHandoff), referenceStatus, handoffOutput) : null;
   return h('li', {}, h('span', {}, h('strong', {}, consent.partnerName), ' ', h('span', { class: `chip ${status[0]}` }, status[1]),
     h('br'), h('span', { class: 'section-note' }, consent.status === 'revoked' ? `You stopped sharing on ${day(consent.revokedAt)}.` : live ? `Until ${day(consent.expiresAt)}.` : `Ended ${day(consent.expiresAt)}.`)),
@@ -98,7 +98,7 @@ function consentRow(consent, refresh) {
 function shareForm(partners, consents, refresh) {
   const sharing = new Set(consents.filter((c) => c.status === 'active' || c.status === 'ending_soon').map((c) => c.partnerId));
   const choices = partners.filter((partner) => !sharing.has(partner.id));
-  if (choices.length === 0) return h('p', { class: 'section-note' }, 'There is no other organization to choose.');
+  if (choices.length === 0) return h('p', { class: 'section-note' }, 'There is no organization to choose right now.');
   const out = h('div', { 'aria-live': 'polite' });
   const partner = h('select', { class: 'input input-wide', id: 'partner' }, choices.map((p) => {
     const contactDetail = [p.address, p.pointOfContact?.phone, p.pointOfContact?.email].filter(Boolean).join(', ');
@@ -124,13 +124,12 @@ async function showConsents() {
   const view = await api('/api/person/consents');
   const refresh = showConsents;
   app.replaceChildren(h('h1', {}, 'Who can send your information'),
-    h('p', { class: 'section-note' }, `Person ID ${view.personId}.`),
-    note('info', 'What an organization can send', 'The agency decides what each organization may submit under its program and jurisdiction rules. Agency staff review submissions before they can affect a case; the organization does not decide eligibility. You can stop sharing at any time.'),
+    h('p', {}, 'You can say yes, and stop at any time. Agency staff check every record before it changes your case.'),
     h('h2', {}, 'Your choices'),
-    view.consents.length === 0 ? h('p', { class: 'section-note' }, 'You have not said yes to any organization yet.') : h('ul', { class: 'file-list' }, view.consents.map((consent) => consentRow(consent, refresh))),
+    view.consents.length === 0 ? h('p', { class: 'section-note' }, 'You haven’t said yes to anyone.') : h('ul', { class: 'file-list' }, view.consents.map((consent) => consentRow(consent, refresh))),
     h('h2', {}, 'Share with another organization'),
     shareForm(view.partners, view.consents, refresh),
-    h('p', { class: 'footnote' }, 'For your safety this page signs you out after 15 minutes without a click.'));
+    h('p', { class: 'footnote' }, `Your person ID is ${view.personId}. This page signs you out after 15 quiet minutes.`));
 }
 
 signOutButton.addEventListener('click', async () => {

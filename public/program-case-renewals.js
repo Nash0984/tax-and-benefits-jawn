@@ -165,7 +165,6 @@ function applicantForm(view, report, context) {
     h('h4', { id: `renewal-draft-${report.id}`, tabindex: '-1' },
       report.eventType === 'renewal' ? 'Review this program’s reported information' : 'Report information that changed'),
     returning ? h('a', { href: `#renewal-request-${report.id}` }, 'Back to what you need to fix') : null,
-    h('p', { class: 'pc-muted' }, 'Only this program case is used. Other program records and documents are not copied.'),
     h('p', { class: 'pc-muted' }, 'Fields marked required must be completed. You can save a draft and return later.'),
     requiresEffectiveDate ? field(effective.id,
       report.eventType === 'change_report' ? 'Date the change took effect (required to submit)' : 'Renewal effective date (required to submit)',
@@ -291,9 +290,8 @@ function correctionPanel(report, applicant) {
 function reportCard(view, report, applicant, context) {
   const card = h('article', { class: 'pc-panel pc-renewal-card', 'data-lifecycle-event': report.id },
     h('div', { class: 'pc-panel-head' },
-      h('div', {}, h('p', { class: 'pc-kicker' }, report.initiationMode === 'agency_ex_parte'
-        ? 'MEDICAID EX PARTE RENEWAL' : report.eventType === 'renewal' ? 'PROGRAM RENEWAL' : 'PROGRAM CHANGE REPORT'),
-      h('h3', { id: `renewal-report-${report.id}`, tabindex: '-1' }, `${pretty(report.eventType)} · ${dateTime(report.createdAt)}`)),
+      h('div', {}, h('h3', { id: `renewal-report-${report.id}`, tabindex: '-1' }, `${report.initiationMode === 'agency_ex_parte' ? 'Renewal from agency records'
+        : report.eventType === 'renewal' ? 'Renewal' : 'Change report'}, ${dateTime(report.createdAt)}`)),
       statusPill(report.status)),
     renderExParteSummary(report, applicant),
     report.status === 'needs_information' ? correctionPanel(report, applicant) : null,
@@ -305,7 +303,7 @@ function reportCard(view, report, applicant, context) {
     !applicant && report.staffNote ? h('div', { class: 'message message-info' }, h('strong', {}, 'Staff review note'), h('p', {}, report.staffNote)) : null,
     report.evaluation ? h('div', { class: 'pc-renewal-evaluation' },
       h('strong', {}, `Program rule check · ${report.evaluation.current ? 'Current' : 'Not current'} · ${ruleCheckStatus(report.evaluation.status)}`),
-      h('p', { class: 'pc-muted' }, 'This check is not a benefits decision. Authorized staff make that decision separately.'),
+      h('p', { class: 'pc-muted' }, 'This check is not a decision.'),
       reviewMarkNote(report.evaluation),
       report.evaluation.result?.ruleChecks?.map((check) => [h('p', {}, `${check.met === true ? 'Met' : check.met === false ? 'Not met' : 'Result not recorded'} · ${check.ruleName}`),
         !applicant && view.legalStatuses ? recordedStatusMark(view.legalStatuses[check.ruleId]) : null]),
@@ -356,8 +354,8 @@ export function renderProgramCaseRenewals(view, { applicant, refresh, setStatus 
   const events = view.lifecycleEvents || [];
   const returned = applicant ? events.filter((event) => event.status === 'needs_information') : [];
   const section = h('section', { class: 'pc-renewals' },
-    h('div', { class: 'pc-panel' }, h('h3', {}, applicant ? 'Renewals and changes for this program' : 'Renewal and change-report work'),
-      h('p', { class: 'pc-muted' }, 'Each report belongs to this program case only. Filing records information for review; it does not change benefits or send information to an authority.')),
+    h('div', { class: 'pc-panel' }, h('h3', {}, 'Renewals and changes'),
+      h('p', { class: 'pc-muted' }, applicant ? 'Renew, or tell the agency what changed.' : 'Reports the applicant sends appear here.')),
     returned.length ? h('div', { class: 'pc-panel' }, h('h4', {}, 'Reports that need your attention'),
       h('ul', {}, returned.map((event) => h('li', {},
         h('a', { href: `#renewal-request-${event.id}` },
@@ -377,8 +375,8 @@ export function renderProgramCaseRenewals(view, { applicant, refresh, setStatus 
 }
 
 export function renderLifecycleDeadlineSettings(catalog) {
-  const panel = h('section', { class: 'pc-panel pc-deadline-admin' }, h('h3', {}, 'Sourced renewal and change due dates'),
-    h('p', { class: 'pc-muted' }, 'Add an effective-dated due date for one source package. The source link and excerpt are retained with every report; no deadline is inferred.'),
+  const panel = h('section', { class: 'pc-panel pc-deadline-admin' }, h('h3', {}, 'Due date rules'),
+    h('p', { class: 'pc-muted' }, 'Each due date needs an official source.'),
     h('p', { role: 'status', class: 'pc-muted' }, 'Loading configured deadlines…'));
   const packages = (catalog.packages || []).filter((item) => item.current === true);
   const packageSelect = h('select', { class: 'input input-wide', required: true, id: 'lifecycle-deadline-package' },
@@ -467,8 +465,7 @@ export function renderProgramLifecycleQueue({ openCase, setStatus, selection = {
   const status = h('p', { role: 'status', class: 'pc-muted', 'aria-live': 'polite' }, 'Loading renewal and change reports…');
   const list = h('div', { class: 'pc-lifecycle-queue-list' });
   const panel = h('section', { class: 'pc-panel pc-lifecycle-queue' },
-    h('div', {}, h('h2', {}, 'Renewal and change queue'),
-      h('p', { class: 'pc-muted' }, 'Reports stay attached to their original agency, case, person, and program source. Missing dates are not estimated; past captured dates remain unchanged.')),
+    h('div', {}, h('h2', {}, 'Renewal and change queue')),
     h('div', { class: 'pc-lifecycle-queue-controls' },
       field('lifecycle-queue-status', 'Filter by status', statusFilter),
       field('lifecycle-queue-due', 'Captured due date', due),

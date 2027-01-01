@@ -24,7 +24,7 @@ function sourceLink(value) {
 function evidenceDates(record) {
   const effective = record.effectiveFrom || record.effectiveTo
     ? `Effective ${record.effectiveFrom || 'date not stated'} to ${record.effectiveTo || 'no end date stated'}`
-    : 'Effective dates not stated in the source';
+    : 'No dates given';
   return h('p', { class: 'agency-service-dates' },
     `${effective} · Source checked ${record.sourceCheckedOn}`);
 }
@@ -75,13 +75,12 @@ function render(service) {
     ? [h('section', { class: 'owner-card agency-service-card', 'aria-labelledby': 'agency-service-unresolved-title' },
       h('div', { class: 'owner-card-content' },
         h('h2', { id: 'agency-service-unresolved-title' }, 'Programs awaiting authority confirmation'),
-        h('p', {}, 'These programs do not have an active workflow connected here until agency authority is confirmed.'),
+        h('p', {}, 'These are not available here yet.'),
         h('ul', { class: 'agency-service-scope-list' }, ...service.unresolvedPrograms.map(unresolvedCard))))]
     : [];
   app.replaceChildren(
     h('section', { class: 'owner-intro' },
       h('div', { class: 'owner-intro-copy' },
-        h('span', { class: 'owner-kicker' }, 'AGENCY SERVICE'),
         h('h1', {}, service.agencyName),
         h('p', {}, service.serviceName),
         h('p', { class: 'agency-service-legal-name' }, service.legalName),
@@ -99,7 +98,7 @@ function render(service) {
     ...unresolvedSection,
     h('aside', { class: 'agency-service-notice', role: 'note' },
       h('strong', {}, 'Authority-scoped preparation'),
-      h('p', {}, 'Interviews are offered only for programs this agency is confirmed to run. They prepare information for review. They do not submit an application or decide eligibility.')),
+      h('p', {}, 'Answer questions to get ready to apply. This does not send an application.')),
     h('p', { class: 'agency-service-home' }, h('a', { href: '/' }, 'Return to public entry')),
   );
 }

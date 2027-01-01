@@ -1,4 +1,5 @@
 import { api, ApiError, applyAgencyBranding, chevron, dollars, formatDate, formatDateTime, h, requireStaff, wireSignOut } from './shared.js';
+import { foldList, foldRow } from './folds.js';
 import { installWorkspaceDestinations } from './workspaceNavigation.js';
 import { codeDeliverySection } from './codeDelivery.js';
 import { aiAssistanceLabel, differentRuleResult, evidenceHelp, originalRuleResult, ruleCheckStatus, ruleEvidenceGuideLink } from './evidence-help.js';
@@ -86,9 +87,9 @@ async function select(id) {
 function renderQueue() {
   const waiting = state.cases.filter((item) => item.status === 'needs_confirmation').length;
   const ready = state.cases.filter((item) => item.status === 'ready').length;
-  queueSummary.textContent = `${ready} ready to decide, ${waiting} need your check`;
+  queueSummary.textContent = `${ready} ready to decide. ${waiting} to check.`;
   queueList.replaceChildren(
-    ...(state.cases.length === 0 ? [h('p', { class: 'section-note', role: 'status' }, 'No cases in this agency’s queue. Ask your agency administrator about intake or refresh the queue.')] : []),
+    ...(state.cases.length === 0 ? [h('p', { class: 'section-note', role: 'status' }, 'No cases to review.')] : []),
     ...state.cases.map((item) =>
       h(
         'button',
@@ -102,8 +103,7 @@ function renderQueue() {
           'span',
           {},
           h('span', { class: 'queue-row-name' }, item.householdName),
-          h('span', { class: 'queue-row-meta' }, `Application ${item.applicationNumber}`),
-          h('span', { class: 'queue-row-meta' }, `Due ${formatDate(item.dueOn)}`),
+          h('span', { class: 'queue-row-meta' }, `${item.applicationNumber}, due ${formatDate(item.dueOn)}`),
         ),
         chip(item.status),
       ),
@@ -113,62 +113,62 @@ function renderQueue() {
 
 function compareBox(detail) {
   const { income } = detail;
-  const sourceLabel = income.source === 'employer_record' ? 'Employer record shows' : 'Pay statement shows';
-  const rows = [h('div', { class: 'box-row' }, h('span', { class: 'label' }, 'Applicant reported'), h('span', { class: 'value' }, `${dollars(detail.reportedMonthlyIncome)} per month`))];
+  const sourceLabel = income.source === 'employer_record' ? 'Employer record' : 'Pay statement';
+  const rows = [h('div', { class: 'box-row' }, h('span', { class: 'label' }, 'Applicant reported'), h('span', { class: 'value' }, `${dollars(detail.reportedMonthlyIncome)} a month`))];
   rows.push(
     h(
       'div',
       { class: 'box-row' },
       h('span', { class: 'label' }, sourceLabel),
-      h('span', { class: 'value' }, income.foundMonthly === null ? 'Not entered yet' : `${dollars(income.foundMonthly)} per month`),
+      h('span', { class: 'value' }, income.foundMonthly === null ? 'Not entered yet' : `${dollars(income.foundMonthly)} a month`),
     ),
   );
-  return h('div', { class: 'box' }, ...rows);
+  return h('div', { class: 'compare' }, ...rows);
 }
 
 function incomeVerificationPanel(detail) {
   const verification = detail.incomeVerification;
   if (!verification) return null;
   const title = verification.status === 'verified'
-    ? 'Evidence is consistent'
+    ? 'The amounts match'
     : verification.status === 'conflict'
-      ? 'Evidence conflicts with the report'
-      : 'Evidence needs staff review';
+      ? 'The amounts are different'
+      : 'Needs your check';
   const message = verification.reasonCode === 'document_extraction_not_configured'
-    ? 'No document-extraction provider is connected in this environment. Read the test file and record the monthly amount and period below.'
+    ? 'Read the file, then enter the monthly amount and dates below.'
     : verification.extractionStatus === 'candidate'
-      ? 'The configured provider returned suggested facts only. Check each suggestion against the source file, apply the agency’s SNAP budgeting rules, and confirm the amount yourself.'
+      ? 'AI suggested the amounts below. Check each one against the file before you confirm.'
     : verification.status === 'verified'
-      ? 'The source amount matches the applicant report. This checks evidence consistency only; a SNAP eligibility decision is still separate.'
+      ? 'The proof matches what the applicant reported.'
       : verification.status === 'conflict'
-        ? 'The source amount and applicant report differ. Resolve or document the discrepancy before making an eligibility decision.'
-        : 'The available evidence is incomplete or not independently confirmed. Keep this in staff review.';
+        ? 'Explain the difference before you decide the case.'
+        : 'The proof is incomplete or not confirmed yet.';
   const evidence = verification.evidence ?? {};
   const rows = [
     ['Program', verification.program],
-    ['Source adapter', verification.sourceAdapterId ?? 'Not connected'],
+    ['Source', verification.sourceAdapterId ?? 'Not connected'],
     ['Source record', verification.sourceRecordId ?? 'Not available'],
     ['Income period', evidence.periodStart && evidence.periodEnd ? `${evidence.periodStart} to ${evidence.periodEnd}` : 'Not recorded'],
-    ['Normalization method', evidence.normalizationMethod ?? 'Not applied'],
-    ['Primary-source citation', evidence.normalizationCitation ?? 'No policy conversion applied by this consistency check'],
+    ['How it was turned into a monthly amount', evidence.normalizationMethod ?? 'Not applied'],
+    ['Rule for the monthly amount', evidence.normalizationCitation ?? 'None used'],
     ['Rule version', verification.ruleVersion],
-    ['Document-extraction action', evidence.aiActionId ?? 'No model extraction was performed'],
-    ['Z3 evaluation reference', evidence.rulesEvaluation?.id ?? 'No evaluation was recorded'],
+    ['AI reading of the document', evidence.aiActionId ?? 'Not used'],
+    ['Rule check', evidence.rulesEvaluation?.id ?? 'Not recorded'],
     ['AI help with rules', evidence.rulesEvaluation?.llmStatus ?? 'Not recorded'],
-    ['Consent version', verification.consentId ? 'Recorded for this SNAP source' : 'Not recorded'],
+    ['Consent', verification.consentId ? 'Recorded' : 'Not recorded'],
   ];
   const checkLabels = {
     program_scope: 'Program is SNAP',
-    source_provenance: 'Source provenance is present',
+    source_provenance: 'The source is recorded',
     normalized_monthly_amount: 'Monthly amount is valid',
     pay_period: 'Income period is valid',
     reported_amount_match: 'Amount matches applicant report',
     document_present: 'Document is present',
-    income_extractor: 'Document extraction provider is connected',
-    human_confirmation: 'Caseworker confirmed the income evidence',
-    candidate_facts_present: 'Candidate income facts are present',
-    unique_period_evidence: 'Duplicate income periods are not being double-counted',
-    consistent_period_amounts: 'Extracted amounts for the same period agree',
+    income_extractor: 'AI document reading is connected',
+    human_confirmation: 'A caseworker confirmed the income',
+    candidate_facts_present: 'Suggested amounts are present',
+    unique_period_evidence: 'No pay period is counted twice',
+    consistent_period_amounts: 'Amounts for the same period agree',
     known_pay_frequency: 'Pay frequency is known',
   };
   const extraction = verification.evidence?.extraction ?? verification.evidence?.priorExtraction;
@@ -182,75 +182,79 @@ function incomeVerificationPanel(detail) {
   const candidateCards = candidates.map((candidate, index) => h(
     'div',
     { class: 'box-row' },
-    h('span', { class: 'label' }, `Provider suggestion · document ${candidate.documentIndex + 1}, page ${candidate.pageNumber}`),
-    h('span', { class: 'value' }, `${usd.format(candidate.grossPayCents / 100)} gross · ${candidate.payFrequency} · ${candidate.payPeriodStart} to ${candidate.payPeriodEnd} · ${Math.round(candidate.confidence * 100)}% model confidence${monthlyNote(extraction.monthlyEquivalents?.[index])}`),
+    h('span', { class: 'label' }, `Document ${candidate.documentIndex + 1}, page ${candidate.pageNumber}`),
+    h('span', { class: 'value' }, `${usd.format(candidate.grossPayCents / 100)} gross · ${candidate.payFrequency} · ${candidate.payPeriodStart} to ${candidate.payPeriodEnd} · ${Math.round(candidate.confidence * 100)}% confidence${monthlyNote(extraction.monthlyEquivalents?.[index])}`),
   ));
+  const recordLinks = [
+    evidence.rulesEvaluation?.id ? h('p', {}, h('a', {
+      class: 'text-link', href: `/api/cases/${detail.id}/rules-evaluations/${evidence.rulesEvaluation.id}`,
+      target: '_blank', rel: 'noopener',
+    }, 'Open the saved income rule check (data file)')) : '',
+    evidence.aiActionId ? h('p', {}, h('a', {
+      class: 'text-link', href: `/api/cases/${detail.id}/income-ai-actions/${evidence.aiActionId}`,
+      target: '_blank', rel: 'noopener',
+    }, 'Open the saved AI reading (data file)')) : '',
+  ];
   return h(
     'div',
     { class: `message ${verification.status === 'verified' ? 'message-success' : verification.status === 'conflict' ? 'message-warning' : 'message-info'}` },
     h('strong', {}, title),
     h('p', {}, message),
-    h('dl', { class: 'verification-facts' }, ...rows.flatMap(([label, value]) => [
-      h('dt', {}, label),
-      h('dd', {}, value ?? 'Not available'),
-    ])),
-    h('ul', { class: 'verification-checks' }, ...verification.checks.map((check) =>
-      h('li', {}, `${check.passed ? 'Passed' : 'Needs review'} — ${checkLabels[check.id] ?? check.id}`),
-    )),
-    evidence.rulesEvaluation?.id ? h('a', {
-      class: 'text-link', href: `/api/cases/${detail.id}/rules-evaluations/${evidence.rulesEvaluation.id}`,
-      target: '_blank', rel: 'noopener',
-    }, 'Open the income rules evaluation audit JSON') : '',
-    evidence.aiActionId ? h('p', {}, h('a', {
-      class: 'text-link', href: `/api/cases/${detail.id}/income-ai-actions/${evidence.aiActionId}`,
-      target: '_blank', rel: 'noopener',
-    }, 'Open the document-extraction action audit JSON')) : '',
     candidates.length
       ? h('div', { class: 'box extraction-candidates' },
-        h('div', { class: 'box-title' }, h('strong', {}, 'Unverified provider suggestions'), h('span', {}, `Provider: ${extraction.providerId}. These are not verified facts.`)),
+        h('div', { class: 'box-title' }, h('strong', {}, 'AI suggestions, not verified'), h('span', {}, `From ${extraction.providerId}`)),
         ...candidateCards,
       )
       : null,
     hasWeeklyConversionCandidate
       ? h('p', { class: 'section-note' },
-        'Primary source: ',
         h('a', {
           href: 'https://www.ecfr.gov/current/title-7/section-273.10',
           target: '_blank',
           rel: 'noopener noreferrer',
         }, '7 CFR 273.10(c)(2)(i)'),
-        ' describes weekly ×4.3 and biweekly ×2.15 when a full month is anticipated; a State agency PA conversion standard or the exact anticipated monthly amount may apply. This app does not select a state method.',
+        ' multiplies weekly pay by 4.3 and every-two-weeks pay by 2.15. Your agency may use another method.',
       )
       : null,
-    verification.reviewedBy
-      ? h('p', { class: 'section-note' }, `Reviewed by ${verification.reviewedBy} at ${formatDateTime(verification.reviewedAt)}.`)
-      : null,
+    foldRow('What was checked', { value: `${verification.checks.filter((check) => check.passed).length} of ${verification.checks.length} passed` },
+      h('ul', { class: 'verification-checks' }, ...verification.checks.map((check) =>
+        h('li', {}, `${check.passed ? 'Passed' : 'Needs review'}: ${checkLabels[check.id] ?? check.id}`),
+      )),
+      h('dl', { class: 'verification-facts' }, ...rows.flatMap(([label, value]) => [
+        h('dt', {}, label),
+        h('dd', {}, value ?? 'Not available'),
+      ])),
+      ...recordLinks,
+      verification.reviewedBy
+        ? h('p', { class: 'section-note' }, `Reviewed by ${verification.reviewedBy} at ${formatDateTime(verification.reviewedAt)}.`)
+        : null),
   );
 }
 
 function incomeSection(detail) {
   const { income } = detail;
-  const section = h('section', { class: 'section', 'aria-labelledby': 'income-heading' }, h('h2', { id: 'income-heading' }, '1. Income on file'));
+  const section = h('section', { class: 'section', 'aria-labelledby': 'income-heading' }, h('h2', { id: 'income-heading' }, 'Income'));
 
   if (!income) {
     section.append(
       h(
         'div',
         { class: 'message message-info' },
-        h('strong', {}, 'Waiting on the applicant to send income'),
-        h('p', {}, `The applicant reported ${dollars(detail.reportedMonthlyIncome)} per month on the application.`),
-        h('p', {}, h('a', { href: `/apply.html?application=${detail.applicationNumber}` }, 'Open the applicant page for this application')),
+        h('strong', {}, 'Waiting for the applicant to send proof of income'),
+        h('p', {}, `They reported ${dollars(detail.reportedMonthlyIncome)} a month.`),
+        h('p', {}, h('a', { href: `/apply.html?application=${detail.applicationNumber}` }, 'Open the applicant’s page')),
       ),
     );
     return section;
   }
 
-  const sourceName = income.source === 'employer_record' ? 'Test payroll source' : 'Applicant-provided document';
+  const sourceName = income.source === 'employer_record' ? 'Payroll record' : 'Applicant’s document';
   const sourceText =
     income.source === 'employer_record'
-      ? `Local test fixture${income.employerName ? `: ${income.employerName}` : ''}. No employer or payroll provider was contacted.`
-      : 'Uploaded by the applicant. Read the test file and enter the monthly amount and period established under the agency’s SNAP rules.';
-  section.append(h('div', { class: 'box' }, h('div', { class: 'box-title' }, h('strong', {}, sourceName), h('span', {}, sourceText))));
+      ? `${income.employerName ? `${income.employerName}. ` : ''}Test record. No employer was contacted.`
+      : 'Uploaded by the applicant.';
+  section.append(compareBox(detail));
+  section.append(h('p', { class: 'section-note' }, `${sourceName}. ${sourceText}`));
   if (detail.incomeVerification) section.append(incomeVerificationPanel(detail));
 
   if (income.source === 'pay_statement') {
@@ -267,11 +271,9 @@ function incomeSection(detail) {
             ),
           ),
         )
-      : h('p', { class: 'section-note' }, 'No file is attached to this sample case.');
+      : h('p', { class: 'section-note' }, 'No file is attached.');
     section.append(list);
   }
-
-  section.append(compareBox(detail));
 
   if (detail.status === 'needs_confirmation') {
     const extraction = detail.incomeVerification?.evidence?.extraction ?? detail.incomeVerification?.evidence?.priorExtraction;
@@ -306,7 +308,7 @@ function incomeSection(detail) {
       h(
         'form',
         {
-          class: 'message message-warning',
+          class: 'confirm-income',
           onsubmit: (event) => {
             event.preventDefault();
             run(async () => {
@@ -321,19 +323,19 @@ function incomeSection(detail) {
                 },
               });
               await refresh();
-              showNotice('success', 'Income review recorded', 'The evidence result and the monthly amount are saved. The eligibility decision remains separate.');
+              showNotice('success', 'Income saved', 'You can now decide the case.');
             });
           },
         },
-        h('p', {}, 'Enter the monthly gross amount after applying the agency’s SNAP budgeting method. The evidence consistency check does not choose a state conversion rule.'),
+        h('h3', {}, 'Confirm the income'),
         h('div', { class: 'form-grid' },
-          h('div', { class: 'field' }, h('label', { for: 'statement-amount' }, 'Monthly gross amount established'), input, h('span', { class: 'hint' }, 'Whole dollars, before taxes.')),
-          h('div', { class: 'field' }, h('label', { for: 'statement-period-start' }, 'Income period starts'), periodStart),
-          h('div', { class: 'field' }, h('label', { for: 'statement-period-end' }, 'Income period ends'), periodEnd),
+          h('div', { class: 'field' }, h('label', { for: 'statement-amount' }, 'Monthly income before taxes'), input, h('span', { class: 'hint' }, 'Whole dollars')),
+          h('div', { class: 'field' }, h('label', { for: 'statement-period-start' }, 'First day of the pay period'), periodStart),
+          h('div', { class: 'field' }, h('label', { for: 'statement-period-end' }, 'Last day of the pay period'), periodEnd),
         ),
-        h('div', { class: 'field' }, h('label', { for: 'income-evidence-attested' }, attested, ' I reviewed the original source evidence and established this monthly amount under the agency’s SNAP policy.')),
-        h('div', { class: 'field' }, h('label', { for: 'income-resolution' }, 'Discrepancy resolution'),
-          resolution, h('span', { class: 'hint' }, 'Required if the reviewed amount differs from the applicant report. Explain the evidence and how the discrepancy was resolved.')),
+        h('label', { class: 'check', for: 'income-evidence-attested' }, attested, 'I checked the original proof and worked out this amount under my agency’s SNAP policy.'),
+        h('div', { class: 'field' }, h('label', { for: 'income-resolution' }, 'Why the amounts differ'),
+          resolution, h('span', { class: 'hint' }, 'Needed only when your amount is different from the one reported.')),
         h('div', { class: 'button-row' }, h('button', { class: 'button', type: 'submit' }, 'Confirm income')),
       ),
     );
@@ -345,11 +347,11 @@ function incomeSection(detail) {
           'div',
           { class: 'message message-warning', role: 'status' },
           h('strong', {}, `The amounts differ by ${dollars(Math.abs(income.foundMonthly - detail.reportedMonthlyIncome))}.`),
-          h('p', {}, 'The calculation uses the confirmed amount. Ask the applicant about the difference if it matters for this case.'),
+          h('p', {}, 'The benefit uses the confirmed amount.'),
         ),
       );
     }
-    section.append(h('div', { class: 'message message-success' }, `Income confirmed by ${income.confirmedBy}.`));
+    section.append(h('p', { class: 'section-note' }, `Confirmed by ${income.confirmedBy}.`));
   }
   return section;
 }
@@ -405,89 +407,69 @@ function householdSection(detail) {
   if (household.medicalExpenses) facts.push(`medical costs ${dollars(household.medicalExpenses)}`);
   if (household.hasElderlyOrDisabledMember) facts.push('elderly or disabled member');
   if (household.categoricallyEligible) facts.push('categorically eligible');
-  return h(
-    'section',
-    { class: 'section', 'aria-labelledby': 'household-heading' },
-    h('h2', { id: 'household-heading' }, 'Household facts'),
-    h(
-      'details',
-      { class: 'disclosure' },
-      h('summary', {}, `${facts.join(', ')}. Edit`),
-      h('div', { class: 'disclosure-body' }, h('p', { class: 'section-note' }, 'The calculation covers earned and other income, the standard, medical, dependent care and shelter deductions. It does not cover homeless shelter, child support, utility allowance or destitute household rules.'), form),
-    ),
+  return foldRow('Household', { value: facts[0].replace('Household of', 'Size') },
+    facts.length > 1 ? h('p', {}, `${facts.join(', ')}.`) : null,
+    form,
+    h('p', { class: 'section-note' }, 'Not covered: homeless shelter, child support, utility allowance and destitute household rules.'));
+}
+
+function calculationProblem(detail) {
+  if (detail.calculationProblem) {
+    return h('section', { class: 'section' },
+      h('div', { class: 'message message-error', role: 'alert' }, h('strong', {}, 'The benefit can’t be worked out yet'), h('p', {}, detail.calculationProblem)),
+      detail.jurisdictionIncomeContext ? h('a', { href: `/jurisdiction-rules.html?date=${encodeURIComponent(detail.appliedOn)}` }, 'See the jurisdiction’s rules for this date') : null);
+  }
+  return null;
+}
+
+function calculationRow(detail) {
+  const { calculation } = detail;
+  if (!calculation) return null;
+  return foldRow('How the benefit is worked out', { value: calculation.eligible ? `${dollars(calculation.benefit)} a month` : 'No benefit' },
+    h('div', { class: 'steps' }, ...calculation.steps.map((step) =>
+      h('details', { class: 'step' },
+        h('summary', {}, h('span', { class: 'step-number' }, step.number), h('span', { class: 'step-title' }, step.title), h('span', { class: 'step-result' }, step.result), chevron()),
+        h('div', { class: 'step-body' }, h('div', {}, step.rule), h('div', {}, step.calculation), h('div', { class: 'step-cite' }, step.cite)),
+      ),
+    )),
+    h('p', { class: 'section-note' }, `Rules used: ${calculation.ruleSetId}`),
+    detail.jurisdictionIncomeContext ? h('p', { class: 'section-note' }, 'This covers income rules only, not every eligibility rule. ',
+      h('a', { href: `/jurisdiction-rules.html?date=${encodeURIComponent(detail.appliedOn)}` }, 'See the jurisdiction’s rules for this date')) : null,
   );
 }
 
-function calculationSection(detail) {
-  if (detail.calculationProblem) {
-    return h('section', { class: 'section' },
-      h('div', { class: 'message message-error', role: 'alert' }, h('strong', {}, 'Jurisdiction rules or eligibility review needed'), h('p', {}, detail.calculationProblem)),
-      detail.jurisdictionIncomeContext ? h('a', { href: `/jurisdiction-rules.html?date=${encodeURIComponent(detail.appliedOn)}` }, 'Inspect dated jurisdiction sources and coverage') : null);
-  }
+function ruleCheckRow(detail) {
   if (!detail.calculation) return null;
-  const calculation = detail.calculation;
   const evaluation = detail.rulesEvaluation;
-  return h(
-    'section',
-    { class: 'section', 'aria-labelledby': 'calculation-heading' },
-    h('h2', { id: 'calculation-heading' }, '2. How the benefit is calculated'),
-    detail.jurisdictionIncomeContext ? h('p', { class: 'section-note' },
-      'Financial demonstration only; not complete state eligibility coverage. ',
-      h('a', { href: `/jurisdiction-rules.html?date=${encodeURIComponent(detail.appliedOn)}` }, 'Inspect dated state rules, sources, and remaining checks.')) : null,
-    h('p', { class: 'section-note' }, `Rules: ${calculation.ruleSetId}. Open a step to see its rule.`),
-    h('div', { class: 'box', id: 'rules-engine-status' },
-      h('h3', {}, 'Rule check and AI assistance'),
-      evaluation ? h('p', {}, `${ruleCheckStatus(evaluation.status)}. ${evaluation.stale
-        ? 'This saved check is no longer current. The amounts below come from the reference calculation.'
-        : 'This check still matches the saved inputs, rules, and agency settings.'}`)
-        : h('p', {}, 'The amounts below come from the reference calculation. No rule check is recorded yet.'),
-      evaluation ? h('ul', {},
-        h('li', {}, `Original rule check: ${originalRuleResult(evaluation.solverStatus)}`),
-        h('li', {}, `Different-result check: ${differentRuleResult(evaluation.counterexampleStatus)}`),
-        h('li', {}, `AI assistance: ${aiAssistanceLabel(evaluation.llmStatus)}`)) : null,
-      evidenceHelp('What did the rule engine check?', 'It checked whether the saved inputs and loaded rules fit together, then looked for a different result. The saved record is not an independent check of the original proof.'),
-      evidenceHelp('What is AI assistance?', 'When enabled, AI may summarize the check or flag items for staff review. It does not calculate eligibility or approve benefits.'),
-      h('p', {}, ruleEvidenceGuideLink()),
-      detail.rulesEvaluation?.summary ? h('div', {},
-        h('strong', {}, 'AI-generated review summary — advisory, not a legal proof'),
-        h('p', {}, detail.rulesEvaluation.summary)) : '',
-      ...(detail.rulesEvaluation?.flags ?? []).map((flag) => h('p', { class: 'section-note' }, `AI review flag: ${flag.ruleId} — ${flag.reasonCode}. Staff must assess this advisory flag.`)),
-      detail.rulesEvaluation
-        ? h('a', { class: 'text-link', href: `/api/cases/${detail.id}/rules-evaluations/${detail.rulesEvaluation.id}`, target: '_blank', rel: 'noopener' }, 'Open the saved rule check record (JSON, new tab)')
-        : '',
-      detail.status !== 'decided' ? h('div', { class: 'button-row' },
-        h('button', { class: 'button button-secondary', type: 'button', onclick: (event) => {
-          event.currentTarget.disabled = true;
-          run(async () => {
-            state.detail = await api(`/api/cases/${detail.id}/evaluate`, { method: 'POST' });
-            showNotice('success', 'Rules evaluated', 'Z3 checked the loaded SNAP rules. Final approval remains with authorized staff.');
-          });
-        } }, 'Evaluate rules and configured AI assistance')) : '',
-      h('p', { class: 'section-note' }, 'A rule check does not verify the household’s facts or confirm that every applicable rule was checked. Authorized staff make the benefits decision.'),
-    ),
-    h(
-      'div',
-      { class: 'steps' },
-      ...calculation.steps.map((step) =>
-        h(
-          'details',
-          { class: 'step' },
-          h('summary', {}, h('span', { class: 'step-number' }, step.number), h('span', { class: 'step-title' }, step.title), h('span', { class: 'step-result' }, step.result), chevron()),
-          h('div', { class: 'step-body' }, h('div', {}, step.rule), h('div', {}, step.calculation), h('div', { class: 'step-cite' }, step.cite)),
-        ),
-      ),
-    ),
+  const row = foldRow('Rule check', { value: !evaluation ? 'Not run' : evaluation.stale ? 'Out of date' : ruleCheckStatus(evaluation.status) },
+    evaluation?.stale ? h('p', {}, 'The case changed after this check. Run it again.') : null,
+    evaluation ? h('ul', {},
+      h('li', {}, `Original rule check: ${originalRuleResult(evaluation.solverStatus)}`),
+      h('li', {}, `Different-result check: ${differentRuleResult(evaluation.counterexampleStatus)}`),
+      h('li', {}, `AI assistance: ${aiAssistanceLabel(evaluation.llmStatus)}`)) : null,
+    evaluation?.summary ? h('div', {}, h('strong', {}, 'AI summary, for review only'), h('p', {}, evaluation.summary)) : null,
+    ...(evaluation?.flags ?? []).map((flag) => h('p', { class: 'section-note' }, `AI asks you to check ${flag.ruleId}: ${flag.reasonCode}`)),
+    detail.status !== 'decided' ? h('div', { class: 'button-row' },
+      h('button', { class: 'button button-secondary', type: 'button', onclick: (event) => {
+        event.currentTarget.disabled = true;
+        run(async () => {
+          state.detail = await api(`/api/cases/${detail.id}/evaluate`, { method: 'POST' });
+          showNotice('success', 'Rules checked', 'The decision is still yours.');
+        });
+      } }, 'Check the rules')) : null,
+    evidenceHelp('What does this check?', 'It checks that the saved facts and the rules fit together, then looks for any different result. It does not check that the household’s facts are true. AI can summarize the check when your agency turns it on, but it never decides benefits.'),
+    evaluation ? h('p', {}, h('a', { class: 'text-link', href: `/api/cases/${detail.id}/rules-evaluations/${evaluation.id}`, target: '_blank', rel: 'noopener' }, 'Open the saved check (data file, new tab)')) : null,
+    h('p', {}, ruleEvidenceGuideLink()),
   );
+  row.id = 'rules-engine-status';
+  return row;
 }
 
 function historySection(detail) {
-  return h(
-    'section',
-    { class: 'section', 'aria-labelledby': 'history-heading' },
-    h('h2', { id: 'history-heading' }, 'Case history'),
+  return foldRow('Case history', { value: `${detail.history.length} ${detail.history.length === 1 ? 'entry' : 'entries'}` },
     h(
       'ol',
-      { class: 'history box' },
+      { class: 'history' },
       ...detail.history.map((entry) => h('li', {}, h('time', { datetime: entry.at }, formatDateTime(entry.at)), h('span', {}, `${entry.actor}: ${entry.summary}`))),
     ),
   );
@@ -497,17 +479,13 @@ function documentAccessSection() {
   const entries = state.documentAccessHistory.map((entry) =>
     h('li', {},
       h('time', { datetime: entry.at }, formatDateTime(entry.at)),
-      h('span', {}, `Document ${entry.documentId} · Opened by ${entry.staff}`),
+      h('span', {}, `${entry.staff} opened document ${entry.documentId}`),
     ),
   );
-  return h(
-    'section',
-    { class: 'section', 'aria-labelledby': 'document-access-heading' },
-    h('h2', { id: 'document-access-heading' }, 'Document access'),
-    h('p', { class: 'section-note' }, 'Staff document opens for this case. Filenames and file contents are not included.'),
+  return foldRow('Who opened the documents', { value: String(entries.length) },
     entries.length
-      ? h('ol', { class: 'history box' }, ...entries)
-      : h('p', { class: 'section-note', role: 'status' }, 'No staff document opens have been recorded for this case.'),
+      ? h('ol', { class: 'history' }, ...entries)
+      : h('p', { class: 'section-note', role: 'status' }, 'No staff member has opened a document in this case.'),
   );
 }
 
@@ -533,7 +511,7 @@ function disclosureForm(summaryText, label, buttonText, onSubmit) {
 
 function decisionBar(detail) {
   const { calculation } = detail;
-  const bar = h('section', { class: 'decision', 'aria-labelledby': 'decision-heading' }, h('h2', { id: 'decision-heading' }, '3. Decision'));
+  const bar = h('section', { class: 'decision', 'aria-labelledby': 'decision-heading' }, h('h2', { id: 'decision-heading' }, 'Decision'));
 
   if (detail.status === 'with_supervisor') {
     bar.append(
@@ -549,13 +527,12 @@ function decisionBar(detail) {
       h(
         'div',
         { class: 'message message-success' },
-        h('strong', {}, detail.decision.action === 'approve' ? `Approved: ${dollars(detail.decision.amount)} per month` : 'Denied'),
-        h('p', {}, 'The calculation, the rules used and the income source are saved in the case file.'),
+        h('strong', {}, detail.decision.action === 'approve' ? `Approved: ${dollars(detail.decision.amount)} a month` : 'Denied'),
       ),
       h(
         'div',
         { class: 'button-row' },
-        nextCase ? h('button', { class: 'button', type: 'button', onclick: () => select(nextCase.id) }, 'Go to next case') : null,
+        nextCase ? h('button', { class: 'button', type: 'button', onclick: () => select(nextCase.id) }, 'Next case') : null,
       ),
       disclosureForm('Reopen case', 'Reason for reopening', 'Reopen case', (reason) =>
         run(async () => {
@@ -576,7 +553,7 @@ function decisionBar(detail) {
   );
 
   if (!calculation) {
-    bar.append(h('p', { class: 'section-note' }, detail.status === 'needs_confirmation' ? 'Confirm the income to see the benefit.' : 'The decision opens when income is on file.'));
+    bar.append(h('p', { class: 'section-note' }, detail.status === 'needs_confirmation' ? 'Confirm the income first.' : 'You can decide once income is on file.'));
     if (detail.status === 'needs_confirmation') bar.append(escalateForm);
     return bar;
   }
@@ -585,7 +562,7 @@ function decisionBar(detail) {
   const row = h('form', { class: 'decision-row', onsubmit: submitDecision });
   if (calculation.eligible) {
     row.append(
-      h('div', { class: 'field' }, h('div', { class: 'label' }, h('strong', {}, 'Calculated benefit')), h('div', { class: 'benefit-figure' }, dollars(calculation.benefit), ' ', h('small', {}, 'per month'))),
+      h('div', { class: 'field' }, h('div', { class: 'label' }, 'Benefit under the rules'), h('div', { class: 'benefit-figure' }, dollars(calculation.benefit), ' ', h('small', {}, 'a month'))),
       h('div', { class: 'field' }, h('label', { for: 'amount' }, 'Amount to approve'), amountInput),
       h('button', { class: 'button', type: 'submit' }, 'Approve and save'),
     );
@@ -616,16 +593,16 @@ function decisionBar(detail) {
 function applicantAccessSection(detail) {
   const confirmation = h('input', { type: 'checkbox' });
   const output = h('div', { role: 'status', 'aria-live': 'polite' });
-  const issue = h('button', { type: 'button', class: 'button button-secondary', disabled: true }, 'Issue new access code');
+  const issue = h('button', { type: 'button', class: 'button button-secondary', disabled: true }, 'Make a new code');
   confirmation.addEventListener('change', () => { issue.disabled = !confirmation.checked; });
   issue.addEventListener('click', async () => {
     issue.disabled = true;
     try {
       const result = await api(`/api/cases/${detail.id}/applicant-access`, { method: 'POST', body: {} });
       output.replaceChildren(
-        h('p', {}, 'Give this code to the verified applicant through an approved channel. It is shown here only once.'),
+        h('p', {}, 'Give this code to the applicant. It shows only once.'),
         h('p', {}, h('strong', {}, result.code)),
-        h('p', {}, `Expires ${formatDateTime(result.expiresAt)}. Earlier codes and sessions have been cancelled.`),
+        h('p', {}, `Expires ${formatDateTime(result.expiresAt)}.`),
       );
       confirmation.checked = false;
     } catch (error) {
@@ -633,22 +610,21 @@ function applicantAccessSection(detail) {
       issue.disabled = !confirmation.checked;
     }
   });
-  const revoke = h('button', { type: 'button', class: 'button button-secondary' }, 'Revoke applicant access');
+  const revoke = h('button', { type: 'button', class: 'button button-secondary' }, 'End applicant access');
   revoke.addEventListener('click', async () => {
     revoke.disabled = true;
     try {
       await api(`/api/cases/${detail.id}/applicant-access/revoke`, { method: 'POST', body: {} });
-      output.replaceChildren(h('p', {}, 'Access revoked. All applicant codes and sessions for this case have ended.'));
+      output.replaceChildren(h('p', {}, 'Access ended. The applicant is signed out.'));
     } catch (error) {
       output.replaceChildren(h('p', { role: 'alert' }, error.message));
     } finally {
       revoke.disabled = false;
     }
   });
-  return h('section', { class: 'section' },
-    h('h2', {}, 'Applicant access'),
-    h('p', {}, 'Issue a one-time code after verifying the applicant’s identity. Replacing a code or revoking access immediately ends existing applicant sessions for this case.'),
-    h('label', { class: 'check' }, confirmation, 'I verified this applicant’s identity using the agency’s process.'),
+  return foldRow('Applicant sign-in', {},
+    h('p', {}, 'A new code signs the applicant out everywhere else.'),
+    h('label', { class: 'check' }, confirmation, 'I checked who this applicant is, using my agency’s process.'),
     h('div', { class: 'button-row' }, issue, revoke),
     output,
   );
@@ -660,23 +636,32 @@ function renderDetail() {
     detailRoot.replaceChildren(h('p', { class: 'section-note', role: 'status' }, state.selectedId ? 'Loading case…' : 'Choose a case from the list.'));
     return;
   }
+  // Saving redraws the case, so the rows a person had open stay open.
+  const rowsOf = () => [...detailRoot.querySelectorAll('.fold-group > .folds > .fold')];
+  const titleOf = (row) => row.querySelector('.fold-title').textContent;
+  const openRows = detailRoot.dataset.caseId === String(detail.id) ? rowsOf().filter((row) => row.open).map(titleOf) : [];
   detailRoot.replaceChildren(
     h(
       'div',
       { class: 'detail-head' },
-      h('div', {}, h('h1', {}, detail.householdName), h('p', {}, `SNAP application ${detail.applicationNumber}, household of ${detail.household.size}, applied ${formatDate(detail.appliedOn)}, due ${formatDate(detail.dueOn)}`)),
+      h('div', {}, h('h1', {}, detail.householdName), h('p', {}, `SNAP application ${detail.applicationNumber}. Due ${formatDate(detail.dueOn)}.`)),
       chip(detail.status),
     ),
-    applicantAccessSection(detail),
-    codeDeliverySection(detail.id),
     incomeSection(detail),
-    state.canReviewDocumentAccess ? documentAccessSection() : null,
-    householdSection(detail),
-    calculationSection(detail),
-    historySection(detail),
-    detail.calculation || detail.status === 'needs_confirmation' || detail.status === 'with_supervisor' ? decisionBar(detail) : null,
-    h('p', { class: 'footnote' }, 'Sample data. Figures come from the FNS cost-of-living memos listed in the rule files.'),
+    calculationProblem(detail) ?? '',
+    detail.calculation || detail.status === 'needs_confirmation' || detail.status === 'with_supervisor' ? decisionBar(detail) : '',
+    foldList('More about this case', [
+      calculationRow(detail),
+      ruleCheckRow(detail),
+      householdSection(detail),
+      applicantAccessSection(detail),
+      foldRow('Send a sign-in code', {}, codeDeliverySection(detail.id)),
+      state.canReviewDocumentAccess ? documentAccessSection() : null,
+      historySection(detail),
+    ]),
   );
+  for (const row of rowsOf()) if (openRows.includes(titleOf(row))) row.open = true;
+  detailRoot.dataset.caseId = detail.id;
 }
 
 function renderAll() {
@@ -702,7 +687,7 @@ document.getElementById('verify-audit').addEventListener('click', async () => {
   const status = document.getElementById('audit-status');
   try {
     const result = await api('/api/audit/verify');
-    status.textContent = result.ok ? `Audit log intact: ${result.checked} entries, chain head ${result.head ? result.head.slice(0, 12) : 'none'}` : `Audit log BROKEN at entry ${result.firstBadSequence}`;
+    status.textContent = result.ok ? `The audit log is complete: ${result.checked} entries.` : `The audit log was changed at entry ${result.firstBadSequence}. Tell your administrator.`;
   } catch (error) {
     status.textContent = error.message;
   }
@@ -710,9 +695,9 @@ document.getElementById('verify-audit').addEventListener('click', async () => {
 
 const session = await requireStaff();
 state.canReviewDocumentAccess = session.user.role === 'admin';
-applyAgencyBranding(session, { pageLabel: 'Case manager' });
+applyAgencyBranding(session, { pageLabel: 'SNAP income' });
 wireSignOut(document.getElementById('sign-out'));
-document.getElementById('caseworker-name').textContent = `${session.user.displayName}${session.user.isOwner ? ' · Agency owner' : ''}`;
+document.getElementById('caseworker-name').textContent = session.user.displayName;
 document.getElementById('staff-management-link').hidden = !(session.user.isOwner || session.user.role === 'admin');
 document.getElementById('ai-provider-settings-link').hidden = session.user.role !== 'admin';
 document.getElementById('policy-control-link').hidden = session.user.role !== 'admin';
@@ -726,8 +711,8 @@ if (session.environment === 'synthetic' && session.staffAuthProvider === 'clerk'
     // The optional link is not required to load the case manager.
   });
 }
-queueSummary.after(h('button', { type: 'button', class: 'button button-secondary',
-  onclick: () => run(async () => { await refresh(); }) }, 'Refresh queue'));
+queueSummary.after(h('button', { type: 'button', class: 'button button-link',
+  onclick: () => run(async () => { await refresh(); }) }, 'Refresh'));
 
 const fromHash = /^#case-(\d+)$/.exec(location.hash);
 await run(async () => {

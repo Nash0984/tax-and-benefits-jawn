@@ -1,3 +1,4 @@
+import { foldRow } from './folds.js';
 import { counted } from './program-names.js';
 import { api, applyAgencyBranding, dollars, h } from './shared.js';
 
@@ -9,26 +10,25 @@ const errorNotice = (error) => h('p', { class: 'message message-error', role: 'a
 function renderContext(data) {
   if (!data.snapshot) {
     context.replaceChildren(h('p', { class: 'message message-error', role: 'alert' },
-      `No source-checked ${data.stateCode} income table is loaded for ${data.applicationDate}. No earlier or future state table is substituted.`));
+      `No source-checked ${data.stateCode} income limits for ${data.applicationDate}.`));
     return;
   }
   const rule = data.snapshot;
   context.replaceChildren(
-    h('h3', {}, `${data.stateCode} · ${rule.id}`),
-    h('p', {}, `Table effective from ${rule.tableEffectiveFrom ?? rule.effectiveFrom}${rule.effectiveTo ? ` through ${rule.effectiveTo}` : '; no explicit end date stated'}. Source checked ${rule.reviewedOn}.`),
-    !rule.effectiveTo ? h('p', {}, `This snapshot is usable only through the source-check date ${rule.reviewedOn}; that is an evidence boundary, not a legal expiration date.`) : null,
-    h('p', { class: 'message', role: 'note' }, 'Source-checked income scope only. No agency legal approval or complete eligibility coverage is claimed.'),
-    h('p', {}, rule.notes),
+    h('h3', {}, `${data.stateCode} income limits`),
+    h('p', {}, `From ${rule.tableEffectiveFrom ?? rule.effectiveFrom}${rule.effectiveTo ? ` to ${rule.effectiveTo}` : ''}. Source checked ${rule.reviewedOn}.`),
     h('table', { class: 'jurisdiction-table' },
-      h('caption', {}, 'Published gross monthly categorical-income screen'),
+      h('caption', {}, 'Monthly income before taxes'),
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Household size'), h('th', { scope: 'col' }, 'Monthly limit'))),
       h('tbody', {}, ...rule.grossMonthlyBySize.map((amount, index) => h('tr', {},
         h('th', { scope: 'row' }, String(index + 1)), h('td', {}, dollars(amount)))))),
-    h('h3', {}, 'Controlling source material and corroboration'),
-    h('ul', {}, ...[...rule.sources, ...rule.federalSources].map((source) => h('li', {},
-      h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.title)))),
-    h('h3', {}, 'Checks this screen does not complete'),
-    h('ul', {}, ...data.limitations.map((text) => h('li', {}, text))));
+    h('div', { class: 'folds' },
+      foldRow('Sources', {},
+        h('ul', {}, ...[...rule.sources, ...rule.federalSources].map((source) => h('li', {},
+          h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, `${source.title} (new tab)`)))),
+        h('p', {}, rule.notes),
+        rule.effectiveTo ? null : h('p', {}, `The source gives no end date. We use this table only for dates up to ${rule.reviewedOn}, when we last checked it.`)),
+      foldRow('What this does not check', {}, h('ul', {}, ...data.limitations.map((text) => h('li', {}, text))))));
 }
 
 async function loadDate(value) {
@@ -55,11 +55,11 @@ document.getElementById('screen-form').addEventListener('submit', async (event) 
       exceptionsCleared: document.getElementById('exceptions-cleared').checked,
     } });
     renderContext(data);
-    result.replaceChildren(h('h3', {}, 'Income screen result'),
-      h('p', {}, data.incomeLimit === null ? 'No dated state table is available; no result was substituted.'
-        : `${data.incomeWithinPublishedLimit ? 'Within' : 'Above'} the published ${data.stateCode} income limit of ${dollars(data.incomeLimit)}.`),
-      h('p', {}, `Categorical eligibility established: No. Review flags satisfied: ${data.reviewFlagsSatisfied ? 'Yes' : 'No'}.`),
-      h('p', {}, data.nextStep ?? 'Load the correct dated state source before continuing.'));
+    result.replaceChildren(h('h3', {}, 'Result'),
+      h('p', {}, data.incomeLimit === null ? 'There are no income limits for that date.'
+        : `${data.incomeWithinPublishedLimit ? 'Within' : 'Above'} the ${data.stateCode} limit of ${dollars(data.incomeLimit)}.`),
+      h('p', {}, 'This checks income only. It does not show that a household qualifies.'),
+      data.nextStep ? h('p', { class: 'section-note' }, data.nextStep) : '');
   } catch (error) { result.replaceChildren(errorNotice(error)); }
   finally { button.disabled = false; }
 });
@@ -69,9 +69,9 @@ try {
   applyAgencyBranding(session, { pageLabel: 'Dated rules' });
   const network = await api('/api/demo/network');
   document.getElementById('network-list').replaceChildren(
-    h('p', { id: 'jurisdiction-count' }, `${counted(network.agencies.length, 'test profile')} available to compare.`),
+    h('p', { id: 'jurisdiction-count' }, counted(network.agencies.length, 'test profile')),
     h('table', { class: 'jurisdiction-table' },
-      h('caption', {}, 'Test agency profiles'),
+      h('caption', { class: 'visually-hidden' }, 'Test agencies'),
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Agency'), h('th', { scope: 'col' }, 'Jurisdiction'))),
       h('tbody', {}, ...network.agencies.map((agency) => h('tr', {},
         h('th', { scope: 'row' }, agency.agencyName), h('td', {}, agency.stateCode ?? 'Unspecified'))))));

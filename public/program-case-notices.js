@@ -298,8 +298,8 @@ export function noticeAppealPanels(view, applicant, actions) {
   const notices = view.notices || [];
   const appeals = view.appeals || [];
   const noticePanel = h('section', { class: 'pc-panel pc-notices' },
-    h('h3', {}, applicant ? 'Notices for this case' : 'Notice drafts and review'),
-    h('p', { class: 'pc-muted' }, 'Approved notices appear in the linked resident account. Making a notice available there is not proof that it was delivered outside the account.'),
+    h('h3', {}, 'Notices'),
+    h('p', { class: 'pc-muted' }, applicant ? 'Approved notices appear here.' : 'Approved notices appear in the resident’s account.'),
     evidenceHelp('Available, viewed, or delivered?', 'Available means the notice can be opened in the resident account. Viewed means the resident marked it as viewed. Delivery outside the account is recorded separately.'));
   if (!applicant && ['approve', 'deny'].includes(view.decision?.decision)) {
     noticePanel.append(h('details', { class: 'disclosure' },
@@ -312,14 +312,14 @@ export function noticeAppealPanels(view, applicant, actions) {
       items.map((revision) => noticeRevisionCard(notice, revision, applicant, actions)));
   });
   noticePanel.append(...(renderedNotices.length ? renderedNotices : [h('p', { class: 'pc-muted' },
-    applicant ? 'No reviewed notices are available for this case.' : 'No notice drafts have been created for this case.')]));
+    applicant ? 'No notices yet.' : 'No notices yet.')]));
   const appealPanel = h('section', { class: 'pc-panel pc-appeals' },
-    h('h3', {}, applicant ? 'Requests for review' : 'Appeal and review handoffs'),
+    h('h3', {}, 'Requests for review'),
     h('p', { class: 'pc-muted' }, applicant
-      ? 'A request here is stored for agency staff. It is not an appeal filed with a hearing authority.'
-      : 'Requests are linked to the notice version and case evidence saved when the request was made. Staff review is not a hearing or final authority decision.'),
+      ? 'A request here goes to agency staff. It is not an appeal to a hearing office.'
+      : 'Staff review is not a hearing.'),
     evidenceHelp('What does preparing a handoff mean?', 'Staff can prepare a record for a hearing authority. Preparing the record does not send it, schedule a hearing, or record the outcome.'));
   appealPanel.append(...(appeals.length ? appeals.map((appeal) => appealCard(appeal, applicant, actions))
-    : [h('p', { class: 'pc-muted' }, 'No review requests are recorded for this case.')]));
+    : [h('p', { class: 'pc-muted' }, 'No requests yet.')]));
   return [noticePanel, appealPanel];
 }

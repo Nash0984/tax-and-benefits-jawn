@@ -250,7 +250,7 @@ try {
   const consentNotice = await evaluate("document.querySelector('.consent-panel .section-note').textContent");
   assert.match(consentNotice, /fabricated test information only/i);
   assert.match(consentNotice, /staff (?:to review|will review)/i);
-  assert.equal(await evaluate("document.querySelector('#app').textContent.includes('staff must check the results')"), true);
+  assert.equal(await evaluate("document.querySelector('#app').textContent.includes('Staff must check the results')"), true);
   await assertFitsPhone(390, 'source selection');
   await assertFitsPhone(360, 'source selection');
   await assertConsentAtZoom(195, 'source selection');
@@ -276,7 +276,7 @@ try {
   await assertFitsPhone(360, 'uploaded document list');
   await setWidth(390);
   await evaluate("Array.from(document.querySelectorAll('#app button')).find(button=>button.textContent==='Review my pay stubs').click()");
-  await wait("document.querySelector('#app h1')?.textContent === 'Review the information before sending'");
+  await wait("document.querySelector('#app h1')?.textContent === 'Check and send'");
   assert.equal(await evaluate("document.querySelector('#app').textContent.includes('1 example document for staff review')"), true);
   await evaluate("Array.from(document.querySelectorAll('#app button')).find(button=>button.textContent==='Back').click()");
   await wait("document.querySelector('#app h1')?.textContent === 'Add your pay stubs'");

@@ -101,11 +101,10 @@ function requestForm(view, actions, choices, table) {
   const button = h('button', { type: 'submit', class: 'button' }, 'Request information');
   const problem = h('p', { class: 'message message-error', role: 'alert', hidden: true });
   const form = h('form', { class: 'pc-form' }, table,
-    h('div', {}, h('h4', {}, 'Ask for what is missing'),
-      h('p', { class: 'pc-muted' }, 'Choose facts in the list above, or write your own lines here. A request is not a denial or an eligibility determination.')),
-    field('requested-items', 'Anything else needed (optional)', items, 'One item per line, 3 to 300 characters each.'),
+    h('h4', {}, 'Ask for what is missing'),
+    field('requested-items', 'Anything else needed (optional)', items, 'One item per line.'),
     h('div', { class: 'pc-field-grid' }, field('request-party', 'Who needs to respond?', responsible),
-      field('request-due', 'Due date (optional)', due, 'Use the applicable program deadline. No deadline is inferred.')),
+      field('request-due', 'Due date (optional)', due, 'Use the program’s own deadline.')),
     problem, h('div', { class: 'pc-actions' }, button));
   // Asking agency staff to look something up needs no reason. Asking the household again does.
   responsible.addEventListener('change', () => choices.forEach(({ showReason }) => showReason(responsible.value === 'applicant')));
@@ -134,9 +133,8 @@ export function informationOnFilePanel(view, actions) {
   const table = onFile.facts.length ? factTable(onFile, choices)
     : h('p', { class: 'pc-empty' }, 'This program’s source package lists no facts for the household.');
   return h('section', { class: 'pc-panel pc-on-file', id: 'information-on-file', tabindex: '-1', 'aria-labelledby': 'information-on-file-heading' },
-    h('h3', { id: 'information-on-file-heading' }, 'Information already on file'),
+    h('h3', { id: 'information-on-file-heading' }, 'Information on file'),
     h('p', {}, `Check this before you ask the household for anything. ${onFileSummary(onFile.counts)}.`),
-    h('p', { class: 'pc-muted' }, 'This list covers this program’s case only. Records from the household’s other programs are not shown, because using them needs the agency’s authorization.'),
     onFile.counts.waiting ? h('p', { class: 'message message-warning' },
       `${plural(onFile.counts.waiting, 'fact')} ${onFile.counts.waiting === 1 ? 'has' : 'have'} evidence waiting for your review. Review it before you ask again.`) : null,
     onFile.files.length ? h('div', {}, h('h4', {}, 'Documents already sent'),

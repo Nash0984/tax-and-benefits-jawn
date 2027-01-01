@@ -99,17 +99,17 @@ try {
   });
   assert.equal(firstApproval.status, 200);
 
-  await clickText('Contact center');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center'");
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('does not send messages') && document.querySelector('.support-main').textContent.includes('place calls')"), true);
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No interactions yet')"), true);
+  await clickText('By channel');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Requests by channel'");
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Nothing is sent, called or mailed')"), true);
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No requests yet')"), true);
 
-  await clickText('Overview & queue');
-  await clickText('New interaction');
+  await clickText('Requests');
+  await clickText('New request');
   await wait("!!document.querySelector('#new-channel')");
   await evaluate(`document.querySelector('#new-channel').value='phone';document.querySelector('#new-category').value='general';document.querySelector('#new-fixture').value='phone_fixture';document.querySelector('#new-channel').dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('form.support-card').requestSubmit();`);
   await wait("!!document.querySelector('#practice-call-heading')");
-  assert.equal(await evaluate("document.querySelector('.support-call-note').textContent.includes('do not dial')"), true);
+  assert.equal(await evaluate("document.querySelector('.support-call-note').textContent.includes('No real call is made')"), true);
   assert.equal(await evaluate("!document.querySelector('input[type=tel]') && ![...document.querySelectorAll('button')].some(button => /record call/i.test(button.textContent))"), true);
 
   // Starting by keyboard confirms the action remains operable without a mouse.
@@ -135,41 +135,41 @@ try {
   await wait("document.querySelector('.support-main').textContent.includes('Scheduled')");
   await clickText('Appointments');
   await wait("document.querySelector('.support-main h1')?.textContent === 'Appointments'");
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Notifications sent')"), true);
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No one else is notified')"), true);
   assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Fictional phone fixture')"), true);
   await clickText('Open record');
   await wait("!!document.querySelector('#callback-heading')");
   await clickText('Cancel reminder');
   await wait("document.querySelector('#support-notice')?.textContent.includes('Callback reminder updated')");
 
-  await clickText('Scripts & FAQ');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('not agency-approved scripts')"), true);
+  await clickText('Scripts and questions');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts and questions'");
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('not your agency’s policy')"), true);
   assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Browser test guidance')"), true);
-  await clickText('Compliance');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Compliance & safety'");
+  await clickText('Approvals and safety');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Approvals and safety'");
   assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Not authorized')"), true);
   assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Call recording enabled: No')"), true);
-  await clickText('Performance');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Performance'");
+  await clickText('Counts');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Counts'");
 
-  await clickText('Contact center');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center'");
+  await clickText('By channel');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Requests by channel'");
   await evaluate(`(() => { const search=document.querySelector('#contact-center-search'); search.value='Fictional phone fixture'; search.dispatchEvent(new Event('input',{bubbles:true})); })()`);
   await wait("document.querySelector('.support-main').textContent.includes('Fictional phone fixture')");
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No matching interactions')"), false);
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No matches')"), false);
   await evaluate(`(() => { const search=document.querySelector('#contact-center-search'); search.value=''; search.dispatchEvent(new Event('input',{bubbles:true})); })()`);
   await wait("!!document.querySelector('#contact-center-search')");
 
-  await clickText('Contact center settings');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center settings'");
+  await clickText('Settings');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Settings'");
   assert.equal(await evaluate("document.querySelector('#policy-guidance-review-interval')?.value"), '365');
   assert.equal(await evaluate("document.querySelector('label[for=\"policy-guidance-review-interval\"]')?.textContent"), 'Review interval (days)');
   await evaluate("document.querySelector('#policy-guidance-review-interval').value='3';document.querySelector('#policy-guidance-review-interval').closest('form').requestSubmit()");
   await wait("document.querySelector('#support-notice')?.textContent.includes('Contact center settings saved')");
   assert.equal(JSON.parse(app.db.prepare('SELECT policy_json FROM support_policy WHERE id=1').get().policy_json).guidanceReviewIntervalDays, 3);
-  await clickText('Scripts & FAQ');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
+  await clickText('Scripts and questions');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts and questions'");
   assert.equal(await evaluate("document.querySelector('.support-guidance-item .support-panel-warning')?.textContent.includes('due 2026-11-08')"), true,
     'the admin guidance card should show its overdue due date');
   await evaluate("document.querySelector('.support-guidance-entry details').open=true");
@@ -179,11 +179,11 @@ try {
   for (const width of [390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Guidance view overflows at ${width}px`);
-    await clickText('Contact center settings');
-    await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center settings'");
+    await clickText('Settings');
+    await wait("document.querySelector('.support-main h1')?.textContent === 'Settings'");
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Contact center settings overflow at ${width}px`);
-    await clickText('Scripts & FAQ');
-    await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
+    await clickText('Scripts and questions');
+    await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts and questions'");
   }
 
   await clickText('Sign out');
@@ -194,8 +194,8 @@ try {
   await wait("!!document.querySelector('.queue-row')");
   await send('Page.navigate', { url: `${app.baseUrl}/support.html` });
   await wait("!!document.querySelector('.support-main h1')");
-  await clickText('Scripts & FAQ');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
+  await clickText('Scripts and questions');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts and questions'");
   assert.equal(await evaluate("document.querySelector('.support-guidance-item .support-panel-warning')?.textContent.includes('due 2026-11-08')"), true,
     'staff should see the overdue warning');
   assert.equal(await evaluate("!document.querySelector('.support-guidance-history')"), true,
@@ -216,8 +216,8 @@ try {
   assert.equal(secondApproval.status, 200);
   await send('Page.navigate', { url: `${app.baseUrl}/support.html` });
   await wait("!!document.querySelector('.support-main h1')");
-  await clickText('Scripts & FAQ');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
+  await clickText('Scripts and questions');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts and questions'");
   assert.equal(await evaluate("!document.querySelector('.support-guidance-item .support-panel-warning')"), true,
     'a newly approved revision should clear the staff warning');
   assert.equal(await evaluate("document.querySelector('.support-guidance-source')?.textContent.includes('Review due: 2026-11-12')"), true);
@@ -229,16 +229,16 @@ try {
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Horizontal overflow at ${width}px`);
     for (const [label, heading] of [
       ['Appointments', 'Appointments'],
-      ['Scripts & FAQ', 'Scripts & FAQ'],
-      ['Compliance', 'Compliance & safety'],
-      ['Performance', 'Performance'],
+      ['Scripts and questions', 'Scripts and questions'],
+      ['Approvals and safety', 'Approvals and safety'],
+      ['Counts', 'Counts'],
     ]) {
       await clickText(label);
       await wait(`document.querySelector('.support-main h1')?.textContent === ${JSON.stringify(heading)}`);
       assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Horizontal overflow on ${label} at ${width}px`);
     }
-    await clickText('Contact center');
-    await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center'");
+    await clickText('By channel');
+    await wait("document.querySelector('.support-main h1')?.textContent === 'Requests by channel'");
     const image = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 });
     await writeFile(`generated-artifacts/support-contact-center-${width}.jpg`, Buffer.from(image.data, 'base64'));
   }

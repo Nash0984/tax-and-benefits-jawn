@@ -171,7 +171,6 @@ export function applyAgencyBranding(session, { pageLabel: requestedPageLabel } =
       document.querySelector('header.banner')?.after(demoNotice);
     }
     demoNotice.textContent = demoText;
-    if (session.jurisdictionIncomeRulesAvailable) demoNotice.append(' ', h('a', { href: '/jurisdiction-rules.html' }, 'View jurisdiction rules.'));
   } else {
     demoNotice?.remove();
   }

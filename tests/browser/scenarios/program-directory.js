@@ -92,7 +92,7 @@ try {
   await evaluate("document.querySelector('#clear-filters').click();document.querySelector('#family-filter').value='PROPERTY_TAX_RELIEF';document.querySelector('#family-filter').dispatchEvent(new Event('change',{bubbles:true}))");
   await wait("document.querySelectorAll('.program-card').length===10");
   assert.equal(await evaluate("Array.from(document.querySelectorAll('.program-card')).every(e=>e.textContent.includes('Property-tax relief'))"), true);
-  await evaluate("document.querySelector('.family-view-button').focus()");
+  await evaluate("document.querySelector('.family-card').open=true;document.querySelector('.family-view-button').focus()");
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
   assert.equal(await evaluate("document.activeElement.id==='listing-heading'"), true,
@@ -145,11 +145,11 @@ try {
       await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       assert.equal(await evaluate("document.activeElement.id"), 'applicant-code');
     } else {
-      await wait("document.body.textContent.includes('Sign in to your partner account')");
+      await wait("document.body.textContent.includes('Send records to your agency')");
       assert.equal(await evaluate("document.querySelector('#partner-id')===null"), true,
         'Visitors cannot choose an organization before partner sign-in');
-      assert.match(await evaluate('document.body.textContent'), /organization’s signing key separately verifies evidence submissions/i);
-      assert.match(await evaluate('document.body.textContent'), /agency records consented evidence for authorized staff review/i);
+      assert.match(await evaluate('document.body.textContent'), /signing key proves that the records came from your organization/i);
+      assert.match(await evaluate('document.body.textContent'), /Agency staff review every record and make the decision/i);
       await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       assert.equal(await evaluate("document.activeElement.matches('.skip-link')"), true, 'The partner portal exposes a skip link');
@@ -174,7 +174,6 @@ try {
     const configuredColor = applySession.branding.primaryColor.toLowerCase();
     assert.ok((await evaluate("document.querySelector('#agency-title').textContent")).startsWith(configuredName));
     const disclaimer = await evaluate("document.querySelector('#agency-demo-notice').textContent");
-    assert.ok(disclaimer.includes(`${jurisdiction} jurisdiction`));
     assert.match(disclaimer, /Test information only.*Do not enter real applicant information.*not an official government website/);
     assert.equal(
       await evaluate("getComputedStyle(document.documentElement).getPropertyValue('--agency-primary').trim().toLowerCase()"),
@@ -222,7 +221,7 @@ try {
   ]) {
     await send('Page.navigate', { url: `http://${hostname}:${new URL(app.baseUrl).port}/jurisdiction-rules.html?date=2026-11-03` });
     await wait("Boolean(document.querySelector('#rule-context h3'))");
-    assert.match(await evaluate("document.querySelector('#rule-context h3').textContent"), new RegExp(`^${stateCode} ·`));
+    assert.match(await evaluate("document.querySelector('#rule-context h3').textContent"), new RegExp(`^${stateCode} income limits$`));
     assert.match(await evaluate("document.querySelector('#jurisdiction-count').textContent"), /10 test profiles/);
     assert.equal(await evaluate("document.querySelectorAll('#network-list tbody tr').length"), 10);
     await evaluate("document.querySelector('#household-size').focus()");
@@ -230,8 +229,8 @@ try {
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     assert.equal(await evaluate('document.activeElement.id'), 'gross-income');
     await evaluate("document.querySelector('#screen-form').requestSubmit()");
-    await wait("document.querySelector('#screen-result').textContent.includes('Income screen result')");
-    assert.match(await evaluate("document.querySelector('#screen-result').textContent"), /Categorical eligibility established: No/);
+    await wait("document.querySelector('#screen-result').textContent.includes('Result')");
+    assert.match(await evaluate("document.querySelector('#screen-result').textContent"), /does not show that a household qualifies/);
     if (stateCode === 'MD') assert.match(await evaluate("document.querySelector('#screen-result').textContent"), /Above.*3,607/);
     if (stateCode === 'PA') assert.match(await evaluate("document.querySelector('#screen-result').textContent"), /Within.*3,608/);
     for (const width of [390, 768, 1280]) {

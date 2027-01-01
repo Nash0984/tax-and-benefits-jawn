@@ -54,9 +54,11 @@ test('provider settings page is a gated agency admin screen with no browser cred
   t.after(() => app.close());
   const page = await app.call('/ai-provider-settings.html', { anonymous: true });
   assert.equal(page.status, 200);
-  assert.match(page.text, /What these settings control/);
-  assert.match(page.text, /SNAP document review is separate and requires applicant notice and staff verification/i);
-  assert.match(page.text, /Never enter applicant data or credentials/);
+  assert.match(page.text, /What AI can and cannot do/);
+  assert.match(page.text, /It can suggest income facts from a document\. A caseworker checks each one\./);
+  assert.match(page.text, /It cannot decide eligibility, calculate benefits or submit an application/);
+  assert.match(page.text, /Never a person’s name/);
+  assert.match(page.text, /Passwords and keys are kept on the server, never on this page/);
   assert.doesNotMatch(page.text, /type="password"|api[_-]?key/i);
   assert.match((await app.call('/caseworker.html', { anonymous: true })).text, /ai-provider-settings-link/);
   assert.equal((await app.call('/api/admin/ai-provider-settings', { anonymous: true })).status, 401);

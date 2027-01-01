@@ -33,7 +33,7 @@ function requestWorksheet(view) {
   });
   return h('details', { class: 'pc-case-evidence-worksheet' },
     h('summary', {}, 'Partner request worksheet'),
-    h('p', { class: 'pc-muted' }, 'Share these exact case identifiers with the approved partner. Do not share an applicant access code.'),
+    h('p', { class: 'pc-muted' }, 'Give these to the approved partner. Never share an access code.'),
     output, h('div', { class: 'pc-actions' }, copy, feedback));
 }
 
@@ -59,7 +59,7 @@ function residentSubmissionForm(view, actions) {
       valueField,
       h('div', { class: 'field' }, h('label', { for: observedOn.id }, 'Date this information covers'), observedOn),
       h('div', { class: 'field' }, h('label', { for: source.id }, 'Source or document type'), source)),
-    h('p', { class: 'pc-muted' }, 'This records information for staff review; it does not upload a document or make an eligibility decision. Use test information only. Do not include names, account numbers, or other sensitive details in the source description.'),
+    h('p', { class: 'pc-muted' }, 'Use test information only. Leave out names and account numbers.'),
     h('div', { class: 'pc-actions' }, submit), feedback);
   const labels = new Map(fields.map((item) => [item.name, item]));
   let pendingRecord = null;
@@ -124,8 +124,8 @@ function applicantEvidence(view, entries, actions) {
     entry.review ? h('p', { class: 'pc-muted' }, `Staff review: ${entry.review.status || 'recorded'} · ${entry.review.note || ''}`) : null)) :
     [h('p', { class: 'pc-muted' }, 'No evidence submissions are recorded for this case.')];
   return h('section', { class: 'pc-panel pc-case-evidence-panel' },
-    h('h3', {}, 'Case evidence'),
-    h('p', { class: 'pc-muted' }, 'You can send a reported fact for agency staff to review. Community partners may also send evidence when you have given that partner permission. Staff review submissions before using them in a case; they are not eligibility decisions.'),
+    h('h3', {}, 'Evidence'),
+    h('p', { class: 'pc-muted' }, 'Send a fact for staff to review. A partner you approved can send one too.'),
     residentSubmissionForm(view, actions),
     ...rows,
     h('a', { class: 'button button-secondary', href: '/consent.html' }, 'Review optional partner-specific consent'),
@@ -141,7 +141,7 @@ function staffEvidenceRow(entry, view, onReview) {
     h('div', { class: 'pc-field-grid' },
       h('div', { class: 'field' }, h('label', { for: note.id }, 'Review note (10–1,500 characters)'), note)),
     h('label', { class: 'check' }, apply, 'Apply assertions to this case when approving'),
-    h('p', { class: 'pc-muted' }, 'Applying assertions changes case facts and invalidates any prior evaluation and staff decision. Review only source-supported facts; policy parameters and computed eligibility assertions are not accepted.'),
+    h('p', { class: 'pc-muted' }, 'Applying a fact changes the case, so the rules must be checked and decided again.'),
     h('div', { class: 'pc-actions' }));
   const actions = form.querySelector('.pc-actions');
   for (const [status, label] of [['approved', 'Approve evidence'], ['declined', 'Decline evidence']]) {
@@ -191,9 +191,8 @@ export function renderCaseEvidence(view, { applicant, actions } = {}) {
   const entries = Array.isArray(view.evidence) ? view.evidence : [];
   if (applicant) return applicantEvidence(view, entries, actions);
   return h('section', { class: 'pc-panel pc-case-evidence-panel' },
-    h('div', { class: 'pc-panel-head' }, h('h3', {}, 'Case evidence'),
+    h('div', { class: 'pc-panel-head' }, h('h3', {}, 'Evidence'),
       h('a', { class: 'button button-secondary', href: '/partner.html' }, 'Partner evidence portal')),
-    h('p', { class: 'pc-muted' }, 'Resident and community-partner submissions use the same agency review queue. Partner records still require an approved partner, a verified signature, and current consent for this person and case. Staff must review evidence before it is applied to case facts.'),
     requestWorksheet(view),
     entries.length ? entries.map((entry) => staffEvidenceRow(entry, view, actions.reviewEvidence)) :
       h('p', { class: 'pc-empty' }, 'No evidence has been submitted for this case.'));

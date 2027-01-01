@@ -111,7 +111,7 @@ export function ownerAccountsSection() {
       } else if (state.pendingGrantId === identity.id) {
         actions.append(
           h('span', { class: 'owner-account-confirmation' },
-            'This grants platform-wide access, including agency casework. Only you, the initial owner, can revoke it.'),
+            'This gives access to every agency. Only you can take it back.'),
           h('button', {
             type: 'button',
             class: 'button',
@@ -241,7 +241,7 @@ export function ownerAccountsSection() {
       h('label', { for: 'owner-account-search' }, 'Find an existing Clerk account'),
       search,
       h('span', { class: 'hint', id: 'owner-account-search-hint' },
-        'Searches names, email addresses, phone numbers, usernames, and Clerk account IDs.')),
+        'Name, email, phone or username')),
     h('div', { class: 'owner-form-actions' }, searchButton));
 
   const section = h('section', {
@@ -253,17 +253,16 @@ export function ownerAccountsSection() {
   },
     h('section', { class: 'owner-card', 'aria-labelledby': 'owner-accounts-title' },
       h('div', { class: 'owner-section-heading' },
-        h('div', {}, h('span', { class: 'owner-kicker' }, 'PLATFORM ACCESS'), h('h2', { id: 'owner-accounts-title' }, 'Platform owner accounts')),
+        h('div', {}, h('h2', { id: 'owner-accounts-title' }, 'Platform owner accounts')),
         ownerCount),
       h('p', { class: 'owner-section-copy' },
-        'The platform has one initial owner and up to two additional owners. All owners can work across agencies, including casework. Only the initial owner can manage this roster.'),
+        'One first owner and up to two more. All can work in every agency. Only the first owner can change this list.'),
       status,
       ownerList),
     h('section', { class: 'owner-card owner-account-grant-card', 'aria-labelledby': 'owner-account-grant-title' },
-      h('span', { class: 'owner-kicker' }, 'ADD AN OWNER'),
       h('h2', { id: 'owner-account-grant-title' }, 'Grant access to an existing identity'),
       h('p', { class: 'owner-section-copy' },
-        'No new account is created. The selected person signs in through the app’s existing Clerk sign-in.'),
+        'The person signs in with the account they already have.'),
       searchForm,
       candidateResults));
 

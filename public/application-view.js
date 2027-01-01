@@ -52,7 +52,7 @@ export function fieldControl(field, value, prefix = 'application') {
 
 export function programOptions(settings, draft) {
   const section = element('fieldset', undefined, 'application-program-list');
-  section.append(element('legend', 'Choose the programs you want the agency to review.'));
+  section.append(element('legend', 'Which programs do you want to apply for?'));
   for (const program of settings.availablePrograms ?? []) {
     const label = element('label', undefined, 'application-program-option');
     const checkbox = element('input');
@@ -62,10 +62,8 @@ export function programOptions(settings, draft) {
     checkbox.checked = (draft.programs ?? []).includes(program.code);
     const copy = element('span', undefined, 'application-program-copy');
     copy.append(element('strong', program.name));
-    const boundary = program.jurisdictionCode ? `Applies in ${program.jurisdictionCode}` : '';
-    if (boundary) copy.append(element('span', boundary, 'application-program-boundary'));
-    if (program.authority?.name) copy.append(element('span', `Responsible public agency: ${program.authority.name}`));
-    if (program.sourceSummary) copy.append(element('span', program.sourceSummary, 'application-help'));
+    const runBy = program.authority?.name || (program.jurisdictionCode ? `For ${program.jurisdictionCode}` : '');
+    if (runBy) copy.append(element('span', runBy, 'application-program-boundary'));
     label.append(checkbox, copy);
     section.append(label);
   }
@@ -77,33 +75,30 @@ export function programOptions(settings, draft) {
 export function unavailablePrograms(settings) {
   const items = settings.unavailablePrograms ?? [];
   if (!items.length) return null;
-  const notice = element('section', undefined, 'application-unresolved');
-  notice.append(element('h3', 'Programs not available to select'));
-  notice.append(element('p', 'These program and jurisdiction configurations are unresolved. This does not indicate eligibility or ineligibility.'));
+  const notice = element('details', undefined, 'fold fold-alone application-unresolved');
+  const summary = element('summary');
+  summary.append(element('span', `Not available here yet (${items.length})`, 'fold-title'));
+  const body = element('div', undefined, 'fold-body');
+  body.append(element('p', 'You may still qualify. Ask the agency how to apply.'));
   const list = element('ul');
-  for (const item of items) {
-    const li = element('li');
-    li.append(element('strong', item.name || item.programCode));
-    li.append(element('span', ` · ${item.jurisdictionCode}: ${item.reason}`));
-    list.append(li);
-  }
-  notice.append(list);
+  for (const item of items) list.append(element('li', item.name || item.programCode));
+  body.append(list);
+  notice.append(summary, body);
   return notice;
 }
 
 export function reviewPanel(settings, draft, signing = {}) {
   const panel = element('section', undefined, 'application-review');
   panel.setAttribute('aria-labelledby', 'application-review-heading');
-  const heading = element('h3', 'Review your answers');
+  const heading = element('h3', 'Check your answers');
   heading.id = 'application-review-heading';
   panel.append(heading);
   const list = element('dl');
   const selected = (settings.availablePrograms ?? []).filter(({ code }) => (draft.programs ?? []).includes(code));
-  list.append(element('dt', 'Selected program boundaries'));
+  list.append(element('dt', 'Programs'));
   const boundaries = selected.map((program) => {
-    const jurisdiction = program.jurisdictionCode || 'Jurisdiction not specified';
-    return `${program.name} — ${jurisdiction}`;
-  }).join('; ');
+    return program.jurisdictionCode ? `${program.name} (${program.jurisdictionCode})` : program.name;
+  }).join(', ');
   list.append(element('dd', boundaries || 'No programs selected'));
   for (const field of (settings.fields ?? []).filter((item) => fieldApplies(item, draft.programs ?? [], draft.answers ?? {})
     && Object.hasOwn(draft.answers ?? {}, item.key)
@@ -134,7 +129,7 @@ export function reviewPanel(settings, draft, signing = {}) {
   checkbox.name = 'confirmed';
   checkbox.required = true;
   checkbox.checked = signing.confirmed === true;
-  check.append(checkbox, element('span', 'I used fictional information and want to record it for local agency staff review.'));
+  check.append(checkbox, element('span', 'I used made-up information. Send it to agency staff to review.'));
   panel.append(check);
   return { panel, signature: signature.input, confirmed: checkbox };
 }
@@ -142,22 +137,22 @@ export function reviewPanel(settings, draft, signing = {}) {
 export function showReceipt(root, receipt, onStart, focusHeading) {
   const panel = element('section', undefined, 'application-receipt');
   panel.setAttribute('aria-labelledby', 'application-receipt-heading');
-  const heading = element('h2', 'Application recorded for staff review');
+  const heading = element('h2', 'We have your application');
   heading.id = 'application-receipt-heading';
   heading.tabIndex = -1;
   panel.append(heading);
-  panel.append(element('p', 'This local receipt confirms that a case was recorded for staff review. Nothing was sent to a public agency, and this is not an eligibility decision.'));
+  panel.append(element('p', 'Agency staff will review it. This is a test, so nothing went to a government agency.'));
   const list = element('ul');
   for (const item of receipt.cases) {
     const row = element('li');
-    row.append(element('strong', `${item.program} · ${item.reference}`));
+    row.append(element('strong', `${item.program}: ${item.reference}`));
     row.append(element('p', item.reused
-      ? 'A new filing was added to the existing program case for staff review.'
-      : 'A program case was recorded for staff review.'));
+      ? 'Added to your existing case.'
+      : 'New case.'));
     list.append(row);
   }
   panel.append(list);
-  panel.append(element('p', 'Keep this browser session to return to this receipt. To view a case later, ask agency staff for a separate case access code.'));
+  panel.append(element('p', 'Print this or write down the number. To see your case later, ask agency staff for a code.'));
   const actions = element('div', undefined, 'application-actions');
   const print = element('button', 'Print receipt');
   print.type = 'button';

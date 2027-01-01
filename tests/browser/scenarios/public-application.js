@@ -479,13 +479,13 @@ try {
   await fill('#application-review-typedSignature', 'Example Browser', 'Typed name');
   await click('document.querySelector(\'input[name="confirmed"]\')', 'fictional-information confirmation');
   assert.equal(await checkedOf('input[name="confirmed"]'), true, 'Fictional-information confirmation did not check');
-  await click(buttonByText('Submit for staff review'), 'Submit for staff review');
+  await click(buttonByText('Send application'), 'Send application');
   await wait("Boolean(document.querySelector('.application-receipt'))", 'receipt');
   const receiptItems = await evaluate("[...document.querySelectorAll('.application-receipt li strong')].map((el) => el.textContent)");
   assert.equal(receiptItems.length, 3, `Receipt should list three separate program cases, got ${receiptItems.length}`);
   const receiptText = await evaluate("document.querySelector('.application-receipt')?.innerText ?? ''");
-  assert.match(receiptText, /not an eligibility decision/);
-  assert.match(receiptText, /Nothing was sent to a public agency/);
+  assert.match(receiptText, /Agency staff will review it/);
+  assert.match(receiptText, /nothing went to a government agency/);
   await shot('08-receipt');
   log(`Receipt lists three program cases: ${receiptItems.join(' | ')}`);
   await layout('Receipt');

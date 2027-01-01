@@ -101,7 +101,7 @@ try {
   await send('DOM.setFileInputFiles', { nodeId: fileNode.nodeId, files: [uploadPath] });
   await wait("document.querySelector('.file-list')?.textContent.includes('Added')");
   await evaluate("document.querySelector('#app form').requestSubmit()");
-  await wait("document.querySelector('#app h1')?.textContent==='Review the information before sending'");
+  await wait("document.querySelector('#app h1')?.textContent==='Check and send'");
   await evaluate("document.querySelector('#app form').requestSubmit()");
   await wait("document.querySelector('#app h1')?.textContent==='Your pay information was saved for staff review'");
   await evaluate("[...document.querySelectorAll('#app button')].find(b=>b.textContent==='Withdraw processing permission').click()");
@@ -115,12 +115,12 @@ try {
   assert.equal(detail.json.incomeVerification.evidence.rulesEvaluation.llmStatus, 'completed');
   await setCookie(staff.cookie);
   await send('Page.navigate', { url: `${app.baseUrl}/caseworker.html#case-${caseId}` });
-  await wait("document.querySelector('#detail')?.textContent.includes('Candidate')");
+  await wait("document.querySelector('#detail')?.textContent.includes('AI suggestions, not verified')");
   assert.match(await evaluate("document.querySelector('#detail').textContent"), /not verified|unverified/i);
   await checkWidths();
   await evaluate("document.querySelector('#income-evidence-attested').click();document.querySelector('#statement-amount').closest('form').requestSubmit()");
   await wait("document.querySelector('#detail')?.textContent.includes('Ready to decide')");
-  await evaluate("[...document.querySelectorAll('#detail button')].find(b=>b.textContent==='Evaluate rules and configured AI assistance').click()");
+  await evaluate("[...document.querySelectorAll('#detail button')].find(b=>b.textContent==='Check the rules').click()");
   await wait("document.querySelector('#rules-engine-status')?.textContent.includes('AI assistance: Summary recorded')");
   assert.match(await evaluate("document.querySelector('#rules-engine-status').textContent"), /Different-result check: No different result was possible/);
   assert.equal(await evaluate("document.querySelector('#policy-control-link')?.hidden"), false);

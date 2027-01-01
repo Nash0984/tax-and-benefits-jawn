@@ -43,7 +43,7 @@ try {
   await set('[aria-label=\"Scenario 1 expected outcome\"]', '0');
   await set('[aria-label=\"Scenario 2 expected outcome\"]', '1');
   assert.match(await evaluate("document.querySelector('[aria-label=\"Scenario 1 expected outcome\"]').selectedOptions[0].textContent"), /checks met/);
-  await click('Run Z3 boundary test');
+  await click('Run the test');
   await wait("!!document.querySelector('[id^=\"review-\"]')");
   await responsive('Policy proof and activation');
   await evaluate("document.querySelector('[id^=\"review-\"]').checked=true");
@@ -54,8 +54,8 @@ try {
   assert.ok(policies[0].tests[0].results.every((item) => item.passed && item.solver.proof));
   await browser.screenshot('program-policy-active');
   await navigate(`${app.baseUrl}/program-cases.html?case=${view.id}`);
-  await wait("[...document.querySelectorAll('button')].some(e=>e.textContent.startsWith('Bind applicable version'))");
-  await evaluate("[...document.querySelectorAll('button')].find(e=>e.textContent.startsWith('Bind applicable version')).click()");
+  await wait("[...document.querySelectorAll('button')].some(e=>e.textContent.startsWith('Use the newer version'))");
+  await evaluate("[...document.querySelectorAll('button')].find(e=>e.textContent.startsWith('Use the newer version')).click()");
   await wait("document.querySelector('#fact-federalPovertyLevel')?.readOnly===true");
   assert.match(await evaluate('document.body.textContent'), /Retain this synthetic human reason/);
   const updated = (await app.call(path)).json;

@@ -42,7 +42,7 @@ export default function OwnerAgencyContext() {
     request('/api/platform/session', { signal: controller.signal })
       .then((result) => {
         if (!result.isPlatformOwner) {
-          throw new Error('Your account does not have platform-owner access. Return to the owner console or sign in with an owner account.');
+          throw new Error('This account is not a platform owner.');
         }
         if (!controller.signal.aborted) setSession(result);
       })
@@ -98,12 +98,11 @@ export default function OwnerAgencyContext() {
 
   return (
     <section className="workspace-entry entry-choice-panel workspace-owner-context" aria-labelledby="owner-agency-heading">
-      <p className="workspace-entry-label">Platform owner</p>
-      <h2 id="owner-agency-heading">{selectedAgency ? 'Selected agency for casework' : 'Choose an agency for casework'}</h2>
+      <h2 id="owner-agency-heading">{selectedAgency ? 'Your agency' : 'Open an agency'}</h2>
       <p>
         {selectedAgency
-          ? `Your current casework context is ${selectedAgency.displayName}. Agency staff accounts and permissions remain separate.`
-          : 'Select an agency before opening its casework. Your platform-owner identity stays distinct from agency staff.'}
+          ? `You are working in ${selectedAgency.displayName}.`
+          : 'Pick the agency whose cases you want to open.'}
       </p>
 
       {loading && <p role="status" aria-live="polite">Loading agencies…</p>}
@@ -121,7 +120,7 @@ export default function OwnerAgencyContext() {
         <div className="entry-choice-links" aria-label="Selected agency actions">
           <a href="/caseworker.html">Continue to casework</a>
           <button className="button button-secondary" type="button" onClick={clearContext} disabled={clearing}>
-            {clearing ? 'Clearing agency…' : 'Clear agency selection'}
+            {clearing ? 'Clearing agency…' : 'Leave this agency'}
           </button>
         </div>
       )}
@@ -140,7 +139,7 @@ export default function OwnerAgencyContext() {
               aria-describedby="owner-agency-search-hint"
             />
             <span className="usa-hint field-hint" id="owner-agency-search-hint">
-              Search by agency name or configured agency identifier.
+              Agency name or ID
             </span>
           </div>
           {agencies.length === 0

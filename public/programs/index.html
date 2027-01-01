@@ -23,72 +23,59 @@
     </div>
   </header>
   <main id="main-content" class="directory-shell content-shell" tabindex="-1">
-    <p id="directory-context" class="directory-context" role="status" aria-live="polite">Search available programs, then narrow by location or type of help.</p>
-    <section class="intro" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">Benefits and services</p>
-        <h1 id="page-title">Find programs<br>and local services.</h1>
-        <p class="intro-copy">Search program categories and local listings. Each listing shows who runs it and where to find the official next step.</p>
+    <div id="directory-context" hidden></div>
+    <h1 id="page-title">Find programs and local services.</h1>
+    <form class="filters" id="filters" role="search">
+      <div class="filter-field">
+        <label class="usa-label" for="program-search">What do you need help with?</label>
+        <input class="usa-input filter-input" id="program-search" type="search" autocomplete="off" placeholder="Food, housing, child care">
       </div>
-    </section>
-
-    <section aria-labelledby="directory-heading">
-      <div class="directory-heading">
-        <h2 id="directory-heading">Search the directory</h2>
-        <p class="directory-meta" id="review-meta">Review date: loading</p>
+      <div class="filter-field">
+        <label class="usa-label" for="jurisdiction-filter">State or area</label>
+        <select class="usa-select filter-input" id="jurisdiction-filter"><option value="">All</option></select>
       </div>
-      <form class="filters" id="filters" role="search">
-        <div class="filter-field">
-          <label class="usa-label" for="program-search">What help are you looking for?</label>
-          <input class="usa-input filter-input" id="program-search" type="search" autocomplete="off" placeholder="Try “food”, “housing”, or “child care”">
+      <details class="more-filters">
+        <summary>More filters</summary>
+        <div class="more-filters-body">
+          <div class="filter-field">
+            <label class="usa-label" for="family-filter">Program</label>
+            <select class="usa-select filter-input" id="family-filter"><option value="">All</option></select>
+          </div>
+          <div class="filter-field">
+            <label class="usa-label" for="category-filter">Type of help</label>
+            <select class="usa-select filter-input" id="category-filter"><option value="">All</option></select>
+          </div>
+          <button class="usa-button usa-button--outline clear-button" type="button" id="clear-filters">Clear filters</button>
         </div>
-        <div class="filter-field">
-          <label class="usa-label" for="family-filter">Program family</label>
-          <select class="usa-select filter-input" id="family-filter"><option value="">All program families</option></select>
-        </div>
-        <div class="filter-field">
-          <label class="usa-label" for="jurisdiction-filter">State or service area</label>
-          <select class="usa-select filter-input" id="jurisdiction-filter"><option value="">All states and service areas</option></select>
-        </div>
-        <div class="filter-field">
-          <label class="usa-label" for="category-filter">Type of assistance</label>
-          <select class="usa-select filter-input" id="category-filter"><option value="">All categories</option></select>
-        </div>
-        <button class="usa-button usa-button--outline clear-button" type="button" id="clear-filters">Clear filters</button>
-      </form>
-      <div class="result-line"><span id="result-count" aria-live="polite">Loading directory…</span><span>Family coverage is not the same as an active local listing.</span></div>
-      <details class="source-coverage" id="source-coverage-details">
-        <summary id="source-coverage-summary">See which program rules have mapped sources</summary>
-        <p class="source-coverage-note" id="source-coverage-note">This list shows which official rule sources have been mapped in this project. It does not confirm that a program is available or let you apply.</p>
-        <p class="source-coverage-count" id="source-coverage-count" role="status" aria-live="polite"></p>
-        <ul class="source-coverage-list" id="source-coverage-list" tabindex="0" aria-label="Mapped program rules and source packages"></ul>
       </details>
-      <div class="family-list" id="family-list" aria-live="polite" aria-label="Program family catalog"></div>
-       <h3 class="listing-heading" id="listing-heading">Listings by state or service area</h3>
-      <div class="program-list" id="program-list" aria-live="polite" aria-busy="true">
-        <div class="skeleton-row" aria-hidden="true"></div>
-        <div class="skeleton-row" aria-hidden="true"></div>
+    </form>
+    <p class="result-line" id="result-count" role="status" aria-live="polite">Loading…</p>
+    <div id="directory-state" class="state-panel" hidden></div>
+
+    <section class="directory-part" aria-labelledby="listing-heading">
+      <h2 class="fold-group-title" id="listing-heading">Where to apply</h2>
+      <div class="folds program-list" id="program-list" aria-live="polite" aria-busy="true"></div>
+    </section>
+    <section class="directory-part" id="family-part" aria-labelledby="family-heading">
+      <h2 class="fold-group-title" id="family-heading">Programs</h2>
+      <div class="folds family-list" id="family-list" aria-live="polite"></div>
+    </section>
+    <section class="directory-part" aria-label="About this list">
+      <div class="folds">
+        <details class="fold" id="source-coverage-details">
+          <summary id="source-coverage-summary"><span class="fold-title">About this list</span></summary>
+          <div class="fold-body">
+            <p id="review-meta"></p>
+            <p id="disclaimer"></p>
+            <p id="coverage-note"></p>
+            <h3 id="source-coverage-title">Rules on file</h3>
+            <p class="source-coverage-note" id="source-coverage-note"></p>
+            <p class="source-coverage-count" id="source-coverage-count" role="status" aria-live="polite"></p>
+            <ul class="source-coverage-list" id="source-coverage-list" tabindex="0" aria-label="Rules on file by program and place"></ul>
+          </div>
+        </details>
       </div>
-      <div id="directory-state" class="state-panel" hidden></div>
     </section>
-
-    <section class="directory-guidance" aria-label="How to use this directory">
-      <aside class="intro-aside">
-        <strong>Use listings to confirm the next step.</strong>
-        <p>Program groups are for browsing, not an eligibility check or application form. Check a local listing for the agency, official source, and next step.</p>
-      </aside>
-      <div class="trust-note"><span class="trust-mark" aria-hidden="true">i</span><span>Each authority sets its own rules and makes its own decisions. Family coverage does not mean a local program is available.</span></div>
-      <section class="notice" aria-labelledby="directory-notice-heading">
-        <strong id="directory-notice-heading">Coverage and official sources</strong>
-        <p id="disclaimer">Loading directory details…</p>
-      </section>
-    </section>
-
-    <footer class="footer-note">
-      <p id="footer-review"></p>
-      <p>Review dates describe local directory sources only; they do not mean every national source has been reviewed. For current rules, deadlines, and filing instructions, use the official source linked with an actual listing.</p>
-      <p id="coverage-note"></p>
-    </footer>
   </main>
   <script type="module" src="/programs/programs.js"></script>
 </body>

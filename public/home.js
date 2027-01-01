@@ -11,10 +11,6 @@ const routeStatus = document.getElementById('agency-route-status');
 const routeGuidance = document.getElementById('agency-route-guidance');
 const jurisdictionContext = document.getElementById('jurisdiction-context');
 const brandName = document.getElementById('home-brand-name');
-const heroEyebrow = document.getElementById('hero-eyebrow');
-const heroTitle = document.getElementById('hero-title');
-const heroLede = document.getElementById('hero-lede');
-const residentSectionHeading = document.getElementById('resident-section-heading');
 const agencyRouteTitle = document.getElementById('agency-route-title');
 let entryData = null;
 
@@ -44,8 +40,6 @@ function setAgencyTheme(session) {
     favicon?.setAttribute('href', session?.agencyId && typeof logoUrl === 'string'
       && (logoUrl === '/logo.svg' || /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(logoUrl)) ? logoUrl : 'data:,');
     document.querySelectorAll('.home-page .brand').forEach((link) => {
-      const existingMark = link.querySelector('.brand-mark');
-      if (session?.agencyId && !logoUrl) existingMark?.remove();
       let image = link.querySelector('.agency-brand-logo');
       if (session?.agencyId && typeof logoUrl === 'string'
         && (logoUrl === '/logo.svg' || /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(logoUrl))) {
@@ -60,8 +54,7 @@ function setAgencyTheme(session) {
       } else {
         image?.remove();
       }
-      const label = link.querySelector('#home-brand-name')
-        || link.querySelector(':scope > span:not(.brand-mark)');
+      const label = link.querySelector('#home-brand-name');
       if (label) label.textContent = brandTitle;
       link.setAttribute('aria-label', `${brandTitle} home`);
       let attribution = link.querySelector('.home-brand-attribution');
@@ -133,22 +126,22 @@ function updateAgencyControls() {
 function updateRouteGuidance() {
   if (!entryData?.agencies?.some(canOpenForEntry)) {
     routeGuidance.textContent = entryData?.agencies?.length
-      ? 'Agency sites are set up, but none are reachable from this address.'
-      : 'Browse the public directory; no agency is set up yet.';
+      ? 'No agency website opens from this address.'
+      : 'No agency is set up yet.';
     return;
   }
   const guidance = {
-    '/partner.html': 'Choose the agency that invited you. Sign in with your individual partner account, then enter the organization’s one-time invitation code.',
-    '/program-cases.html?applicant=1': 'Choose the agency named in your message. Have your person ID and one-time case access code ready.',
-    '/application.html': 'Choose the agency for the programs you want to apply for. No account or email address is required.',
-    '/apply.html': 'Choose the agency handling your SNAP application. Have the application number and access code it provided ready.',
-    '/resident': 'Choose the agency where your account and applications are held.',
-    '/resident/account': 'Choose the agency where you want to update your account details.',
-    '/signin.html': 'Choose your agency, then sign in with your staff account.',
-    '/staff-auth.html': 'Choose your agency, then sign in with your staff account.',
+    '/partner.html': 'Choose the agency that invited you.',
+    '/program-cases.html?applicant=1': 'Choose the agency that gave you the code.',
+    '/application.html': 'Choose the agency you want to apply to.',
+    '/apply.html': 'Choose the agency that has your SNAP application.',
+    '/resident': 'Choose the agency you applied to.',
+    '/resident/account': 'Choose the agency you applied to.',
+    '/signin.html': 'Choose the agency you work for.',
+    '/staff-auth.html': 'Choose the agency you work for.',
   };
   routeGuidance.textContent = guidance[destinationChoice.value]
-    ?? 'Choose an agency or service area to open its public website.';
+    ?? 'Use this if another agency helps you.';
 }
 
 function renderAgencies(entry) {
@@ -176,10 +169,10 @@ function renderAgencies(entry) {
       ? 'No agency website is available here.'
       : 'No agency is set up yet.';
     routeStatus.textContent = entry.agencies?.length
-      ? 'Configured agencies do not have an available website from this address. You can still use the guided finder and program directory.'
-      : 'No agency is set up yet. You can still use the guided finder and program directory.';
+      ? 'You can still use the quick check and the list of programs.'
+      : 'You can still use the quick check and the list of programs.';
   } else {
-    routeStatus.textContent = 'Choose the agency that provided your access details. Its website opens in this tab.';
+    routeStatus.textContent = '';
   }
 }
 
@@ -225,22 +218,20 @@ async function initialize() {
     const current = Array.isArray(entry.agencies)
       ? entry.agencies.find((agency) => agency.agencyId === entry.currentAgencyId) : null;
     const defaultState = current?.stateCode && /^[A-Z]{2}$/.test(current.stateCode) ? current.stateCode : '';
-    if (defaultState) {
-      jurisdictionContext.textContent = `Agency context: ${defaultState}. Check published rules below or switch states at any time.`;
-    }
     void initializeHomeFinder({ defaultStateCode: defaultState });
     renderAgencies(entry);
     void initializeEntryContinuation(entry).catch(() => {
       const status = document.getElementById('entry-continuation-status');
       if (status) {
-        status.textContent = 'We could not check for current application sessions. You can still browse public program listings.';
+        status.textContent = 'We could not check for a saved application. Try again later.';
         status.hidden = false;
       }
     });
   } catch {
     agencyChoice.replaceChildren(option('Agency options unavailable', '', true));
     continueButton.disabled = true;
-    jurisdictionContext.textContent = 'Agency services could not be checked right now. The public program directory remains available.';
+    jurisdictionContext.textContent = 'Applications are not available right now. You can still browse programs.';
+    jurisdictionContext.hidden = false;
   }
 
   const requestedNext = safeAgencyDestination(new URLSearchParams(location.search).get('next'));

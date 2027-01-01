@@ -21,9 +21,8 @@ function ScreeningResult({ result }) {
     <section aria-labelledby="vita-result-heading" className="resident-vita-result">
       <h4 id="vita-result-heading">Test benefit screening result</h4>
       <p>
-        This compares tax-year {result.taxYear} test income with rules in effect on {result.policyDate} for {result.jurisdictionCode}.
-        Tax income is not the income a benefits program uses to decide eligibility.
-        No eligibility decision, benefit application, tax filing, or appointment was made.
+        This compares test income for {result.taxYear} with {result.jurisdictionCode} limits on {result.policyDate}.
+        It is not a decision. Benefits programs count income differently.
       </p>
       {result.opportunities.map((opportunity) => (
         <section key={opportunity.program}>
@@ -39,7 +38,6 @@ function ScreeningResult({ result }) {
       <p>
         <a href="/programs/?family=SNAP">Browse SNAP programs in the directory</a> or{' '}
         <a href="https://www.fns.usda.gov/snap/state-directory" target="_blank" rel="noopener noreferrer">find your state’s SNAP office (opens in a new tab)</a>.
-        These links do not share your test record or start an application.
       </p>
     </section>
   );
@@ -122,17 +120,15 @@ export function ResidentVitaScreening({ request, endpoint = defaultEndpoint, sho
       {!flow && (error ? <button type="button" className="usa-button button button-secondary"
         onClick={() => { setError(''); setReload((attempt) => attempt + 1); }}>Reload test screening</button>
         : <p role="status">Checking test screening access…</p>)}
-      {(flow?.available && !flow.notice) && <p>This agency has no authorized tax-record source connected. No record can be shared or screened.</p>}
+      {(flow?.available && !flow.notice) && <p>This agency has no tax records connected.</p>}
       {flow?.notice && <>
-        {showPracticeLink && <p><a href="/vita-practice">Open the VITA test workflow</a> to practice the entire journey before screening.</p>}
+        {showPracticeLink && <p><a href="/vita-practice">Practice a tax return first</a></p>}
         <p>
-          This optional exercise sends only test data from jawn_vita_efile_diy to jawn_iee for benefit screening
-          in this agency. It does not use your application answers, tax documents, or real tax information.
+          Optional. This sends one made-up tax record to this agency’s benefits check. It does not use your answers or real tax information.
         </p>
         <p>
-          The test record contains tax year {flow.notice.taxYear}, {dollars.format(flow.notice.annualIncome)} in annual adjusted
-          gross income, {flow.notice.householdSize} household members, and {flow.notice.children} child. It also shares the
-          jurisdiction ({flow.notice.jurisdictionCode}) and internal reference numbers for this screening and permission.
+          It shares: tax year {flow.notice.taxYear}, {dollars.format(flow.notice.annualIncome)} adjusted gross income, a household
+          of {flow.notice.householdSize} with {flow.notice.children} child, {flow.notice.jurisdictionCode}, and reference numbers.
         </p>
         {endpoint !== defaultEndpoint && <p>Permission notice: {flow.notice.version}</p>}
         {active ? <>

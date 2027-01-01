@@ -1,7 +1,5 @@
-// Display-only metadata; jurisdiction and environment come from the validated agency profile.
+// Display only. The environment comes from the validated agency profile, and the header already names the agency.
 export function agencyDemoNotice(session) {
   if (session?.environment !== 'synthetic') return '';
-  const jurisdiction = /^[A-Z]{2}$/.test(session.stateCode ?? '') ? session.stateCode : 'US';
-  const agency = typeof session.branding?.agencyDisplayName === 'string' ? session.branding.agencyDisplayName : '';
-  return `${agency ? `${agency} · ` : ''}${jurisdiction} jurisdiction · Test information only. Do not enter real applicant information. This is not an official government website.`;
+  return 'Test information only. Do not enter real applicant information. This is not an official government website.';
 }

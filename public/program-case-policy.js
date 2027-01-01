@@ -122,26 +122,26 @@ export function policyBindingPanel(view, applicant, actions, status) {
   const comparison = !applicant && view.policyComparison;
   const canBind = comparison?.status === 'available';
   const usesSourcePackage = !snapshot && !available && !verifiedReferences && !comparison;
-  const heading = comparison ? 'Compare dated policies' : 'Dated policy basis';
+  const heading = comparison ? 'Compare policy versions' : 'Policy version';
 
   return h('section', { class: 'pc-panel pc-policy-binding' },
     h('h3', {}, heading),
     comparison ? h('p', {}, `Case policy date: ${view.policyDate}`) : null,
     h('p', { class: current || usesSourcePackage ? 'message message-success' : 'message message-warning' },
-      canBind ? 'An applicable version is available but is not bound to this case. Review both versions before binding.'
+      canBind ? 'A newer version applies to this case. Compare both before you switch.'
         : comparison?.message || referenceMessage
-          || (usesSourcePackage ? 'This case uses its source package and staff-verified inputs.'
-            : current ? 'This case is bound to the currently applicable dated policy.' : 'The dated policy basis needs staff review.')),
+          || (usesSourcePackage ? 'This case uses the standard rules and the facts staff verified.'
+            : current ? 'This case uses the current policy.' : 'Staff must review the policy version.')),
     h('div', { class: 'pc-policy-bases' },
-      policyBasis('Bound version', snapshot, 'No dated version is bound to this case.'),
-      comparison ? policyBasis('Applicable version', canBind ? available : null, 'No applicable replacement is available to bind.') : null),
+      snapshot || comparison ? policyBasis('Version in use', snapshot, 'None chosen.') : null,
+      comparison ? policyBasis('Newer version', canBind ? available : null, 'None available.') : null),
     comparison?.referenceCoverage ? referenceCoverageDetails(comparison.referenceCoverage) : null,
     canBind ? [
       policyValues(comparison, snapshot),
-      h('p', {}, 'Binding keeps your saved case facts except for values supplied by the new policy. It resets the current review, attestation, and decision. Prior decisions, checks, and filings stay in the case history.'),
+      h('p', {}, 'Switching keeps your saved facts and reopens the review. Past decisions stay on the case.'),
       h('button', { class: 'button button-secondary', type: 'button',
         onclick: (event) => actions.bindPolicy({ version: view.version, policyId: available.id }, event.currentTarget) },
-      'Bind applicable version and reopen review'),
+      'Use the newer version and reopen review'),
     ] : null,
     status);
 }

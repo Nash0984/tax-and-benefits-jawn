@@ -1,10 +1,11 @@
+import { foldList, foldRow } from './folds.js';
 import { primaryColorProblem } from './agencyColorContrast.js';
 import { api, h } from './shared.js';
 
 const MODES = [
-  { value: 'jawn', label: 'JAWN', detail: 'The product-family identity leads.' },
-  { value: 'cobrand', label: 'Co-branded', detail: 'Agency identity leads; attribution is optional.' },
-  { value: 'white', label: 'Fully white-label', detail: 'Agency identity only. The approved starting direction.' },
+  { value: 'jawn', label: 'JAWN first', detail: 'JAWN comes first.' },
+  { value: 'cobrand', label: 'Both', detail: 'Your agency comes first. JAWN can show too.' },
+  { value: 'white', label: 'Your agency only', detail: 'Only your agency shows.' },
 ];
 const DEFAULTS = {
   version: 0,
@@ -20,15 +21,15 @@ const DEFAULTS = {
 const MAX_LOGO_BYTES = 32 * 1024;
 const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
 const PREVIEW_SURFACES = [
-  { id: 'public', label: 'Public page' },
-  { id: 'resident', label: 'Resident page' },
-  { id: 'partner', label: 'Partner page' },
-  { id: 'staff', label: 'Staff page' },
+  { id: 'public', label: 'Public' },
+  { id: 'resident', label: 'Resident' },
+  { id: 'partner', label: 'Partner' },
+  { id: 'staff', label: 'Staff' },
 ];
 const PREVIEW_SIZES = [
-  { id: 'phone', label: 'Phone · 360 px', width: 360 },
-  { id: 'tablet', label: 'Tablet · 768 px', width: 768 },
-  { id: 'desktop', label: 'Desktop · 1024 px', width: 1024 },
+  { id: 'phone', label: 'Phone', width: 360 },
+  { id: 'tablet', label: 'Tablet', width: 768 },
+  { id: 'desktop', label: 'Computer', width: 1024 },
 ];
 
 function cloneSettings(value = {}) {
@@ -74,13 +75,12 @@ function field(labelText, control, hintText, errorId) {
   return h('div', { class: 'ab-field' }, ...contents);
 }
 
-function sectionHeading(title, description) {
-  return h('div', { class: 'ab-card-heading' },
-    h('div', {}, h('h2', {}, title), h('p', {}, description)));
+function sectionHeading(title) {
+  return h('div', { class: 'ab-card-heading' }, h('h2', {}, title));
 }
 
 function modeLabel(value) {
-  return MODES.find((mode) => mode.value === value)?.label ?? 'Fully white-label';
+  return MODES.find((mode) => mode.value === value)?.label ?? 'Your agency only';
 }
 
 function formatTimestamp(value) {
@@ -93,8 +93,7 @@ function formatTimestamp(value) {
 function makeSkeleton() {
   return h('div', { class: 'ab-frame' },
     h('header', { class: 'ab-intro' },
-      h('div', {}, h('span', { class: 'ab-kicker' }, 'Agency settings'), h('h1', {}, 'Public identity'),
-        h('p', { class: 'ab-intro-copy' }, 'Set the identity residents, partners, staff, and visitors see. Permissions and jurisdiction stay unchanged.')),
+      h('div', {}, h('h1', {}, 'Agency branding')),
       h('span', { class: 'ab-version' }, 'Loading settings…')),
     h('div', { class: 'ab-layout' },
       h('section', { class: 'ab-card ab-loading-card', 'aria-label': 'Loading branding settings', 'aria-busy': 'true' },
@@ -118,11 +117,10 @@ export function mountAgencyBrandingEditor(root) {
   let historyLoading = true;
   let historyError = '';
   let previewSurface = 'public';
-  let previewSize = window.matchMedia('(max-width: 560px)').matches
-    ? 'phone'
-    : window.matchMedia('(max-width: 820px)').matches ? 'tablet' : 'desktop';
+  let previewSize = 'phone';
   let notice = { kind: '', title: '', message: '' };
   let restoreConfirm = null;
+  const openRows = new Set();
   const controller = { destroy() { disposed = true; root.replaceChildren(); root.classList.remove('ab-editor'); } };
   render();
   void load();
@@ -218,7 +216,7 @@ export function mountAgencyBrandingEditor(root) {
       if (disposed) return;
       saved = cloneSettings(result);
       settings = cloneSettings(result);
-      notice = { kind: 'success', title: 'Public identity saved', message: 'The saved branding is now active. Permissions and jurisdiction were not changed.' };
+      notice = { kind: 'success', title: 'Branding saved', message: 'People see it now.' };
       busy = false;
       render();
       void refreshHistory();
@@ -228,7 +226,7 @@ export function mountAgencyBrandingEditor(root) {
       const conflict = error.status === 409 || error.code === 'version_conflict';
       notice = {
         kind: 'error',
-        title: conflict ? 'These settings changed elsewhere' : 'Could not save public identity',
+        title: conflict ? 'These settings changed elsewhere' : 'Branding was not saved',
         message: conflict
           ? 'Your draft is still here. Reload the current settings before saving to avoid overwriting another administrator’s changes.'
           : error.message || 'Check the fields and try again.',
@@ -258,7 +256,7 @@ export function mountAgencyBrandingEditor(root) {
         settings = cloneSettings(current);
       }
       busy = false;
-      notice = { kind: 'success', title: 'Branding version restored', message: 'That version is now active. Permissions and jurisdiction remain unchanged.' };
+      notice = { kind: 'success', title: 'Branding version restored', message: 'People see it now.' };
       render();
       void refreshHistory();
     } catch (error) {
@@ -305,20 +303,15 @@ export function mountAgencyBrandingEditor(root) {
       const retry = h('button', { type: 'button', class: 'usa-button', onclick: load }, 'Try again');
       root.replaceChildren(h('div', { class: 'ab-frame' },
         h('header', { class: 'ab-intro' },
-          h('div', {}, h('span', { class: 'ab-kicker' }, 'Agency settings'), h('h1', {}, 'Public identity'),
-            h('p', { class: 'ab-intro-copy' }, 'Set the identity residents, partners, staff, and visitors see. Permissions and jurisdiction stay unchanged.'))),
+          h('div', {}, h('h1', {}, 'Agency branding'))),
         h('section', { class: 'ab-card ab-error-card', role: 'alert' },
           h('h2', {}, notice.title), h('p', {}, notice.message), retry)));
       return;
     }
 
     const dirty = isDirty(settings, saved);
-    const versionBadge = h('span', { class: 'ab-version' }, `Active version ${String(saved.version)}`);
     const intro = h('header', { class: 'ab-intro' },
-      h('div', {}, h('span', { class: 'ab-kicker' }, 'Agency settings'),
-        h('h1', {}, 'Public identity'),
-        h('p', { class: 'ab-intro-copy' }, 'Configure the exact identity residents, partners, staff, and public visitors see. Branding never changes access, permissions, or jurisdiction.')),
-      versionBadge);
+      h('div', {}, h('h1', {}, 'Agency branding')));
 
     const noticeNode = h('div', { class: 'ab-notice', 'aria-live': notice.kind === 'error' ? undefined : 'polite' });
     if (notice.title) {
@@ -331,8 +324,7 @@ export function mountAgencyBrandingEditor(root) {
     }
 
     const modeChoices = h('fieldset', { class: 'ab-fields', 'aria-describedby': 'ab-mode-help' },
-      h('legend', { class: 'ab-field-label' }, 'Branding mode'),
-      h('span', { id: 'ab-mode-help', class: 'ab-hint' }, 'Choose which identity appears in the public experience. This can be changed later.'),
+      h('legend', { class: 'visually-hidden', id: 'ab-mode-help' }, 'Who the pages name'),
       h('div', { class: 'ab-mode-options' }, ...MODES.map((mode) => {
         const radioId = `ab-mode-${mode.value}`;
         return h('label', { class: 'ab-mode-option', for: radioId },
@@ -354,16 +346,15 @@ export function mountAgencyBrandingEditor(root) {
       oninput: (event) => update('productName', cleanText(event.currentTarget.value, 100, false)),
     });
     const fields = h('section', { class: 'ab-card' },
-      sectionHeading('Identity and mode', 'A clear identity helps people recognize who is providing the service.'),
-      modeChoices,
-      h('div', { class: 'ab-fields', style: 'margin-top:18px' },
-        field('Agency display name', nameInput, 'Shown as the organization responsible for this service.', 'ab-agency-error'),
-        field('Product name', productInput, 'Optional name for the agency service or program.', 'ab-product-error')));
+      sectionHeading('Name'),
+      h('div', { class: 'ab-fields' },
+        field('Agency name', nameInput, '', 'ab-agency-error'),
+        field('Service name (optional)', productInput, '', 'ab-product-error')));
 
-    const primary = colorField('Primary color', 'ab-primary-color', settings.primaryColor, 'Used for the public header, links and primary actions. It must be dark enough to read on every page.', 'primaryColor', primaryColorProblem(settings.primaryColor));
-    const accent = colorField('Accent color', 'ab-accent-color', settings.accentColor, 'Used for small identity details and emphasis.', 'accentColor');
+    const primary = colorField('Main color', 'ab-primary-color', settings.primaryColor, 'Header, links and buttons', 'primaryColor', primaryColorProblem(settings.primaryColor));
+    const accent = colorField('Accent color', 'ab-accent-color', settings.accentColor, 'Small details', 'accentColor');
     const colorCard = h('section', { class: 'ab-card' },
-      sectionHeading('Agency colors', 'Use a recognizable palette with strong contrast for readable public pages.'),
+      sectionHeading('Colors'),
       h('div', { class: 'ab-form-grid' }, primary, accent));
 
     const logoCard = makeLogoCard();
@@ -373,17 +364,13 @@ export function mountAgencyBrandingEditor(root) {
         onchange: (event) => update('jawnAttribution', event.currentTarget.checked),
       }),
       h('span', { class: 'ab-check-copy' },
-        h('strong', {}, 'Show JAWN attribution'),
+        h('strong', {}, 'Show “Powered by JAWN”'),
         h('span', {}, settings.mode === 'white'
-          ? 'Attribution is hidden in fully white-label mode.'
-          : 'When enabled, the preview includes a JAWN attribution.')));
-    const attributionCard = h('section', { class: 'ab-card' },
-      sectionHeading('Attribution', 'Public attribution follows the selected mode.'),
-      attribution);
-
+          ? 'Not shown when only your agency shows.'
+          : 'Shows in the header.')));
     const previewCard = makePreview(dirty);
     const historyCard = makeHistory();
-    const saveButton = h('button', { type: 'button', class: 'usa-button', disabled: busy || !dirty, onclick: save }, busy ? 'Saving…' : 'Save public identity');
+    const saveButton = h('button', { type: 'button', class: 'usa-button', disabled: busy || !dirty, onclick: save }, busy ? 'Saving…' : 'Save changes');
     const discardButton = h('button', {
       type: 'button', class: 'usa-button usa-button--outline', disabled: busy || !dirty,
       onclick: () => {
@@ -394,13 +381,24 @@ export function mountAgencyBrandingEditor(root) {
     }, 'Discard changes');
     const actions = h('div', { class: 'ab-actions' },
       h('div', { class: `ab-action-copy${dirty ? ' ab-unsaved' : ''}`, role: 'status' },
-        dirty ? 'Unsaved changes · preview only' : 'No unsaved changes'),
+        dirty ? 'Not saved yet' : ''),
       h('div', { class: 'ab-action-buttons' }, discardButton, saveButton));
 
-    const formColumn = h('div', { class: 'ab-main-column' }, fields, colorCard, logoCard, attributionCard, actions);
-    const sideColumn = h('aside', { class: 'ab-side-column', 'aria-label': 'Saved versions' }, historyCard);
-    root.replaceChildren(h('div', { class: 'ab-frame' }, intro, noticeNode, previewCard,
-      h('div', { class: 'ab-layout' }, formColumn, sideColumn)));
+    root.replaceChildren(h('div', { class: 'ab-frame' }, intro, noticeNode,
+      h('div', { class: 'ab-layout' },
+        h('div', { class: 'ab-main-column' }, fields, colorCard, logoCard, actions),
+        previewCard),
+      foldList('', [
+        keptRow('Who the pages name', { value: modeLabel(settings.mode) }, modeChoices, attribution),
+        keptRow('Saved versions', { value: `Version ${String(saved.version)} is active` }, historyCard),
+      ])));
+  }
+
+  // Every change redraws the page, so the rows a person opened stay open.
+  function keptRow(title, options, ...body) {
+    const row = foldRow(title, { ...options, open: openRows.has(title) }, ...body);
+    row.addEventListener('toggle', () => { if (row.open) openRows.add(title); else openRows.delete(title); });
+    return row;
   }
 
   function colorField(label, id, value, help, key, problem = null) {
@@ -470,13 +468,13 @@ export function mountAgencyBrandingEditor(root) {
       type: 'button', class: 'usa-button usa-button--outline', disabled: busy || !settings.logoDataUrl,
       onclick: () => update('logoDataUrl', ''),
     }, 'Remove logo');
-    const uploadLabel = h('label', { class: 'ab-file-label', for: inputId }, settings.logoDataUrl ? 'Replace logo' : 'Choose PNG logo');
+    const uploadLabel = h('label', { class: 'ab-file-label', for: inputId }, settings.logoDataUrl ? 'Replace logo' : 'Choose a logo');
     const error = h('span', { class: 'ab-field-error', id: 'ab-logo-error', 'aria-live': 'polite' });
     return h('section', { class: 'ab-card' },
-      sectionHeading('Agency logo', 'Optional. PNG only, up to 32 KB. The image is stored with this branding version.'),
+      sectionHeading('Logo'),
       h('div', { class: 'ab-logo-row' }, h('div', { class: 'ab-logo-preview', 'aria-label': settings.logoDataUrl ? 'Selected logo preview' : 'No logo selected' }, preview),
         h('div', { class: 'ab-logo-actions' }, fileInput, uploadLabel, removeButton)),
-      h('span', { id: 'ab-logo-help', class: 'ab-hint' }, 'Choose a transparent or light-background PNG that remains legible at small sizes.'),
+      h('span', { id: 'ab-logo-help', class: 'ab-hint' }, 'PNG, up to 32 KB'),
       error);
   }
 
@@ -498,7 +496,7 @@ export function mountAgencyBrandingEditor(root) {
         : null);
     const surface = buildPreviewSurface(previewSurface);
     const surfaceControls = h('fieldset', { class: 'ab-preview-surface-controls' },
-      h('legend', {}, 'Screen to preview'),
+      h('legend', {}, 'Page'),
       h('div', { class: 'ab-preview-surface-options' }, ...PREVIEW_SURFACES.map(({ id, label }) =>
         h('button', {
           id: `ab-preview-surface-${id}`,
@@ -512,15 +510,14 @@ export function mountAgencyBrandingEditor(root) {
       class: 'ab-preview-size',
       value: previewSize,
       onchange: (event) => changePreview({ size: event.currentTarget.value }),
-      'aria-describedby': 'ab-preview-size-help',
     }, PREVIEW_SIZES.map(({ id, label }) => h('option', { value: id, selected: previewSize === id }, label)));
     const sizeControl = h('div', { class: 'ab-preview-size-control' },
-      h('label', { for: 'ab-preview-size' }, 'Preview width'),
+      h('label', { for: 'ab-preview-size' }, 'Screen'),
       sizeSelect,
-      h('span', { class: 'ab-hint', id: 'ab-preview-size-help' }, 'The example uses this exact width. Scroll inside the frame if it extends beyond your screen.'));
+      );
     const currentSurface = PREVIEW_SURFACES.find(({ id }) => id === previewSurface);
     const currentSize = PREVIEW_SIZES.find(({ id }) => id === previewSize);
-    const status = h('p', { class: 'ab-preview-status', role: 'status', 'aria-live': 'polite' },
+    const status = h('p', { class: 'ab-preview-status visually-hidden', role: 'status', 'aria-live': 'polite' },
       `Showing ${currentSurface.label.toLowerCase()} at ${currentSize.label.toLowerCase()}.`);
     const viewport = h('div', {
       class: 'ab-preview-viewport',
@@ -538,15 +535,12 @@ export function mountAgencyBrandingEditor(root) {
       'aria-labelledby': 'ab-preview-heading',
     },
     h('div', { class: 'ab-preview-heading-row' },
-      h('div', {}, h('h2', { id: 'ab-preview-heading' }, 'Preview across pages'),
-        h('p', {}, 'Review the draft identity on public, resident, partner, and staff screens.')),
-      h('span', { class: 'ab-preview-unsaved' }, dirty ? 'Draft · not active' : 'Saved identity')),
+      h('div', {}, h('h2', { id: 'ab-preview-heading' }, 'Preview')),
+      dirty ? h('span', { class: 'ab-preview-unsaved' }, 'Not saved yet') : null),
     surfaceControls,
     sizeControl,
     status,
-    viewport,
-    h('p', { class: 'ab-preview-footnote' },
-      `${modeLabel(settings.mode)} · Example content only. This preview does not submit, save, or change agency data, permissions, program identifiers, or rules.`));
+    viewport);
     return preview;
 
     function changePreview({ surface, size } = {}) {
@@ -558,7 +552,6 @@ export function mountAgencyBrandingEditor(root) {
     }
 
     function buildPreviewSurface(surfaceType) {
-      const eyebrow = (text) => h('p', { class: 'ab-preview-eyebrow' }, text);
       const action = (text) => h('span', { class: 'ab-preview-button' }, text);
       const content = (...children) => h('div', { class: 'ab-preview-content' }, ...children);
       const sample = (title, detail, statusText) => h('article', { class: 'ab-preview-sample' },
@@ -569,16 +562,14 @@ export function mountAgencyBrandingEditor(root) {
         return h('main', { class: 'ab-preview-body ab-preview-resident' },
           h('nav', { class: 'ab-preview-nav', 'aria-label': 'Example resident navigation' },
             h('span', {}, 'Your applications'), h('span', {}, 'Your account')),
-          content(eyebrow('Resident services'),
-            h('h3', {}, 'Your applications'),
+          content(h('h3', {}, 'Your applications'),
             h('p', {}, 'Check updates and next steps from your local agency.'),
             sample('Example application', 'Status information appears here when you sign in.', 'In review'),
             action('View updates')));
       }
       if (surfaceType === 'partner') {
         return h('main', { class: 'ab-preview-body ab-preview-partner' },
-          content(eyebrow('Partner portal'),
-            h('h3', {}, 'Send information to the agency'),
+          content(h('h3', {}, 'Send information to the agency'),
             h('p', {}, 'Review an example submission before it is sent by an authorized partner.'),
             h('div', { class: 'ab-preview-steps', 'aria-label': 'Example submission steps' },
               h('span', { class: 'is-current' }, 'Review'), h('span', {}, 'Confirm'), h('span', {}, 'Submit')),
@@ -588,7 +579,7 @@ export function mountAgencyBrandingEditor(root) {
       if (surfaceType === 'staff') {
         return h('main', { class: 'ab-preview-body ab-preview-staff' },
           h('div', { class: 'ab-preview-staff-heading' },
-            h('div', {}, eyebrow('Staff tools'), h('h3', {}, 'Agency case list')),
+            h('div', {}, h('h3', {}, 'Agency case list')),
             h('span', { class: 'ab-preview-staff-badge' }, 'Example')),
           h('div', { class: 'ab-preview-staff-layout' },
             h('nav', { class: 'ab-preview-nav ab-preview-staff-nav', 'aria-label': 'Example staff navigation' },
@@ -598,8 +589,7 @@ export function mountAgencyBrandingEditor(root) {
               sample('Example case', 'An update from a resident.', 'Recently updated'))));
       }
       return h('main', { class: 'ab-preview-body ab-preview-public' },
-        content(eyebrow('Public information'),
-          h('h3', {}, 'Services for your community'),
+        content(h('h3', {}, 'Services for your community'),
           h('p', {}, 'Find program information and learn how to take the next step with your local agency.'),
           action('Explore services'),
           h('div', { class: 'ab-preview-public-links' },
@@ -624,7 +614,7 @@ export function mountAgencyBrandingEditor(root) {
       row.append(primary, restoreButton);
       if (restoreConfirm === item.version) {
         row.append(h('div', { class: 'ab-history-confirm' },
-          h('p', {}, `Restore version ${String(item.version)}? It will become the active identity and create a new saved version.`),
+          h('p', {}, `Go back to version ${String(item.version)}?`),
           h('button', { type: 'button', class: 'usa-button', disabled: busy, onclick: () => restore(item.version) }, 'Confirm restore'),
           h('button', { type: 'button', class: 'usa-button usa-button--outline', disabled: busy, onclick: () => { restoreConfirm = null; render(); } }, 'Cancel')));
       }
@@ -640,14 +630,13 @@ export function mountAgencyBrandingEditor(root) {
         h('p', {}, historyError),
         h('button', { type: 'button', class: 'usa-button usa-button--outline', onclick: refreshHistory, disabled: busy }, 'Try again'));
     } else if (!history.length) {
-      content = h('div', { class: 'ab-history-empty' }, h('strong', {}, 'No earlier versions yet.'), h('p', {}, 'After the first save, previous identities will appear here for restoration.'));
+      content = h('div', { class: 'ab-history-empty' }, h('strong', {}, 'No earlier versions yet.'), null);
     } else {
       content = h('div', { class: 'ab-history-list' }, ...rows);
     }
     const card = h('section', { class: 'ab-card' },
       h('div', { class: 'ab-card-heading' },
-        h('div', {}, h('h2', {}, 'Saved versions'),
-          h('p', {}, 'Restore an earlier public identity without changing agency access or jurisdiction.')),
+        h('div', {}, h('h2', { class: 'visually-hidden' }, 'Saved versions')),
         h('button', { type: 'button', class: 'usa-button usa-button--outline', disabled: historyLoading || busy, onclick: refreshHistory, 'aria-label': 'Refresh saved versions' }, 'Refresh')),
       content);
     return card;
