@@ -275,35 +275,35 @@ function renderPolicy(item) {
   if (isAdmin() && item.status === 'tested' && latest?.passed && latest.contentHash === item.contentHash) {
     if (sameStartActive.length && (!priorActive || priorSequenceUnavailable)) {
       controls.push(h('p', { class: 'message message-warning' },
-        'An active version already has this package and effective date, but its activation sequence is unavailable. The prior version cannot be safely identified for correction.'));
+        'A version with this start date is already in use, and we can’t tell which one it would replace.'));
     } else {
       const review = h('input', { type: 'checkbox', required: true, id: `review-${item.id}` });
       const correctionReview = priorActive
         ? h('label', { class: 'check', for: `correction-${item.id}` },
           h('input', { type: 'checkbox', id: `correction-${item.id}`, required: true }),
-          h('span', {}, `I confirm this is a same-effective-date correction and explicitly supersedes ${priorActive.label} (${priorActive.id}), active sequence ${priorActive.activation.sequence}.`))
+          h('span', {}, `This corrects and replaces ${priorActive.label} (${priorActive.id}), which has the same start date.`))
         : null;
-      const activate = h('button', { type: 'submit', class: 'button' }, 'Explicitly activate this version');
+      const activate = h('button', { type: 'submit', class: 'button' }, 'Start using this version');
       const form = h('form', { class: 'pp-form', onsubmit: async (event) => {
         event.preventDefault();
         if (!review.checked) { review.focus(); return; }
         const correction = priorActive ? $(`correction-${item.id}`) : null;
         if (priorActive && !correction.checked) { correction.focus(); return; }
         activate.disabled = true;
-        setStatus('Activating the exact tested content hash…');
+        setStatus('Starting…');
         const body = { contentHash: item.contentHash };
         if (priorActive) body.supersedesPolicyId = priorActive.id;
         try {
           await api(`/api/admin/program-policies/${encodeURIComponent(item.id)}/activate`, { method: 'POST', body });
           await loadPolicies();
-          setStatus('Policy activated. The prior version remains in the supersession history.');
+          setStatus('This version is now in use. The one before it is kept.');
         } catch (error) {
           activate.disabled = false;
-          report(testTarget, 'error', 'Activation did not complete', error.message);
+          report(testTarget, 'error', 'The version did not start', error.message);
           setStatus(error.message, true);
         }
       } }, correctionReview,
-      h('label', { class: 'check', for: review.id }, review, h('span', {}, 'I reviewed the primary citation, source scope, effective dates, test results, proof, and manual requirements. This is human review, not legal approval.')),
+      h('label', { class: 'check', for: review.id }, review, h('span', {}, 'I checked the source, the dates, the test results and anything staff must do by hand. This is a staff review, not legal approval.')),
       activate);
       controls.push(form);
     }
@@ -320,11 +320,11 @@ function renderPolicy(item) {
     h('details', { class: 'pp-evidence' }, h('summary', {}, 'Values and record'),
       h('p', { class: 'pp-muted' }, `Added by ${actorLabel(item.stagedBy)}${item.createdAt ? `, ${new Date(item.createdAt).toLocaleString()}` : ''}. Rules ${item.packageHash || 'not supplied'}. Content ${item.contentHash || 'not supplied'}.`),
       h('pre', {}, JSON.stringify(item.parameters || {}, null, 2))),
-    h('details', { class: 'pp-evidence' }, h('summary', {}, 'Activation history'),
-      item.activation ? h('p', {}, `Activated by ${actorLabel(item.activation.actor)} · sequence ${item.activation.sequence ?? 'not supplied'}${supersededPolicy ? ` · explicitly supersedes ${supersededPolicy.label} (${supersededPolicy.id})` : item.activation.supersedesPolicyId ? ` · supersedes policy ${item.activation.supersedesPolicyId}` : ''}.`)
-        : h('p', {}, 'This version has not been activated.'),
-      supersedingVersions.length ? h('div', {}, h('strong', {}, 'Later same-date corrections'),
-        supersedingVersions.map((policy) => h('p', {}, `${policy.label || policy.id} · activation sequence ${policy.activation?.sequence ?? 'not supplied'} · prior version retained.`)))
+    h('details', { class: 'pp-evidence' }, h('summary', {}, 'When it started'),
+      item.activation ? h('p', {}, `Started by ${actorLabel(item.activation.actor)}, number ${item.activation.sequence ?? 'not supplied'}.${supersededPolicy ? ` Replaces ${supersededPolicy.label} (${supersededPolicy.id}).` : item.activation.supersedesPolicyId ? ` Replaces ${item.activation.supersedesPolicyId}.` : ''}`)
+        : h('p', {}, 'Not in use yet.'),
+      supersedingVersions.length ? h('div', {}, h('strong', {}, 'Corrected later by'),
+        supersedingVersions.map((policy) => h('p', {}, `${policy.label || policy.id}, number ${policy.activation?.sequence ?? 'not supplied'}`)))
         : null),
     item.tests?.map(renderTest),
     ...controls,

@@ -349,7 +349,7 @@ export function mountAgencyBrandingEditor(root) {
       sectionHeading('Name'),
       h('div', { class: 'ab-fields' },
         field('Agency name', nameInput, '', 'ab-agency-error'),
-        field('Service name (optional)', productInput, '', 'ab-product-error')));
+        field('Service name', productInput, '', 'ab-product-error')));
 
     const primary = colorField('Main color', 'ab-primary-color', settings.primaryColor, 'Header, links and buttons', 'primaryColor', primaryColorProblem(settings.primaryColor));
     const accent = colorField('Accent color', 'ab-accent-color', settings.accentColor, 'Small details', 'accentColor');

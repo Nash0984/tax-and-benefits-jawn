@@ -138,19 +138,19 @@ try {
     input.value=JSON.stringify(policy);input.dispatchEvent(new Event('input',{bubbles:true}));
     document.querySelector('#stage-form').requestSubmit();
   })()`);
-  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — staged')");
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test: staged')");
   await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Run impact test').click()");
   // The impact test solves every example in Z3 for both versions, so allow a slow machine a minute.
-  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — tested')", 1200);
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test: tested')", 1200);
   await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Open latest test evidence').click()");
   await wait("document.querySelector('#revision-list')?.textContent.includes('Impact test completed')");
   await evaluate(`(() => {
-    const card=[...document.querySelectorAll('.policy-card')].find(c=>c.textContent.includes('snap-fy2028-browser-test — tested'));
+    const card=[...document.querySelectorAll('.policy-card')].find(c=>c.textContent.includes('snap-fy2028-browser-test: tested'));
     card.querySelector('input[type=checkbox]').click();
     card.querySelector('textarea').value='Reviewed the policy sources and approved the synthetic scenario results.';
     card.querySelector('form').requestSubmit();
   })()`);
-  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — activated')");
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test: activated')");
   await mkdir('generated-artifacts', { recursive: true });
   const screenshot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 75 });
   await writeFile('generated-artifacts/income-staff-review.jpg', Buffer.from(screenshot.data, 'base64'));

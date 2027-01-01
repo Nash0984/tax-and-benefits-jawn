@@ -47,7 +47,7 @@ try {
   await wait("!!document.querySelector('[id^=\"review-\"]')");
   await responsive('Policy proof and activation');
   await evaluate("document.querySelector('[id^=\"review-\"]').checked=true");
-  await click('Explicitly activate this version');
+  await click('Start using this version');
   await wait("document.querySelector('[data-status=\"active\"]')");
   const policies = (await app.call('/api/program-cases/policies')).json.policies;
   assert.equal(policies[0].status, 'active');

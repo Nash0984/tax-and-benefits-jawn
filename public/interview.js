@@ -6,7 +6,6 @@ import { installWorkspaceDestinations } from './workspaceNavigation.js';
 const bannerTitleNode = document.querySelector('#interview-banner-title');
 const unifiedNavNode = document.querySelector('#interview-unified-nav');
 const titleNode = document.querySelector('#interview-title');
-const kickerNode = document.querySelector('#interview-kicker');
 const subtitleNode = document.querySelector('#interview-subtitle');
 const statusNode = document.querySelector('#interview-status');
 const root = document.querySelector('#interview-content');
@@ -737,9 +736,6 @@ async function load() {
     unifiedNavNode.textContent = `Unified ${label} interview`;
     titleNode.textContent = definition.title;
     subtitleNode.textContent = definition.subtitle;
-    kickerNode.textContent = definition.mode === 'standalone'
-      ? `${label} standalone interview · ${definition.program.agency.agencyName}`
-      : `${label} unified benefits & tax interview`;
     render();
     if (saved && step === definition.steps.length - 1) {
       void runEvaluation();

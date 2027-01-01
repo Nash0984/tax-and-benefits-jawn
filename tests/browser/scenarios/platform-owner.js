@@ -219,8 +219,8 @@ try {
         ['.banner-inner', '.banner-inner', ['minHeight', 'paddingLeft', 'paddingRight', 'maxWidth']],
         ['.banner-title', '.banner-title', ['fontFamily', 'fontSize', 'fontWeight']],
         ['.owner-shell', '.staff-page', ['paddingLeft', 'paddingRight', 'paddingTop', 'maxWidth']],
-        ['.owner-intro h1', '.staff-intro h1', ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight']],
-        ['.owner-card', '.staff-card', ['backgroundColor', 'borderRadius', 'boxShadow']],
+        ['.owner-intro h1', '.staff-page h1', ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight']],
+        ['.owner-card', '.staff-page .folds', ['backgroundColor', 'borderRadius', 'boxShadow']],
       ];
       return comparisons.flatMap(([ownerSelector, referenceSelector, properties]) => {
         const owner = document.querySelector(ownerSelector);

@@ -1,6 +1,7 @@
 import { h } from './shared.js';
 import { evidenceHelp, reviewMarkNote, snapshotMatchLabel } from './evidence-help.js';
 import { dueDateMoves, movedDueOn } from './emergency-orders.js';
+import { reveal } from './folds.js';
 import { onFileReminder } from './information-on-file.js';
 
 const field = (id, label, control, hint) => h('div', { class: 'field' },
@@ -201,7 +202,7 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
           if (unchecked) {
             required.count.textContent = `${required.checked().length} of ${revision.checklist.parts.length} checked. Check every part before you approve, or reject the draft and say what is missing.`;
             required.count.classList.add('pc-choice-error');
-            unchecked.focus();
+            reveal(unchecked).focus();
             return;
           }
           actions.reviewNotice(notice.id, revision.revision, decision, note.value.trim(), required.checked(), button);

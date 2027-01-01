@@ -20,6 +20,179 @@
 .application-review,
 .application-receipt,
 .application-unresolved {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+}
+
+.application-boundary {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-left: 0.35rem solid var(--warning-line);
+  background: var(--warning-tint);
+  color: var(--warning-ink);
+}
+
+.application-boundary p,
+.application-card p,
+.application-receipt p {
+  line-height: 1.6;
+}
+
+.application-boundary a {
+  color: inherit;
+  font-weight: 700;
+}
+
+#application-status {
+  min-height: 1.5rem;
+  margin: 1rem 0;
+  color: var(--ink-mid);
+}
+
+.application-error {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--error);
+  border-radius: 0.35rem;
+  background: var(--error-tint);
+  color: var(--error);
+}
+
+.application-error:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.application-retry {
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--error);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--error);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.application-retry:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.application-progress {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--ink-mid);
+}
+
+.application-progress progress {
+  width: 100%;
+  min-height: 0.85rem;
+  accent-color: var(--primary);
+}
+
+.application-card h2,
+.application-receipt h2 {
+  margin-top: 0;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.application-field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+.application-field label,
+.application-program-option {
+  font-weight: 700;
+}
+
+.application-field input,
+.application-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.application-field input:focus-visible,
+.application-field select:focus-visible,
+.application-program-option input:focus-visible,
+.application-actions button:focus-visible,
+.application-start:focus-visible,
+.application-boundary a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.application-help {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.application-program-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.application-program-list legend {
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.application-program-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  min-height: 2.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+
+.application-program-option:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.application-program-option input {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--primary);
+}
+
+.application-program-copy {
+  display: grid;
+  gap: 0.25rem;
+  line-height: 1.45;
+}
+
+.application-program-boundary {
+  color: var(--ink-mid);
+}
+
+.application-unresolved {
   margin: 0.5rem 0 0;
   padding: 0;
   font-weight: 400;
