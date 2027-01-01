@@ -435,7 +435,14 @@ try {
     'The agency policy setting must not be an applicant question');
   const programLabels = await evaluate("[...document.querySelectorAll('label')].map((label) => label.textContent).join(' | ')");
   assert.doesNotMatch(programLabels, /Expansion|\bACA\b/, 'The ACA expansion setting appeared as a displayed label');
-  assert.ok(programLabels.includes(snapQuestion.label), `SNAP currency question label is missing: ${programLabels}`);
+  // Each program's optional questions sit in that program's own row, so its name is the row title and not in every label.
+  const programRow = (question) => `document.querySelector(${q(`input[name=${q(question.key)}]`)}).closest('details')`;
+  const [snapRowTitle, snapShownLabel] = await evaluate(`[${programRow(snapQuestion)}.querySelector('.fold-title').textContent,
+    document.querySelector(${q(`input[name=${q(snapQuestion.key)}]`)}).labels[0].textContent]`);
+  assert.equal(`${snapRowTitle}: ${snapShownLabel}`, snapQuestion.label, 'The SNAP currency question is not under its program');
+  for (const question of [snapQuestion, medicaidQuestion]) {
+    await evaluate(`(() => { const row = ${programRow(question)}; if (!row.open) row.querySelector('summary').click(); return true; })()`);
+  }
   log(`Source-linked SNAP and Medicaid currency questions are optional applicant reports; the ACA expansion setting is not displayed (${snapQuestion.label} | ${medicaidQuestion.label})`);
   await fill(`input[name=${q(snapQuestion.key)}]`, '1200.25', 'SNAP gross earned income');
   await fill(`input[name=${q(medicaidQuestion.key)}]`, '850.5', 'Medicaid MAGI income');

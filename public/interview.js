@@ -1,6 +1,7 @@
 import { programName } from './program-names.js';
 import { fieldApplies, interviewFieldsAtStep, nextInterviewStep } from './application-navigation.js';
-import { element, fieldControl } from './application-view.js';
+import { element, fieldControl, questionGrid } from './application-view.js';
+import { foldRow, reveal } from './folds.js';
 import { installWorkspaceDestinations } from './workspaceNavigation.js';
 
 const bannerTitleNode = document.querySelector('#interview-banner-title');
@@ -274,12 +275,12 @@ function buildDraftBar() {
     copy.append(element('strong', label));
     const detailParts = [];
     if (draftMeta.updatedAt) detailParts.push(`Last saved ${formatDateTime(draftMeta.updatedAt)}`);
-    if (draftMeta.expiresAt) detailParts.push(`Expires automatically on ${formatDate(draftMeta.expiresAt)}`);
+    if (draftMeta.expiresAt) detailParts.push(`Kept until ${formatDate(draftMeta.expiresAt)}`);
     if (detailParts.length) {
-      copy.append(element('span', detailParts.join(' · '), 'interview-draft-meta'));
+      copy.append(element('span', detailParts.join('. '), 'interview-draft-meta'));
     }
   } else {
-    copy.append(element('strong', 'No account required'));
+    copy.append(element('strong', 'You don’t need an account'));
     copy.append(
       element(
         'span',
@@ -321,12 +322,28 @@ function updateDraftBar() {
   draftBarNode = nextBar;
 }
 
+/** What each program is, who runs it and the rules behind it, for a person who wants to know before they choose. */
+function aboutPrograms(programs) {
+  const list = element('ul', undefined, 'interview-about');
+  for (const program of programs) {
+    const item = element('li');
+    item.append(element('strong', program.name), element('p', program.summary), element('p', program.agency.agencyName, 'application-help'));
+    if (program.ruleCoverage.totalRuleCount > 0) {
+      item.append(element('p', `${program.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} and ${program.ruleCoverage.federalRuleCount} US rules${unreviewedText(program.ruleCoverage)}`, 'application-help'));
+    }
+    const only = element('a', `Answer for ${program.name} only`);
+    only.href = program.routes.agencyInterview || program.routes.standaloneInterview;
+    item.append(only);
+    list.append(item);
+  }
+  return foldRow('About these programs', {}, list);
+}
+
 function renderProgramSelector() {
   const container = element('div');
-  const label = definition.jurisdictionName || definition.jurisdictionCode;
   const groups = [
-    { domain: 'benefits', heading: `${label} benefit programs` },
-    { domain: 'tax', heading: `${label} tax preparation and credits` },
+    { domain: 'benefits', heading: 'Benefits' },
+    { domain: 'tax', heading: 'Taxes' },
   ];
   for (const group of groups) {
     const programs = (definition.availablePrograms ?? []).filter((program) => program.domain === group.domain);
@@ -354,22 +371,6 @@ function renderProgramSelector() {
 
       const copy = element('span', undefined, 'application-program-copy');
       copy.append(element('strong', program.name));
-      copy.append(element('span', program.summary, 'application-help'));
-
-      const meta = element('span', undefined, 'interview-program-meta');
-      meta.append(element('span', program.agency.agencyName, `interview-badge${program.domain === 'tax' ? ' interview-badge-tax' : ''}`));
-      const ruleText = program.ruleCoverage.totalRuleCount > 0
-        ? `${program.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} + ${program.ruleCoverage.federalRuleCount} US shared rules${unreviewedText(program.ruleCoverage)}`
-        : 'Agency-authority intake';
-      meta.append(element('span', ruleText));
-      copy.append(meta);
-
-      const links = element('span', undefined, 'interview-program-links');
-      const standalone = element('a', 'Open standalone interview');
-      standalone.href = program.routes.agencyInterview || program.routes.standaloneInterview;
-      links.append(standalone);
-      copy.append(links);
-
       optLabel.append(checkbox, copy);
       list.append(optLabel);
     }
@@ -377,23 +378,19 @@ function renderProgramSelector() {
     container.append(section);
   }
 
+  const more = element('div', undefined, 'folds');
+  more.append(aboutPrograms(definition.availablePrograms ?? []));
+  container.append(more);
+
   if ((definition.unresolvedPrograms ?? []).length) {
-    const unresolved = element('details', undefined, 'interview-notice-collapse interview-unresolved-collapse');
-    const summary = element(
-      'summary',
-      `Not available yet (${definition.unresolvedPrograms.length})`,
-    );
-    unresolved.append(summary);
-    unresolved.append(element('p', 'These are not available here yet.'));
     const list = element('ul');
     for (const item of definition.unresolvedPrograms) {
       const li = element('li');
       li.append(element('strong', `${programName(item.programCode)} (${item.agencyName})`));
-      li.append(element('span', ` — ${item.reason}`));
+      li.append(element('p', item.reason));
       list.append(li);
     }
-    unresolved.append(list);
-    container.append(unresolved);
+    more.append(foldRow('Not available yet', { value: String(definition.unresolvedPrograms.length) }, list));
   }
 
   return container;
@@ -401,18 +398,16 @@ function renderProgramSelector() {
 
 function renderReviewStep() {
   const container = element('div');
-  const label = definition.jurisdictionName || definition.jurisdictionCode;
 
   if (evaluation?.recommendedPrograms?.length) {
     const rec = element('section', undefined, 'interview-recommendations');
-    rec.append(element('h3', `Additional ${label} programs matching your answers`));
-    rec.append(element('p', 'You may also want to add:'));
+    rec.append(element('h3', 'You may also want to add'));
     const list = element('ul');
     for (const item of evaluation.recommendedPrograms) {
       const program = definition.availablePrograms.find((candidate) => candidate.code === item.code);
       if (!program) continue;
       const li = element('li');
-      li.append(element('strong', program.name), element('span', ` — ${item.reason}`));
+      li.append(element('strong', program.name), element('p', item.reason));
       const addBtn = element('button', 'Add and answer questions', 'secondary interview-inline-action');
       addBtn.type = 'button';
       addBtn.addEventListener('click', () => {
@@ -433,13 +428,13 @@ function renderReviewStep() {
   }
 
   if (evaluation?.programSummaries?.length) {
-    const grid = element('div', undefined, 'interview-summary-grid');
+    container.append(element('h3', 'Your programs'), element('p', [...new Set(evaluation.programSummaries.map((summary) => summary.determinationNotice))].join(' ')));
+    const grid = element('div', undefined, 'folds');
     for (const summary of evaluation.programSummaries) {
-      const card = element('article', undefined, 'interview-summary-card');
-      card.append(element('h4', summary.name));
-      card.append(element('p', `Responsible agency: ${summary.agencyName} (${summary.agencyRole.replaceAll('_', ' ')})`));
+      const card = element('div');
+      card.append(element('p', `Run by ${summary.agencyName}.`));
       const ruleInfo = summary.ruleCoverage.totalRuleCount > 0
-        ? `Shared rules linked: ${summary.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} and ${summary.ruleCoverage.federalRuleCount} US rules${unreviewedText(summary.ruleCoverage)}.`
+        ? `Rules: ${summary.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} and ${summary.ruleCoverage.federalRuleCount} US${unreviewedText(summary.ruleCoverage)}.`
         : 'No shared rules for this program yet.';
       card.append(element('p', ruleInfo));
       const citations = ruleCitationDisclosure(summary.ruleCoverage);
@@ -449,13 +444,12 @@ function renderReviewStep() {
         for (const note of summary.notes) notesList.append(element('li', note));
         card.append(notesList);
       }
-      card.append(element('p', summary.determinationNotice, 'interview-fine-print'));
       const actions = element('p');
       const agencyLink = element('a', `View ${summary.agencyName} service`);
       agencyLink.href = summary.agencyServiceRoute;
       actions.append(agencyLink);
       if (summary.officialSourceUrl) {
-        actions.append(document.createTextNode(' · '));
+        actions.append(document.createElement('br'));
         const official = element('a', 'Open official agency source');
         official.href = summary.officialSourceUrl;
         official.target = '_blank';
@@ -463,7 +457,7 @@ function renderReviewStep() {
         actions.append(official);
       }
       card.append(actions);
-      grid.append(card);
+      grid.append(foldRow(summary.name, {}, card));
     }
     container.append(grid);
   }
@@ -551,12 +545,11 @@ function render() {
 
   if (definition.mode === 'standalone' && definition.program) {
     const bar = element('div', undefined, 'interview-authority-bar');
-    bar.append(element('strong', `Confirmed authority: ${definition.program.agency.agencyName}`));
-    bar.append(element('span', `Role: ${definition.program.agency.agencyRole.replaceAll('_', ' ')}`));
+    bar.append(element('strong', definition.program.agency.agencyName));
     const serviceLink = element('a', 'View agency service');
     serviceLink.href = definition.program.routes.agencyService;
     bar.append(serviceLink);
-    const unifiedLink = element('a', 'Switch to unified benefits & tax interview');
+    const unifiedLink = element('a', 'Answer for several programs at once');
     unifiedLink.href = `/interviews/${encodeURIComponent(definition.jurisdictionSlug)}`;
     bar.append(unifiedLink);
     root.append(bar);
@@ -588,12 +581,11 @@ function render() {
   } else if (step === finalStep) {
     card.append(renderReviewStep());
   } else {
-    const grid = element('div', undefined, 'application-fields-grid');
     const visible = interviewFieldsAtStep(definition, step, selectedPrograms, answers);
     if (!visible.length) {
-      grid.append(element('p', 'No questions for you on this step.'));
+      card.append(element('p', 'No questions for you on this step.'));
     }
-    for (const field of visible) {
+    card.append(questionGrid(visible, definition.availablePrograms ?? [definition.program], answers, (field) => {
       const control = fieldControl(field, answers[field.key], 'interview');
       const syncValue = () => {
         const val = control.input.value.trim();
@@ -628,9 +620,8 @@ function render() {
         resumedNotice = false;
         scheduleAutosave();
       });
-      grid.append(control.wrapper);
-    }
-    card.append(grid);
+      return control;
+    }));
   }
 
   const actions = element('div', undefined, 'application-actions');
@@ -665,6 +656,7 @@ function render() {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    reveal(form.querySelector(':invalid'));
     if (!form.reportValidity()) return;
     if (step === definition.programSelectionStep && !selectedPrograms.length) {
       errorMessage = 'Choose at least one program.';
@@ -733,7 +725,7 @@ async function load() {
     document.title = definition.title;
     bannerTitleNode.textContent = `${label} Benefits & Tax Interviews`;
     unifiedNavNode.href = `/interviews/${encodeURIComponent(definition.jurisdictionSlug)}`;
-    unifiedNavNode.textContent = `Unified ${label} interview`;
+    unifiedNavNode.textContent = `${label} interview`;
     titleNode.textContent = definition.title;
     subtitleNode.textContent = definition.subtitle;
     render();

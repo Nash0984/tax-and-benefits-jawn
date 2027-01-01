@@ -3,10 +3,12 @@ import {
   element,
   fieldControl,
   programOptions,
+  questionGrid,
   reviewPanel,
   showReceipt,
   unavailablePrograms,
 } from './application-view.js';
+import { reveal } from './folds.js';
 import { interviewFieldsAtStep, nextInterviewStep } from './application-navigation.js';
 import { applicationConflict } from './application-conflict.js';
 import { installWorkspaceDestinations } from './workspaceNavigation.js';
@@ -159,15 +161,13 @@ function render() {
     signature = review.signature;
     confirmed = review.confirmed;
   } else {
-    const grid = element('div', undefined, 'application-fields-grid');
     const visible = interviewFieldsAtStep(settings, step, draft.programs ?? [], draft.answers ?? {});
-    if (!visible.length) grid.append(element('p', 'No more questions on this step.'));
-    for (const field of visible) {
+    if (!visible.length) card.append(element('p', 'No more questions on this step.'));
+    card.append(questionGrid(visible, settings.availablePrograms, draft.answers, (field) => {
       const control = fieldControl(field, draft.answers?.[field.key]);
       fields.set(field.key, control.input);
-      grid.append(control.wrapper);
-    }
-    card.append(grid);
+      return control;
+    }));
   }
 
   const actions = element('div', undefined, 'application-actions');
@@ -190,6 +190,7 @@ function render() {
   form.noValidate = false;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    reveal(form.querySelector(':invalid'));
     if (!form.reportValidity()) return;
     if (step === settings.programSelectionStep) {
       const chosen = checkedPrograms(form);

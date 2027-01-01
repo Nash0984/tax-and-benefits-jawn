@@ -153,7 +153,7 @@ function programGuidanceFor(program, answers) {
     officialSourceUrl: program.agency.sourceUrl,
     ruleCoverage: program.ruleCoverage,
     notes,
-    determinationNotice: 'Informational preparation summary only. Not an eligibility determination or agency filing.',
+    determinationNotice: 'This summary helps you get ready. It is not a decision, and nothing was sent to an agency.',
   };
 }
 

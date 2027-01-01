@@ -1,3 +1,4 @@
+import { foldRow } from './folds.js';
 import { fieldApplies } from './application-navigation.js';
 
 export function element(tag, text, className) {
@@ -37,7 +38,6 @@ export function fieldControl(field, value, prefix = 'application') {
   input.value = value ?? '';
   const helpId = `${id}-help`;
   const helpParts = [];
-  if (field.source?.jurisdictionCode) helpParts.push(`Applies to ${field.source.jurisdictionCode}.`);
   if (field.helpText) helpParts.push(field.helpText);
   if (helpParts.length) {
     const help = element('span', helpParts.join(' '), 'application-help');
@@ -48,6 +48,44 @@ export function fieldControl(field, value, prefix = 'application') {
     wrapper.append(input);
   }
   return { wrapper, input };
+}
+
+const openPrograms = new Set();
+
+/**
+ * The questions on one step. Optional questions about a single program sit in that program's own row, so the
+ * step starts short. A row opens by itself when it is the only one or already holds an answer.
+ */
+export function questionGrid(fields, programs, answers, makeControl) {
+  const section = element('div');
+  const grid = element('div', undefined, 'application-fields-grid');
+  const byProgram = new Map();
+  for (const field of fields) {
+    if (field.source?.kind !== 'policy-variable-question') {
+      grid.append(makeControl(field).wrapper);
+      continue;
+    }
+    const code = field.programs[0];
+    byProgram.set(code, [...(byProgram.get(code) ?? []), field]);
+  }
+  if (grid.childNodes.length) section.append(grid);
+  if (!byProgram.size) return section;
+  const rows = element('div', undefined, 'folds');
+  for (const [code, questions] of byProgram) {
+    const name = (programs ?? []).find((program) => program.code === code)?.name ?? code;
+    const questionsGrid = element('div', undefined, 'application-fields-grid');
+    for (const field of questions) {
+      const label = field.label.startsWith(`${name}: `) ? field.label.slice(name.length + 2) : field.label;
+      questionsGrid.append(makeControl({ ...field, label, helpText: '', source: undefined }).wrapper);
+    }
+    const open = byProgram.size === 1 || openPrograms.has(code) || questions.some((field) => String(answers?.[field.key] ?? '') !== '');
+    const row = foldRow(name, { value: questions.length === 1 ? '1 question' : `${questions.length} questions`, open }, questionsGrid);
+    row.addEventListener('toggle', () => (row.open ? openPrograms.add(code) : openPrograms.delete(code)));
+    rows.append(row);
+  }
+  section.append(element('h3', 'More about each program'),
+    element('p', 'You can skip these. Agency staff check your answers.'), rows);
+  return section;
 }
 
 export function programOptions(settings, draft) {
