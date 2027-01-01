@@ -85,7 +85,7 @@ function render(service) {
         h('p', {}, service.serviceName),
         h('p', { class: 'agency-service-legal-name' }, service.legalName),
         ...(service.unifiedInterviewRoute
-          ? [h('p', {}, h('a', { href: service.unifiedInterviewRoute }, 'Open unified benefits & tax interview'))]
+          ? [h('p', {}, h('a', { href: service.unifiedInterviewRoute }, 'Answer for several programs at once'))]
           : []))),
     h('section', { class: 'owner-card agency-service-card', 'aria-labelledby': 'agency-service-scopes-title' },
       h('div', { class: 'owner-card-content' },
