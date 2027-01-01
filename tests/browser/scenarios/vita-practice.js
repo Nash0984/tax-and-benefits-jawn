@@ -118,7 +118,8 @@ try {
   }
   assert.equal(await evaluate("document.activeElement.textContent.trim()"), 'Self-preparation', 'Keyboard focus reaches the resident practice action');
   await press('Enter');
-  await wait("document.querySelector('#vita-case-title')?.textContent && document.querySelector('.vita-feedback[role=\"status\"]')");
+  // The page moves focus in an effect that runs after the title renders, so wait for the focus too.
+  await wait("document.querySelector('#vita-case-title')?.textContent && document.querySelector('.vita-feedback[role=\"status\"]') && document.activeElement?.id === 'vita-case-title'");
   assert.equal(await evaluate("document.activeElement.id"), 'vita-case-title', 'Opening a return moves focus to the current stage');
   assert.equal(await evaluate("document.querySelector('.vita-feedback').textContent"), 'Your practice record is ready.');
   assert.equal(await evaluate("document.querySelector('.vita-record-facts')?.textContent.includes('Tax year')"), true);
