@@ -124,7 +124,8 @@ export function plainRuleTitle(title, jurisdiction) {
 
 const dollars = (cents) => {
   const amount = cents / 100;
-  return `$${amount.toLocaleString('en-US', Number.isInteger(amount) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  // A mileage rate can hold half a cent, so a third decimal is kept when there is one.
+  return `$${amount.toLocaleString('en-US', Number.isInteger(amount) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 3 })}`;
 };
 const PERIODS = new Map([['month', ' a month'], ['year', ' a year'], ['week', ' a week'], ['day', ' a day'], ['hour', ' an hour']]);
 const shorten = (text, limit = 220) => (text.length <= limit ? text : `${text.slice(0, text.lastIndexOf(' ', limit)).replace(/[,;:.]$/, '')} …`);
@@ -161,7 +162,9 @@ export function changedEntries(before, after, record) {
   // "Percent of the poverty guideline" in the title gives the unit of every plain number in the table but ages and counts.
   // A title such as "50 percent of area median income" does not: those tables hold money.
   const percents = record.unit === 'json' && !unit && /\(percent of the (?:federal )?poverty/i.test(record.title ?? '');
-  const unitFor = (path) => (percents && !/age|year|month|size|people/.test(path.join('.')) ? 'percent' : unit);
+  // A tax table holds its amounts in cents and its rates in percent, such as 4.25.
+  const rates = record.unit === 'json' && /\btax rates\b/i.test(record.title ?? '');
+  const unitFor = (path) => (rates || /^rate$/i.test(path.at(-1)) ? 'percent' : percents && !/age|year|month|size|people/.test(path.join('.')) ? 'percent' : unit);
   const leaves = (value, path = [], found = new Map()) => {
     if (value && typeof value === 'object') {
       for (const [key, child] of Object.entries(value)) {

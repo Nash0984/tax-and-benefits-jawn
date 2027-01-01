@@ -122,6 +122,10 @@ test('a table lists only the entries that differ, and never guesses the unit of 
     [{ field: 'Pregnant women', before: '160%', after: '200%' }]);
   const median = { unit: 'json', title: 'HUD 50 percent of area median income limits', statement: 'Yearly limits, in cents.', versions: [] };
   assert.deepEqual(changedEntries({ four: 4195000 }, { four: 4255000 }, median), [{ field: 'Four', before: '$41,950', after: '$42,550' }]);
+  const brackets = { unit: 'json', title: 'Income tax brackets', statement: 'Amounts in cents.', versions: [] };
+  assert.deepEqual(changedEntries([{ up_to: 1715000, rate: 4.25 }], [{ up_to: 850000, rate: 4 }], brackets),
+    [{ field: '1, up to', before: '$17,150', after: '$8,500' }, { field: '1, rate', before: '4.25%', after: '4%' }]);
+  assert.equal(plainFigure(72.5, { unit: 'cents' }), '$0.725');
   const plain = { unit: 'json', title: 'Weekly benefit', statement: '', versions: [] };
   assert.deepEqual(changedEntries({ max: 44200 }, { max: 68600 }, plain), [{ field: 'Maximum', before: null, after: null }]);
   assert.deepEqual(changedEntries({ max_cents: 44200 }, { max_cents: 68600 }, plain), [{ field: 'Maximum', before: '$442', after: '$686' }]);
