@@ -1,138 +1,166 @@
 // The rule changes page. The server builds the list from the rules that were loaded, so nothing here is kept by hand.
-import { legalStatusMark, legalSteps } from './legal-status.js';
+import { legalMeaning, legalStatusMark, legalTimeline } from './legal-status.js';
 import { api, applyAgencyBranding, h, requireStaff, wireSignOut } from './shared.js';
 
-const PAGE_SIZE = 25;
-const KINDS = [
-  ['', 'All changes'],
-  ['status', 'Legal status'],
-  ['figure', 'Amounts and limits'],
-  ['test', 'Tests and calculations'],
-  ['new', 'New rules'],
-  ['ended', 'No longer used'],
+const PAGE_SIZE = 15;
+const ROWS_SHOWN = 6;
+const VIEWS = [
+  ['dated', 'New amounts and rules', 'Amounts and rules with a new start date, newest first.'],
+  ['court', 'Courts and proposals', 'Rules that an agency has only proposed, or that someone is challenging in court.'],
+  ['corrections', 'Corrections', 'These rules were already in effect. This is what the app had wrong, was missing or no longer uses.'],
 ];
-// What to say when a change has no single figure to show.
-const WITHOUT_FIGURE = new Map([
-  ['figure', 'The figures were added or corrected.'],
-  ['test', 'The way this is worked out changed.'],
-  ['new', 'New rule.'],
-  ['ended', 'This rule stops.'],
-]);
-const WITHOUT_REASON = new Map([
-  ['new', 'This rule was not in the system before.'],
-  ['ended', 'No reason was recorded. Check the source before you rely on the old rule.'],
+const SECTIONS = new Map([
+  ['later', ['Ending later', 'The next figures are not out yet.']],
+  ['corrected', ['Corrected', 'The app had these wrong.']],
+  ['removed', ['No longer used', 'The app stopped using these.']],
+  ['added', ['Filled in', 'Older rules the app was missing.']],
 ]);
 
 const jurisdictionSelect = document.getElementById('change-jurisdiction');
 const programSelect = document.getElementById('change-program');
-const kindBox = document.getElementById('change-kinds');
+const viewBox = document.getElementById('change-views');
 const results = document.getElementById('rule-changes-results');
 const status = document.getElementById('rule-changes-status');
 const more = document.getElementById('rule-changes-more');
-const count = (number) => number.toLocaleString('en-US');
+const number = (value) => value.toLocaleString('en-US');
+const counted = (value, word) => `${number(value)} ${word}${value === 1 ? '' : 's'}`;
 const longDate = (day) => new Date(`${day}T00:00:00Z`)
   .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const placeName = ({ id, name }) => (id === 'US' ? 'Federal' : name);
+const hidden = (text) => h('span', { class: 'visually-hidden' }, text);
 
 const filters = Object.fromEntries(new URLSearchParams(window.location.search));
 let latestRequest = 0;
 
-function figures(before, after) {
-  if (before && after && before.length + after.length > 60) {
-    return h('p', {}, h('span', { class: 'change-was' }, `Was: ${before}`), h('span', { class: 'change-was' }, h('strong', {}, 'Now: '), after));
+const link = (source) => (source?.url
+  ? h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.citation, hidden(' (opens in a new tab)'))
+  : source?.citation ?? 'No source recorded');
+
+// Two short figures sit side by side. Anything longer reads better as two sentences, one above the other.
+const SHORT = 34;
+const isShort = (...values) => values.every((value) => !value || value.length <= SHORT);
+function figureCells(before, after, { was = '', now = '' } = {}) {
+  if (isShort(before, after)) {
+    return [h('td', { class: 'rc-was', 'data-label': 'Was' }, before ?? h('span', { class: 'rc-none' }, was)),
+      h('td', { class: 'rc-now', 'data-label': 'Now' }, after ?? h('span', { class: 'rc-none' }, now))];
   }
-  if (after && after.length > 60) return h('p', {}, after);
-  if (before && after) {
-    return h('p', { class: 'change-figures' },
-      h('span', { class: 'change-before' }, h('span', { class: 'visually-hidden' }, 'From '), before),
-      h('span', { class: 'change-arrow', 'aria-hidden': 'true' }, '→'),
-      h('strong', {}, h('span', { class: 'visually-hidden' }, 'to '), after));
+  return [h('td', { class: 'rc-wide', colspan: '2' },
+    before ? h('p', {}, h('b', {}, 'Was '), before) : null, after ? h('p', {}, h('b', {}, before ? 'Now ' : ''), after) : null)];
+}
+const wideCell = (...content) => [h('td', { class: 'rc-wide', colspan: '2' }, h('p', {}, ...content))];
+
+const ruleName = (change) => h('th', { scope: 'row' }, h('span', { class: 'rc-rule', tabindex: '-1' }, change.title),
+  (change.legalStatuses ?? []).map((item) => legalStatusMark(item)));
+/** The rules that changed along with the ones listed, in one place instead of under every row. */
+const otherRules = (titles) => (titles.length ? h('details', { class: 'rc-others' },
+  h('summary', {}, `${counted(titles.length, 'other rule')} changed the same way`), h('ul', {}, titles.map((title) => h('li', {}, title)))) : null);
+
+/** The table rows for one change. A table of figures gets one row for each figure that changed. */
+function changeRows(change) {
+  // When no figure can be shown, a list of names that "changed" says nothing.
+  const entries = (change.entries ?? []).filter(({ before, after }) => before || after);
+  if (entries.length) {
+    return [h('tr', { class: 'rc-head' }, ruleName(change), h('td', { class: 'rc-wide', colspan: '2' })),
+      ...entries.map(({ field, before, after }) => h('tr', { class: 'rc-entry' }, h('th', { scope: 'row' }, field),
+        figureCells(before, after))),
+      change.moreEntries ? h('tr', { class: 'rc-entry' }, h('td', { class: 'rc-rest', colspan: '3' }, `and ${counted(change.moreEntries, 'more figure')}`)) : null].filter(Boolean);
   }
-  if (after) return h('p', { class: 'change-figures' }, h('strong', {}, after));
-  return before ? h('p', before.length > 60 ? {} : { class: 'change-figures' }, h('span', { class: 'change-before' }, `Was ${before}`)) : null;
+  const { before, after, kind } = change;
+  const cells = kind === 'ended'
+    ? before && isShort(before) ? figureCells(before, null, { now: change.ends ? 'Last day' : 'Not used' })
+      : wideCell(before ? [h('b', {}, 'Was '), before] : change.ends ? `Last day ${longDate(change.ends)}` : 'Not used')
+    : kind === 'new' ? after ? figureCells(null, after, { was: 'Not in the app' }) : wideCell('Now in the app')
+      : before || after ? figureCells(before, after) : wideCell(kind === 'test' ? 'Worked out differently' : 'Figures updated');
+  return [h('tr', {}, ruleName(change), cells)];
 }
 
-function entryText({ before, after }) {
-  if (!before || !after) return 'changed';
-  // Two sentences side by side are hard to compare, so long text goes on its own lines.
-  if (before.length + after.length > 60) return [h('span', { class: 'change-was' }, `Was: ${before}`), h('span', { class: 'change-was' }, h('strong', {}, 'Now: '), after)];
-  return [before, h('span', { 'aria-hidden': 'true' }, ' → '), h('span', { class: 'visually-hidden' }, ' to '), h('strong', {}, after)];
+/** One reason and its source on the left, and every figure it explains on the right. */
+function noteRow(note, block, first) {
+  const ends = [...new Set(note.changes.map((change) => (change.kind === 'ended' ? null : change.ends)))];
+  const body = h('tbody', {});
+  const draw = (changes) => body.append(...changes.flatMap(changeRows));
+  // Hiding one or two rows would cost a click and save nothing.
+  const split = note.changes.length > ROWS_SHOWN + 2 ? ROWS_SHOWN : note.changes.length;
+  draw(note.changes.slice(0, split));
+  const rest = note.changes.slice(split);
+  const showAll = rest.length ? h('button', { type: 'button', class: 'rc-show' }, `Show ${number(rest.length)} more`) : null;
+  showAll?.addEventListener('click', () => {
+    const from = body.rows.length;
+    draw(rest);
+    showAll.remove();
+    body.rows[from]?.querySelector('.rc-rule')?.focus();
+  });
+  return h('div', { class: 'rc-note' },
+    h('div', { class: 'rc-why' },
+      note.why ? h('p', {}, note.why) : null,
+      h('p', { class: 'rc-source' }, link(note.source)),
+      ends.length === 1 && ends[0] ? h('p', { class: 'rc-until' }, `Through ${longDate(ends[0])}`) : null),
+    h('div', {}, h('table', { class: `rc-figures${first ? ' rc-first' : ''}` },
+      h('caption', { class: 'visually-hidden' }, `${block.program}, ${placeName(block.jurisdiction)}`),
+      h('thead', {}, h('tr', {}, ['Rule', 'Was', 'Now'].map((label) => h('th', { scope: 'col' }, label)))), body), showAll,
+      otherRules(note.changes.flatMap(({ title, after, otherTitles = [] }) => otherTitles.map((other) => (after && isShort(after) ? `${other}: ${after}` : `${other}, with ${title}`))))));
 }
 
-function whatChanged(change, today) {
-  const entries = (change.entries ?? []).map((entry) => h('li', {}, h('span', { class: 'change-field' }, `${entry.field}: `), entryText(entry)));
-  const shown = entries.length
-    ? [h('ul', { class: 'change-entries' }, entries), change.moreEntries ? h('p', { class: 'section-note' }, `${count(change.moreEntries)} more figures changed.`) : null]
-    : figures(change.before, change.after) ?? h('p', {}, WITHOUT_FIGURE.get(change.kind));
-  const kind = change.kind === 'ended'
-    ? change.ends && change.ends >= today ? h('span', { class: 'chip chip-check' }, `Last day ${longDate(change.ends)}`)
-      : h('span', { class: 'chip chip-waiting' }, 'No longer used')
-    : change.kind === 'new' ? h('span', { class: 'chip chip-ready' }, 'New') : null;
-  const through = change.ends ? ` through ${longDate(change.ends)}` : '';
-  const starts = change.kind === 'status' ? h('span', { class: 'change-date' }, `Since ${longDate(change.starts)}`) : change.starts
-    ? change.starts > today ? [h('span', { class: 'chip chip-check' }, `Starts ${longDate(change.starts)}`), through ? h('span', { class: 'change-date' }, `Runs${through}`) : null]
-      : h('span', { class: 'change-date' }, `In effect since ${longDate(change.starts)}${through && `,${through}`}`) : null;
-  const others = change.otherTitles?.length
-    ? h('details', { class: 'change-others' }, h('summary', {}, `Same change in ${count(change.otherTitles.length)} more ${change.otherTitles.length === 1 ? 'rule' : 'rules'}`),
-      h('ul', {}, change.otherTitles.map((title) => h('li', {}, title)))) : null;
-  // Case results say when no status is recorded. Repeating that on every row here would bury the changes.
-  const standing = (change.legalStatuses ?? []).map(change.kind === 'status' ? legalSteps : legalStatusMark);
-  return [h('h3', { class: 'change-title' }, change.title), shown, kind || starts ? h('p', { class: 'change-marks' }, kind, starts) : null, others, standing];
+function programBlock(block) {
+  return h('article', { class: 'rc-program' },
+    h('h3', {}, block.program, ' ', h('span', { class: 'rc-place' }, placeName(block.jurisdiction))),
+    block.notes.map((note, index) => noteRow(note, block, index === 0)));
 }
 
-const STEP_MEANING = new Map([
-  ['Proposed', 'The agency proposed this rule. It is not in effect.'],
-  ['Final', 'The rule was published as final.'],
-  ['Challenged in court', 'A lawsuit asks a court to set this rule aside. A lawsuit alone does not change the rule.'],
-  ['Stopped by a court', 'A court order stopped this rule.'],
-]);
-
-function why(change) {
-  const source = change.source;
-  return [
-    h('p', {}, change.why ?? STEP_MEANING.get(change.kind === 'status' ? change.after : '') ?? WITHOUT_REASON.get(change.kind) ?? 'No reason was recorded. Read the source for the details.'),
-    h('p', { class: 'change-source' }, 'Source: ', source?.url
-      ? h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.citation, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'))
-      : source?.citation ?? 'none recorded'),
-  ];
+/** A rule that is proposed or in court: what it means for a case today, then how it got here. */
+function standing(block) {
+  return block.notes.flatMap(({ changes, why, source }) => changes.map((change) => {
+    const now = change.legalStatuses?.[0] ?? { label: change.after, since: change.starts, source, steps: [] };
+    const others = change.otherTitles ?? [];
+    return h('article', { class: 'rc-standing', 'data-state': now.state },
+      h('div', { class: 'rc-standing-what' },
+        h('p', { class: 'rc-state' }, now.label),
+        h('h3', {}, h('span', { class: 'rc-rule', tabindex: '-1' }, change.title.replace(/: status$/, ''))),
+        h('p', { class: 'rc-place' }, `${block.program}, ${placeName(block.jurisdiction)}`),
+        others.length ? h('p', { class: 'rc-also' }, 'This also covers:') : null,
+        others.length ? h('ul', { class: 'rc-also' }, others.map((title) => h('li', {}, title.replace(/: status$/, '')))) : null),
+      h('div', { class: 'rc-standing-how' },
+        h('p', { class: 'rc-meaning' }, legalMeaning(now)),
+        why && why !== now.steps?.at(-1)?.note ? h('p', {}, why) : null,
+        now.steps?.length ? legalTimeline(now) : h('p', {}, link(source))));
+  }));
 }
 
-function row(change, today) {
-  return h('tr', {},
-    h('th', { scope: 'row', 'data-label': 'Program and jurisdiction' },
-      h('span', { class: 'change-program' }, change.program), h('span', { class: 'change-place' }, change.jurisdiction.id === 'US' ? 'Federal' : change.jurisdiction.name)),
-    h('td', { 'data-label': 'What changed' }, whatChanged(change, today)),
-    h('td', { 'data-label': 'Why' }, why(change)));
+function sectionFor(id, data) {
+  let section = results.querySelector(`[data-section="${id}"]`);
+  if (!section) {
+    const [heading, note] = SECTIONS.get(id)
+      ?? [longDate(id), id > data.today ? 'Coming up' : id === data.today ? 'Starts today' : null];
+    section = h('section', { class: 'rc-section', 'data-section': id, 'aria-labelledby': `section-${id}` },
+      h('div', { class: 'rc-spine' }, h('h2', { id: `section-${id}` }, heading), note ? h('p', {}, note) : null,
+        h('p', {}, counted(data.sections.find((item) => item.id === id).count, 'change'))),
+      h('div', { class: 'rc-sheet' }));
+    results.append(section);
+  }
+  return section.querySelector('.rc-sheet');
 }
 
 function show(data, append) {
   if (!append) results.replaceChildren();
-  for (const change of data.changes) {
-    let body = results.querySelector(`tbody[data-day="${change.date}"]`);
-    if (!body) {
-      const total = data.days.find(({ date }) => date === change.date).count;
-      body = h('tbody', { 'data-day': change.date });
-      results.append(h('section', { class: 'change-day', 'aria-labelledby': `day-${change.date}` },
-        h('h2', { id: `day-${change.date}` }, longDate(change.date), h('span', { class: 'change-day-count' }, `${count(total)} ${total === 1 ? 'change' : 'changes'}`)),
-        h('table', { class: 'sheet change-table', 'aria-labelledby': `day-${change.date}` },
-          h('thead', {}, h('tr', {}, ['Program and jurisdiction', 'What changed', 'Why'].map((label) => h('th', { scope: 'col' }, label)))),
-          body)));
-    }
-    body.append(row(change, data.today));
+  for (const block of data.blocks) {
+    if (data.view === 'court') results.append(...standing(block));
+    else sectionFor(block.section, data).append(programBlock(block));
   }
-  const shown = data.offset + data.changes.length;
-  status.textContent = data.total === 0 ? 'No changes match. Choose another program, jurisdiction or kind of change.'
-    : `Showing ${count(shown)} of ${count(data.total)} ${data.total === 1 ? 'change' : 'changes'}${data.jurisdiction
-      ? data.jurisdiction.id === 'US' ? ' to federal rules and every jurisdiction' : ` that apply in ${data.jurisdiction.name}, federal rules included` : ''}.`;
+  const place = data.jurisdiction ? data.jurisdiction.id === 'US' ? 'federal rules' : data.jurisdiction.name : 'every jurisdiction';
+  const shown = data.offset + data.blocks.length;
+  if (!data.total) {
+    results.replaceChildren(h('p', { class: 'rc-empty' }, `Nothing here for ${filters.program || 'any program'} in ${place}. Choose another program or jurisdiction.`));
+  }
+  status.textContent = `${counted(data.total, 'change')} for ${place}.`;
   more.replaceChildren();
-  if (shown < data.total) {
-    const button = h('button', { type: 'button', class: 'button button-secondary' }, `Show ${count(Math.min(PAGE_SIZE, data.total - shown))} more`);
+  if (shown < data.totalBlocks) {
+    const button = h('button', { type: 'button', class: 'button button-secondary' }, 'Show more programs and dates');
     button.addEventListener('click', async () => {
       button.disabled = true;
-      const rows = results.querySelectorAll('tbody tr').length;
+      const before = results.querySelectorAll('article').length;
       await load(shown);
-      // Keyboard and screen reader users carry on at the first new row, not back at the button.
-      const next = results.querySelectorAll('tbody tr')[rows]?.querySelector('h3');
-      if (next) { next.tabIndex = -1; next.focus(); }
+      // Keyboard and screen reader users carry on at the first new program, not back at the button.
+      results.querySelectorAll('article')[before]?.querySelector('.rc-rule')?.focus();
     });
     more.append(button);
   }
@@ -145,18 +173,18 @@ function fillFilters(data) {
   const known = data.programs.some(({ name }) => name === filters.program);
   programSelect.replaceChildren(h('option', { value: '' }, 'All programs'),
     ...(filters.program && !known ? [{ name: filters.program, count: 0 }] : []).concat(data.programs)
-      .map(({ name, count: total }) => h('option', { value: name, selected: name === filters.program }, `${name} (${count(total)})`)));
-  const total = Object.values(data.kinds).reduce((sum, value) => sum + value, 0);
-  const focused = document.activeElement?.name === 'kind';
-  kindBox.replaceChildren(...KINDS.filter(([value]) => value !== 'status' || data.kinds.status || filters.kind === 'status').map(([value, label]) => h('label', { class: 'change-kind' },
-    h('input', { type: 'radio', name: 'kind', value, checked: value === (filters.kind ?? '') }),
-    h('span', { class: 'change-kind-count' }, count(value ? data.kinds[value] : total)), h('span', {}, label))));
-  if (focused) kindBox.querySelector('input:checked')?.focus();
+      .map(({ name, count }) => h('option', { value: name, selected: name === filters.program }, `${name} (${number(count)})`)));
+  const focused = document.activeElement?.name === 'view';
+  viewBox.replaceChildren(...VIEWS.map(([value, label]) => h('label', {},
+    h('input', { type: 'radio', name: 'view', value, checked: value === data.view }),
+    h('span', {}, label, ' ', h('span', { class: 'rc-count' }, number(data.views[value]))))));
+  if (focused) viewBox.querySelector('input:checked')?.focus();
+  document.getElementById('rule-changes-about').textContent = VIEWS.find(([value]) => value === data.view)[2];
 }
 
 async function load(offset = 0) {
   const request = ++latestRequest;
-  const query = new URLSearchParams(Object.entries(filters).filter(([key, value]) => ['jurisdiction', 'program', 'kind'].includes(key) && value));
+  const query = new URLSearchParams(Object.entries(filters).filter(([key, value]) => ['jurisdiction', 'program', 'view'].includes(key) && value));
   history.replaceState(null, '', query.size ? `?${query}` : window.location.pathname);
   query.set('offset', offset);
   query.set('limit', PAGE_SIZE);
@@ -164,7 +192,7 @@ async function load(offset = 0) {
     const data = await api(`/api/shared-rules/changes?${query}`);
     if (request !== latestRequest) return;
     fillFilters(data);
-    document.getElementById('rule-changes-updated').textContent = `Last updated ${longDate(data.updatedOn)}. The list starts with the rules loaded on ${longDate(data.startsOn)}.${
+    document.getElementById('rule-changes-updated').textContent = `Rules last updated ${longDate(data.updatedOn)}. Changes are listed from ${longDate(data.startsOn)}.${
       data.includesInstalledRules ? '' : ' Newer rules are in use, and their changes are not listed yet.'}`;
     show(data, offset > 0);
   } catch (error) {
@@ -178,7 +206,7 @@ async function load(offset = 0) {
 document.getElementById('rule-changes-filters').addEventListener('change', (event) => {
   filters[event.target.name] = event.target.value;
   // A program that has no changes in the new jurisdiction would leave an empty page, so the choice starts again.
-  if (event.target.name === 'jurisdiction') { filters.program = ''; filters.kind = ''; }
+  if (event.target.name === 'jurisdiction') filters.program = '';
   load();
 });
 document.getElementById('rule-changes-filters').addEventListener('submit', (event) => event.preventDefault());

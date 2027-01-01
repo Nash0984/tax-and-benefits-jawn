@@ -151,7 +151,7 @@ application. Do not put personal information in fictional test inputs.
 
 `/rule-changes.html` tells signed-in staff what changed in the rules, when it
 starts and why. `GET /api/shared-rules/changes` serves it with optional
-`jurisdiction`, `program`, `kind`, `offset` and `limit`. It opens at the agency's own
+`jurisdiction`, `program`, `view`, `offset` and `limit`. It opens at the agency's own
 jurisdiction, and it includes the places inside that jurisdiction and the federal
 rules. It holds no case data, so it needs a staff sign-in and no program assignment.
 
@@ -163,6 +163,14 @@ rules. It holds no case data, so it needs a staff sign-in and no program assignm
   `src/rules/shared/ruleChangeWords.js` leaves out sentences written for the library's
   keepers, such as which tool asked for a figure. When nothing is left, the page says
   that no reason was recorded.
+- **Three views** answer three questions. `dated` holds amounts and rules whose start date
+  is within a year of the day they were loaded, or later. `court` holds proposals, lawsuits
+  and court orders, with orders first. `corrections` holds older rules that the app had
+  wrong, was missing or no longer uses. Loading an old rule for the first time is a
+  correction to the app, not a new rule.
+- **Blocks** are one program in one place on one date. Changes with the same reason and
+  source share one note. An amount that the library holds under two ids is one row, and
+  the row names both rules.
 - **Units** are never guessed. A large number in a table with no stated unit is listed
   as changed, without its figures.
 - The list starts with the release loaded on December 25, 2026. Earlier releases were
@@ -185,8 +193,9 @@ status that is not well formed does not load.
 - **A rule with no recorded status** says "Legal status not recorded yet". The app never
   works a status out from the wording of a rule.
 
-Staff see the status beside each check on a program case, in the package's list of rules,
-on the rule changes page, and in the owner's rule review. A case check that was copied
+Staff see a recorded status beside its check on a program case, in the package's list of
+rules, on the rule changes page, and in the owner's rule review. Checks with nothing
+recorded are counted in one sentence above the list, so the same line is not repeated. A case check that was copied
 from the library keeps the rule's id, so it takes that rule's status
 (`src/programs/ruleLegalStatus.js`). The app wrote 23 checks itself from published
 figures, such as 12 adult Medicaid income checks. No library rule is linked to them, and

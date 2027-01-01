@@ -8,7 +8,7 @@ import { hasPendingCaseEvidence, renderCaseEvidence } from './program-case-evide
 import { caseLifecyclePanel } from './program-case-lifecycle.js';
 import { informationOnFilePanel } from './information-on-file.js';
 import { noticeAppealPanels } from './program-case-notices.js';
-import { legalStatusMark } from './legal-status.js';
+import { legalStatusSummary, recordedStatusMark } from './legal-status.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 import { reviewMarkNote, ruleEvidenceGuideLink, staffNoteBoxes } from './evidence-help.js';
 
@@ -87,7 +87,7 @@ function packagePanel(pkg, legalStatuses) {
     h('p', {}, rule.description || 'No description supplied.'),
     rule.statutoryCitation ? h('p', {}, h('strong', {}, 'Citation: '), rule.statutoryCitation) : null,
     h('p', { class: 'pc-source' }, `Effective date: ${rule.effectiveDate || 'Not supplied'}${rule.effectiveThrough ? ` through ${rule.effectiveThrough}` : ''}${sourceLine(rule.source) ? ` · ${sourceLine(rule.source)}` : ''}`),
-    legalStatuses ? legalStatusMark(legalStatuses[rule.id]) : null));
+    legalStatuses ? recordedStatusMark(legalStatuses[rule.id]) : null));
   const manual = (pkg.manualRules || []).map((rule) => h('li', {}, h('strong', {}, rule.ruleName || rule.key || 'Manual review'), ` — ${rule.reason || 'Reason not supplied.'}`));
   return h('details', { class: 'disclosure pc-source-disclosure' },
     h('summary', {}, 'Source package, citations, and provenance'),
@@ -102,6 +102,7 @@ function packagePanel(pkg, legalStatuses) {
       pkg.executionIssue ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Execution issue'), h('p', {}, pkg.executionIssue)) : null,
       manual.length ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Manual rules require staff review'), h('ul', { class: 'pc-list' }, manual)) : null,
       h('p', { class: 'pc-muted' }, 'Named source encodings are not comprehensive legal determinations. Citations may be inherited by the source package; their presence does not certify current legal coverage.'),
+      legalStatuses && rules.length ? legalStatusSummary((pkg.rules || []).map(({ id }) => legalStatuses[id])) : null,
       h('div', {}, rules.length ? rules : h('p', { class: 'pc-empty' }, 'No named rules were provided for this package.'))));
 }
 
@@ -220,7 +221,7 @@ function ruleCheckRow(rule, legalStatuses) {
     h('strong', {}, `${outcome} · ${rule.ruleName || rule.key || rule.ruleId || 'Named rule'}`),
     rule.key ? h('p', { class: 'pc-source' }, `Rule key: ${rule.key}${rule.ruleId ? ` · Rule ID: ${rule.ruleId}` : ''}`) : null,
     rule.citation ? h('p', {}, h('strong', {}, 'Citation: '), rule.citation) : h('p', { class: 'pc-source' }, 'No citation supplied for this check.'),
-    legalStatuses ? legalStatusMark(legalStatuses[rule.ruleId]) : null);
+    legalStatuses ? recordedStatusMark(legalStatuses[rule.ruleId]) : null);
 }
 
 function assistancePanel(item) {
@@ -260,6 +261,7 @@ function historyEntry(item, legalStatuses) {
         item.current === true ? 'This check still matches the current case.' : 'The record does not say whether this check still applies.'}`),
     reviewMarkNote(item),
     h('section', { class: 'pc-deterministic-checks' }, h('h4', {}, 'Results by rule'),
+      legalStatuses && checks.length ? legalStatusSummary(checks.map(({ ruleId }) => legalStatuses[ruleId])) : null,
       checks.length ? checks.map((rule) => ruleCheckRow(rule, legalStatuses)) : h('p', { class: 'pc-muted' }, 'No individual rule results were recorded.')),
     portfolioProofHelp(item.solver),
     manual.length ? h('section', { class: 'pc-history-manual' }, h('h4', {}, 'Manual rules recorded for this evaluation'),
@@ -299,7 +301,8 @@ function snapBenefitPolicyPanel(view, applicant, actions, status) {
       h('ul', {}, source.sources.map(({ title, url }) => h('li', {}, h('a', { href: url, rel: 'noreferrer' }, title))))))),
     current ? h('ul', { class: 'pc-list' }, current.ruleChecks.map(({ ruleId, ruleName, met }) =>
       h('li', {}, `${ruleName}: ${met ? 'Within the published limit' : 'Above the published limit'}.`,
-        view.legalStatuses ? legalStatusMark(view.legalStatuses[ruleId]) : null))) : null,
+        view.legalStatuses ? recordedStatusMark(view.legalStatuses[ruleId]) : null))) : null,
+    current && view.legalStatuses && !applicant ? legalStatusSummary(current.ruleChecks.map(({ ruleId }) => view.legalStatuses[ruleId])) : null,
     applicant ? null : h('div', { class: 'pc-actions' }, check, status));
 }
 

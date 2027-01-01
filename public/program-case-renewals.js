@@ -1,5 +1,5 @@
 import { api, h } from './shared.js';
-import { legalStatusMark } from './legal-status.js';
+import { legalStatusSummary, recordedStatusMark } from './legal-status.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 import { reviewMarkNote } from './evidence-help.js';
 import { packagePeriodLabel } from './program-package-period.js';
@@ -308,7 +308,9 @@ function reportCard(view, report, applicant, context) {
       h('p', { class: 'pc-muted' }, 'This check is not a benefits decision. Authorized staff make that decision separately.'),
       reviewMarkNote(report.evaluation),
       report.evaluation.result?.ruleChecks?.map((check) => [h('p', {}, `${check.met === true ? 'Met' : check.met === false ? 'Not met' : 'Result not recorded'} · ${check.ruleName}`),
-        !applicant && view.legalStatuses ? legalStatusMark(view.legalStatuses[check.ruleId]) : null]),
+        !applicant && view.legalStatuses ? recordedStatusMark(view.legalStatuses[check.ruleId]) : null]),
+      !applicant && view.legalStatuses && report.evaluation.result?.ruleChecks?.length
+        ? legalStatusSummary(report.evaluation.result.ruleChecks.map(({ ruleId }) => view.legalStatuses[ruleId])) : null,
       !applicant && report.evaluation.result?.staffReviewReasons?.length ? h('div', { class: 'message message-warning' },
         h('strong', {}, `Staff must check this before finishing the ${report.eventType === 'renewal' ? 'renewal' : 'report'}`),
         report.evaluation.result.staffReviewReasons.map((reason) => h('p', {}, `${reason.criterion} ${reason.detail}`))) : null,
