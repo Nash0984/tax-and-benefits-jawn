@@ -91,6 +91,8 @@ try {
   await set('decision-choice', 'approve'); await set('decision-note', 'Reviewed the source encodings, facts, and signed synthetic evidence.');
   await click('Record decision');
   await wait("document.body.textContent.includes('Past decisions')");
+  // The heading shows before the decision is saved. The packet button turns on only after the case is approved.
+  await wait("[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Test the packet')?.disabled === false");
   await click('Test the packet');
   await wait("document.body.textContent.includes('SYNTHETIC-')");
   const result = (await app.call(`/api/program-cases/${view.id}`)).json;
