@@ -46,7 +46,7 @@ function sourceOf(version) {
 
 function describe(before, after, record) {
   const words = (version) => (version && version.value !== undefined && version.value !== null && typeof version.value !== 'object'
-    ? plainFigure(version.value, record) : null);
+    ? plainFigure(version.value, { ...record, key: record.id }) : null);
   const tables = [before?.value, after?.value].every((value) => value && typeof value === 'object');
   if (!tables) return { before: words(before), after: words(after) };
   const entries = changedEntries(before.value, after.value, record);

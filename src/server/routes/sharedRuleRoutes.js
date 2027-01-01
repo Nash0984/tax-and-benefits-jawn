@@ -1,10 +1,9 @@
 import { AppError } from '../../errors.js';
-import { listRuleChanges } from '../../rules/shared/ruleChangeHistory.js';
+import { listRuleChanges, RULE_CHANGE_VIEWS } from '../../rules/shared/ruleChangeHistory.js';
 import { easternDay } from '../../rules/shared/dates.js';
-import { RULE_CHANGE_KINDS } from '../../rules/shared/ruleChanges.js';
 import { installedSharedRules } from '../../rules/shared/release.js';
 
-const CHANGE_FILTERS = ['jurisdiction', 'program', 'kind', 'offset', 'limit'];
+const CHANGE_FILTERS = ['jurisdiction', 'program', 'view', 'offset', 'limit'];
 
 export function registerSharedRuleRoutes({ route, cases, readJson, agencyRuntime, clock }) {
   route('GET', '/api/shared-rules', async (_match, request, user) => {
@@ -18,7 +17,7 @@ export function registerSharedRuleRoutes({ route, cases, readJson, agencyRuntime
   // Rule changes are public law and hold no case or person, so any signed-in staff member can read them.
   route('GET', '/api/shared-rules/changes', async (_match, request) => {
     const query = new URL(request.url, 'http://localhost').searchParams;
-    const invalid = () => new AppError(400, 'invalid_rule_change_filter', 'Choose a listed jurisdiction, program and kind of change.');
+    const invalid = () => new AppError(400, 'invalid_rule_change_filter', 'Choose a listed jurisdiction, program and view.');
     if ([...query.keys()].some((key) => !CHANGE_FILTERS.includes(key) || query.getAll(key).length !== 1)) throw invalid();
     const whole = (name, fallback, most) => {
       const value = query.has(name) ? Number(query.get(name)) : fallback;
@@ -30,12 +29,12 @@ export function registerSharedRuleRoutes({ route, cases, readJson, agencyRuntime
     // Staff start at their own agency's jurisdiction. "all" shows every jurisdiction.
     const home = agencyRuntime().profile.stateCode;
     const asked = query.get('jurisdiction') ?? (home && known(home) ? home : 'all');
-    const kind = query.get('kind') ?? '';
-    if (asked !== 'all' && !known(asked) || kind && !RULE_CHANGE_KINDS.includes(kind) || (query.get('program') ?? '').length > 200) throw invalid();
+    const view = query.get('view') ?? 'dated';
+    if (asked !== 'all' && !known(asked) || !RULE_CHANGE_VIEWS.includes(view) || (query.get('program') ?? '').length > 200) throw invalid();
     const today = easternDay(clock());
     return { status: 200, body: { today, ...listRuleChanges({
-      jurisdiction: asked === 'all' ? '' : asked, program: query.get('program') ?? '', kind,
-      offset: whole('offset', 0, 1_000_000), limit: whole('limit', 25, 100),
+      jurisdiction: asked === 'all' ? '' : asked, program: query.get('program') ?? '', view,
+      offset: whole('offset', 0, 1_000_000), limit: whole('limit', 15, 100),
     }, { today }) } };
   });
   route('POST', '/api/shared-rules/resolve', async (_match, request, user) => ({

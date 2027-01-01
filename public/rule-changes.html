@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare dated SNAP and benefit rule changes across effective periods and citations.">
+  <meta name="description" content="See which benefit and tax rules changed, when each change starts, why, and which rules are being challenged in court.">
   <title>Rule changes</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
@@ -19,28 +19,32 @@
     </div>
   </div></header>
   <main class="staff-page rule-changes" id="rule-changes-app" tabindex="-1">
-    <div class="rule-changes-intro">
-      <h1>What changed in the rules</h1>
-      <p>This list adds to itself each time the rules are updated. Each change shows when it starts, why it was made and where to read the source.</p>
-      <p class="section-note" id="rule-changes-updated"></p>
-    </div>
-    <form id="rule-changes-filters" class="rule-changes-filters" aria-label="Choose which changes to show">
-      <div class="field">
-        <label class="usa-label" for="change-jurisdiction">Jurisdiction</label>
-        <select class="usa-select input" id="change-jurisdiction" name="jurisdiction"></select>
+    <form id="rule-changes-filters" aria-label="Choose which changes to show">
+      <div class="rc-top">
+        <div>
+          <h1>What changed in the rules</h1>
+          <p class="rc-updated" id="rule-changes-updated"></p>
+        </div>
+        <div class="rc-selects">
+          <div class="field">
+            <label class="usa-label" for="change-jurisdiction">Jurisdiction</label>
+            <select class="usa-select input" id="change-jurisdiction" name="jurisdiction"></select>
+          </div>
+          <div class="field">
+            <label class="usa-label" for="change-program">Program</label>
+            <select class="usa-select input" id="change-program" name="program"></select>
+          </div>
+        </div>
       </div>
-      <div class="field">
-        <label class="usa-label" for="change-program">Program</label>
-        <select class="usa-select input" id="change-program" name="program"></select>
-      </div>
-      <fieldset class="rule-changes-kinds">
-        <legend>Kind of change</legend>
-        <div id="change-kinds"></div>
+      <fieldset class="rc-views">
+        <legend class="visually-hidden">What to show</legend>
+        <div id="change-views"></div>
       </fieldset>
     </form>
-    <p id="rule-changes-status" class="rule-changes-status" role="status"></p>
+    <p id="rule-changes-about" class="rc-about"></p>
+    <p id="rule-changes-status" class="visually-hidden" role="status"></p>
     <div id="rule-changes-results" tabindex="-1"></div>
-    <div class="button-row" id="rule-changes-more"></div>
+    <div class="button-row rc-more" id="rule-changes-more"></div>
   </main>
   <script type="module" src="/rule-changes.js"></script>
 </body>

@@ -232,12 +232,22 @@ hr { border: 0; border-top: 1px solid var(--line); }
 .chip-done { background: var(--success-tint); color: var(--success); }
 .chip-hold { background: var(--line); color: var(--ink); }
 .chip-stopped { background: var(--error-tint); color: var(--error); }
-.legal-status { display: grid; gap: 3px; font-size: 14px; overflow-wrap: anywhere; }
-.legal-status > p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.legal-status { font-size: 14px; overflow-wrap: anywhere; }
+.legal-status > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; width: fit-content; min-height: 28px; color: var(--ink-soft); font-weight: 400; cursor: pointer; list-style: none; }
+.legal-status > summary::-webkit-details-marker { display: none; }
+.legal-status > summary::after { content: ""; width: 7px; height: 7px; margin: -3px 4px 0 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.legal-status[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
 .legal-status .chip { white-space: normal; }
-.legal-status summary { width: fit-content; min-height: 24px; color: var(--primary-dark); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.legal-status ol { margin: 6px 0 0; padding-left: 20px; }
-.legal-status-date, .legal-status-none { color: var(--ink-soft); }
+.legal-meaning { margin: 8px 0; color: var(--ink); font-weight: 600; }
+.legal-status-none, .legal-summary, .legal-date { color: var(--ink-soft); }
+.legal-summary { font-size: 14px; }
+.legal-timeline { display: grid; gap: 12px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.legal-timeline ol { margin: 0; padding: 0; list-style: none; }
+.legal-timeline li { position: relative; display: grid; gap: 1px; padding: 0 0 16px 24px; }
+.legal-timeline li:last-child { padding-bottom: 0; }
+.legal-timeline li::before { content: ""; position: absolute; inset: 5px auto auto 0; width: 11px; height: 11px; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--paper); }
+.legal-timeline li:not(:last-child)::after { content: ""; position: absolute; inset: 21px auto -4px 6.5px; width: 2px; background: var(--line); }
+.legal-timeline .legal-now::before { border-color: var(--primary-dark); background: var(--primary-dark); }
 
 /* Messages */
 .message { border-radius: 7px; padding: 14px 17px; border: 1px solid; }

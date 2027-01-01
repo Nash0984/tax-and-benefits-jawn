@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { compareRuleRecords, ruleChangeFileText, ruleChangeList } from '../src/rules/shared/ruleChanges.js';
 import { changedEntries, plainFigure, plainReason, plainRuleTitle, programDisplayName } from '../src/rules/shared/ruleChangeWords.js';
-import { listRuleChanges, loadRuleChangeHistory } from '../src/rules/shared/ruleChangeHistory.js';
+import { listRuleChanges, loadRuleChangeHistory, RULE_CHANGE_VIEWS } from '../src/rules/shared/ruleChangeHistory.js';
 import { installedSharedRules } from '../src/rules/shared/index.js';
 import { navigationDestinations } from '../public/navigationDestinations.js';
 import { startTestServer } from './helpers/startTestServer.js';
@@ -130,9 +130,15 @@ test('a table lists only the entries that differ, and never guesses the unit of 
 test('titles, figures and reasons are in words and not in the library’s code', () => {
   assert.equal(plainRuleTitle('MEDICAID medicaid.children_income_limit_fpl_pct'), 'Children income limit federal poverty level percent');
   assert.equal(plainRuleTitle('US max_allotment_cents (hh_size:1)', 'US'), 'Maximum allotment for a household of 1');
-  assert.equal(plainRuleTitle('US fed_tax_bracket_upper_cents (mfj:b1)', 'US'), 'Federal tax bracket upper (married filing jointly, bracket 1)');
+  assert.equal(plainRuleTitle('US fed_tax_bracket_upper_cents (mfj:b1)', 'US'), 'Top of tax bracket 1, married filing jointly');
   assert.equal(plainRuleTitle('Medicaid look-back (42 U.S.C. 1396p(c))'), 'Medicaid look-back (42 U.S.C. 1396p(c))');
+  assert.equal(plainRuleTitle('EITC completed phaseout (mfj:children:1)'), 'Income where the EITC ends (married filing jointly, 1 child)');
   assert.equal(plainFigure(2106, { unit: 'percent' }), '2,106%');
+  assert.equal(plainFigure(30600, { unit: 'json', key: 'workbook.constants.snap-max-allotment-1person-cents.us' }), '$306', 'the name of a figure can say that it is in cents');
+  assert.equal(plainFigure(4750, { unit: 'json', id: 'workbook.constants.snap-resource-limit-elderly-disabled.us' }), '$4,750');
+  assert.equal(plainFigure('10.22', { unit: 'text', key: 'max-applicable-pct' }), '10.22%');
+  const long = plainReason(`The first limit was wrong. ${'The law sets another one for every year. '.repeat(20)}`);
+  assert.ok(long.length <= 320 && long.endsWith('.'), 'a long reason stops after a whole sentence');
   assert.equal(plainFigure(true), 'Yes');
   assert.equal(plainFigure('2027-01-01'), 'January 1, 2027');
   assert.equal(plainReason('Imported from another repository.'), null);
@@ -163,25 +169,84 @@ test('every listed change reads as a finished sentence for staff', () => {
   }
 });
 
+const everyBlock = (filters) => {
+  const blocks = [];
+  for (let page; !page || blocks.length < page.totalBlocks;) {
+    page = listRuleChanges({ ...filters, offset: blocks.length, limit: 100 });
+    blocks.push(...page.blocks);
+  }
+  return blocks;
+};
+const changesIn = (blocks) => blocks.flatMap(({ notes }) => notes.flatMap(({ changes }) => changes));
+
 test('Nevada’s pregnancy limit is listed with both figures and the approval behind it', () => {
-  const { changes } = listRuleChanges({ jurisdiction: 'NV', program: 'Medicaid', kind: 'figure', limit: 100 });
-  const change = changes.find(({ rules }) => rules.includes('medicaid.magi-income-standards.nv'));
-  assert.deepEqual(change.entries, [{ field: 'Medicaid pregnant women', before: '160%', after: '200%' }]);
-  assert.match(change.source.citation, /NV-25-0006/);
+  const notes = RULE_CHANGE_VIEWS.flatMap((view) => everyBlock({ jurisdiction: 'NV', program: 'Medicaid', view })).flatMap((block) => block.notes);
+  const note = notes.find(({ changes }) => changes.some(({ rules }) => rules.includes('medicaid.magi-income-standards.nv')));
+  assert.deepEqual(note.changes[0].entries, [{ field: 'Medicaid pregnant women', before: '160%', after: '200%' }]);
+  assert.match(note.source.citation, /NV-25-0006/);
 });
 
 test('a jurisdiction brings its own changes, those inside it and the federal ones, and no other’s', () => {
-  const places = new Set();
-  for (let offset = 0, total = 1; offset < total; offset += 100) {
-    const page = listRuleChanges({ jurisdiction: 'PA', offset, limit: 100 });
-    total = page.total;
-    page.changes.forEach(({ jurisdiction }) => places.add(jurisdiction.id));
-  }
+  const places = new Set(RULE_CHANGE_VIEWS.flatMap((view) => everyBlock({ jurisdiction: 'PA', view })).map(({ jurisdiction }) => jurisdiction.id));
   assert.deepEqual([...places].sort(), ['PA', 'PHL', 'US']);
-  const page = listRuleChanges({ jurisdiction: 'PA' });
-  assert.equal(page.days.reduce((sum, { count }) => sum + count, 0), page.total);
-  assert.equal(Object.values(page.kinds).reduce((sum, count) => sum + count, 0), page.total);
-  assert.deepEqual(page.days.map(({ date }) => date), [...page.days.map(({ date }) => date)].sort().reverse());
+});
+
+test('every recorded change is in one of the three views, and the counts agree', () => {
+  const on = { today: '2027-01-01' };
+  const page = listRuleChanges({ limit: 1 }, on);
+  for (const view of RULE_CHANGE_VIEWS) {
+    const { total, views, sections } = listRuleChanges({ view, limit: 1 }, on);
+    assert.equal(total, page.views[view]);
+    assert.deepEqual(views, page.views);
+    assert.equal(sections.reduce((sum, { count }) => sum + count, 0), total);
+  }
+  const shown = new Set(changesIn(RULE_CHANGE_VIEWS.flatMap((view) => everyBlock({ view }))).flatMap(({ rules }) => rules));
+  const titles = new Set(changesIn(RULE_CHANGE_VIEWS.flatMap((view) => everyBlock({ view }))).flatMap(({ title, otherTitles = [] }) => [title, ...otherTitles]));
+  for (const change of history.flatMap(({ changes }) => changes)) {
+    assert.ok(change.rules.some((id) => shown.has(id)) || titles.has(change.title), change.rules[0]);
+  }
+});
+
+const madeUp = (changes, loadedOn = '2026-12-30') => [{ loadedOn, toRevision: 'f'.repeat(40), changes: changes.map((change) => ({
+  program: 'snap', jurisdiction: 'US', before: null, after: null, starts: null, ends: null, why: null, source: { citation: 'The law' }, ...change })) }];
+const shownOn = (view, changes) => listRuleChanges({ view, limit: 100 }, { history: madeUp(changes), today: '2027-01-01' });
+
+test('a change goes where staff look for it: a new start date, a court case, or a correction to an older rule', () => {
+  const changes = [
+    { kind: 'figure', title: 'This year’s limit', before: '$1', after: '$2', starts: '2027-01-01', rules: ['a'] },
+    { kind: 'figure', title: 'An old limit', before: '$3', after: '$4', starts: '1990-01-01', rules: ['b'] },
+    { kind: 'new', title: 'An old rule', after: '$5', starts: '1996-08-22', rules: ['c'] },
+    { kind: 'ended', title: 'A wrong rule', before: '$6', rules: ['d'] },
+    { kind: 'ended', title: 'A table that runs out soon', ends: '2027-01-31', rules: ['e'] },
+    { kind: 'ended', title: 'A table that runs out in summer', ends: '2027-06-30', rules: ['f'] },
+    { kind: 'status', title: 'A rule in court', before: 'Final', after: 'Challenged in court', starts: '2026-12-22', rules: ['g'] },
+  ];
+  const sections = (view) => shownOn(view, changes).blocks.map(({ section, notes }) => [section, notes[0].changes[0].title]);
+  assert.deepEqual(sections('dated'), [['2027-01-31', 'A table that runs out soon'], ['2027-01-01', 'This year’s limit'], ['later', 'A table that runs out in summer']]);
+  assert.deepEqual(sections('corrections'), [['corrected', 'An old limit'], ['removed', 'A wrong rule'], ['added', 'An old rule']]);
+  assert.deepEqual(sections('court').map(([, title]) => title), ['A rule in court']);
+});
+
+test('figures that changed for one reason share it, and one amount held twice is read once and still names both rules', () => {
+  const why = 'The agency published the 2027 amounts.';
+  const figure = (title, before, after, rules, reason = why) => ({ kind: 'figure', title, before, after, starts: '2027-01-01', why: reason, rules });
+  const { blocks, total } = shownOn('dated', [
+    figure('Limit for one', '$100', '$110', ['a']), figure('Limit for two', '$200', '$220', ['b']),
+    figure('Limit, one person', '$100', '$110', ['c'], 'The amount rose.'),
+  ]);
+  assert.equal(total, 3);
+  assert.equal(blocks.length, 1);
+  assert.deepEqual(blocks[0].notes.map(({ why: reason, changes }) => [reason, changes.map(({ title, otherTitles }) => [title, otherTitles])]),
+    [[why, [['Limit for one', ['Limit, one person']], ['Limit for two', undefined]]]]);
+});
+
+test('a court’s order comes before a lawsuit, and a proposal is never listed as a new rule', () => {
+  const states = listRuleChanges({ view: 'court', limit: 100 }, { today: '2027-01-01' }).blocks.map(({ section }) => section);
+  const order = ['stopped', 'challenged', 'proposed'];
+  assert.deepEqual(states, [...states].sort((a, b) => order.indexOf(a) - order.indexOf(b)));
+  assert.equal(states[0], 'stopped');
+  const dated = changesIn(everyBlock({ view: 'dated' })).flatMap(({ rules }) => rules);
+  assert.ok(!dated.includes('snap.pending-usda-proposal-to-end-broad-based-categorical-eligibility'));
 });
 
 test('a written list reads back unchanged, also when nothing changed', () => {
@@ -204,15 +269,16 @@ test('signed-in staff can read the list, start at their own jurisdiction and fil
     };
     const first = await get('?limit=5');
     assert.equal(first.status, 200);
-    assert.equal(first.body.changes.length, 5);
+    assert.equal(first.body.blocks.length, 5);
+    assert.equal(first.body.view, 'dated');
     assert.equal(first.body.includesInstalledRules, true);
-    const colorado = await get('?jurisdiction=CO&program=SNAP&kind=figure&limit=100');
-    assert.ok(colorado.body.changes.length > 0);
-    assert.ok(colorado.body.changes.every(({ program, kind, jurisdiction }) => program === 'SNAP' && kind === 'figure' && ['CO', 'US'].includes(jurisdiction.id)));
+    const colorado = await get('?jurisdiction=CO&program=SNAP&view=corrections&limit=100');
+    assert.ok(colorado.body.blocks.length > 0);
+    assert.ok(colorado.body.blocks.every(({ program, jurisdiction }) => program === 'SNAP' && ['CO', 'US'].includes(jurisdiction.id)));
     const everywhere = await get('?jurisdiction=all');
     assert.equal(everywhere.body.jurisdiction, null);
     assert.ok(everywhere.body.total > colorado.body.total);
-    for (const query of ['?jurisdiction=ZZ', '?kind=other', '?limit=500', '?offset=-1', '?owner=1']) {
+    for (const query of ['?jurisdiction=ZZ', '?view=other', '?limit=500', '?offset=-1', '?owner=1']) {
       assert.equal((await get(query)).status, 400, query);
     }
   } finally { await app.close(); }
