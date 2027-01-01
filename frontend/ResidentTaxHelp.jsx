@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { ResidentVitaScreening } from './ResidentVitaScreening.jsx';
+import { taxYearChoices } from './taxYearChoices.js';
 
 const locator = 'https://freetaxassistance.for.irs.gov/s/sitelocator';
 
 export function ResidentTaxHelp({ request }) {
   const [taxYear, setTaxYear] = useState('');
   const [opened, setOpened] = useState(false);
-  const calendarYear = new Date().getFullYear();
   return (
     <details className="resident-state-panel benefit-interview resident-tax-help"
       onToggle={(event) => { if (event.currentTarget.open) setOpened(true); }}>
@@ -15,7 +15,7 @@ export function ResidentTaxHelp({ request }) {
         <label htmlFor="resident-tax-year">Which federal tax year do you need help with?</label>
         <select className="input" id="resident-tax-year" value={taxYear} onChange={(event) => setTaxYear(event.target.value)}>
           <option value="">Choose a tax year (optional)</option>
-          {[calendarYear, calendarYear - 1, calendarYear - 2, calendarYear - 3].map((year) => <option key={year}>{year}</option>)}
+          {taxYearChoices().map((year) => <option key={year}>{year}</option>)}
           <option value="an earlier year">An earlier year</option>
         </select>
       </div>

@@ -10,9 +10,9 @@ const RULE = {
   url: 'https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the',
 };
 
-// Lawsuits and the day their dockets were last read: Center for Taxpayer Rights v. IRS, No. 1:26-cv-04508 (D.D.C.), and
+// Lawsuits and the day their dockets were last read (January 1, 2027): Center for Taxpayer Rights v. IRS, No. 1:26-cv-04508 (D.D.C.), and
 // Cambridge Economic Opportunity Committee v. IRS, No. 1:26-cv-15634 (D. Mass.). Update this sentence when a court rules.
-const COURT_STATUS = 'Two lawsuits challenge the rule. No court ruling was found as of December 26, 2026.';
+const COURT_STATUS = 'Two lawsuits challenge the rule. No court ruling was found as of January 1, 2027.';
 
 const EARNED_INCOME = { credit: 'Earned Income Tax Credit', section: '26 CFR § 1.32-4' };
 const AMERICAN_OPPORTUNITY = { credit: 'American Opportunity Tax Credit', section: '26 CFR § 1.25A-7' };
