@@ -53,7 +53,7 @@ const ruleName = (change) => h('th', { scope: 'row' }, h('span', { class: 'rc-ru
   (change.legalStatuses ?? []).map((item) => legalStatusMark(item)));
 /** The rules that changed along with the ones listed, in one place instead of under every row. */
 const otherRules = (titles) => (titles.length ? h('details', { class: 'rc-others' },
-  h('summary', {}, `Also changed ${counted(titles.length, 'other rule')}`), h('ul', {}, titles.map((title) => h('li', {}, title)))) : null);
+  h('summary', {}, `${counted(titles.length, 'other rule')} changed the same way`), h('ul', {}, titles.map((title) => h('li', {}, title)))) : null);
 
 /** The table rows for one change. A table of figures gets one row for each figure that changed. */
 function changeRows(change) {
