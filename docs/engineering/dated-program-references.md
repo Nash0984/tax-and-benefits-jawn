@@ -61,7 +61,7 @@ Community engagement is a condition of eligibility for coverage furnished on or 
 - **Where:** at the top of the case for staff, and in the rule check record. Applicants do not see it.
 - **When:** a policy date of January 1, 2026 or later, or no date. A case holds a policy date and not a tax year, so the note itself says which returns are covered: tax years ending on or after December 23, 2026 (26 CFR §§ 1.24-3(g), 1.25A-7(g) and 1.32-4(g)).
 - **Why no document check:** the taxpayer declares status on the return, under penalty of perjury (paragraph (d) of each section). The rule sets no separate duty for a return preparer to authenticate immigration documents (preamble, part G.1).
-- **In court:** Center for Taxpayer Rights v. IRS, No. 1:26-cv-04508 (D.D.C.), and Cambridge Economic Opportunity Committee v. IRS, No. 1:26-cv-15634 (D. Mass.). Both dockets were read on December 26, 2026 and showed no ruling. The Massachusetts plaintiffs asked for a decision by January 15, 2027. Update the note when a court rules.
+- **In court:** Center for Taxpayer Rights v. IRS, No. 1:26-cv-04508 (D.D.C.), and Cambridge Economic Opportunity Committee v. IRS, No. 1:26-cv-15634 (D. Mass.). Both dockets were read on January 1, 2027 and showed no ruling. The District of Columbia court set a hearing on the motion to stay for January 13, 2027. In Massachusetts the government's response is due January 4 and the reply January 8, 2027. Update the note when a court rules.
 
 ## Record and publish program reference reviews
 
