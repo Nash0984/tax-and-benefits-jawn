@@ -563,9 +563,6 @@
     flex-direction: column;
     gap: 13px;
   }
-  .vita-agency-context {
-    width: 100%;
-  }
   .vita-start-panel,
   .vita-state-panel {
     align-items: stretch;
@@ -624,7 +621,9 @@
 }
 
 @media (forced-colors: active) {
-  .vita-case-option.is-selected,
+  .vita-case-option.is-selected {
+    border: 2px solid CanvasText;
+  }
 }
 
 .vita-progress { display: grid; gap: 12px; }
