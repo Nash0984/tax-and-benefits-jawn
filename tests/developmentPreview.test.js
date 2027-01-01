@@ -19,7 +19,7 @@ function callHost(port, host, origin, method = 'GET') {
 }
 
 test('preview allows only the configured host and still rejects cross-site writes', async () => {
-  const hostname = 'example.replit.dev';
+  const hostname = 'preview.example.test';
   const app = await startTestServer({
     signedIn: false, neutralEntry: true, neutralHostnames: [hostname], preview: true,
   });
@@ -29,7 +29,7 @@ test('preview allows only the configured host and still rejects cross-site write
     assert.equal(await callHost(app.port, hostname, 'https://untrusted.example', 'POST'), 403);
     const page = await app.call('/staff-auth.html', { headers: { host: hostname } });
     assert.equal(page.status, 200);
-    assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'self' https:\/\/replit.com/);
+    assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'self'(;|$)/);
     assert.equal(page.headers.get('x-frame-options'), null);
     const cases = await app.call('/api/cases', { headers: { host: hostname } });
     assert.equal(cases.status, 403);
@@ -42,7 +42,7 @@ test('preview allows only the configured host and still rejects cross-site write
 test('local mode keeps remote hosts and iframe embedding blocked', async () => {
   const app = await startTestServer({ signedIn: false });
   try {
-    assert.equal(await callHost(app.port, 'example.replit.dev'), 403);
+    assert.equal(await callHost(app.port, 'preview.example.test'), 403);
     const page = await app.call('/signin.html');
     assert.equal(page.headers.get('x-frame-options'), 'DENY');
     assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'none'/);
@@ -55,6 +55,6 @@ test('OIDC auth CSP keeps scripts and connections strictly same-origin without t
   const previewPolicy = authContentSecurityPolicy(true);
   assert.match(previewPolicy, /script-src 'self'/);
   assert.match(previewPolicy, /connect-src 'self'/);
-  assert.match(previewPolicy, /frame-ancestors 'self' https:\/\/replit\.com/);
+  assert.match(previewPolicy, /frame-ancestors 'self'(;|$)/);
   assert.doesNotMatch(previewPolicy, /clerk\./);
 });

@@ -69,7 +69,7 @@ export function parseRuntimeConfig(env = process.env, { root = process.cwd() } =
     throw new Error('CLOUD_SQL_INSTANCE must match project:region:instance.');
   }
 
-  const previewHostname = parseHostnameCandidate(env.DEVELOPMENT_PREVIEW_HOST ?? env.REPLIT_DEV_DOMAIN);
+  const previewHostname = parseHostnameCandidate(env.DEVELOPMENT_PREVIEW_HOST);
   const publicHost = parseHostnameCandidate(env.PUBLIC_BASE_URL ?? env.CLOUD_RUN_SERVICE_URL);
   const extraNeutralHosts = parseHostnameList(env.NEUTRAL_HOSTNAMES);
   const neutralHostnames = [

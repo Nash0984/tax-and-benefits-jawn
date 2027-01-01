@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
-test('startup assigns the Replit development alias once and serves its exact-host health check', async (t) => {
+test('startup assigns the development preview alias once and serves its exact-host health check', async (t) => {
   const fixture = await createPostgresPlatformFixture();
   t.after(() => fixture.close());
   const probe = createServer();
@@ -19,7 +19,7 @@ test('startup assigns the Replit development alias once and serves its exact-hos
   const child = spawn(process.execPath, ['src/start.js'], {
     // Synthetic Clerk fixture, the same kind tests/startup.test.js uses, so the test does not depend on the host's provisioned keys.
     env: {
-      ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: 'preview.example.replit.dev',
+      ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, DEVELOPMENT_PREVIEW_HOST: 'preview.example.test',
       NEON_DATABASE_URL: fixture.connectionString, DATABASE_URL: fixture.connectionString,
       CLERK_PUBLISHABLE_KEY: `pk_test_${Buffer.from('synthetic.clerk.accounts.dev$').toString('base64')}`,
       CLERK_SECRET_KEY: 'sk_test_synthetic_fixture_not_a_real_key',
@@ -41,7 +41,7 @@ test('startup assigns the Replit development alias once and serves its exact-hos
     });
   });
   const status = await new Promise((resolve, reject) => {
-    const req = request({ hostname: '127.0.0.1', port, path: '/healthz', headers: { host: 'preview.example.replit.dev' } }, (res) => {
+    const req = request({ hostname: '127.0.0.1', port, path: '/healthz', headers: { host: 'preview.example.test' } }, (res) => {
       res.resume();
       res.on('end', () => resolve(res.statusCode));
     });

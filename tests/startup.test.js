@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
-test('the actual startup accepts the Replit preview hostname exactly once', { timeout: 20000 }, async (t) => {
+test('the actual startup accepts the configured preview hostname exactly once', { timeout: 20000 }, async (t) => {
   const fixture = await createPostgresPlatformFixture();
   t.after(() => fixture.close());
   const directory = mkdtempSync(join(tmpdir(), 'startup-preview-'));
@@ -21,7 +21,7 @@ test('the actual startup accepts the Replit preview hostname exactly once', { ti
   const previewHostname = 'synthetic-preview.example.test';
   const child = spawn(process.execPath, ['src/start.js'], {
     cwd: new URL('../', import.meta.url),
-    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: previewHostname,
+    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, DEVELOPMENT_PREVIEW_HOST: previewHostname,
       NEON_DATABASE_URL: fixture.connectionString, DATABASE_URL: fixture.connectionString },
     stdio: ['ignore', 'pipe', 'pipe'],
   });

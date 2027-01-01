@@ -636,7 +636,7 @@ footer();
 doc.setProperties({
   title: report.title,
   subject: 'Competitive analysis and design direction for a synthetic public-benefits verification prototype',
-  author: 'Replit Agent',
+  author: 'Tax & Benefits JAWN',
   keywords: 'SNAP, Medicaid, eligibility, verification, public benefits, product design',
 });
 const pdfBytes = Buffer.from(doc.output('arraybuffer'));

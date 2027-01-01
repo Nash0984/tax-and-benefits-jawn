@@ -106,7 +106,7 @@ export function renderPdf(revision) {
     doc.text(`Commercial viability | ${report.date}`, 44, 766);
     doc.text(`${page} / ${pages}`, 568, 766, { align: 'right' });
   }
-  doc.setProperties({ title: report.title, subject: report.subtitle, author: 'Replit Agent' });
+  doc.setProperties({ title: report.title, subject: report.subtitle, author: 'Tax & Benefits JAWN' });
   return { bytes: Buffer.from(doc.output('arraybuffer')), pages };
 }
 

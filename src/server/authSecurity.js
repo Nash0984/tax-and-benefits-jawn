@@ -1,6 +1,6 @@
 export function authContentSecurityPolicy(preview = false) {
   const frameAncestors = preview
-    ? "frame-ancestors 'self' https://replit.com https://*.replit.com https://*.replit.dev"
+    ? "frame-ancestors 'self'"
     : "frame-ancestors 'none'";
   return [
     "default-src 'self'",

@@ -41,7 +41,7 @@ test('registers five configured direct providers without returning credentials',
   assert.equal(registry.supports('openai', 'explanation', 'https://example.com'), false);
 });
 
-test('registers Google Gemini from Replit managed credentials without a manual Gemini key', () => {
+test('registers Google Gemini from GOOGLE_API_KEY without a GEMINI_API_KEY', () => {
   let calls = 0;
   const adapters = createConfiguredAiProviderAdapters({
     GOOGLE_API_KEY: 'managed-google-fixture',

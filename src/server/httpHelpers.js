@@ -40,7 +40,7 @@ export function pageSecurityHeadersFor(preview) {
   if (preview) {
     headers['content-security-policy'] = SECURITY_HEADERS['content-security-policy'].replace(
       "frame-ancestors 'none'",
-      "frame-ancestors 'self' https://replit.com https://*.replit.dev",
+      "frame-ancestors 'self'",
     );
     delete headers['x-frame-options'];
   }
