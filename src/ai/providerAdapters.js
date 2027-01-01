@@ -16,8 +16,7 @@ export function createConfiguredAiProviderAdapters(env = process.env, fetchImpl 
   const adapters = [];
   const openAiKey = configuredKey(env, 'OPENAI_API_KEY');
   const anthropicKey = configuredKey(env, 'ANTHROPIC_API_KEY');
-  // Replit AI Integrations expose Google's managed credential as GOOGLE_API_KEY.
-  // Keep GEMINI_API_KEY as a compatible non-Replit deployment configuration.
+  // GOOGLE_API_KEY is Google's standard variable name; GEMINI_API_KEY is also accepted.
   const geminiKey = configuredKey(env, 'GOOGLE_API_KEY') ?? configuredKey(env, 'GEMINI_API_KEY');
   const xaiKey = configuredKey(env, 'XAI_API_KEY');
   const openRouterKey = configuredKey(env, 'OPENROUTER_API_KEY');

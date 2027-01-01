@@ -81,7 +81,7 @@ export function contactCenterProviderReport(communications, selections = {}) {
   return {
     scope: 'platform_default_selection_only',
     scopeLabel: 'Platform-wide preference only; each agency still needs its own approvals.',
-    connectionSource: 'Application connection status; Replit assistant MCP connections do not connect application code.',
+    connectionSource: 'Application connection status; assistant MCP connections do not connect application code.',
     coverageNote: 'Candidate channel coverage is preliminary; confirm the provider plan, region, and account capabilities before relying on it.',
     liveDeliveryEnabled: false,
     liveCallingEnabled: false,

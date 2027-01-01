@@ -388,8 +388,8 @@ export const report = {
       {
         name: "Imported verification app",
         repository: "Nash0984/jawn_the_younger",
-        location: "This Replit workspace; app source at the repository root",
-        status: "Current Replit workspace source reviewed",
+        location: "This repository; app source at the repository root",
+        status: "Current repository source reviewed",
         detail:
           "Synthetic SNAP income and evidence workflows, applicant access, partner consent, caseworker review, exemptions, staff controls, and agency isolation. Its adapter registry is not wired to those flows; Medicaid and live provider connections are absent here.",
       },
@@ -444,7 +444,7 @@ export const report = {
         transfer: "Reuse the pure Wilson interval and month-classification patterns only. Do not port the SNAP-specific ModelMonitoringService, QC labels, PostgreSQL access, agency policy, or alert plumbing.",
         fit: "First add an explicit, staff-adjudicated outcome for each synthetic evidence flag. Keep only agency-scoped aggregate counts; an eligibility approval/denial or generic audit event is not a model-quality label.",
         validation: "Test known synthetic true/false positives and negatives, missing outcomes, small samples, interval bounds, access roles, and agency isolation. Show rates and sample sizes; do not auto-block or rank applicants.",
-        limits: "QC Platform source is marked LicenseRef-Proprietary; you confirmed that you own both repositories. Retain source notices and check contributor/dependency terms at integration. Revisit any thin-sample threshold for this workflow.",
+        limits: "You confirmed that you own both repositories. Retain source notices and check contributor/dependency terms at integration. Revisit any thin-sample threshold for this workflow.",
         priority: "Second, after an assistive check and trustworthy verification-specific labels exist; do not use SNAP payment-error labels as substitutes.",
       },
       {
