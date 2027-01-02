@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { categoricalNetIncomeReview } from '../calculation/categoricalNetIncomeTest.js';
 import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
@@ -107,6 +108,10 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
       }
       evidence.solver = solved;
       if (snapResult) {
+        const netReview = categoricalNetIncomeReview({ jurisdictionCode: row.jurisdiction_code, date: row.policy_date,
+          facts, calculation: snapResult.calculation, rules: input.intakePolicy.ruleSet });
+        if (netReview) evidence.staffReviewReasons = [...(evidence.staffReviewReasons ?? []),
+          { criterion: netReview.criterion, detail: netReview.detail }];
         evidence.snapCalculation = snapResult.calculation;
         evidence.snapSolver = snapResult.proof;
         evidence.snapRuleSetHash = input.intakePolicy.ruleSetHash;

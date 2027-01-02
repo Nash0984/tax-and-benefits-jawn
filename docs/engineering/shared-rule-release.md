@@ -147,6 +147,17 @@ These are **policy-authoring tests**, not case evaluations or determinations.
 They do not change a case, activate policy, create a human decision or submit an
 application. Do not put personal information in fictional test inputs.
 
+## SNAP net income test for categorically eligible households
+
+Federal SNAP lets a categorically eligible household skip the net income test. Georgia,
+Louisiana, Rhode Island and Vermont still apply it from a household size that
+`snap.categorical-eligibility-limits.<jurisdiction>` names (`net_income_test_applies`,
+`net_income_test_household_size_from`). The calculation still skips the test, so
+`src/calculation/categoricalNetIncomeTest.js` sends such a household to staff when its net
+income is over the limit: a SNAP case shows the reason in place of a result, a program case
+lists it under what staff must settle, and the rules tool adds a staff review line. When that
+rule exists but cannot answer for the date, staff decide too.
+
 ## Rule changes page
 
 `/rule-changes.html` tells signed-in staff what changed in the rules, when it

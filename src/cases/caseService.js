@@ -7,6 +7,7 @@ import { AppError } from '../errors.js';
 import { isValidIncomeDate } from '../income/incomeEvidence.js';
 import { rulesInputHash } from '../rules/rulesEngine.js';
 import { grossMonthlyIncomeLimitForSize } from '../rules/jurisdictionIncomeRules.js';
+import { categoricalNetIncomeReview } from '../calculation/categoricalNetIncomeTest.js';
 
 export function addDays(date, days) {
   const result = new Date(`${date}T00:00:00Z`);
@@ -144,6 +145,8 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
         return { calculation: null, problem: `Review categorical eligibility under ${jurisdiction.id} before a denial. ${limit === null ? 'No supported state income amount is loaded for this household size.' : `This household is within the published state gross-income limit of ${dollars(limit)}.`} Verify TANF-funded benefit/service authorization and disqualifications; income alone does not establish eligibility.` };
       }
     }
+    const netReview = categoricalNetIncomeReview({ jurisdictionCode, date: caseRow.applied_on, facts, calculation, rules });
+    if (netReview) return { calculation: null, problem: netReview.detail };
     return { calculation, problem: null };
   }
 
