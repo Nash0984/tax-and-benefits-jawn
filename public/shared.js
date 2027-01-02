@@ -162,7 +162,7 @@ export function applyAgencyBranding(session, { pageLabel: requestedPageLabel } =
   const header = document.querySelector('.banner-tools, #owner-header-tools');
   installWorkspaceDestinations(header, session);
   installQueueNavigation();
-  installQueueNavigation({ listId: 'case-rail', detailId: 'case-content', rowSelector: '.pc-case-item', label: 'program case queue' });
+  installQueueNavigation({ listId: 'case-rail', detailId: 'case-content', rowSelector: '.pc-case-item', label: 'list of cases' });
   const demoText = agencyDemoNotice(session);
   let demoNotice = document.getElementById('agency-demo-notice');
   if (demoText) {

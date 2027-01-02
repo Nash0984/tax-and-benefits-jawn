@@ -64,7 +64,7 @@ export async function respondToInformationJourney(browser, origin, access) {
   await browser.wait('document.querySelector("textarea[id^=response-]")');
   await browser.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await browser.wait('document.querySelector("#case-rail")?.hidden === true');
-  assert.ok(await browser.evaluate(`document.querySelector('.queue-toggle')?.textContent.includes('program case queue')`));
+  assert.ok(await browser.evaluate(`document.querySelector('.queue-toggle')?.textContent.includes('list of cases')`));
   await browser.evaluate(`(() => {
     const input=document.querySelector('textarea[id^=response-]');
     input.value='The current reporting period has been confirmed for staff review.';
