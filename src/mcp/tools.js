@@ -1,6 +1,7 @@
 // The tools of the cited-rules MCP server. Every answer comes from the rule files in rules/.
 // A figure with no citation in the file is refused with "I cannot confirm that".
 import { calculateSnapBenefit, calculationErrorKind, SnapPolicyUnknownError, standardDeductionForSize, usesJurisdictionOptions, valueForSize } from '../calculation/calculateSnapBenefit.js';
+import { categoricalNetIncomeReview } from '../calculation/categoricalNetIncomeTest.js';
 import { jurisdictionDeductionsFor } from '../calculation/snapJurisdictionDeductions.js';
 import { SNAP_JURISDICTIONS_NOT_LOADED, notLoadedMessage, snapRuleSetForJurisdiction } from '../calculation/snapRules.js';
 import { STATE_CODES } from '../eligibility/agencyProfile.js';
@@ -194,6 +195,7 @@ function snapBenefit(rawArgs, context) {
     if (error instanceof SnapPolicyUnknownError) return fail(`I cannot confirm that: ${error.message}`, { ruleSetId: rules.id });
     return calculated(() => { throw error; });
   }
+  const netReview = categoricalNetIncomeReview({ jurisdictionCode, date, facts, calculation: result, rules });
   const assumptions = Object.entries(facts)
     .filter(([name]) => name !== 'householdSize' && field(args, name) === undefined && !(name === 'earnedIncome' && conversion))
     .map(([name, value]) => `${name} not given, used ${value}`);
@@ -202,12 +204,13 @@ function snapBenefit(rawArgs, context) {
   const text = [
     `Monthly SNAP benefit in ${jurisdictionCode}: $${result.benefit} (${result.outcome}) on ${date}${defaulted ? ' (today)' : ''}, rule set ${rules.id}.`,
     result.reason ? `Reason: ${result.reason}` : '',
+    netReview ? `Staff review: ${netReview.detail}` : '',
     ...lines,
     conversion ? `Earned income: ${conversion.monthlyCents} cents a month from pay received ${conversion.payFrequency}, rounded to $${conversion.monthlyWholeDollars} [${conversion.citation}; ${conversion.roundingCitation}].${conversion.agencyMethodRecorded ? '' : ` No conversion method is recorded for ${jurisdictionCode}, so the federal multipliers were used; the agency may use its public assistance standard or the exact monthly figure instead.`}` : '',
     facts.categoricallyEligible ? '' : 'Gross income test: the federal limit (130 percent of the poverty line) is used. A household the agency treats as categorically eligible, for example under a higher jurisdiction limit, skips it: set categoricallyEligible true.',
     assumptions.length > 0 ? `Assumptions: ${assumptions.join('; ')}.` : '',
   ].filter(Boolean).join('\n');
-  return { text, structured: { ruleSetId: rules.id, jurisdiction: jurisdictionCode, date, facts, assumptions, ...(conversion ? { incomeConversion: conversion } : {}), outcome: result.outcome, reason: result.reason, eligible: result.eligible, benefit: result.benefit, grossIncome: result.grossIncome, netIncome: result.netIncome, householdShare: result.householdShare, steps: result.steps, citations } };
+  return { text, structured: { ruleSetId: rules.id, jurisdiction: jurisdictionCode, date, facts, assumptions, ...(conversion ? { incomeConversion: conversion } : {}), outcome: result.outcome, reason: result.reason, eligible: result.eligible, benefit: result.benefit, grossIncome: result.grossIncome, netIncome: result.netIncome, householdShare: result.householdShare, steps: result.steps, citations, ...(netReview ? { staffReview: netReview } : {}) } };
 }
 
 function citedEntry(entry) {
