@@ -74,6 +74,24 @@
       "notes": "North Dakota TANF conforms to the federal 60-month lifetime limit. N.D. Admin. Code ch. 75-02-01.2 applies the federal ceiling (42 USC 608(a)(7)). North Dakota does not impose a shorter state time limit. Countable TANF months tracked in TEEM. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (ndTanfCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "ndTanfCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (ndTanfCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "ndTanfCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

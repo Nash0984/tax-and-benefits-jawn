@@ -76,6 +76,24 @@
       "notes": "Child and Dependent Care Credit: the filer must have earned income during the tax year. For married filers, both spouses must have earned income unless one is a full-time student or incapable of self-care (IRC Sec. 21(d)(2)). Threshold: at least 1 cent of earned income. Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Countable expenses may not be more than earned income, so a filer with none gets no credit, since taxable year 1976."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

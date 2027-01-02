@@ -67,6 +67,24 @@
       "notes": "Arizona EMPOWER (TANF) state lifetime limit is 12 months - the most restrictive in the 24-jurisdiction set. A.R.S. Sec. 46-292(C) sets the state-funded TANF limit at 12 countable months. Federally-funded months may continue to the 60-month federal ceiling (45 CFR 264.0(b)(1)) under the federal TANF program. This axiom encodes the state-funded limit applicable to EMPOWER benefits. Workbook source file: az.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). A family in full work and school compliance can get 12 more months, which fr-az-tanf-24-month-limit holds."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (tanf_countable_months <= 12)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 12
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (tanf_countable_months <= 12)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 13
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -1,0 +1,142 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.tax-residency.dual-status-year",
+  "title": "Dual-status tax year test (26 U.S.C. 7701(b)(2) and 6013(h))",
+  "description": "Identifies whether an individual has a dual-status year (resident alien for part of the year and nonresident alien for part of the year) with no full-year section 6013(g) or (h) election in effect.",
+  "statement": "An individual has a dual-status tax year if they are a resident alien during part of the calendar year, not a resident alien for the entire year, and no election under 26 U.S.C. 6013(g) or (h) treats them as a full-year resident.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "resident_alien_during_tax_year",
+      "unit": "bool"
+    },
+    {
+      "fact": "resident_alien_entire_tax_year",
+      "unit": "bool"
+    },
+    {
+      "fact": "section_6013_g_or_h_election_in_effect",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2018-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "resident_alien_during_tax_year"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "resident_alien_entire_tax_year"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "section_6013_g_or_h_election_in_effect"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7701(b)(2)(A)(i)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7701/",
+          "locator": "7701(b)(2)(A)(i)",
+          "quote": "If an alien individual is a resident of the United States under paragraph (1)(A) with respect to any calendar year, but was not a resident of the United States at any time during the preceding calendar year, such alien individual shall be treated as a resident of the United States only for the portion of such calendar year which begins on the residency starting date.",
+          "quote_sha256": "198273a806d549dcbe887821942b077e111f51f567aa07c1ac27d44f7ef800a6",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 6013(h)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6013/",
+          "locator": "6013(h)(1)",
+          "quote": "(1) In general If⁠— (A) any individual is a nonresident alien individual at the beginning of any taxable year but is a resident of the United States at the close of such taxable year, (B) at the close of such taxable year, such individual is married to a citizen or resident of the United States, and (C) both individuals elect the benefits of this subsection at the time and in the manner prescribed by the Secretary by regulation, then the individual referred to in subparagraph (A) shall be treated as a resident of the United States for purposes of chapter 1 for all of such taxable year, and for purposes of chapter 24 (relating to wage withholding) for payments of wages made during such taxable year.",
+          "quote_sha256": "7857c77f24c7e453975222f07254c5a33b5d21ce3244e6332d0758d2fe1415ec",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added verified federal immigration-tax, SSN/ITIN eligibility, ODC fallback, ITIN expiry, and tax residency rules from official primary sources."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "partial-year arrival without election is dual-status",
+      "on": "2026-12-31",
+      "facts": {
+        "resident_alien_during_tax_year": true,
+        "resident_alien_entire_tax_year": false,
+        "section_6013_g_or_h_election_in_effect": false
+      },
+      "expect": true
+    },
+    {
+      "name": "partial-year arrival with section 6013(h) election is not dual-status",
+      "on": "2026-12-31",
+      "facts": {
+        "resident_alien_during_tax_year": true,
+        "resident_alien_entire_tax_year": false,
+        "section_6013_g_or_h_election_in_effect": true
+      },
+      "expect": false
+    },
+    {
+      "name": "full-year resident is not dual-status",
+      "on": "2026-12-31",
+      "facts": {
+        "resident_alien_during_tax_year": true,
+        "resident_alien_entire_tax_year": true,
+        "section_6013_g_or_h_election_in_effect": false
+      },
+      "expect": false
+    },
+    {
+      "name": "full-year nonresident is not dual-status",
+      "on": "2026-12-31",
+      "facts": {
+        "resident_alien_during_tax_year": false,
+        "resident_alien_entire_tax_year": false,
+        "section_6013_g_or_h_election_in_effect": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/tax-credits/federal-tax-residency-dual-status-year.json",
+      "locator": "authored 2027-01-01 from 26 U.S.C. 7701(b)(2) and 6013(h)"
+    }
+  ]
+}

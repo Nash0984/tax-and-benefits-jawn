@@ -75,6 +75,26 @@
       "notes": "Value is true when the variance is excluded from the error analysis. An appropriate Federal source verifies income it pays directly, expenses it bills directly, or circumstances it defines. Timely means the most current information available at the worker's action."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.info_from_appropriate_federal_source": true,
+        "v.correctly_processed_timely": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.info_from_appropriate_federal_source does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.info_from_appropriate_federal_source": false,
+        "v.correctly_processed_timely": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

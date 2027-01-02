@@ -82,6 +82,26 @@
       "notes": "Michigan's Healthy Michigan Plan covers adults ages 19-64 at or below 133% FPL, plus the federal 5-point disregard. The Michigan program and CMS report identify April 1, 2014 as the expansion start date."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

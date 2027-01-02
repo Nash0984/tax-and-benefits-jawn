@@ -66,6 +66,24 @@
       "notes": "New Hampshire Family Assistance (TANF) conforms to the federal 60-month lifetime limit. N.H. Rev. Stat. Sec. 167:82 applies the federal ceiling (42 USC 608(a)(7)). New Hampshire does not impose a shorter state time limit. Countable months tracked in NH DHHS EASY system. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Months count from October 1, 1996."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (nhFamilyAssistCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "nhFamilyAssistCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (nhFamilyAssistCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "nhFamilyAssistCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

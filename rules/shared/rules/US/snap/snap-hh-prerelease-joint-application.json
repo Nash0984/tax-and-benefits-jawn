@@ -75,6 +75,26 @@
       "notes": "Certified under 273.1(e), 273.2(c),(g),(i),(j),(k) and 273.10(a) as appropriate."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "resident_of_public_institution": true,
+        "applied_ssi_prerelease_program": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when resident_of_public_institution does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "resident_of_public_institution": false,
+        "applied_ssi_prerelease_program": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

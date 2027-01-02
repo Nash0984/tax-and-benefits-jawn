@@ -91,6 +91,26 @@
       "notes": "Utah SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome <= 130 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Applies to households without an elderly or disabled member. Agencies had to use this test from October 1, 1981."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 130*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 130000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 130*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 130001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

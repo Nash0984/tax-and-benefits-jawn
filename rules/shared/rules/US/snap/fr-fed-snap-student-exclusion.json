@@ -81,6 +81,24 @@
       "notes": "Students enrolled at least half-time in an institution of higher education are ineligible for SNAP unless they qualify for a statutory exemption under 7 CFR Sec. 273.5(b) (e.g., working >=20 hours/week, caring for a dependent child under age 6, receiving TANF or general assistance, or physically or mentally unfit for employment). The Boolean predicate Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The same student rule covered ages 18 to 60 before February 1, 1992."
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when studentEnrolled is false",
+      "on": "2026-12-15",
+      "facts": {
+        "studentEnrolled": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when studentEnrolled is true",
+      "on": "2026-12-15",
+      "facts": {
+        "studentEnrolled": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

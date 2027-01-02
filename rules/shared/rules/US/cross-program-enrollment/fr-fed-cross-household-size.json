@@ -57,6 +57,24 @@
       "notes": "Bounds check ensuring the MAGI household size is at least 1. Household size determines the FPL table row used for all percentage computations. Statutory anchor: 42 CFR Sec. 435.603(f) (MAGI household composition rules). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (household_size >= 1)",
+      "on": "2026-12-15",
+      "facts": {
+        "household_size": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (household_size >= 1)",
+      "on": "2026-12-15",
+      "facts": {
+        "household_size": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

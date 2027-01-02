@@ -5,7 +5,7 @@
     "fr_ga_snap_net_100fpl"
   ],
   "title": "Georgia SNAP net income test: at or under 100 percent of poverty, unless the household is categorically eligible",
-  "statement": "Georgia SNAP net income test: at or under 100 percent of poverty, unless the household is categorically eligible",
+  "statement": "Georgia SNAP net income test: at or under 100 percent of poverty. A categorically eligible household of 1 or 2 passes without it and gets the minimum benefit; from 3 people a categorically eligible household must pass it to get a payment.",
   "program": "snap",
   "jurisdiction": "GA",
   "kind": "test",
@@ -24,12 +24,17 @@
     {
       "fact": "snap_categorically_eligible",
       "unit": "bool"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "1985-12-23"
+        "from": "1985-12-23",
+        "to": "2024-12-31"
       },
       "status": "active",
       "logic": {
@@ -98,18 +103,101 @@
       },
       "title": "Georgia SNAP net income test: at or under 100 percent of poverty, unless the household is categorically eligible",
       "notes": "Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Before December 23, 1985 every household had to meet the net income test. Since then households whose members all get cash aid or SSI, and later others an agency makes categorically eligible, do not."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "net_monthly_income"
+                },
+                {
+                  "fact": "federal_poverty_level"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "snap_categorically_eligible"
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "household_size"
+                    },
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Georgia DFCS, SNAP Policy Manual 3210, Categorical Eligibility (effective January 2025)",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/snap/3210",
+          "locator": "Benefit Allotment Levels TANF/SSI and TCOS",
+          "quote": "Categorically eligible AUs of three or more individuals whose income is above the net income limit will not receive benefits.",
+          "quote_sha256": "456b4354b2cfb659c138c2a3129f8cdc4eda7d087576242d2847586429a7a822",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "Georgia DFCS, SNAP Policy Manual 3210, Categorical Eligibility (effective January 2025)",
+          "role": "implements",
+          "url": "https://pamms.dhs.ga.gov/dfcs/snap/3210",
+          "locator": "Basic Considerations",
+          "quote": "Categorically eligible one and two member AUs will receive the minimum benefit allotment even if their income is over the net income limit.",
+          "quote_sha256": "e0a0786bcc450c02eda58e60eb5ac9baa1933a3ee1a55eb4503194aa304275b8",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "Georgia denies categorically eligible households of three or more over the net limit and gives households of one or two the minimum benefit."
+      },
+      "notes": "The version starts when manual 3210 took effect (January 2025). It was not checked whether earlier manuals said the same."
     }
   ],
   "tests": [
     {
-      "name": "Categorically eligible, net income over the limit: passes",
+      "name": "Before the agency's rule: categorically eligible household passes",
+      "on": "2020-01-01",
+      "facts": {
+        "snap_categorically_eligible": true,
+        "net_monthly_income": 200000,
+        "federal_poverty_level": 133000,
+        "household_size": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Categorically eligible household of 3, net income over the limit: fails",
       "on": "2026-12-01",
       "facts": {
         "snap_categorically_eligible": true,
         "net_monthly_income": 200000,
-        "federal_poverty_level": 133000
+        "federal_poverty_level": 133000,
+        "household_size": 3
       },
-      "expect": true
+      "expect": false
     },
     {
       "name": "Not categorically eligible, net income over the limit: fails",
@@ -117,9 +205,32 @@
       "facts": {
         "snap_categorically_eligible": false,
         "net_monthly_income": 200000,
-        "federal_poverty_level": 133000
+        "federal_poverty_level": 133000,
+        "household_size": 3
       },
       "expect": false
+    },
+    {
+      "name": "Categorically eligible household of 2, net income over the limit: passes (minimum benefit)",
+      "on": "2026-12-01",
+      "facts": {
+        "snap_categorically_eligible": true,
+        "net_monthly_income": 200000,
+        "federal_poverty_level": 180400,
+        "household_size": 2
+      },
+      "expect": true
+    },
+    {
+      "name": "Household of 4, net income at the limit: passes",
+      "on": "2026-12-01",
+      "facts": {
+        "snap_categorically_eligible": false,
+        "net_monthly_income": 275000,
+        "federal_poverty_level": 275000,
+        "household_size": 4
+      },
+      "expect": true
     }
   ],
   "origin": [

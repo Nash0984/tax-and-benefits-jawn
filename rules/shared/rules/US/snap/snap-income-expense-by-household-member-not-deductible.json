@@ -75,6 +75,26 @@
       "notes": "No dependent care deduction when a household member provides the care or compensation is in kind."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "exp.provider_outside_household": true,
+        "exp.paid_in_money": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when exp.provider_outside_household does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "exp.provider_outside_household": false,
+        "exp.paid_in_money": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

@@ -75,6 +75,26 @@
       "notes": "Value is true when the variance is excluded from the error analysis."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.element_is_child_support_deduction": true,
+        "v.from_unreported_change_after_certification": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.element_is_child_support_deduction does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.element_is_child_support_deduction": false,
+        "v.from_unreported_change_after_certification": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

@@ -68,6 +68,24 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation. "
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when m.commercial_boarding_house_resident is false",
+      "on": "2026-12-15",
+      "facts": {
+        "m.commercial_boarding_house_resident": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when m.commercial_boarding_house_resident is true",
+      "on": "2026-12-15",
+      "facts": {
+        "m.commercial_boarding_house_resident": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

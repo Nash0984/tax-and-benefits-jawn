@@ -91,6 +91,26 @@
       "notes": "Indiana SNAP net monthly income (after all allowable deductions) must not exceed 100% of the Federal Poverty Level. Indiana applies the standard federal net income test. Integer cross-multiply per ADR-006: 100 x monthlyNetIncome <= 100 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedInZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Categorically eligible households do not have to meet this test. A net test also existed before October 1981."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*net_monthly_income <= 100*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "net_monthly_income": 100000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*net_monthly_income <= 100*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "net_monthly_income": 100001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

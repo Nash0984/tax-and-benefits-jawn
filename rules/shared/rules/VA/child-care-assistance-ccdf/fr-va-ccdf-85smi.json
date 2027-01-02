@@ -92,6 +92,26 @@
       "notes": "Virginia Child Care Subsidy Program (CCDF): household gross monthly income must not exceed 85% of the CY2025 Virginia State Median Income (SMI) for the household size. Virginia uses the federal ceiling (85% SMI per 45 CFR 98.20). Virginia SMI is approximately 19% above the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_VA). The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 85 x stateMedianIncome. Activity requirement: employment, job search, education, or training (22 VAC 40-880-70). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by August 5, 2025; the true start is not shown and may be earlier. It was also in use for applications from March 18, 2021 to July 31, 2021."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 85*stateMedianIncome)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 85000,
+        "stateMedianIncome": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 85*stateMedianIncome)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 85001,
+        "stateMedianIncome": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

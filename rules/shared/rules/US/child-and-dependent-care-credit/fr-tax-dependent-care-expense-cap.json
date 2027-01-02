@@ -167,6 +167,56 @@
       "notes": "Workbook source file: federal-baseline.rules.ts. $6,000 for two or more qualifying persons again after the one year increase for 2021."
     }
   ],
+  "tests": [
+    {
+      "name": "Child and Dependent Care Credit Expense Cap - Two-or-More Qualifying Individuals (IRC Sec.: met on 2003-01-01",
+      "on": "2003-01-01",
+      "facts": {
+        "qualifiedDependentCareExpenses": 600000
+      },
+      "expect": true
+    },
+    {
+      "name": "Child and Dependent Care Credit Expense Cap - Two-or-More Qualifying Individuals (IRC Sec.: not met on 2003-01-01",
+      "on": "2003-01-01",
+      "facts": {
+        "qualifiedDependentCareExpenses": 600001
+      },
+      "expect": false
+    },
+    {
+      "name": "Child and Dependent Care Credit Expense Cap - Two-or-More Qualifying Individuals (IRC Sec.: met on 2021-01-01",
+      "on": "2021-01-01",
+      "facts": {
+        "qualifiedDependentCareExpenses": 1600000
+      },
+      "expect": true
+    },
+    {
+      "name": "Child and Dependent Care Credit Expense Cap - Two-or-More Qualifying Individuals (IRC Sec.: not met on 2021-01-01",
+      "on": "2021-01-01",
+      "facts": {
+        "qualifiedDependentCareExpenses": 1600001
+      },
+      "expect": false
+    },
+    {
+      "name": "Child and Dependent Care Credit Expense Cap - Two-or-More Qualifying Individuals (IRC Sec.: met on 2022-01-01",
+      "on": "2022-01-01",
+      "facts": {
+        "qualifiedDependentCareExpenses": 600000
+      },
+      "expect": true
+    },
+    {
+      "name": "Child and Dependent Care Credit Expense Cap - Two-or-More Qualifying Individuals (IRC Sec.: not met on 2022-01-01",
+      "on": "2022-01-01",
+      "facts": {
+        "qualifiedDependentCareExpenses": 600001
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -75,6 +75,24 @@
       "notes": "Lifetime Learning Credit: the filer must have paid at least $1 in qualified tuition and related expenses at an eligible educational institution during the tax year. Unlike the AOC, the LLC applies to any year of post-secondary education and to courses taken to acquire or improve job skills (IRC Sec. 25A(c)(1)). Variable: qualifiedEducationExpenses (cents integer, lowercased from QualifiedEducationExpenses predicate asserted by createTaxAssertions). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The credit has been a percent of qualified expenses paid after June 30, 1998, so some expense is needed."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (qualifiedEducationExpenses > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "qualifiedEducationExpenses": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (qualifiedEducationExpenses > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "qualifiedEducationExpenses": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -75,6 +75,24 @@
       "notes": "Chicago CityKey: the applicant must be a current City of Chicago resident (isChicagoResident = true). CityKey is available to all residents regardless of immigration status, housing status, or criminal record history. MCC Sec. 2-176-040, Ord. O2017-1950 (Chicago City Council, April 19, 2017, p. 46765). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Chicago residency has been needed since people could first apply, April 26, 2018. The ordinance passed on April 19, 2017."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (isChicagoResident == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isChicagoResident": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (isChicagoResident == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isChicagoResident": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

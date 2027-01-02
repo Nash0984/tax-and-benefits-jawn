@@ -90,6 +90,26 @@
       "notes": "The federal adult group covers individuals ages 19-64 at or below 133% FPL, with a 5-point disregard applied when required by 42 CFR 435.603(d)(4), for an effective 138% threshold. The adult group and disregard both have a January 1, 2014 effective date. Non-MAGI pathways are governed by separate rules."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

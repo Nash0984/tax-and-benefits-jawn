@@ -17,7 +17,7 @@
     {
       "effective": {
         "from": "2026-10-01",
-        "to": "2027-09-30"
+        "to": "2026-12-11"
       },
       "status": "active",
       "value": "2026-12-31 (Consolidated Appropriations Act, 2026, P.L. 119-75, enacted 2026-02-03)",
@@ -41,6 +41,57 @@
       },
       "title": "TANF funding authority end date under latest extension",
       "notes": "Secondary source (CRS) read; public law text not fetched. Prior extensions: P.L. 118-158 to 2025-03-14; P.L. 119-4 to 2025-09-30; P.L. 119-37 to 2026-01-30. Recheck: a new extension is needed before 2026-12-31. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: CRS R44668, TANF Block Grant Legislative History (2026-02-10 version)."
+    },
+    {
+      "effective": {
+        "from": "2026-12-12",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": "2027-03-19 (Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027, P.L. 119-163, enacted 2026-12-12)",
+      "legal_basis": [
+        {
+          "citation": "P.L. 119-163, Division A, sec. 101(4), adding sec. 169 to Division A of P.L. 119-103",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm",
+          "quote": "Activities authorized by part A of title IV (other than under section 403(c) or 418) and section 1108(b) of the Social Security Act shall continue through the date specified in section 106(3), in the manner authorized for fiscal year 2026",
+          "quote_sha256": "798e470166bcf45ecbb21c73f6b532bd4f5455e6a3bd2291ace567945d76037b",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "P.L. 119-163, Division A, sec. 101(1), amending sec. 106(3) of Division A of P.L. 119-103",
+          "role": "implements",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm",
+          "quote": "by striking the date specified in section 106(3) and inserting ``March 19, 2027''",
+          "quote_sha256": "712db724a8c24ab70fab326b0417e45e246d4ef89379538c93774747163aeddb",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "P.L. 119-163, signed December 12, 2026, continues TANF through March 19, 2027, so the December 31, 2026 end date no longer applies."
+      },
+      "title": "TANF funding authority end date under latest extension",
+      "notes": "Section 169 ties the TANF extension to the end date in section 106(3) of the continuing resolution, which section 101(1) set at March 19, 2027. Recheck before March 19, 2027: a new extension or full-year law is needed."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Before P.L. 119-163",
+      "on": "2026-11-01",
+      "facts": {},
+      "expect": "2026-12-31 (Consolidated Appropriations Act, 2026, P.L. 119-75, enacted 2026-02-03)"
+    },
+    {
+      "name": "After P.L. 119-163",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": "2027-03-19 (Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027, P.L. 119-163, enacted 2026-12-12)"
     }
   ],
   "origin": [

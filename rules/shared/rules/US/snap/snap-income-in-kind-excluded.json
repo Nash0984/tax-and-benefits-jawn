@@ -68,6 +68,24 @@
       "notes": "Vendor payments are counted or excluded by type; PA vendor payments count unless for medical, child care, energy, migrant emergency, housing authority, or emergency and special assistance."
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when payable_in_money_directly_to_household is false",
+      "on": "2026-12-15",
+      "facts": {
+        "payable_in_money_directly_to_household": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when payable_in_money_directly_to_household is true",
+      "on": "2026-12-15",
+      "facts": {
+        "payable_in_money_directly_to_household": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

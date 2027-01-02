@@ -82,6 +82,28 @@
       "notes": "Value is true when the variance is excluded from the error analysis."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.based_on_save_verification": true,
+        "v.state_used_save_properly": true,
+        "v.state_gave_name_status_and_verification_number_or_g845": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.based_on_save_verification does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.based_on_save_verification": false,
+        "v.state_used_save_properly": true,
+        "v.state_gave_name_status_and_verification_number_or_g845": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

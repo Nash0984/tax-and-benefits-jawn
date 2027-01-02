@@ -80,6 +80,35 @@
       "notes": "Pennsylvania WIC Policy 3.06, Section C.5.h, lists SNAP, MA, LIHEAP, and TANF as adjunctive income-eligibility pathways and expressly excludes CHIP. Section C.5.i requires traditional income screening when the applicant is not adjunctively income eligible or adjunct eligibility cannot be substantiated. This record checks the implication CHIP enrollment -> independently established traditional WIC income eligibility; it does not grant eligibility based on CHIP. The wicIncomeEligible input must be based on traditional income-screening evidence and must not be set true because chipEnrolled is true. Passing this check does not determine overall WIC eligibility, categorical eligibility, or nutritional risk. June 23, 2025 is the effective date of the policy version that holds this sentence. An earlier version may have said the same."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (chipEnrolled) and wicIncomeEligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "chipEnrolled": true,
+        "wicIncomeEligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (chipEnrolled) and wicIncomeEligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "chipEnrolled": true,
+        "wicIncomeEligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (chipEnrolled)",
+      "on": "2026-12-15",
+      "facts": {
+        "chipEnrolled": false,
+        "wicIncomeEligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

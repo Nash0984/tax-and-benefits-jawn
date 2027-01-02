@@ -58,6 +58,24 @@
       "notes": "P.L. 119-21 Sec. 10104 (One Big Beautiful Bill Act, enacted July 4, 2025) amends 7 U.S.C. Sec. 2014(e)(6) to prohibit internet connection fees from the excess shelter expense deduction. Because the Standard Utility Allowance (SUA) is a standardised method for computing the utility component of that same shelter deduction under 7 CFR 273.9(d)(6), the Sec. 10104 prohibition applies to SUA amounts and SUA-triggering criteria by statutory construction. The Nov 2024 FNS Final Rule (89 FR 90812) had briefly designated internet as an allowable SUA component; Sec. 10104 reversed this before the Oct 1, 2025 compliance date. FNS FY2026 SUA guidance (Aug 2025) omits the internet allowance entirely. Z3 formal invariant: suaInternetFeeIncluded must equal false. Note: Prior docs incorrectly attributed this to Sec. 10106; the correct section is Sec. 10104. Citation: 7 U.S.C. Sec. 2014(e)(6) as amended; P.L. 119-21 Sec. 10104; 7 CFR 273.9(d)(6); FNS OBBBA Memo https://www.fns.usda.gov/snap/obbb-implementation (Sep 4, 2025, updated Feb 25, 2026); FNS FY2026 SUA guidance https://www.fns.usda.gov/snap/admin/sua-fy26. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (suaInternetFeeIncluded == False)",
+      "on": "2026-12-15",
+      "facts": {
+        "suaInternetFeeIncluded": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (suaInternetFeeIncluded == False)",
+      "on": "2026-12-15",
+      "facts": {
+        "suaInternetFeeIncluded": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

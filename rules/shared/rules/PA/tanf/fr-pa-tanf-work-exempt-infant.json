@@ -85,6 +85,26 @@
       "notes": "Pennsylvania Cash Assistance exempts a parent or caretaker from RESET work requirements when caring for a child under 12 months of age (55 Pa. Code Sec. 165.43(c)(4)). PA allows this exemption for no more than 12 cumulative months per child. Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Pennsylvania Cash Assistance - Work Exemption: Caretaker of Child Under 12 Months (55 Pa. : met on 1997-03-03",
+      "on": "1997-03-03",
+      "facts": {
+        "infantAgeMonths": 11,
+        "workParticipationExempt": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania Cash Assistance - Work Exemption: Caretaker of Child Under 12 Months (55 Pa. : not met on 1997-03-03",
+      "on": "1997-03-03",
+      "facts": {
+        "infantAgeMonths": 11,
+        "workParticipationExempt": 2
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -58,6 +58,24 @@
       "notes": "New Jersey WorkFirst NJ (TANF) conforms to the federal 60-month lifetime limit. N.J.S.A. 44:10-54 applies the federal ceiling (42 USC 608(a)(7)). Countable WorkFirst NJ months are tracked in NJ SPIRIT (NJDHS eligibility system). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Months count from April 2, 1997."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (workFirstNjCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "workFirstNjCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (workFirstNjCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "workFirstNjCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

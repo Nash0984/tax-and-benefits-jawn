@@ -1,0 +1,163 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.qualifies-zero-installment-setup-fee.us",
+  "title": "Qualifies for zero IRS installment agreement setup fee",
+  "description": "Checks whether a taxpayer qualifies for an upfront zero-dollar IRS installment agreement setup fee under 26 U.S.C. 6159(f)(2).",
+  "statement": "A taxpayer qualifies for no upfront installment agreement fee when adjusted gross income does not exceed 250 percent of the applicable federal poverty level and either the unconditional waiver under H.R. 11373 section 2107 is in effect or the taxpayer elects electronic debit payment.",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents",
+      "description": "Most recent available adjusted gross income for the tax unit, in cents."
+    },
+    {
+      "fact": "annual_federal_poverty_level",
+      "unit": "cents",
+      "description": "Applicable annual federal poverty level for the tax unit size, in cents."
+    },
+    {
+      "fact": "installment_agreement_direct_debit_elected",
+      "unit": "bool",
+      "description": "True when the taxpayer agrees to make installment agreement payments by electronic payment through a debit instrument."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "adjusted_gross_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "vita.installment-agreement-fee-waiver-fpl-percent.us"
+                    },
+                    {
+                      "fact": "annual_federal_poverty_level"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "ref": "vita.installment-agreement-unconditional-fee-waiver-active.us"
+                },
+                {
+                  "fact": "installment_agreement_direct_debit_elected"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6159(f)(2)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6159/",
+          "locator": "26 U.S.C. 6159(f)(2)"
+        },
+        {
+          "citation": "26 U.S.C. 6159(f)(2), as amended by H.R. 11373, sec. 2107(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2107(a)",
+          "quote": "No fee shall be imposed on an installment agreement under this section in the case of any taxpayer with an adjusted gross income, as determined for the most recent year for which such information is available, which does not exceed 250 percent of the applicable poverty level (as determined by the Secretary).",
+          "quote_sha256": "0bed657a09de598084863749c41d55a31da54729512c85b84d9c98526edb9434",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2107(b)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2107(b)",
+          "quote": "The amendment made by this section shall apply to installment agreements entered into after the date which is 12 months after the date of enactment of this Act.",
+          "quote_sha256": "9dbba41a8296fd6a4880f1c6de181962045e32aaa6c7dafc0461b5f2b7e89907",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "notes": "Uses exact integer cross-multiplication (100 * AGI <= FPL_PCT * FPL) to avoid rounding ambiguity. This rule evaluates the upfront fee waiver under 26 U.S.C. 6159(f)(2)(A) before 2027-12-29 and does not model the completion reimbursement under prior 6159(f)(2)(B)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "At 250 percent FPL without direct debit before sec. 2107 effective date",
+      "on": "2027-12-28",
+      "facts": {
+        "adjusted_gross_income": 3912500,
+        "annual_federal_poverty_level": 1565000,
+        "installment_agreement_direct_debit_elected": false
+      },
+      "expect": false
+    },
+    {
+      "name": "At 250 percent FPL with direct debit before sec. 2107 effective date",
+      "on": "2027-12-28",
+      "facts": {
+        "adjusted_gross_income": 3912500,
+        "annual_federal_poverty_level": 1565000,
+        "installment_agreement_direct_debit_elected": true
+      },
+      "expect": true
+    },
+    {
+      "name": "At 250 percent FPL without direct debit once sec. 2107 takes effect",
+      "on": "2027-12-29",
+      "facts": {
+        "adjusted_gross_income": 3912500,
+        "annual_federal_poverty_level": 1565000,
+        "installment_agreement_direct_debit_elected": false
+      },
+      "expect": true
+    },
+    {
+      "name": "One cent above 250 percent FPL with direct debit on 2027-12-29",
+      "on": "2027-12-29",
+      "facts": {
+        "adjusted_gross_income": 3912501,
+        "annual_federal_poverty_level": 1565000,
+        "installment_agreement_direct_debit_elected": true
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-qualifies-zero-installment-setup-fee-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2107"
+    }
+  ]
+}

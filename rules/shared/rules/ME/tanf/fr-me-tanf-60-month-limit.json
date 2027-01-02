@@ -67,6 +67,24 @@
       "notes": "Maine ASPIRE/TANF conforms to the federal 60-month lifetime limit. 22 M.R.S. Sec. 3769 applies the federal ceiling (42 USC 608(a)(7)). Maine does not impose a shorter state time limit. Countable months tracked in Maine DHHS ACES. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Maine paid past 60 months until this law; months count back to June 1, 1997."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (meAspireCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "meAspireCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (meAspireCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "meAspireCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

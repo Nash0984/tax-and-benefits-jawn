@@ -93,6 +93,26 @@
       "notes": "Massachusetts MassHealth (CHIP) covers children under 19 in households with income up to 300% of the Federal Poverty Level per the Massachusetts CHIP State Plan. MassHealth integrates Medicaid and CHIP as a unified program. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 300 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Limit for children under 19 through CHIP. The percent does not include the 5 point disregard (305 percent with it)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 300*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 300000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 300*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 300001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

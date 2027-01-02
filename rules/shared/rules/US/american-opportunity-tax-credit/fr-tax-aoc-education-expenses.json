@@ -40,7 +40,7 @@
         {
           "citation": "26 U.S.C. 25A(b)(1)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+          "url": "https://uscode.house.gov/us/usc/t26/s25A/",
           "locator": "(b)(1)(A)",
           "quote": "(A) 100 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished to the eligible student during any academic period beginning in such taxable year) as does not exceed $2,000,",
           "quote_sha256": "d48ee037cdc0ca41a5eba6370be7d86bbdea0f015b001fa3bf67f01044d40d7d",
@@ -49,7 +49,7 @@
         {
           "citation": "Note under 26 U.S.C. 25A",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+          "url": "https://uscode.house.gov/us/usc/t26/s25A/",
           "locator": "Effective Date of 2009 Amendment",
           "quote": "Amendment by Pub. L. 111–5 applicable to taxable years beginning after Dec. 31, 2008,",
           "quote_sha256": "2a9ef6e0d03d4554de7c6c7bb0bae131491030970c68559e2d0bc4deb06362f1",
@@ -58,7 +58,7 @@
         {
           "citation": "IRC Sec. 25A(b)(1)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm",
+          "url": "https://uscode.house.gov/us/usc/t26/s25A/",
           "quote": "(A) 100 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year (for education furnished to the eligible student during any academic period beginning in such taxable year) as does not exceed $2,000, plus (B) 25 percent of such expenses so paid as exceeds $2,000 but does not exceed $4,000.",
           "quote_sha256": "096d97b7460323c51783173b9d460b07f4ec6e2f151333cc9aeea7b34d9537f4"
         }
@@ -74,6 +74,24 @@
       },
       "title": "American Opportunity Credit Qualified Education Expenses > 0 (IRC Sec. 25A(b)(1))",
       "notes": "American Opportunity Credit: the filer must have paid at least $1 in qualified higher education expenses during the tax year (tuition and required enrollment fees at an eligible educational institution; room, board, insurance, and personal expenses excluded per IRC Sec. 25A(g)(2)). Variable: qualifiedEducationExpenses (cents integer, lowercased from QualifiedEducationExpenses predicate asserted by createTaxAssertions). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The American Opportunity Credit has been a percent of qualified expenses paid since taxable year 2009, so some expense is needed."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Meets condition (qualifiedEducationExpenses > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "qualifiedEducationExpenses": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (qualifiedEducationExpenses > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "qualifiedEducationExpenses": 0
+      },
+      "expect": false
     }
   ],
   "origin": [

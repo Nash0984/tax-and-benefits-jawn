@@ -74,6 +74,24 @@
       "notes": "Pennsylvania Cash Assistance (TANF) limits countable resources to $1,000 (100,000 cents) per assistance unit. Countable resources include liquid assets (checking, savings) and non-exempt personal property; one vehicle is excluded; real property used as primary residence is excluded. Source: 55 Pa. Code Sec. 177.23 (PA DHS resource policy). ADR-006 integer mandate: 100,000 cents = $1,000. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The $1,000 limit is older than the present program and carried over into it."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (paCaCountableResources <= 100000)",
+      "on": "2026-12-15",
+      "facts": {
+        "paCaCountableResources": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (paCaCountableResources <= 100000)",
+      "on": "2026-12-15",
+      "facts": {
+        "paCaCountableResources": 100001
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

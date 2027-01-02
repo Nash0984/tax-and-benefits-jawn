@@ -1,0 +1,499 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-co-snap-financial-work-eligibility",
+  "title": "Colorado SNAP financial and work eligibility screen",
+  "statement": "Colorado SNAP financial and work eligibility screen",
+  "program": "snap",
+  "jurisdiction": "CO",
+  "kind": "gate",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "alaska_utility_area",
+      "unit": "code"
+    },
+    {
+      "fact": "all_members_abawd_eligible",
+      "unit": "bool"
+    },
+    {
+      "fact": "all_members_general_work_eligible",
+      "unit": "bool"
+    },
+    {
+      "fact": "all_members_student_eligible",
+      "unit": "bool"
+    },
+    {
+      "fact": "cat",
+      "unit": "bool"
+    },
+    {
+      "fact": "child",
+      "unit": "cents"
+    },
+    {
+      "fact": "countable_resources",
+      "unit": "cents"
+    },
+    {
+      "fact": "depcare",
+      "unit": "cents"
+    },
+    {
+      "fact": "earned",
+      "unit": "cents"
+    },
+    {
+      "fact": "ed",
+      "unit": "bool"
+    },
+    {
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "hh",
+      "unit": "count"
+    },
+    {
+      "fact": "homeless",
+      "unit": "bool"
+    },
+    {
+      "fact": "homeless_actual",
+      "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    },
+    {
+      "fact": "lives_in_nassau_or_suffolk",
+      "unit": "bool"
+    },
+    {
+      "fact": "medical",
+      "unit": "cents"
+    },
+    {
+      "fact": "rent",
+      "unit": "cents"
+    },
+    {
+      "fact": "snap_utility_allowance_kind",
+      "unit": "code"
+    },
+    {
+      "fact": "unearned",
+      "unit": "cents"
+    },
+    {
+      "fact": "util",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "jurisdiction_code"
+                },
+                "CO"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "gross_monthly_income"
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "fact": "earned"
+                    },
+                    {
+                      "fact": "unearned"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "cat"
+                },
+                {
+                  "ref": "fr-co-snap-bbce-200fpl"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "cat"
+                    },
+                    {
+                      "ref": "fr-co-snap-resource-waived-bbce"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "countable_resources"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "fact": "ed"
+                        },
+                        {
+                          "ref": "snap.param.resource-limit-ed"
+                        },
+                        {
+                          "ref": "snap.param.resource-limit"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "util"
+                },
+                {
+                  "ref": "snap.standard-utility-allowance"
+                }
+              ]
+            },
+            {
+              "ref": "snap.eligible"
+            },
+            {
+              "fact": "all_members_abawd_eligible"
+            },
+            {
+              "fact": "all_members_general_work_eligible"
+            },
+            {
+              "fact": "all_members_student_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "10 CCR 2506-1, Section 4.206, emergency rule, tracking number 2018-00203",
+          "role": "sets",
+          "url": "https://coloradosos.gov/CCR/Upload/AGORequestEmergency/BasisAndPurposeAttachment2018-00203.pdf",
+          "locator": "4.206, Expanded Categorical Eligibility",
+          "quote": "Households with a combined gross income at or below two hundred percent (200%) of the federal poverty level.",
+          "quote_sha256": "27aab88532dee16219d7ef8aed34ac9bd44900e2a1d66f49110d5ba74824e00d",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Colorado Secretary of State, eDocket 2018-00203",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/eDocketDetails.do?trackingNum=2018-00203",
+          "locator": "Adopted rule",
+          "quote": "Effective Date |06/01/2018",
+          "quote_sha256": "33acd19d8c16c6e17b5397326ad31ffe20bd8b72a5067fb659f41ecdb9e42596",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, Characteristics of SNAP Households: Fiscal Year 2018",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/Characteristics2018.pdf",
+          "locator": "Program changes since the previous fiscal year",
+          "quote": "Colorado and West Virginia both increased the gross income limit for their BBCE policies, effective June 2018, from 130 percent of the Federal poverty guidelines to 200 percent of the Federal poverty guidelines.",
+          "quote_sha256": "fc2231b4c780ba7129a37387c233c912b593e6083f5c0809b5207129340355fe",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "locator": "States chart, row Colorado",
+          "quote": "|Colorado |All households are eligible (notice on application) |No limit on assets |200% |",
+          "quote_sha256": "c367e572d0d1fd7d164c8c1e4f9544bb0b55bb07d30bac0ae4d3571c8cbd2818",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Colorado, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date March 01, 2011 Eligibility Criteria Households with gross income less than or equal to 130 percent of the FPL and with net income less than or equal to 100 percent of the FPL. Households in which any members are elderly or disabled with gross income less than or equal to 200 percent of the FPL and with net income less than or equal to 100 percent of the FPL.",
+          "quote_sha256": "0fabb992d039262bab6ee50dc3ebfedfd96f7346a6827207a64a373ad86e9114",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
+          "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Section IV.C, Broad-Based Categorical Eligibility",
+          "quote": "38 States have no asset test. Only Idaho, Michigan, Nebraska, Pennsylvania, and Texas have an asset test.",
+          "quote_sha256": "3eb8cdfc39d6383cdcf01f8d0e43a2dd44e1784258fed5902d8e09303597d786",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNS, Broad-Based Categorical Eligibility, States chart",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+        },
+        {
+          "citation": "7 CFR 273.8(a)-(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.8",
+          "quote": "Households which are categorically eligible as defined in § 273.2(j)(2) or 273.2(j)(4) do not have to meet the resource limits or definitions in this section.",
+          "quote_sha256": "a1d0a1b178d05cfe8b4a0a6747ea02a53e1082144696289c7be0f6f9dea50231"
+        },
+        {
+          "citation": "7 CFR 273.9(d); 7 CFR 273.10",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9"
+        },
+        {
+          "citation": "7 U.S.C. 2015(o); 7 CFR 273.24",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015"
+        },
+        {
+          "citation": "7 U.S.C. 2015(d)(1)-(2); 7 CFR 273.7",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.7"
+        },
+        {
+          "citation": "7 U.S.C. 2015(e); 7 CFR 273.5",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.5"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Composed from active, dated Colorado and federal rule records in this rule library",
+        "verified_at": "2026-12-31"
+      },
+      "notes": "Partial rules-engine screen for Colorado SNAP, October 1, 2026 through September 30, 2027. Composes fr-co-snap-bbce-200fpl (200% FPL BBCE gross income), fr-co-snap-resource-waived-bbce (state resource treatment), snap.standard-utility-allowance pinned to jurisdiction_code=CO, snap.eligible (federal worksheet and deductions), and federal resource limits ($3,000 / $4,750 for elderly or disabled) for non-BBCE households. With a roster, evaluates snap.elig.member.abawd-ok, snap.elig.member.work-requirements-ok, and snap.elig.member.student-ok per member; without a roster, callers supply all_members_abawd_eligible, all_members_general_work_eligible, and all_members_student_eligible. Does not determine citizenship/immigration, residency, state-specific ABAWD county waivers, application verification, or all regulatory exemptions.",
+      "change": {
+        "by": "Antigravity proposer session, 2026-12-31",
+        "at": "2026-12-31",
+        "reason": "Composed CO SNAP FY2027 financial, BBCE, resource, standard-utility-allowance, and member work/ABAWD/student eligibility screen from active cited state and federal rule records."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "BBCE at or below 200% FPL with Colorado heating-and-cooling SUA and passing member work checks",
+      "on": "2026-12-15",
+      "facts": {
+        "alaska_utility_area": "central",
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "cat": true,
+        "child": 0,
+        "countable_resources": 0,
+        "depcare": 0,
+        "earned": 200000,
+        "ed": false,
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CO",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 0,
+        "rent": 80000,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 0,
+        "util": 61600
+      },
+      "expect": true
+    },
+    {
+      "name": "Above the Colorado 200% FPL BBCE threshold fails the screen",
+      "on": "2026-12-15",
+      "facts": {
+        "alaska_utility_area": "central",
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "cat": false,
+        "child": 0,
+        "countable_resources": 0,
+        "depcare": 0,
+        "earned": 200001,
+        "ed": false,
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200001,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CO",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 0,
+        "rent": 80000,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 0,
+        "util": 61600
+      },
+      "expect": false
+    },
+    {
+      "name": "Above 200% FPL with elderly or disabled member and resources at the $4,750 limit passes",
+      "on": "2026-12-15",
+      "facts": {
+        "alaska_utility_area": "central",
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "cat": false,
+        "child": 0,
+        "countable_resources": 475000,
+        "depcare": 0,
+        "earned": 0,
+        "ed": true,
+        "federal_poverty_level": 133000,
+        "gross_monthly_income": 300000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CO",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 150000,
+        "rent": 250000,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 300000,
+        "util": 61600
+      },
+      "expect": true
+    },
+    {
+      "name": "Above 200% FPL with elderly or disabled member and resources one cent over $4,750 fails",
+      "on": "2026-12-15",
+      "facts": {
+        "alaska_utility_area": "central",
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "cat": false,
+        "child": 0,
+        "countable_resources": 475001,
+        "depcare": 0,
+        "earned": 0,
+        "ed": true,
+        "federal_poverty_level": 133000,
+        "gross_monthly_income": 300000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CO",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 150000,
+        "rent": 250000,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 300000,
+        "util": 61600
+      },
+      "expect": false
+    },
+    {
+      "name": "Fails when at least one household member fails the ABAWD rule",
+      "on": "2026-12-15",
+      "facts": {
+        "alaska_utility_area": "central",
+        "all_members_abawd_eligible": false,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "cat": true,
+        "child": 0,
+        "countable_resources": 0,
+        "depcare": 0,
+        "earned": 200000,
+        "ed": false,
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CO",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 0,
+        "rent": 80000,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 0,
+        "util": 61600
+      },
+      "expect": false
+    },
+    {
+      "name": "Utility amount different from the published Colorado FY2027 SUA fails closed",
+      "on": "2026-12-15",
+      "facts": {
+        "alaska_utility_area": "central",
+        "all_members_abawd_eligible": true,
+        "all_members_general_work_eligible": true,
+        "all_members_student_eligible": true,
+        "cat": true,
+        "child": 0,
+        "countable_resources": 0,
+        "depcare": 0,
+        "earned": 200000,
+        "ed": false,
+        "federal_poverty_level": 100000,
+        "gross_monthly_income": 200000,
+        "hh": 1,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "CO",
+        "lives_in_nassau_or_suffolk": false,
+        "medical": 0,
+        "rent": 80000,
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "unearned": 0,
+        "util": 61601
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Rules Jawn",
+      "path": "rules/CO/snap/fr-co-snap-financial-work-eligibility.json",
+      "locator": "composed from cited active rule records"
+    }
+  ]
+}

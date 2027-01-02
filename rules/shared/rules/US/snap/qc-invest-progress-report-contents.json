@@ -82,6 +82,28 @@
       "notes": "Reports follow the schedule in the approved plan. Plan modifications need prior Department approval. Undocumented funds may be recovered after the State is given a chance to supply documentation; interest applies under 275.23(j)."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.rep_expenditure_detail": true,
+        "v.rep_activity_description": true,
+        "v.rep_effect_on_errors": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.rep_expenditure_detail does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.rep_expenditure_detail": false,
+        "v.rep_activity_description": true,
+        "v.rep_effect_on_errors": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

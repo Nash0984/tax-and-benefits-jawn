@@ -102,6 +102,26 @@
       "notes": "Ohio adopted full ACA Medicaid expansion in 2014 (Ohio Medicaid managed care, Group VIII per 42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)). Adults aged 19-64 are eligible when MAGI does not exceed 138% of the Federal Poverty Level. The 5% income disregard is folded into the 138% threshold per CMS guidance (42 CFR 435.603(d)(3)). Ohio transitioned to managed care delivery for expansion adults under the MyCare Ohio and Medicaid Managed Care Plans. ORC Sec. 5163.02 authorises the Director of Medicaid to implement expansion eligibility. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: oh.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

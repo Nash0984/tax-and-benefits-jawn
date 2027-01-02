@@ -58,6 +58,24 @@
       "notes": "Virginia EITC: adjusted gross income must not exceed the applicable Virginia income ceiling, which follows the federal EITC limits per IRC Sec. 32(b)(2)(A). Highest single-filer ceiling for TY${JURISDICTION_EITC_TAX_YEAR}: $59,899 (3+ qualifying children). Credit is 15% of federal EITC amount; nonrefundable (excess credit is lost). Threshold: ${FEDERAL_EITC_AGI_CEILING_CENTS.toLocaleString()} cents. Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). The row names the constant FEDERAL_EITC_AGI_CEILING_CENTS; its value, 5989900 cents, comes from the workbook tab Superseded EITC TY2024 File, so this version covers tax year 2024. z3Logic uses a template-interpolated constant defined outside db.zip (config/jurisdictionEitcTables.ts) - numeric value not resolvable from this archive Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (adjusted_gross_income <= 5989900)",
+      "on": "2024-01-01",
+      "facts": {
+        "adjusted_gross_income": 5989900
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (adjusted_gross_income <= 5989900)",
+      "on": "2024-01-01",
+      "facts": {
+        "adjusted_gross_income": 5989901
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

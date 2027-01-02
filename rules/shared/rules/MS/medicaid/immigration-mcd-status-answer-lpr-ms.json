@@ -1,0 +1,104 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-lpr.ms",
+  "title": "Mississippi: Medicaid answer for 1 immigration status",
+  "description": "Mississippi answer in Medicaid for the statuses lpr. Any other status takes the federal answer.",
+  "statement": "Mississippi asks green card holders who came on or after August 22, 1996 for 40 qualifying quarters of work, as well as the five-year wait, before full Medicaid, unless an exemption fits them. This answer does not say whether Mississippi pays for anyone else itself. Answer: After five years, only with 40 work quarters. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "MS",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Mississippi Division of Medicaid, Eligibility Policy and Procedures Manual 102.05.05 (effective October 2026)",
+                "role": "sets",
+                "url": "https://www.medicaid.ms.gov/sites/dom/files/Eligibility%20Manual/Chapter%20102%20Nonfinancial%20October2026.pdf",
+                "quote": "At the end of the 5-year disqualification period an alien classified as lawfully admitted for permanent residence (LPR) is potentially eligible for full Medicaid benefits only if the individual can be credited with 40 qualifying quarters (QQs) of earnings covered by Social Security or can be credited with 40 QQs which satisfy the requirement.",
+                "quote_sha256": "7c9d6a0e562f46ae1e5395389687cda9f2666534e8950e0d696f71754ef9bc20",
+                "retrieved_at": "2027-01-01"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mississippi Division of Medicaid, Eligibility Policy and Procedures Manual 102.05.05 (effective October 2026)",
+          "role": "sets",
+          "url": "https://www.medicaid.ms.gov/sites/dom/files/Eligibility%20Manual/Chapter%20102%20Nonfinancial%20October2026.pdf",
+          "quote": "At the end of the 5-year disqualification period an alien classified as lawfully admitted for permanent residence (LPR) is potentially eligible for full Medicaid benefits only if the individual can be credited with 40 qualifying quarters (QQs) of earnings covered by Social Security or can be credited with 40 QQs which satisfy the requirement.",
+          "quote_sha256": "7c9d6a0e562f46ae1e5395389687cda9f2666534e8950e0d696f71754ef9bc20",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "8 U.S.C. 1612(b)(2)(B)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1612&num=0&edition=prelim"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "Green card holders got the national answer, yes after the five-year wait, though the state also requires 40 quarters of work."
+      },
+      "notes": "S means some green card holders: those with 40 qualifying quarters of work (their own, a spouse's during the marriage, or a parent's before age 18) after the five-year wait, and those an exemption covers, such as former refugees or asylees and veterans. The version starts October 1, 2026, the date on the source; the state's 40 quarter choice is older."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in Mississippi: Some people or some places",
+      "on": "2027-01-01",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/MS/medicaid/immigration-mcd-status-answer-lpr-ms.json"
+    }
+  ]
+}

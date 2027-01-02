@@ -124,6 +124,38 @@
       "notes": "Workbook source file: stateRules.ts. Before this the limit was 165 percent. The permanent rule followed on March 1, 2025. Federal rules let an agency set this limit at or below 200 percent of poverty, so the agency's own words decide the household at exactly the limit."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (gross_income < fpl_200_percent) and snap_nm_bbce_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 99999,
+        "fpl_200_percent": 100000,
+        "snap_nm_bbce_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (gross_income < fpl_200_percent) and snap_nm_bbce_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 99999,
+        "fpl_200_percent": 100000,
+        "snap_nm_bbce_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (gross_income < fpl_200_percent)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 100000,
+        "fpl_200_percent": 100000,
+        "snap_nm_bbce_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

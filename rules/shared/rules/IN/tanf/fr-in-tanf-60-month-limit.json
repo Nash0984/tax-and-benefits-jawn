@@ -67,6 +67,24 @@
       "notes": "Indiana Transitional Assistance conforms to the federal 60-month lifetime limit for TANF-funded cash assistance. Indiana also has a 24 month limit for adults who must take part in IMPACT (ontology.in-tanf-time-limit-24). IC 12-14-28-7 mirrors the federal ceiling at 42 USC 608(a)(7). Countable TANF months are tracked in FSSA Indiana Client Eligibility System (ICES). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedInZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Two parent families came under the limit October 1, 2006."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (tanf_countable_months <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (tanf_countable_months <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -82,6 +82,28 @@
       "notes": "Good cause under 273.7(i) for mandatory E&T carries over, except 273.7(i)(4) good cause, which excuses only E&T participation and not the work requirement."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "abawd_would_have_met_requirement": true,
+        "abawd_missed_hours_good_cause": true,
+        "abawd_absence_temporary": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when abawd_would_have_met_requirement does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "abawd_would_have_met_requirement": false,
+        "abawd_missed_hours_good_cause": true,
+        "abawd_absence_temporary": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

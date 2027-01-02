@@ -1,0 +1,219 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.hardship-collection-alternatives-disclosure-required.us",
+  "title": "Hardship collection alternatives disclosure required",
+  "description": "Checks whether a taxpayer with an unpaid federal tax liability should be flagged for IRS collection-alternatives disclosure under H.R. 11373 section 2108.",
+  "statement": "Starting December 29, 2027, when a taxpayer has an unpaid tax balance greater than zero and either is reasonably likely to be experiencing economic hardship or has adjusted gross income at or below 250 percent of the federal poverty level, the taxpayer qualifies for disclosure of collection alternatives including partial-pay installment agreements, offers-in-compromise, and currently not collectible hardship status.",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "unpaid_tax_balance_due",
+      "unit": "cents",
+      "description": "Unpaid federal tax liability balance due, in cents."
+    },
+    {
+      "fact": "likely_experiencing_economic_hardship",
+      "unit": "bool",
+      "description": "True when the taxpayer is reasonably likely to be experiencing an economic hardship under H.R. 11373 sec. 2108(b) income, asset, and 26 U.S.C. 7122(d)(2)(A) schedule criteria."
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents",
+      "description": "Most recent available adjusted gross income for the tax unit, in cents."
+    },
+    {
+      "fact": "annual_federal_poverty_level",
+      "unit": "cents",
+      "description": "Applicable annual federal poverty level for the tax unit size, in cents."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2027-12-28"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "H.R. 11373, sec. 2108(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2108(a)",
+          "quote": "Not later than 12 months after the date of enactment of this Act, the Secretary shall-- (1) establish a program to identify taxpayers who-- (A) are reasonably likely to be experiencing an economic hardship, and (B) have an unpaid tax liability",
+          "quote_sha256": "40cd76bbf36ca95be9ce26884682286b2ade3774c2e8e4806b6faa6989dfb6c6",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Before sec. 2108 12-month program deadline",
+      "notes": "H.R. 11373 sec. 2108(a) gives the Secretary not later than 12 months after enactment on 2026-12-28 (through 2027-12-28) to establish the program."
+    },
+    {
+      "effective": {
+        "from": "2027-12-29"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "unpaid_tax_balance_due"
+                },
+                0
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "likely_experiencing_economic_hardship"
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        100,
+                        {
+                          "fact": "adjusted_gross_income"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "vita.installment-agreement-fee-waiver-fpl-percent.us"
+                        },
+                        {
+                          "fact": "annual_federal_poverty_level"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "H.R. 11373, sec. 2108(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2108(a)",
+          "quote": "Not later than 12 months after the date of enactment of this Act, the Secretary shall-- (1) establish a program to identify taxpayers who-- (A) are reasonably likely to be experiencing an economic hardship, and (B) have an unpaid tax liability",
+          "quote_sha256": "40cd76bbf36ca95be9ce26884682286b2ade3774c2e8e4806b6faa6989dfb6c6",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2108(b)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2108(b)",
+          "quote": "such determination-- (1) shall be made on the basis of-- (A) the most recent income and asset data which the Secretary has received from a return or a report from, or with respect to, such taxpayer, and (B) the schedules described in section 7122(d)(2)(A) of such Code",
+          "quote_sha256": "fbc4c15aae06dbf2a4479164739a85f988c3a1e899538003ba37986eb57689c3",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 6159(f)(2), as amended by H.R. 11373, sec. 2107(a)",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2107(a)",
+          "quote": "No fee shall be imposed on an installment agreement under this section in the case of any taxpayer with an adjusted gross income, as determined for the most recent year for which such information is available, which does not exceed 250 percent of the applicable poverty level (as determined by the Secretary).",
+          "quote_sha256": "0bed657a09de598084863749c41d55a31da54729512c85b84d9c98526edb9434",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Sec. 2108 collection-alternatives disclosure screen",
+      "notes": "H.R. 11373 sec. 2108(a)(2) requires IRS disclosure of partial-pay installment agreements, offers-in-compromise (26 U.S.C. 7122), and CNC hardship classification (26 U.S.C. 6343(e)) when an identified taxpayer requests a section 6159(a) installment agreement. Sec. 2108(b) bases IRS hardship identification on income/asset data and section 7122(d)(2)(A) schedules; this rule also includes AGI at or below 250 percent of FPL (referencing sec. 2107) as a screening flag for VITA counseling."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Not yet required on 2027-12-28 before implementation deadline",
+      "on": "2027-12-28",
+      "facts": {
+        "unpaid_tax_balance_due": 50000,
+        "likely_experiencing_economic_hardship": true,
+        "adjusted_gross_income": 2000000,
+        "annual_federal_poverty_level": 1565000
+      },
+      "expect": false
+    },
+    {
+      "name": "Required on 2027-12-29 with balance due and likely economic hardship",
+      "on": "2027-12-29",
+      "facts": {
+        "unpaid_tax_balance_due": 50000,
+        "likely_experiencing_economic_hardship": true,
+        "adjusted_gross_income": 6000000,
+        "annual_federal_poverty_level": 1565000
+      },
+      "expect": true
+    },
+    {
+      "name": "Required on 2027-12-29 with balance due and AGI at 250 percent FPL",
+      "on": "2027-12-29",
+      "facts": {
+        "unpaid_tax_balance_due": 50000,
+        "likely_experiencing_economic_hardship": false,
+        "adjusted_gross_income": 3912500,
+        "annual_federal_poverty_level": 1565000
+      },
+      "expect": true
+    },
+    {
+      "name": "Not required on 2027-12-29 when unpaid balance is zero",
+      "on": "2027-12-29",
+      "facts": {
+        "unpaid_tax_balance_due": 0,
+        "likely_experiencing_economic_hardship": true,
+        "adjusted_gross_income": 2000000,
+        "annual_federal_poverty_level": 1565000
+      },
+      "expect": false
+    },
+    {
+      "name": "Not required on 2027-12-29 without hardship and above 250 percent FPL",
+      "on": "2027-12-29",
+      "facts": {
+        "unpaid_tax_balance_due": 50000,
+        "likely_experiencing_economic_hardship": false,
+        "adjusted_gross_income": 5000000,
+        "annual_federal_poverty_level": 1565000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-hardship-collection-alternatives-disclosure-required-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2108"
+    }
+  ]
+}

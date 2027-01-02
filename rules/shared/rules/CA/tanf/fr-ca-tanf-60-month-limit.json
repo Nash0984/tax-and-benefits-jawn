@@ -67,6 +67,24 @@
       "notes": "California CalWORKs conforms to the federal 60-month lifetime limit for TANF-funded cash assistance. Welf. & Inst. Code Sec. 11454 incorporates 42 USC 608(a)(7). California does not impose a shorter state TANF time limit; state-funded Safety Net continuation exists for children only (Sec. 11453.1) after adults exhaust 60 months but is not TANF-funded. Countable CalWORKs months are tracked in CalSAWS (California Statewide Automated Welfare System). Workbook source file: ca.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit for adults was 48 months from 2011 to April 30, 2022. Months count from January 1, 1998."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (caWorksCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "caWorksCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (caWorksCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "caWorksCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

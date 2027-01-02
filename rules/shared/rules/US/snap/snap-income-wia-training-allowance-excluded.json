@@ -80,6 +80,26 @@
       "notes": "Other government vocational and rehabilitative training allowances count as earned income to the extent they are not a reimbursement. WIA is the pre-2014 name; successor programs are under WIOA."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "training_allowance_under_wia": true,
+        "is_ojt_earnings": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when training_allowance_under_wia does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "training_allowance_under_wia": false,
+        "is_ojt_earnings": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

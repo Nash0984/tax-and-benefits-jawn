@@ -80,6 +80,26 @@
       "notes": "Appeals follow Part 283. A State may still raise good-cause matters from the immediately prior fiscal year that affected the current year."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.liability_amount_established": true,
+        "v.appeal_targets_national_measure_or_prior_year_rate": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.liability_amount_established does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.liability_amount_established": false,
+        "v.appeal_targets_national_measure_or_prior_year_rate": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

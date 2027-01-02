@@ -1,0 +1,71 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.tax-court-refund-suit-limit.us",
+  "title": "Tax Court refund suit jurisdiction limit",
+  "description": "Maximum refund or credit recovery amount for U.S. Tax Court refund-suit jurisdiction added by H.R. 11373 section 2310.",
+  "statement": "For actions filed on or after December 28, 2027, the U.S. Tax Court has concurrent jurisdiction over refund suits not exceeding the $100,000 base statutory applicable amount under 26 U.S.C. 7442(b)(1).",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-12-28"
+      },
+      "status": "active",
+      "value": 10000000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7442(b)(1), as added by H.R. 11373, sec. 2310(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle C, sec. 2310(a)(2)",
+          "quote": "In addition to any other court authorized by law, the Tax Court shall, subject to section 7422, have jurisdiction over any action against the Secretary, not exceeding the applicable amount, for the recovery of any internal revenue tax alleged to have been erroneously or illegally assessed or collected",
+          "quote_sha256": "b11836928df7af023184173a3d44fd9488ac3c545253491d864bfc38089c6834",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2310(d)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle C, sec. 2310(d)",
+          "quote": "The amendments made by this section shall apply to actions filed on or after the date that is 12 months after the date of the enactment of this Act.",
+          "quote_sha256": "838fa23600657c4b9f04ccc3cb64b88c74f985c0c69d8d5a5ccce59a74fcfa82",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Tax Court refund suit limit ($100,000 base)",
+      "notes": "Tax Court had no general refund-suit jurisdiction under 26 U.S.C. 7442(b) before 2027-12-28. Under 26 U.S.C. 7442(b)(1)(B), jurisdiction excludes restraining or reviewing section 6402 credits or reductions. Under 26 U.S.C. 7442(b)(1)(D), the $100,000 base amount is adjusted for inflation after 2026 (base year 2025, rounded down to the next lowest $1,000)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Limit is $100,000 on 2027-12-28",
+      "on": "2027-12-28",
+      "facts": {},
+      "expect": 10000000
+    },
+    {
+      "name": "Limit is $100,000 on 2027-12-29",
+      "on": "2027-12-29",
+      "facts": {},
+      "expect": 10000000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-tax-court-refund-suit-limit-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2310"
+    }
+  ]
+}

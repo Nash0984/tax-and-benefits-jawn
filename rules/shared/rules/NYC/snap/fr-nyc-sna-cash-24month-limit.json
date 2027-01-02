@@ -75,6 +75,24 @@
       "notes": "NYC Safety Net Assistance (SNA) cash benefits are limited to 24 countable months over a lifetime, per 18 NYCRR Sec. 352.2. After exhausting the 24-month cash SNA limit, households transition to non-cash SNA - direct vendor payments for rent and utilities administered by NYC HRA - with no further time limit. SNA is 100% state-funded (NY SSL Sec. 157) and is NOT subject to the 60-month federal TANF lifetime limit (42 U.S.C. Sec. 608(a)(7)), which applies only to federally- funded assistance. NYC SNA replaces the TANF Family Assistance category for adults without dependent children and for families who have exhausted their 60-month Family Assistance (FA) entitlement. NYC HRA is the administering district; OTDA sets statewide SNA policy and hears fair hearings (OTDA 09-ADM-14). The Z3 assertion: snaCountableMonths <= 24 (integer comparison; dimensionless). Workbook source file: nyc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The first households moved to non-cash aid on December 1, 1999. People exempt from work rules or HIV positive can keep getting cash."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (snaCountableMonths <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "snaCountableMonths": 24
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (snaCountableMonths <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "snaCountableMonths": 25
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

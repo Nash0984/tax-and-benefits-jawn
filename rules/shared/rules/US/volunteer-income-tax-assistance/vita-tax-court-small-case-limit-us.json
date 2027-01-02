@@ -1,0 +1,109 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.tax-court-small-case-limit.us",
+  "title": "Tax Court small-case dispute limit",
+  "description": "Maximum dollar amount in dispute per taxable year or period for U.S. Tax Court small-case procedures under 26 U.S.C. 7463.",
+  "statement": "For Tax Court proceedings commencing through December 28, 2026, the small-case dispute limit is $50,000. For proceedings commencing after December 28, 2026, H.R. 11373 section 2312 raises the base statutory limit to $100,000.",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2026-12-28"
+      },
+      "status": "active",
+      "value": 5000000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7463(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7463/",
+          "locator": "26 U.S.C. 7463(a)"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2312(d)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle C, sec. 2312(d)",
+          "quote": "The amendments made by this section shall apply to proceedings commencing after the date of the enactment of this Act.",
+          "quote_sha256": "d5bfe5d65e834735248a5ed5eef6c92f8b27af6e15cfe1c12efabea9708e267e",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Small-case dispute limit ($50,000)",
+      "notes": "Prior law sets $50,000 for proceedings commencing on or before enactment on 2026-12-28."
+    },
+    {
+      "effective": {
+        "from": "2026-12-29"
+      },
+      "status": "active",
+      "value": 10000000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7463(a), (f), as amended by H.R. 11373, sec. 2312(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle C, sec. 2312(a)(1)",
+          "quote": "Section 7463, as amended by this Act, is amended-- (1) by striking ``$50,000'' each place it appears in subsections (a) and (f) and inserting ``$100,000''",
+          "quote_sha256": "b651b55cb65525eabc57b985dd1e4f66b3eb729094c01c37606f7ecc8a3b1858",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2312(d)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle C, sec. 2312(d)",
+          "quote": "The amendments made by this section shall apply to proceedings commencing after the date of the enactment of this Act.",
+          "quote_sha256": "d5bfe5d65e834735248a5ed5eef6c92f8b27af6e15cfe1c12efabea9708e267e",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Small-case dispute limit ($100,000 base)",
+      "notes": "26 U.S.C. 7463(g) provides annual inflation adjustments for petitions filed in calendar years beginning after 2026 (base year 2025, rounded down to the next lowest $1,000); this version records the enacted $100,000 base statutory figure until IRS publishes adjusted amounts. Applies to proceedings commencing after 2026-12-28."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Limit is $50,000 on 2026-12-27",
+      "on": "2026-12-27",
+      "facts": {},
+      "expect": 5000000
+    },
+    {
+      "name": "Limit is $50,000 on 2026-12-28",
+      "on": "2026-12-28",
+      "facts": {},
+      "expect": 5000000
+    },
+    {
+      "name": "Limit is $100,000 on 2026-12-29",
+      "on": "2026-12-29",
+      "facts": {},
+      "expect": 10000000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-tax-court-small-case-limit-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2312"
+    }
+  ]
+}

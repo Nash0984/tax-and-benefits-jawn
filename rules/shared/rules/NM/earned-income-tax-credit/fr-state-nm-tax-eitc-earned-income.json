@@ -66,6 +66,24 @@
       "notes": "New Mexico Earned Income Tax Credit: 25% of the federal EITC amount, fully refundable. Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Refundable portion paid as a credit against NM personal income tax with excess refunded (NMSA Sec. 7-2-18.15(B)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The state credit has followed the federal earned income credit, which needs earned income, since taxable year 2007."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

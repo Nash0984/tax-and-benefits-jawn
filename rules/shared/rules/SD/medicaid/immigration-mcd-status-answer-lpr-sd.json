@@ -1,0 +1,104 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-lpr.sd",
+  "title": "South Dakota: Medicaid answer for 1 immigration status",
+  "description": "South Dakota answer in Medicaid for the statuses lpr. Any other status takes the federal answer.",
+  "statement": "South Dakota asks green card holders who came on or after August 22, 1996 for 40 qualifying quarters of work, as well as the five-year wait, before full Medicaid, unless an exemption fits them. This answer does not say whether South Dakota pays for anyone else itself. Answer: After five years, only with 40 work quarters. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. Statuses: lpr (Green card holder (family, job or lottery)). Any other status takes the answer of immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "SD",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "South Dakota Medicaid State Plan Amendment SD-26-0010, Citizenship and Non-Citizen Eligibility",
+                "role": "sets",
+                "url": "https://dss.sd.gov/docs/medicaid/medicaidstateplan/Approved/26-0010.pdf",
+                "quote": "The state requires Lawful Permanent Residents (LPRs) to have 40 qualifying work quarters under Title II of the Act.",
+                "quote_sha256": "508e5744882b5a2aecf669a51447e83509e944f70d77e8c47f3d8adc0f5decda",
+                "retrieved_at": "2027-01-01"
+              }
+            ]
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "South Dakota Medicaid State Plan Amendment SD-26-0010, Citizenship and Non-Citizen Eligibility",
+          "role": "sets",
+          "url": "https://dss.sd.gov/docs/medicaid/medicaidstateplan/Approved/26-0010.pdf",
+          "quote": "The state requires Lawful Permanent Residents (LPRs) to have 40 qualifying work quarters under Title II of the Act.",
+          "quote_sha256": "508e5744882b5a2aecf669a51447e83509e944f70d77e8c47f3d8adc0f5decda",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "8 U.S.C. 1612(b)(2)(B)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1612&num=0&edition=prelim"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "Green card holders got the national answer, yes after the five-year wait, though the state also requires 40 quarters of work."
+      },
+      "notes": "S means some green card holders: those with 40 qualifying quarters of work (their own, a spouse's during the marriage, or a parent's before age 18) after the five-year wait, and those an exemption covers, such as former refugees or asylees and veterans. The version starts October 1, 2026, the date on the source; the state's 40 quarter choice is older."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery) in South Dakota: Some people or some places",
+      "on": "2027-01-01",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "S"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/SD/medicaid/immigration-mcd-status-answer-lpr-sd.json"
+    }
+  ]
+}

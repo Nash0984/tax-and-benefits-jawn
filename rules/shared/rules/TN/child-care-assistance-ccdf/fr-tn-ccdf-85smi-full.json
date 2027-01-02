@@ -92,6 +92,26 @@
       "notes": "Tennessee Child Care Certificate Program (CCDF): household gross monthly income must not exceed 85% of the CY2025 Tennessee State Median Income (SMI) for the household size. Source-verified against Tenn. Code Ann. Sec. 71-3-501 and the TN DHS CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). TN adopts the 85% SMI federal ceiling. TN DHS administers through county offices; priority given to TANF families. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 85 x stateMedianIncome. stateMedianIncome is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_tn_ccdf_85smi) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by June 1, 2024; the true start is not shown and may be earlier."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 85*stateMedianIncome)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 85000,
+        "stateMedianIncome": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 85*stateMedianIncome)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 85001,
+        "stateMedianIncome": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

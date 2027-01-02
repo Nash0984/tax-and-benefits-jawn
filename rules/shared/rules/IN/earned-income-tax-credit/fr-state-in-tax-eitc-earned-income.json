@@ -75,6 +75,24 @@
       "notes": "Indiana Earned Income Tax Credit: 9% of the federal EITC amount, nonrefundable. Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Credit reduces Indiana adjusted gross income tax liability; excess credit is not refunded (IC 6-3.1-21-6(a)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Earned income has been needed since the credit began January 1, 1999; since 2003 the credit follows the federal credit."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

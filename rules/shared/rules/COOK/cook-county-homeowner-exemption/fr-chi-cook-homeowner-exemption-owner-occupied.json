@@ -75,6 +75,24 @@
       "notes": "Cook County Homeowner Exemption: the property must be owner-occupied by the applicant (isOwnerOccupied = true). This exemption reduces the Equalized Assessed Value (EAV) by $10,000. Rental properties, commercial properties, and properties not occupied by the owner are ineligible. 35 ILCS 200/15-175(a). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by January 1, 1980. The true start is not shown and may be earlier. The owner has had to live in the home under a 1979 law; the exemption itself began with tax year 1978."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (isOwnerOccupied == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isOwnerOccupied": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (isOwnerOccupied == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isOwnerOccupied": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -85,6 +85,26 @@
       "notes": "New York Family Assistance removes the non-compliant adult from the assistance unit when work requirements are violated without good cause (NY SSL Sec. 342). A child-only grant continues for any children in the household. Z3 encodes: nyFaSanctionApplied = 1 -> nyFaAdultShareCents must be 0. When nyFaSanctionApplied = 0 the adult share may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
+  "tests": [
+    {
+      "name": "Matches first branch (nyFaSanctionApplied = 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "nyFaSanctionApplied": 0,
+        "nyFaAdultShareCents": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Matches neither branch",
+      "on": "2026-12-15",
+      "facts": {
+        "nyFaSanctionApplied": 1,
+        "nyFaAdultShareCents": 1
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

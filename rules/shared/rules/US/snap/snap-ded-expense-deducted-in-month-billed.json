@@ -92,6 +92,28 @@
       "notes": "Household may elect to average fluctuating or less-than-monthly expenses (273.10(d)(3))."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "exp.billed_or_due_this_month": true,
+        "exp.carried_forward": false,
+        "exp.already_deducted": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when exp.billed_or_due_this_month does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "exp.billed_or_due_this_month": false,
+        "exp.carried_forward": false,
+        "exp.already_deducted": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

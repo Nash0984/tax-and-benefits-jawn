@@ -74,6 +74,24 @@
       "notes": "Georgia imposes a 48-month cumulative state time limit on TANF-funded cash assistance, shorter than the federal 60-month lifetime limit (42 USC 608(a)(7)). Countable months include all months of Georgia Works TANF receipt. Adults who have exhausted 48 months are ineligible for GA TANF-funded assistance even if the federal 60-month ceiling has not been reached. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The 48 months count from January 1, 1997. Hardship waivers can extend them."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (gaWorksCountableMonths <= 48)",
+      "on": "2026-12-15",
+      "facts": {
+        "gaWorksCountableMonths": 48
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (gaWorksCountableMonths <= 48)",
+      "on": "2026-12-15",
+      "facts": {
+        "gaWorksCountableMonths": 49
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

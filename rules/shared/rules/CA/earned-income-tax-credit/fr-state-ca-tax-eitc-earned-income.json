@@ -75,6 +75,24 @@
       "notes": "California Earned Income Tax Credit (CalEITC): filer must have at least $1 of California earned income - wages, salaries, tips, and net self-employment income. Earned income from investment, pensions, or annuities does not qualify. CalEITC has its own income ceilings independent of federal EITC (Cal. Rev. & Tax. Code Sec. 17052(b)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Earned income has been needed for this credit since it began with taxable year 2015."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

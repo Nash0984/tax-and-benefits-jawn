@@ -74,6 +74,24 @@
       "notes": "South Dakota TANF conforms to the federal 60-month lifetime limit. S.D. Admin. R. 67:46:01 applies the federal ceiling (42 USC 608(a)(7)). South Dakota does not impose a shorter state time limit. Countable TANF months tracked in SD DSS. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Months count from December 1996."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (sdTanfCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "sdTanfCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (sdTanfCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "sdTanfCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

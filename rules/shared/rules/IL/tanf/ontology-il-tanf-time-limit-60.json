@@ -90,6 +90,35 @@
       "notes": "Illinois conforms to the federal 60-month lifetime limit for TANF cash assistance; Illinois does not impose a shorter state time limit Decides: tanf_il_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The 60 month limit counts from July 1, 1997."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (tanf_months_received < 60) and tanf_il_time_limit_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_months_received": 59,
+        "tanf_il_time_limit_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (tanf_months_received < 60) and tanf_il_time_limit_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_months_received": 59,
+        "tanf_il_time_limit_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (tanf_months_received < 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_months_received": 60,
+        "tanf_il_time_limit_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

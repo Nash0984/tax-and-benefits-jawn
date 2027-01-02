@@ -66,6 +66,24 @@
       "notes": "Cook County Person with Disabilities Exemption: the property must be owner-occupied by the applicant (isOwnerOccupied = true). This exemption reduces the EAV by $2,000. The owner must reside in the property; landlord-owned rental properties do not qualify. 35 ILCS 200/15-168(a). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The person with a disability has had to own and live in the home since the exemption began with taxable year 2007. A lease that makes the person liable for the taxes can also count."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (isOwnerOccupied == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isOwnerOccupied": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (isOwnerOccupied == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isOwnerOccupied": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

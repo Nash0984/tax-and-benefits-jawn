@@ -85,6 +85,26 @@
       "notes": "Pennsylvania Cash Assistance exempts an adult participant from RESET work requirements when a certified physical or mental disability is documented and verified by PA DHS (55 Pa. Code Sec. 165.43(c)(1)). Disability must be verified via DPW Form PA 1663. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0 the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Matches first branch (hasCertifiedDisability = 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "hasCertifiedDisability": 0,
+        "workParticipationExempt": 2
+      },
+      "expect": true
+    },
+    {
+      "name": "Matches neither branch",
+      "on": "2026-12-15",
+      "facts": {
+        "hasCertifiedDisability": 1,
+        "workParticipationExempt": 2
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

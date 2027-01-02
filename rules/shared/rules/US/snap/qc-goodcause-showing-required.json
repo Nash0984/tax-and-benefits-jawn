@@ -82,6 +82,28 @@
       "notes": "Relief is only for the portion of the error rate or liability attributable to the event. Occurrence of an event alone does not establish good cause. File an appeal with the ALJ under Part 283."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.event_adverse_uncontrollable_impact": true,
+        "v.event_caused_uncontrollable_rate_increase": true,
+        "v.otherwise_effective_administration": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.event_adverse_uncontrollable_impact does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.event_adverse_uncontrollable_impact": false,
+        "v.event_caused_uncontrollable_rate_increase": true,
+        "v.otherwise_effective_administration": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

@@ -80,6 +80,26 @@
       "notes": "Deeming ends at citizenship, 40 qualifying quarters, or the sponsor's death. Exemptions: member of the sponsor's SNAP household, group-sponsored, no sponsor required, indigent (partial), battered, child exemptions. Stored 273.4 text predates P.L. 119-21; check against snap.elig.member.alien_status_ok before applying."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "m.eligible_sponsored_alien": true,
+        "m.deeming_exempt": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when m.eligible_sponsored_alien does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "m.eligible_sponsored_alien": false,
+        "m.deeming_exempt": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

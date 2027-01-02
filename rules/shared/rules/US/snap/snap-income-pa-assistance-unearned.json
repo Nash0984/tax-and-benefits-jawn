@@ -80,6 +80,26 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "is_public_assistance_payment": true,
+        "vendor_payment_specifically_excluded": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when is_public_assistance_payment does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "is_public_assistance_payment": false,
+        "vendor_payment_specifically_excluded": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

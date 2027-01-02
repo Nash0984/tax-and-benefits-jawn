@@ -68,6 +68,24 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when care.provider_in_same_snap_household is false",
+      "on": "2026-12-15",
+      "facts": {
+        "care.provider_in_same_snap_household": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when care.provider_in_same_snap_household is true",
+      "on": "2026-12-15",
+      "facts": {
+        "care.provider_in_same_snap_household": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

@@ -40,7 +40,7 @@
         {
           "citation": "26 U.S.C. 24(a)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
           "locator": "(a)",
           "quote": "There shall be allowed as a credit against the tax imposed by this chapter for the taxable year with respect to each qualifying child of the taxpayer",
           "quote_sha256": "f56978d5caf99a3ccbd5c8f0a0d763e56f2723d0650e12b920b893ddb4509eed",
@@ -49,7 +49,7 @@
         {
           "citation": "Pub. L. 105-34, sec. 101(e), note under 26 U.S.C. 24",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
           "locator": "Effective Date",
           "quote": "\"The amendments made by this section [enacting this section and amending sections 32, 501, and 6213 of this title and section 1324 of Title 31, Money and Finance] shall apply to taxable years beginning after December 31, 1997.\"",
           "quote_sha256": "92c4a4c4651e136cc47e7adc00e69b50465b9f95e7b96b7b0c720e234ae2876f",
@@ -58,7 +58,7 @@
         {
           "citation": "IRC Sec. 24(c); Rev. Proc. 2024-40, Sec. 3.08",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
           "quote": "The term \"qualifying child\" means a qualifying child of the taxpayer (as defined in section 152(c)) who has not attained age 17.",
           "quote_sha256": "69bcf786677fd73120125400231ca7f7e07de78ef50b398d2a0a2f6669c949c8"
         }
@@ -74,6 +74,24 @@
       },
       "title": "CTC Qualifying Child Count (IRC Sec. 24(c))",
       "notes": "Child Tax Credit: the filer must have at least one qualifying child under age 17 at the end of the tax year who is a U.S. citizen, national, or resident and is claimed as a dependent. Credit amount is $2,000 per qualifying child (TY2025), up to $1,700 refundable as Additional CTC. Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). At least one qualifying child has been needed since the credit began with taxable year 1998."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Meets condition (numberOfQualifyingChildren > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "numberOfQualifyingChildren": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (numberOfQualifyingChildren > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "numberOfQualifyingChildren": 0
+      },
+      "expect": false
     }
   ],
   "origin": [
