@@ -15,6 +15,7 @@ import { installWorkspaceDestinations } from './workspaceNavigation.js';
 
 const root = document.querySelector('#application-content');
 const status = document.querySelector('#application-status');
+const intro = document.querySelector('.application-intro');
 
 let settings;
 let draft;
@@ -91,6 +92,8 @@ function showError(message) {
 function render() {
   root.replaceChildren();
   status.textContent = '';
+  // The opening line helps a person decide to start. After that the step is what matters.
+  intro.hidden = Boolean(draft && !draft.exited);
   if (errorMessage) showError(errorMessage);
   if (draft?.receipt) {
     showReceipt(root, draft.receipt, startApplication, focusApplicationHeading);
@@ -98,16 +101,27 @@ function render() {
     return;
   }
   if (!settings.availablePrograms.length && !(draft && !draft.receipt)) {
-    root.append(element('p', 'This agency doesn’t take applications here yet.'));
+    const card = element('section', undefined, 'application-card');
+    card.append(element('h2', 'You can’t apply here yet'), element('p', 'This agency doesn’t take applications on this site. Find the program you need to see how to apply.'));
+    const find = element('a', 'Find programs', 'application-start');
+    find.href = '/programs/';
+    card.append(find);
+    root.append(card);
     const unresolved = unavailablePrograms(settings);
     if (unresolved) root.append(unresolved);
     return;
   }
   if (!draft || draft.exited) {
     const card = element('section', undefined, 'application-card');
-    const heading = element('h2', draft ? 'Return to your saved application' : 'Begin without signing in');
+    const heading = element('h2', draft ? 'Return to your saved application' : 'Before you start');
     heading.tabIndex = -1;
     card.append(heading);
+    if (!draft) {
+      card.append(element('p', 'It helps to have these with you:'));
+      const ready = element('ul');
+      for (const item of ['The names and ages of the people you live with', 'How much each person earns before taxes', 'What you pay for rent, bills, child care and health care']) ready.append(element('li', item));
+      card.append(ready, element('p', `There are ${settings.steps.length} short steps. You can stop and come back.`));
+    }
     const button = element('button', draft ? 'Return to application' : 'Start application', 'application-start');
     button.type = 'button';
     button.disabled = saving;
@@ -156,7 +170,7 @@ function render() {
       errorMessage = '';
     });
   } else if (step === steps.length - 1) {
-    const review = reviewPanel(settings, draft, signing);
+    const review = reviewPanel(settings, draft, signing, { disabled: saving, change: (target) => saveDraft(target) });
     card.append(review.panel);
     signature = review.signature;
     confirmed = review.confirmed;

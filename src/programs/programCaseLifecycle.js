@@ -45,14 +45,21 @@ export function programLifecycle(db, agencyId, row, applicant = false) {
     : row.state === 'provided' ? (informationRequests.some((item) => item.status === 'responded') ? 'ready_for_review' : 'filed')
     : row.state === 'evaluated' ? 'under_review'
     : 'draft';
-  const nextStep = pending.length
-    ? `${pending[0].responsibleParty === 'staff' ? 'Agency staff' : 'The applicant'} must respond to the information request.`
-    : workflowState === 'ready_for_review' ? 'Agency staff must review the response and run a fresh rule evaluation.'
-    : workflowState === 'filed' ? 'Agency staff will review the filed information.'
-    : workflowState === 'under_review' ? 'Authorized staff must review the evidence and record a determination.'
-    : workflowState === 'determined' ? 'Review the staff determination and any forwarding receipt.'
-    : workflowState === 'forwarded' ? 'The test case record contains the packet. This is not an official submission or agency receipt.'
-    : 'Save this program’s facts, then file them for staff review. Filing does not require an eligibility approval.';
+  const waitingOn = pending[0]?.responsibleParty;
+  const nextStep = applicant
+    ? pending.length ? (waitingOn === 'staff' ? 'Nothing for you to do. Agency staff are getting more information.' : 'Answer what the agency asked for.')
+      : workflowState === 'ready_for_review' ? 'Nothing for you to do. Agency staff are reading your answer.'
+      : ['filed', 'under_review'].includes(workflowState) ? 'Nothing for you to do. Agency staff are reviewing your information.'
+      : workflowState === 'determined' ? 'Read the decision below.'
+      : workflowState === 'forwarded' ? 'Nothing for you to do. This is a test, so nothing went to a government agency.'
+      : 'Check your information, then send it to the agency.'
+    : pending.length ? `Wait for ${waitingOn === 'staff' ? 'agency staff' : 'the applicant'} to send the information that was asked for.`
+      : workflowState === 'ready_for_review' ? 'Read the new answer, then check the rules again.'
+      : workflowState === 'filed' ? 'Check the facts and proof, then check the rules.'
+      : workflowState === 'under_review' ? 'Read the results and record a decision.'
+      : workflowState === 'determined' ? 'The decision is recorded. Send a notice if the person needs one.'
+      : workflowState === 'forwarded' ? 'Nothing left to do. This was a test packet, and no agency received it.'
+      : 'Fill in the facts, then check the rules.';
   return { workflowState, nextStep, informationRequests, filings, appealStatus,
     appealRequestCount: reviewRequests.length };
 }

@@ -53,10 +53,10 @@ test('neutral entry is public, routes residents safely, and separates platform a
   assert.match(home.text, /href="\/programs\/"/);
   assert.match(home.text, /href="\/program-cases\.html\?applicant=1"/);
   assert.match(home.text, /href="\/apply\.html"/);
-  assert.match(home.text, /See your applications/);
+  assert.match(home.text, /See your applications<\/a>/);
   assert.match(home.text, /Send proof of income<\/strong><span>For a SNAP application you already sent/);
   assert.doesNotMatch(home.text, /SNAP income review/);
-  assert.match(home.text, /Use a case code<\/strong><span>For a code your agency gave you/);
+  assert.match(home.text, /Check your case<\/strong><span>See where it stands and what to do next/);
   assert.match(home.text, /href="\/resident"/);
   assert.match(home.text, /href="\/partner\.html"/);
   assert.match(home.text, /href="\/staff-auth\.html"[^>]*><strong>Agency staff/);

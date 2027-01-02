@@ -18,9 +18,9 @@
         <span id="home-brand-name">Benefits and Services</span>
       </a>
       <nav class="banner-tools" aria-label="Main navigation">
-        <a href="/programs/">Programs</a>
-        <a href="#service-map">Applications</a>
-        <a href="#role-access">Sign in</a>
+        <a href="/programs/">Find programs</a>
+        <a href="#service-map">Apply or check a case</a>
+        <a href="#role-access">Staff and partners</a>
       </nav>
     </div>
   </header>
@@ -52,11 +52,11 @@
             <div class="finder-row">
               <div class="filter-field">
                 <label for="finder-household-size">People in household</label>
-                <input class="usa-input" id="finder-household-size" name="householdSize" type="number" min="1" max="20" step="1" value="2" required>
+                <input class="usa-input" id="finder-household-size" name="householdSize" type="number" min="1" max="20" step="1" inputmode="numeric" required>
               </div>
               <div class="filter-field">
                 <label for="finder-monthly-income">Monthly income before taxes ($)</label>
-                <input class="usa-input" id="finder-monthly-income" name="grossMonthlyIncome" type="number" min="0" max="1000000" step="1" value="2800" required>
+                <input class="usa-input" id="finder-monthly-income" name="grossMonthlyIncome" type="number" min="0" max="1000000" step="1" inputmode="numeric" required>
               </div>
             </div>
             <fieldset class="finder-checks">
@@ -64,7 +64,7 @@
               <label class="finder-check"><input type="checkbox" id="finder-child-under-5"> <span>A child under 5, or someone is pregnant</span></label>
               <label class="finder-check"><input type="checkbox" id="finder-older-disability"> <span>Someone is 60 or older, or has a disability</span></label>
               <label class="finder-check"><input type="checkbox" id="finder-not-employed"> <span>No one is working</span></label>
-              <label class="finder-check"><input type="checkbox" id="finder-housing" checked> <span>You pay rent or a mortgage</span></label>
+              <label class="finder-check"><input type="checkbox" id="finder-housing"> <span>You pay rent or a mortgage</span></label>
             </fieldset>
             <p class="finder-error" id="finder-error" role="alert" hidden></p>
             <button class="usa-button finder-submit" id="finder-submit" type="submit">See programs</button>
@@ -78,22 +78,33 @@
     </section>
 
     <section class="home-part" id="service-map" aria-labelledby="start-title">
-      <div id="resident-section-heading"><h2 id="start-title">What do you need to do?</h2></div>
-        <ul class="tasks">
-          <li><a class="task" href="/programs/"><strong>Find a program</strong><span>See who runs it and how to apply.</span></a></li>
-          <li data-requires-agency hidden><a class="task" href="/application.html"><strong>Start an application</strong><span>You don’t need an account.</span></a></li>
-          <li data-requires-agency hidden><a class="task" href="/resident"><strong>See your applications</strong><span>Sign in to your account.</span></a></li>
-          <li data-requires-agency hidden><a class="task" href="/program-cases.html?applicant=1"><strong>Use a case code</strong><span>For a code your agency gave you.</span></a></li>
-          <li data-requires-agency hidden><a class="task" href="/apply.html"><strong>Send proof of income</strong><span>For a SNAP application you already sent.</span></a></li>
-          <li data-requires-agency hidden><a class="task" href="/consent.html"><strong>Choose who can share your records</strong><span>Say yes or no to each organization.</span></a></li>
-        </ul>
+      <h2 id="start-title">What do you need to do?</h2>
+      <div class="task-groups">
+        <section aria-labelledby="new-title">
+          <h3 id="new-title">Get help</h3>
+          <ul class="tasks">
+            <li><a class="task" href="/programs/"><strong>Find programs</strong><span>See who runs each one and how to apply.</span></a></li>
+            <li data-requires-agency hidden><a class="task" href="/application.html"><strong>Start an application</strong><span>You don’t need an account.</span></a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="returning-title" data-requires-agency hidden>
+          <h3 id="returning-title">Already applied?</h3>
+          <ul class="tasks">
+            <li><a class="task" href="/program-cases.html?applicant=1"><strong>Check your case</strong><span>See where it stands and what to do next.</span></a></li>
+            <li><a class="task" href="/program-cases.html?applicant=1#renewals"><strong>Renew or report a change</strong><span>Tell the agency about a move, a job or your household.</span></a></li>
+            <li><a class="task" href="/apply.html"><strong>Send proof of income</strong><span>For a SNAP application you already sent.</span></a></li>
+            <li><a class="task" href="/consent.html"><strong>Choose who can share your records</strong><span>Say yes or no to each organization.</span></a></li>
+          </ul>
+          <p class="task-note">You need the access code from your agency. Have an account? <a href="/resident">See your applications</a>.</p>
+        </section>
+      </div>
     </section>
 
     <section class="home-part agency-route" aria-labelledby="agency-route-title" data-requires-agency hidden>
-      <div class="agency-route-copy">
-        <h2 id="agency-route-title">Go to your agency</h2>
-        <p id="agency-route-guidance"></p>
-      </div>
+      <details class="fold fold-alone" id="agency-route-row">
+      <summary><h2 class="fold-title" id="agency-route-title">Does a different agency help you?</h2></summary>
+      <div class="fold-body">
+      <p id="agency-route-guidance"></p>
       <form id="agency-route-form" class="agency-route-form">
         <div class="filter-field">
           <label for="agency-choice">Agency or service area</label>
@@ -118,10 +129,12 @@
         <button class="usa-button" id="agency-continue" type="submit" disabled>Go to agency</button>
         <p class="agency-route-status" id="agency-route-status" role="status" aria-live="polite"></p>
       </form>
+      </div>
+      </details>
     </section>
 
     <section class="home-part" id="role-access" aria-labelledby="access-title">
-      <h2 id="access-title">Sign in to work</h2>
+      <h2 id="access-title">Staff and partners</h2>
         <ul class="tasks">
           <li data-requires-agency hidden><a class="task" data-staff-sign-in href="/staff-auth.html"><strong>Agency staff</strong><span>Cases, rules and settings.</span></a></li>
           <li id="for-partners" data-requires-agency hidden><a class="task" href="/partner.html"><strong>Community partners</strong><span>Send records a person agreed to share.</span></a></li>

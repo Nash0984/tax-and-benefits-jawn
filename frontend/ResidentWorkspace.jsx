@@ -713,7 +713,7 @@ function ResidentTaskNavigation() {
   const items = [
     { href: '/resident', title: 'Your applications', pathname: '/resident' },
     { href: '/resident/account', title: 'Account', pathname: '/resident/account' },
-    { href: '/program-cases.html?applicant=1', title: 'Use a case code' },
+    { href: '/program-cases.html?applicant=1', title: 'Your cases' },
     { href: '/apply.html', title: 'Send proof of income' },
     { href: '/interviews/pa', title: 'Check what you may get (Pennsylvania)' },
   ];

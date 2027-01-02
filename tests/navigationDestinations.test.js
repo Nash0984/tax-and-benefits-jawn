@@ -134,7 +134,7 @@ test('destinations render in non-empty task groups and identify the current rout
   const groups = groupDestinations(navigationDestinations({}, '/'));
   assert.ok(groups.some((group) => group.title === 'Find services'));
   assert.ok(groups.some((group) => group.title === 'Your applications and cases'));
-  assert.ok(groups.some((group) => group.title === 'Share partner evidence'));
+  assert.ok(groups.some((group) => group.title === 'For community partners'));
   assert.ok(groups.every((group) => group.items.length > 0));
   assert.ok(DESTINATIONS.every((item) => item.section));
   assert.equal(isCurrentDestination({ id: 'resident-account', href: '/resident' }, '/resident/'), true);
@@ -142,11 +142,16 @@ test('destinations render in non-empty task groups and identify the current rout
   assert.equal(isCurrentDestination({ href: '/program-cases.html?applicant=1', id: 'person-cases' },
     '/program-cases.html', ''), false);
   const publicQuick = primaryNavigationDestinations(navigationDestinations({}, '/programs/'));
-  assert.deepEqual(publicQuick.map((item) => item.id), ['home', 'directory', 'partner', 'rules']);
+  assert.deepEqual(publicQuick.map((item) => item.id), ['home', 'directory', 'application', 'person-cases']);
   const ownerQuick = primaryNavigationDestinations(navigationDestinations({ isPlatformOwner: true }, '/platform-owner.html'));
-  assert.deepEqual(ownerQuick.map((item) => item.id), ['home', 'directory', 'owner', 'rules']);
+  assert.deepEqual(ownerQuick.map((item) => item.id), ['home', 'owner', 'directory', 'rules']);
   const staffQuick = primaryNavigationDestinations(navigationDestinations({ user: { role: 'caseworker' }, assignedProgramCodes: ['SNAP'] }, '/caseworker.html'));
-  assert.deepEqual(staffQuick.map((item) => item.id), ['home', 'directory', 'cases', 'income-review']);
+  assert.deepEqual(staffQuick.map((item) => item.id), ['home', 'cases', 'income-review', 'evidence', 'support']);
+  const residentQuick = primaryNavigationDestinations(navigationDestinations({ person: { personId: 'p' } }, '/consent.html'));
+  assert.deepEqual(residentQuick.map((item) => item.id), ['home', 'person-cases', 'income', 'consent']);
+  const staffGroups = groupDestinations(navigationDestinations({ user: { role: 'admin' }, assignedProgramCodes: ['SNAP'] }, '/support.html'));
+  assert.equal(staffGroups[0].id, 'casework', 'staff see their own work first');
+  assert.equal(groups[0].id, 'find', 'the public sees services first');
 });
 
 test('every staff and administrator destination has one matching current link', () => {

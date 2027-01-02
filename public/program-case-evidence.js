@@ -43,9 +43,9 @@ function residentSubmissionForm(view, actions) {
     'This program does not currently allow applicants to submit additional reported facts through this form.');
 
   const fact = h('select', { class: 'input input-wide', id: 'case-evidence-fact', required: true },
-    h('option', { value: '' }, 'Choose a reported fact'),
+    h('option', { value: '' }, 'Choose one'),
     fields.map((item) => h('option', { value: item.name }, residentFactLabel(item))));
-  const valueLabel = h('label', { for: 'case-evidence-value' }, 'Your reported value');
+  const valueLabel = h('label', { for: 'case-evidence-value' }, 'Your answer');
   let value = h('input', { class: 'input input-wide', id: 'case-evidence-value', type: 'text', maxlength: '120', required: true });
   const valueField = h('div', { class: 'field' }, valueLabel, value);
   const observedOn = h('input', { class: 'input input-wide', id: 'case-evidence-date', type: 'date', required: true });
@@ -55,7 +55,7 @@ function residentSubmissionForm(view, actions) {
   const submit = h('button', { type: 'submit', class: 'button' }, 'Send to agency staff');
   const form = h('form', { class: 'pc-case-evidence-review-form' },
     h('div', { class: 'pc-field-grid' },
-      h('div', { class: 'field' }, h('label', { for: fact.id }, 'Reported fact'), fact),
+      h('div', { class: 'field' }, h('label', { for: fact.id }, 'What is this about?'), fact),
       valueField,
       h('div', { class: 'field' }, h('label', { for: observedOn.id }, 'Date this information covers'), observedOn),
       h('div', { class: 'field' }, h('label', { for: source.id }, 'Source or document type'), source)),
@@ -72,9 +72,9 @@ function residentSubmissionForm(view, actions) {
         definition.choices.map((choice) => h('option', { value: choice.value }, choice.label)));
     } else if (definition.type === 'Bool') {
       value = h('select', { class: 'input input-wide', id: 'case-evidence-value', required: true },
-        h('option', { value: '' }, 'Choose True or False'),
-        h('option', { value: 'true' }, 'True'),
-        h('option', { value: 'false' }, 'False'));
+        h('option', { value: '' }, 'Choose yes or no'),
+        h('option', { value: 'true' }, 'Yes'),
+        h('option', { value: 'false' }, 'No'));
     } else if (definition.type === 'Int') {
       value = h('input', { class: 'input input-wide', id: 'case-evidence-value', type: 'number', step: '1',
         min: Number.isSafeInteger(definition.minimum) ? String(definition.minimum) : undefined, required: true });
@@ -93,7 +93,7 @@ function residentSubmissionForm(view, actions) {
     if (definition.type === 'Bool') parsedValue = value.value === 'true';
     if ((definition.type === 'Bool' || definition.choices) && value.value === '') {
       noteStatus(feedback, true);
-      feedback.textContent = 'Choose a value for this reported fact.';
+      feedback.textContent = 'Choose an answer.';
       value.focus();
       return;
     }
@@ -122,9 +122,9 @@ function applicantEvidence(view, entries, actions) {
   const rows = entries.length ? entries.map((entry) => h('div', { class: 'pc-case-evidence-row' },
     h('strong', {}, `${entry.sourceType === 'community_partner' ? 'Community partner' : 'Your'} submission · ${entry.status || 'status unavailable'}`),
     entry.review ? h('p', { class: 'pc-muted' }, `Staff review: ${entry.review.status || 'recorded'} · ${entry.review.note || ''}`) : null)) :
-    [h('p', { class: 'pc-muted' }, 'No evidence submissions are recorded for this case.')];
+    [h('p', { class: 'pc-muted' }, 'You haven’t sent any proof yet.')];
   return h('section', { class: 'pc-panel pc-case-evidence-panel' },
-    h('h3', {}, 'Evidence'),
+    h('h3', {}, 'Proof'),
     h('p', { class: 'pc-muted' }, 'Send a fact for staff to review. A partner you approved can send one too.'),
     residentSubmissionForm(view, actions),
     ...rows,

@@ -3,40 +3,42 @@
 export const NAVIGATION_SECTIONS = [
   { id: 'find', title: 'Find services' },
   { id: 'resident', title: 'Your applications and cases' },
-  { id: 'partner', title: 'Share partner evidence' },
-  { id: 'casework', title: 'Review cases and support people' },
-  { id: 'quality-control', title: 'Resolve SNAP QC findings' },
-  { id: 'agency', title: 'Manage agency services' },
-  { id: 'platform', title: 'Manage platform access' },
-  { id: 'sources', title: 'Check rules and sources' },
-  { id: 'test', title: 'Test workflows' },
+  { id: 'partner', title: 'For community partners' },
+  { id: 'casework', title: 'Your work' },
+  { id: 'quality-control', title: 'SNAP quality control' },
+  { id: 'agency', title: 'Agency settings' },
+  { id: 'platform', title: 'Platform' },
+  { id: 'sources', title: 'Rules' },
+  { id: 'test', title: 'Practice' },
 ];
+
+const STAFF_ORDER = ['casework', 'quality-control', 'agency', 'platform', 'sources', 'partner', 'find', 'resident', 'test'];
 
 export const DESTINATIONS = [
   { id: 'home', href: '/', title: 'Home', audience: 'all', section: 'find' },
-  { id: 'directory', href: '/programs/', title: 'Find benefits and services', audience: 'all', section: 'find',
+  { id: 'directory', href: '/programs/', title: 'Find programs', audience: 'all', section: 'find',
     description: 'See who runs each program and how to apply.' },
-  { id: 'application', href: '/application.html', title: 'Apply without an account', audience: 'all', section: 'find',
-    description: 'You don’t need an email address.' },
-  { id: 'resident-account', href: '/resident', title: 'Your resident account', audience: 'resident', section: 'resident',
-    description: 'Manage your account and linked applications.', showInEntry: false },
-  { id: 'resident-settings', href: '/resident/account', title: 'Account settings', audience: 'resident', section: 'resident',
+  { id: 'application', href: '/application.html', title: 'Start an application', audience: 'all', section: 'find',
+    description: 'You don’t need an account.' },
+  { id: 'resident-account', href: '/resident', title: 'Your applications', audience: 'resident', section: 'resident',
+    description: 'Sign in to see applications linked to your account.', showInEntry: false },
+  { id: 'resident-settings', href: '/resident/account', title: 'Your account', audience: 'resident', section: 'resident',
     description: 'Review your resident account.', showInEntry: false },
-  { id: 'income', href: '/apply.html', title: 'Provide requested SNAP pay information', audience: 'resident', section: 'resident',
-    description: 'Use the number and code from your agency.' },
-  { id: 'person-cases', href: '/program-cases.html?applicant=1', title: 'Your program cases', audience: 'resident', section: 'resident',
-    description: 'Renew, report a change or send proof.' },
-  { id: 'consent', href: '/consent.html', title: 'Manage your consent', audience: 'resident', section: 'resident',
+  { id: 'income', href: '/apply.html', title: 'Send proof of income', audience: 'resident', section: 'resident',
+    description: 'For a SNAP application you already sent.' },
+  { id: 'person-cases', href: '/program-cases.html?applicant=1', title: 'Your cases', audience: 'resident', section: 'resident',
+    description: 'See where your case stands, renew or report a change.' },
+  { id: 'consent', href: '/consent.html', title: 'Who can share your records', audience: 'resident', section: 'resident',
     description: 'Choose who can send records about you.' },
-  { id: 'partner', href: '/partner.html', title: 'Send partner evidence', audience: 'partner', section: 'partner',
+  { id: 'partner', href: '/partner.html', title: 'Send records to your agency', audience: 'partner', section: 'partner',
     description: 'Send income, work or exemption records.' },
-  { id: 'income-review', href: '/caseworker.html', title: 'Review SNAP income', audience: 'staff', section: 'casework', requiredProgram: 'SNAP',
+  { id: 'income-review', href: '/caseworker.html', title: 'SNAP income', audience: 'staff', section: 'casework', requiredProgram: 'SNAP',
     description: 'Check income and decide SNAP cases.' },
-  { id: 'cases', href: '/program-cases.html', title: 'Review program cases', audience: 'staff', section: 'casework', requiresProgramAssignment: true,
+  { id: 'cases', href: '/program-cases.html', title: 'Program cases', audience: 'staff', section: 'casework', requiresProgramAssignment: true,
     description: 'Facts, proof, renewals and decisions.' },
-  { id: 'evidence', href: '/review.html', title: 'Review partner evidence', audience: 'staff', section: 'casework', requiredProgram: 'SNAP',
+  { id: 'evidence', href: '/review.html', title: 'Partner records', audience: 'staff', section: 'casework', requiredProgram: 'SNAP',
     description: 'Approve or decline what partners send.' },
-  { id: 'support', href: '/support.html', title: 'Support and follow-up', audience: 'staff', section: 'casework',
+  { id: 'support', href: '/support.html', title: 'Contact center', audience: 'staff', section: 'casework',
     description: 'Requests, appointments and follow-up.' },
   { id: 'qc-follow-up', href: '/eligibility-qc-corrections.html', title: 'SNAP QC follow-up', audience: 'qc-follow-up', section: 'quality-control',
     description: 'Fix underpayments found in review.' },
@@ -44,23 +46,23 @@ export const DESTINATIONS = [
     description: 'Match a finding to its SNAP case.' },
   { id: 'qc-connection', href: '/eligibility-qc-connection.html', title: 'SNAP QC connection', audience: 'qc-connection', section: 'quality-control',
     description: 'Set up the connection and who can use it.' },
-  { id: 'staff', href: '/staff-management.html', title: 'Staff and access', audience: 'admin', section: 'agency',
+  { id: 'staff', href: '/staff-management.html', title: 'Staff', audience: 'admin', section: 'agency',
     description: 'Invite people and set roles.' },
   { id: 'branding', href: '/agency-branding.html', title: 'Agency branding', audience: 'admin', section: 'agency',
     description: 'Name, logo and colors.' },
-  { id: 'policy', href: '/policy-admin.html', title: 'Income policy', audience: 'admin', section: 'agency',
+  { id: 'policy', href: '/policy-admin.html', title: 'SNAP policy versions', audience: 'admin', section: 'agency',
     description: 'Test and start SNAP policy changes.' },
-  { id: 'program-policy', href: '/program-policy.html', title: 'Program policy', audience: 'admin', section: 'agency',
+  { id: 'program-policy', href: '/program-policy.html', title: 'Program policy versions', audience: 'admin', section: 'agency',
     description: 'Amounts and rules for each program.' },
-  { id: 'models', href: '/ai-provider-settings.html', title: 'AI model settings', audience: 'admin', section: 'agency',
+  { id: 'models', href: '/ai-provider-settings.html', title: 'AI settings', audience: 'admin', section: 'agency',
     description: 'Which AI your agency uses.' },
-  { id: 'owner', href: '/platform-owner.html', title: 'Owner console', audience: 'owner', section: 'platform',
+  { id: 'owner', href: '/platform-owner.html', title: 'Platform owner', audience: 'owner', section: 'platform',
     description: 'Agencies, owners and rule sources.' },
-  { id: 'rules', href: '/rules.html', title: 'Income rule sources', audience: 'sources', section: 'sources',
+  { id: 'rules', href: '/rules.html', title: 'Ask a SNAP rule question', audience: 'sources', section: 'sources',
     description: 'SNAP limits and how they are worked out.' },
-  { id: 'jurisdiction-rules', href: '/jurisdiction-rules.html', title: 'Jurisdiction rule sources', audience: 'sources', section: 'sources',
+  { id: 'jurisdiction-rules', href: '/jurisdiction-rules.html', title: 'SNAP income limits by date', audience: 'sources', section: 'sources',
     description: 'Income limits by state and date.' },
-  { id: 'rule-changes', href: '/rule-changes.html', title: 'Rule changes', audience: 'staff', section: 'sources', showInEntry: false,
+  { id: 'rule-changes', href: '/rule-changes.html', title: 'What changed in the rules', audience: 'staff', section: 'sources', showInEntry: false,
     description: 'See what changed in the rules, when it starts and why.' },
   { id: 'vita-test', href: '/vita-practice', title: 'VITA practice', audience: 'vita-test', section: 'test', showInEntry: false },
 ];
@@ -109,32 +111,41 @@ export function navigationDestinations(session = {}, pathname = '/') {
     && (!item.requiresProgramAssignment || assignedPrograms.size > 0));
 }
 
+const SHORT_TITLES = {
+  directory: 'Find programs', application: 'Apply', income: 'Send proof', consent: 'Sharing',
+  partner: 'Send records', rules: 'Rules',
+};
+// The few links beside the menu are the tasks this kind of person comes for, most used first.
+const PRIMARY_LINKS = {
+  admin: ['home', 'cases', 'income-review', 'support', 'staff'],
+  staff: ['home', 'cases', 'income-review', 'evidence', 'support'],
+  owner: ['home', 'owner', 'directory', 'rules'],
+  visitor: ['home', 'directory', 'application', 'person-cases'],
+  resident: ['home', 'person-cases', 'income', 'consent'],
+  partner: ['home', 'partner', 'directory', 'rules'],
+};
+
+function audienceOf(destinations) {
+  const has = (...ids) => destinations.some((item) => ids.includes(item.id));
+  if (has('staff')) return 'admin';
+  if (has('support')) return 'staff';
+  if (has('owner')) return 'owner';
+  if (has('person-cases')) return has('partner') ? 'visitor' : 'resident';
+  return has('partner') ? 'partner' : 'visitor';
+}
+
 export function primaryNavigationDestinations(destinations = []) {
-  const shortLabels = {
-    home: 'Home',
-    directory: 'Program directory',
-    rules: 'Rule sources',
-    'jurisdiction-rules': 'Jurisdictions',
-    cases: 'Program cases',
-    'income-review': 'SNAP income',
-    staff: 'Staff',
-    owner: 'Owner console',
-    partner: 'Partner portal',
-  };
-  const priorityIds = ['home', 'directory', 'cases', 'income-review', 'owner', 'partner', 'rules', 'jurisdiction-rules'];
   const byId = new Map(destinations.map((item) => [item.id, item]));
-  const picked = [];
-  for (const id of priorityIds) {
-    const item = byId.get(id);
-    if (!item) continue;
-    picked.push({ ...item, shortTitle: shortLabels[id] || item.title });
-    if (picked.length === 4) break;
-  }
-  return picked;
+  return PRIMARY_LINKS[audienceOf(destinations)].filter((id) => byId.has(id))
+    .map((id) => ({ ...byId.get(id), shortTitle: SHORT_TITLES[id] || byId.get(id).title }));
 }
 
 export function groupDestinations(destinations) {
-  return NAVIGATION_SECTIONS
+  // Staff see their own work first. Everyone else sees the public services first.
+  const working = ['admin', 'staff', 'owner'].includes(audienceOf(destinations));
+  const sections = working
+    ? [...NAVIGATION_SECTIONS].sort((a, b) => STAFF_ORDER.indexOf(a.id) - STAFF_ORDER.indexOf(b.id)) : NAVIGATION_SECTIONS;
+  return sections
     .map((section) => ({ ...section, items: destinations.filter((item) => item.section === section.id) }))
     .filter((section) => section.items.length > 0);
 }

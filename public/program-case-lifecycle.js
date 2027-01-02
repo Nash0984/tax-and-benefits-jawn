@@ -41,9 +41,9 @@ export function caseLifecyclePanel(view, applicant, actions) {
     panel.append(entry);
   }
   if (applicant && !pending && !view.decision && ['draft', 'provided'].includes(view.state)) {
-    const button = h('button', { type: 'button', class: 'button' }, 'File information for review');
+    const button = h('button', { type: 'button', class: 'button' }, 'Send to the agency');
     button.addEventListener('click', () => actions.attest({ version: view.version }, button));
-    panel.append(h('p', {}, 'I want the agency to review the information saved here.'), button);
+    panel.append(button);
   }
   if (view.filings?.length) panel.append(h('details', { class: 'disclosure' }, h('summary', {}, 'Filing receipts'),
     view.filings.map((item) => h('p', { class: 'pc-source' }, `${item.receiptId} · ${date(item.filedAt)} · Recorded for agency review`))));

@@ -208,9 +208,11 @@ try {
       const style = getComputedStyle(el);
       return { tag: el.tagName, id: el.id, name: el.name || '', text: (el.textContent || '').trim().slice(0, 40),
         outline: style.outlineStyle, outlineWidth: style.outlineWidth, shadow: style.boxShadow,
-        labelled: el.tagName === 'BUTTON' || Boolean(el.labels?.length || el.getAttribute('aria-label')) };
+        // The words inside a button or a link are its label.
+        labelled: (['BUTTON', 'A'].includes(el.tagName) && Boolean(el.textContent.trim()))
+          || Boolean(el.labels?.length || el.getAttribute('aria-label')) };
     })()`);
-    assert.ok(focus.labelled || focus.tag === 'BUTTON', `${label}: focused control has no label (${JSON.stringify(focus)})`);
+    assert.ok(focus.labelled, `${label}: focused control has no label (${JSON.stringify(focus)})`);
     assert.ok(focus.outline !== 'none' || focus.shadow !== 'none', `${label}: focused control has no visible focus style (${JSON.stringify(focus)})`);
     log(`${label}: no horizontal overflow or unlabeled controls at 390/768/1280; Tab focus ${focus.tag}#${focus.id || focus.text} outline ${focus.outline}`);
   };

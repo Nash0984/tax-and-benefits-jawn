@@ -79,7 +79,7 @@ try {
       })()`);
       if (navigation.present) {
         assert.equal(navigation.closed, true, `${screen.id}: navigation starts collapsed`);
-        assert.equal(navigation.summary, 'Navigate', `${screen.id}: navigation has a clear control name`);
+        assert.equal(navigation.summary, 'Menu', `${screen.id}: navigation has a clear control name`);
         await browser.evaluate("document.querySelector('.workspace-navigation > summary').focus()");
         await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
         await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });

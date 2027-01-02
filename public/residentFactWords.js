@@ -71,7 +71,7 @@ const WORDS = new Map(Object.entries({
 const inCents = (name) => /(?:Cents|_cents)$/.test(name);
 const splitWords = (name) => {
   const text = name.replace(/([a-z\d])([A-Z])/g, '$1 $2').replace(/[_.-]+/g, ' ').trim().toLowerCase();
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  return (text.charAt(0).toUpperCase() + text.slice(1)).replace(/\b(abawd|chip|eitc|fpl|magi|snap|ssi|sua|tanf|wic)\b/gi, (word) => word.toUpperCase());
 };
 
 /** The name of a fact in a message or list that a resident reads. */
