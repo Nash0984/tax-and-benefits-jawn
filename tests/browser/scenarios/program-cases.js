@@ -43,9 +43,9 @@ try {
   await wait("!!document.querySelector('#fact-magiIncome')");
   assert.equal(await evaluate("document.querySelector('#fact-federalPovertyLevel').readOnly"), true);
   assert.equal(await evaluate("[...document.querySelectorAll('button')].some(x=>x.textContent==='Record decision')"), false);
-  await set('fact-magiIncome', '90000'); await click('Save facts');
+  await set('fact-magiIncome', '90000'); await click('Save your information');
   await wait("/saved/i.test(document.querySelector('#page-status').textContent)");
-  await click('File information for review');
+  await click('Send to the agency');
   await wait("document.querySelector('#page-status').textContent === 'Saved.'");
   await choose('case-evidence-fact', 'magiIncome');
   await set('case-evidence-value', '90000');

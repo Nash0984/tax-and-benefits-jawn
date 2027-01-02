@@ -36,7 +36,7 @@ function signInView() {
       out.replaceChildren(note('error', 'Could not sign in', error.message));
     }
   });
-  app.replaceChildren(h('h1', {}, 'Who can send your information'),
+  app.replaceChildren(h('h1', {}, 'Who can share your records'),
     h('p', { class: 'section-note' }, 'Nobody can send records about you until you say yes here.'),
     form);
 }
@@ -123,13 +123,13 @@ async function showConsents() {
   signOutButton.hidden = false;
   const view = await api('/api/person/consents');
   const refresh = showConsents;
-  app.replaceChildren(h('h1', {}, 'Who can send your information'),
+  app.replaceChildren(h('h1', {}, 'Who can share your records'),
     h('p', {}, 'You can say yes, and stop at any time. Agency staff check every record before it changes your case.'),
     h('h2', {}, 'Your choices'),
     view.consents.length === 0 ? h('p', { class: 'section-note' }, 'You haven’t said yes to anyone.') : h('ul', { class: 'file-list' }, view.consents.map((consent) => consentRow(consent, refresh))),
     h('h2', {}, 'Share with another organization'),
     shareForm(view.partners, view.consents, refresh),
-    h('p', { class: 'footnote' }, `Your person ID is ${view.personId}. This page signs you out after 15 quiet minutes.`));
+    h('p', { class: 'footnote' }, `To sign in again, use your person ID: ${view.personId}. This page signs you out after 15 quiet minutes.`));
 }
 
 signOutButton.addEventListener('click', async () => {

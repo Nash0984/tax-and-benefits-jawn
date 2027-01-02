@@ -47,9 +47,9 @@ function fieldControl(definition, prefix) {
   const inputId = `${prefix}-${definition.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   const control = definition.type === 'Bool'
     ? h('select', { id: inputId, class: 'input input-wide', required: true },
-      h('option', { value: '' }, 'Choose true or false'),
-      h('option', { value: 'true' }, 'True'),
-      h('option', { value: 'false' }, 'False'))
+      h('option', { value: '' }, 'Choose yes or no'),
+      h('option', { value: 'true' }, 'Yes'),
+      h('option', { value: 'false' }, 'No'))
     : h('input', { id: inputId, class: 'input input-wide', type: definition.type === 'Int' ? 'number' : 'text',
       step: definition.type === 'Int' ? '1' : undefined,
       min: definition.type === 'Int' && Number.isSafeInteger(definition.minimum) ? String(definition.minimum) : undefined,

@@ -24,7 +24,7 @@ const integer = new Intl.NumberFormat('en-US');
 const valueText = (name, value) => {
   if (value == null) return 'Not available';
   if (typeof value === 'number') return name.endsWith('Cents') ? currency.format(value / 100) : integer.format(value);
-  if (typeof value === 'boolean') return value ? 'True' : 'False';
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
   return value;
 };
 const dateRange = (from, through) => `${from || 'Start date not supplied'} through ${through || 'no recorded end date'}`;

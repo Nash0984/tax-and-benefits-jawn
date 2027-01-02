@@ -38,7 +38,7 @@ export function renderExParteStarter(view, context) {
     const numericUnit = ['cents', 'count', 'days', 'months', 'percent'].includes(fact.unit);
     const valueControl = editableValues && fact.unit === 'bool'
       ? h('select', { id: `ex-parte-value-${caseId}-${fact.name}`, class: 'input' },
-        h('option', { value: '' }, 'Choose true or false'),
+        h('option', { value: '' }, 'Choose yes or no'),
         h('option', { value: 'true' }, 'Yes'),
         h('option', { value: 'false' }, 'No'))
       : editableValues ? h('input', {

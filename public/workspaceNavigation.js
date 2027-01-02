@@ -49,7 +49,7 @@ export function installWorkspaceDestinations(tools, session) {
   }
   const disclosure = document.createElement('details');
   const summary = document.createElement('summary');
-  summary.textContent = 'Navigate';
+  summary.textContent = 'Menu';
   disclosure.className = 'workspace-navigation';
   const nav = document.createElement(tools.tagName === 'NAV' ? 'div' : 'nav');
   nav.className = 'workspace-destinations';

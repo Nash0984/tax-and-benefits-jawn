@@ -1,4 +1,4 @@
-import { counted, packageName } from './program-names.js';
+import { caseName, caseState, counted, packageName } from './program-names.js';
 import { foldList, foldRow, foldSection, reveal } from './folds.js';
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
 import { renderCase } from './program-case-detail.js';
@@ -30,6 +30,8 @@ let staffSignoutWired = false;
 let preselectedPackageId = '';
 let activeStaffRole = null;
 let showLifecycleQueue = false;
+// The home page links straight to renewals and changes. That part opens once, with the first case.
+let openRenewals = applicantMode && location.hash === '#renewals';
 let showEmergencyOrders = !applicantMode && location.hash === '#emergency-orders';
 // Controls only: never retain queue rows or case/person data in this selection.
 let lifecycleQueueSelection = {};
@@ -103,6 +105,8 @@ async function refreshCases(reloadCurrent = true) {
   }
   if (request !== caseListRequest) return;
   cases = Array.isArray(result?.cases) ? result.cases : [];
+  // Someone with one case came for that case.
+  if (applicantMode && !selectedId && cases.length === 1) selectedId = cases[0].id;
   renderRail();
   if (!reloadCurrent) return;
   // An explicit staff link can point past the first page of the unfiltered case list.
@@ -135,8 +139,8 @@ function renderRail() {
     return h('button', {
     type: 'button', class: 'pc-case-item', 'aria-current': item.id === selectedId ? 'true' : null,
     onclick: () => openCase(item.id),
-  }, h('strong', {}, item.reference || `${item.programCode} case`),
-  h('span', {}, `${item.programCode}, ${String(item.jurisdictionCode).toUpperCase()}. ${pretty(item.workflowState || item.state)}`),
+  }, h('strong', {}, caseName(item)),
+  h('span', {}, `${item.reference || 'Case'}. ${caseState(item, applicantMode)}`),
   !applicantMode && item.pendingEvidenceCount > 0 ? h('span', { class: 'pc-evidence-review-status' },
     `${item.pendingEvidenceCount} ${item.pendingEvidenceCount === 1 ? 'submission' : 'submissions'} awaiting staff review`) : null,
   !applicantMode && item.policyReview ? h('span', { class: 'pc-policy-review-status' },
@@ -148,7 +152,7 @@ function renderRail() {
     `${returnedReports} ${returnedReports === 1 ? 'report needs' : 'reports need'} more information`) : null,
   item.appealStatus ? h('span', { class: 'pc-appeal-status' },
     `Review request: ${pretty(item.appealStatus)} (${item.appealRequestCount || 0} total)`) : null,
-  null);
+  );
   });
   caseList.replaceChildren(...(rows.length ? rows : [
     h('div', { class: 'pc-empty' }, h('strong', {}, applicantMode ? 'No cases are linked to this sign-in'
@@ -177,6 +181,15 @@ async function openCase(id) {
     if (url.searchParams.get('case') !== id) url.hash = '';
     url.searchParams.set('case', id);
     history.replaceState(null, '', url);
+    if (openRenewals) {
+      openRenewals = false;
+      const part = content.querySelector('.pc-renewals-part');
+      if (part) {
+        part.querySelector('details').open = true;
+        part.scrollIntoView({ block: 'start' });
+        part.querySelector('summary').focus({ preventScroll: true });
+      }
+    }
     if (applicantMode && /^#renewal-(request|draft)-[a-f0-9-]{36}$/.test(url.hash)) {
       const target = document.getElementById(url.hash.slice(1));
       if (target && content.contains(target)) reveal(target).focus();
@@ -208,7 +221,7 @@ function updateLifecycleQueueToggle() {
 function showAccessCode(result, id) {
   const applicantUrl = `/program-cases.html?applicant=1&case=${encodeURIComponent(id)}`;
   const panel = h('section', { class: 'pc-panel', role: 'status' },
-    h('h3', {}, 'Access code — shown once'),
+    h('h3', {}, 'Access code, shown once'),
     h('p', {}, `Person ID: ${result.personId || 'Not supplied'}`),
     h('p', { class: 'pc-code' }, result.code || 'No code returned'),
     h('p', { class: 'pc-muted' }, `Expires ${dateTime(result.expiresAt)}. Give the code and person ID directly to the intended applicant.`),
@@ -235,9 +248,11 @@ function renderSelected() {
   if (!currentCase.intakePolicy) {
     const reports = currentCase.lifecycleEvents ?? [];
     const waiting = reports.filter(({ status }) => status === (applicantMode ? 'needs_information' : 'submitted')).length;
-    panels.find((panel) => panel.classList.contains('case-work'))?.querySelector('.folds')
-      .append(foldSection(renderProgramCaseRenewals(currentCase, { applicant: applicantMode, refresh: reloadSelectedCase, setStatus }),
-        { value: waiting ? `${waiting} need${waiting === 1 ? 's' : ''} you` : reports.length ? counted(reports.length, 'report') : 'None yet', open: waiting > 0 }));
+    const renewals = foldSection(renderProgramCaseRenewals(currentCase, { applicant: applicantMode, refresh: reloadSelectedCase, setStatus }),
+      { value: waiting ? `${waiting} need${waiting === 1 ? 's' : ''} you` : reports.length ? counted(reports.length, 'report') : 'None yet', open: waiting > 0 });
+    renewals.classList.add('pc-renewals-part');
+    (panels.find((panel) => panel.classList.contains('case-letters')) ?? panels.find((panel) => panel.classList.contains('case-work')))
+      ?.querySelector('.folds').append(renewals);
   }
   content.replaceChildren(...panels);
 }
@@ -287,10 +302,11 @@ function renderStartPanel() {
   const policyDate = h('input', { class: 'input input-wide', id: 'policy-date', type: 'date', value: dateToday(), required: true });
   const form = h('form', { class: 'pc-form' },
     h('h2', {}, 'Start a case'),
+    cases.length ? h('p', { class: 'pc-muted' }, 'Or choose a case from the list to keep working on it.') : null,
     h('div', { class: 'pc-field-grid' },
       h('div', { class: 'field' }, h('label', { for: 'package-search' }, 'Find a program'), packageSearch, packageCount),
       field('package-choice', 'Program', choices),
-      field('policy-date', 'Policy date', policyDate, 'The application date. For taxes, a day in the tax year.')),
+      field('policy-date', 'Application date', policyDate, 'For taxes, a day in the tax year.')),
     h('button', { type: 'submit', class: 'button', disabled: packages.length === 0 }, 'Start case'));
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -397,8 +413,7 @@ async function staffStart() {
     await refreshCases();
     lifecycleQueueToggle.hidden = false;
     emergencyOrdersToggle.hidden = false;
-    document.getElementById('case-policy-review-filter').hidden = false;
-    document.getElementById('case-evidence-review-filter').hidden = false;
+    document.getElementById('case-filters').hidden = false;
     policyReviewFilter.onchange = filterCases;
     evidenceReviewFilter.onchange = filterCases;
   } catch (error) {
@@ -411,9 +426,13 @@ function applicantSignIn() {
   const code = h('input', { class: 'input input-wide', id: 'person-code', type: 'text', autocomplete: 'one-time-code', autocapitalize: 'characters', required: true });
   const form = h('form', { class: 'pc-form' },
     h('h2', {}, 'Sign in to your case'),
-    field('person-id', 'Your person ID', personId, 'It is on the notice from your agency.'),
-    field('person-code', 'Your access code', code, 'A staff member gives you this code.'),
-    h('button', { class: 'button', type: 'submit' }, 'Continue'));
+    h('p', {}, 'See where your case stands, renew, report a change or send proof.'),
+    field('person-id', 'Your person ID', personId, 'It is on your notice from the agency.'),
+    field('person-code', 'Your access code', code, 'Agency staff give you this. It works once, for 24 hours.'),
+    h('button', { class: 'button', type: 'submit' }, 'Sign in'),
+    h('details', { class: 'fold fold-alone' }, h('summary', {}, h('span', { class: 'fold-title' }, 'I don’t have a code')),
+      h('div', { class: 'fold-body' }, h('p', {}, 'Ask the agency that has your case for a new code. Each code works once.'),
+        h('p', {}, 'Haven’t applied yet? ', h('a', { href: '/application.html' }, 'Start an application'), '.'))));
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = form.querySelector('button[type="submit"]');
@@ -422,6 +441,7 @@ function applicantSignIn() {
       const result = await api('/api/person/signin', { method: 'POST', body: { personId: personId.value.trim(), code: code.value.trim() } });
       applicantPerson = result?.person || personId.value.trim();
       signOut.hidden = false;
+      document.body.classList.remove('pc-signed-out');
       try {
         await refreshCases();
         setStatus('You are signed in.');
@@ -436,6 +456,7 @@ function applicantSignIn() {
       code.focus();
     } finally { button.disabled = false; }
   });
+  document.body.classList.add('pc-signed-out');
   content.replaceChildren(h('section', { class: 'pc-panel' }, form));
 }
 

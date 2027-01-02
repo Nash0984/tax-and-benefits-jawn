@@ -246,6 +246,7 @@ async function initialize() {
   form.addEventListener('submit', openAgency);
 
   if (new URLSearchParams(location.search).get('entry') === 'choose-agency') {
+    document.getElementById('agency-route-row').open = true;
     requestAnimationFrame(() => agencyChoice.focus());
   }
 }

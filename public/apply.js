@@ -133,7 +133,7 @@ function findStep() {
         }
       },
     },
-    h('h1', {}, 'Sign in to your application'),
+    h('h1', {}, 'Send proof of income'),
     h('p', {}, 'Use the number and code your agency gave you.'),
     h('div', { class: 'field' }, h('label', { for: 'application-number' }, 'Application number'), input, h('span', { class: 'hint' }, 'Example: 4826')),
     h('div', { class: 'field' }, h('label', { for: 'applicant-code' }, 'One-time access code'), codeInput, h('span', { class: 'hint', id: 'code-hint' }, 'Example: ABCD-EFGH-JKMP. It works once, for 24 hours.')),

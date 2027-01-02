@@ -497,7 +497,7 @@ export function createServer({
   }));
   publicRoute('GET', '/api/agency/jurisdiction-income-rules', async (_match, request) => {
     const service = currentRuntime().jurisdictionIncomeRules;
-    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'No dated jurisdiction income sources are configured for this agency.');
+    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'This agency has no income limits by date yet.');
     const params = new URL(request.url, 'http://localhost').searchParams;
     if ([...params.keys()].some((key) => key !== 'date') || params.getAll('date').length > 1) {
       throw new AppError(400, 'invalid_query', 'Only one application date is accepted; the hostname selects the jurisdiction.');
@@ -506,7 +506,7 @@ export function createServer({
   });
   publicRoute('POST', '/api/agency/jurisdiction-income-screen', async (_match, request) => {
     const service = currentRuntime().jurisdictionIncomeRules;
-    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'No dated jurisdiction income sources are configured for this agency.');
+    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'This agency has no income limits by date yet.');
     return { status: 200, body: service.screen(await readJson(request)) };
   });
 

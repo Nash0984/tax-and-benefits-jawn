@@ -19,6 +19,31 @@ export function programName(code) {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/** A case in words: "SNAP, federal rules" or "Medicaid, PA". */
+export function caseName({ programCode, jurisdictionCode }) {
+  const place = String(jurisdictionCode ?? '').toUpperCase();
+  const program = String(programCode ?? '').replace(new RegExp(`^${place}_`, 'i'), '').replaceAll('_', ' ');
+  return `${program}, ${place === 'US' ? 'federal rules' : place}`;
+}
+
+// Where a case stands, in words for agency staff and for the person whose case it is.
+const STAFF_STATES = { draft: 'Needs facts', filed: 'Ready to check', awaiting_information: 'Waiting for information',
+  ready_for_review: 'Ready for review', under_review: 'Ready to decide', determined: 'Decided', forwarded: 'Packet tested' };
+const PERSON_STATES = { draft: 'Not sent yet', filed: 'Sent to the agency', awaiting_information: 'The agency needs something',
+  ready_for_review: 'The agency is reading your answer', under_review: 'The agency is reviewing it', determined: 'Decided', forwarded: 'Decided' };
+export function caseState(view, applicant = false) {
+  const state = view.workflowState || view.state || 'draft';
+  return (applicant ? PERSON_STATES : STAFF_STATES)[state] ?? String(state).replaceAll('_', ' ');
+}
+
+const ACRONYMS = new Set(['abawd', 'agi', 'ami', 'chip', 'eitc', 'fpl', 'magi', 'ptc', 'smi', 'snap', 'ssi', 'ssn', 'sua', 'tanf', 'ui', 'wic']);
+/** The name of a saved fact as words: "SUA internet fee included". */
+export function factWords(name) {
+  const text = name.replace(/([a-z\d])([A-Z])/g, '$1 $2').replace(/[_.-]+/g, ' ').trim().split(/\s+/)
+    .map((word) => (ACRONYMS.has(word.toLowerCase()) ? word.toUpperCase() : word.toLowerCase())).join(' ');
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : name;
+}
+
 export const counted = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
 /** A source package in words: "TANF, AR (past version)". */
