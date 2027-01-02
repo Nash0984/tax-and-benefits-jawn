@@ -20,10 +20,12 @@ export function programName(code) {
 }
 
 /** A case in words: "SNAP, federal rules" or "Medicaid, PA". */
-export function caseName({ programCode, jurisdictionCode }) {
+export function caseName({ programCode, jurisdictionCode }, applicant = false) {
   const place = String(jurisdictionCode ?? '').toUpperCase();
-  const program = String(programCode ?? '').replace(new RegExp(`^${place}_`, 'i'), '').replaceAll('_', ' ');
-  return `${program}, ${place === 'US' ? 'federal rules' : place}`;
+  const code = String(programCode ?? '').replace(new RegExp(`^${place}_`, 'i'), '');
+  // A person knows the program by its name. Staff also need to know whose rules the case uses.
+  if (applicant) return programName(code);
+  return `${code.replaceAll('_', ' ')}, ${place === 'US' ? 'federal rules' : place}`;
 }
 
 // Where a case stands, in words for agency staff and for the person whose case it is.

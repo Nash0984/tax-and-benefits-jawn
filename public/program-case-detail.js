@@ -1,6 +1,6 @@
 import { caseName, caseState, counted, factWords } from './program-names.js';
 import { residentFactLabel } from './residentFactWords.js';
-import { foldList, foldSection, reveal } from './folds.js';
+import { foldList, foldRow, foldSection, reveal } from './folds.js';
 import { h } from './shared.js';
 import { programCaseQcEvidence } from './qc-correction-evidence.js';
 import { policyBindingPanel } from './program-case-policy.js';
@@ -58,7 +58,7 @@ function factControl(fact, value, applicant, policyParameter = false) {
 function caseHeader(view, applicant) {
   return h('div', { class: 'pc-panel pc-case-heading' },
     h('div', { class: 'pc-panel-head' },
-      h('div', {}, h('h2', {}, caseName(view)),
+      h('div', {}, h('h2', {}, caseName(view, applicant)),
         h('p', { class: 'pc-case-reference' }, `Case ${view.reference || 'number not recorded'}`)),
       h('span', { class: 'pc-pill' }, caseState(view, applicant))),
     applicant ? null : h('p', { class: 'pc-meta' }, `Rules as of ${day(view.policyDate)}`));
@@ -124,7 +124,8 @@ function factsPanel(view, applicant, actions, status) {
   const formStatus = h('div', { class: 'pc-fact-status', 'aria-live': 'polite' });
   const form = h('form', { class: 'pc-form' },
     h('div', { class: 'pc-field-grid' }, controls.length ? controls : h('p', { class: 'pc-empty' }, 'This package lists no required facts.')),
-    h('div', { class: 'pc-actions' }, h('button', { class: 'button button-secondary', type: 'submit' }, applicant ? 'Save your information' : 'Save facts')),
+    applicant && !definitions.some((fact) => fact.editableByApplicant === true) ? null
+      : h('div', { class: 'pc-actions' }, h('button', { class: 'button button-secondary', type: 'submit' }, applicant ? 'Save your information' : 'Save facts')),
     formStatus);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -345,12 +346,14 @@ function closingSections(view, applicant, actions, status) {
 }
 
 const many = (count, word) => (count ? `${count} ${word}${count === 1 ? '' : 's'}` : 'None yet');
-const factsMissing = (view) => (view.package?.requiredFacts ?? []).filter(({ name }) => [undefined, null, ''].includes(view.facts?.[name])).length;
+const factsMissing = (view, applicant) => (view.package?.requiredFacts ?? [])
+  .filter((fact) => (!applicant || fact.editableByApplicant === true) && [undefined, null, ''].includes(view.facts?.[fact.name])).length;
 
 /** The one part of a case that needs work now. It starts open, and everything else waits on its own line. */
 function partToOpen(view, applicant) {
   if ((view.informationRequests ?? []).some(({ status }) => status === 'open')) return '';
-  if (applicant) return ['draft', 'provided'].includes(view.state) ? 'facts' : '';
+  if (applicant) return ['draft', 'provided'].includes(view.state)
+    && view.package?.requiredFacts?.some((fact) => fact.editableByApplicant === true) ? 'facts' : '';
   if (hasPendingCaseEvidence(view)) return 'evidence';
   if (factsMissing(view)) return 'facts';
   return view.decision ? '' : 'decision';
@@ -375,7 +378,8 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   const snapWorkflow = view.package?.caseWorkflow === 'snap-benefit';
   const full = !view.intakePolicy || snapWorkflow;
   const now = partToOpen(view, applicant);
-  const missing = factsMissing(view);
+  const missing = factsMissing(view, applicant);
+  const canEdit = !applicant || (view.package?.requiredFacts ?? []).some((fact) => fact.editableByApplicant === true);
   const parts = {};
   const part = (section, value, name) => {
     if (!section) return null;
@@ -392,7 +396,7 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   const steps = foldList(applicant ? 'Your case' : 'Work on this case', [
     view.residentInterview ? part(residentInterviewPanel(view.residentInterview), 'Filed') : null,
     onFile ? part(informationOnFilePanel(view, actions), onFile.counts.missing ? `${onFile.counts.missing} missing` : 'Complete') : null,
-    part(factsPanel(view, applicant, actions, status), missing ? `${missing} to fill in` : 'Filled in', 'facts'),
+    part(factsPanel(view, applicant, actions, status), missing ? `${missing} to fill in` : canEdit ? 'Filled in' : 'Staff fill this in', 'facts'),
     part(renderCaseEvidence(view, { applicant, actions }), evidenceWaiting ? `${evidenceWaiting} waiting` : many(view.evidence?.length, 'item'), 'evidence'),
     !applicant && full ? part(staffActions(view, actions, status), view.decision?.decision ? 'Recorded' : 'Not decided', 'decision') : null,
   ], applicant ? 'case-work' : 'case-work case-steps');
@@ -403,15 +407,20 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
     part(notices, many(view.notices?.length, 'notice')),
     part(appeals, many(view.appeals?.length, 'request')),
   ], 'case-letters');
+  const rules = [snapWorkflow ? null : policy,
+    Array.isArray(view.history) || !applicant ? part(historyPanel(view.history, !applicant, applicant ? undefined : view.legalStatuses), many(view.history?.length, 'check')) : null,
+    full ? packagePanel(view.package, view.legalStatuses) : null].filter(Boolean);
   return [caseHeader(view, applicant),
     ...(!applicant && view.qcCorrections?.length ? [programCaseQcEvidence(view.qcCorrections)] : []),
     ...(applicant ? [] : staffNoteBoxes(view.staffNotes)), ...reviewMarkNote(view).filter(Boolean),
     progress,
     ...(applicant ? [letters, steps] : [steps, letters]),
-    foldList(applicant ? 'Record' : 'Record and rules', [
-      part(closing.decision), part(closing.decisionHistory), snapWorkflow ? null : policy,
-      Array.isArray(view.history) || !applicant ? part(historyPanel(view.history, !applicant, applicant ? undefined : view.legalStatuses), many(view.history?.length, 'check')) : null,
-      full ? packagePanel(view.package, view.legalStatuses) : null,
+    applicant ? foldList('Record', [
+      part(closing.decision), part(closing.decisionHistory),
+      part(closing.submissions, many(view.submissions?.length, 'test')),
+      foldRow('Rules used for your case', {}, h('div', { class: 'folds' }, rules)),
+    ], 'case-record') : foldList('Record and rules', [
+      part(closing.decision), part(closing.decisionHistory), ...rules,
       part(closing.submissions, many(view.submissions?.length, 'test')), part(closing.access),
     ], 'case-record'),
     ...(snapWorkflow ? [foldList('SNAP review', [policy])] : [])].filter(Boolean);

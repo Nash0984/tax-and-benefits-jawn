@@ -139,7 +139,7 @@ function renderRail() {
     return h('button', {
     type: 'button', class: 'pc-case-item', 'aria-current': item.id === selectedId ? 'true' : null,
     onclick: () => openCase(item.id),
-  }, h('strong', {}, caseName(item)),
+  }, h('strong', {}, caseName(item, applicantMode)),
   h('span', {}, `${item.reference || 'Case'}. ${caseState(item, applicantMode)}`),
   !applicantMode && item.pendingEvidenceCount > 0 ? h('span', { class: 'pc-evidence-review-status' },
     `${item.pendingEvidenceCount} ${item.pendingEvidenceCount === 1 ? 'submission' : 'submissions'} awaiting staff review`) : null,

@@ -29,8 +29,9 @@
 .pc-signed-out .pc-workspace { grid-template-columns: minmax(0, 620px); }
 /* The parts of a case are numbered in the order staff work through them. */
 .case-steps .folds { counter-reset: step; }
-.case-steps .folds > * > details > summary .fold-title::before { counter-increment: step; content: counter(step) ". "; }
-#next-step-button { margin-top: 14px; }
+.case-steps .folds > * { counter-increment: step; }
+.case-steps .folds > * > details > summary .fold-title::before, .case-steps .folds > details > summary .fold-title::before { content: counter(step) ". "; }
+.pc-next + .button { margin-top: 14px; }
 .pc-case-list { display: flex; flex-direction: column; }
 .pc-case-item { text-align: left; width: 100%; padding: 13px 16px; border: 0; border-top: 1px solid var(--line); background: var(--paper); cursor: pointer; overflow-wrap: anywhere; }
 .pc-case-item:hover, .pc-case-item[aria-current="true"] { background: var(--primary-tint); }

@@ -277,7 +277,7 @@ function render() {
   list.hidden = matches.length === 0;
   listingHeading.hidden = matches.length === 0;
   document.getElementById('family-part').hidden = familyCards.length === 0;
-  count.textContent = `${familyCards.length} ${familyCards.length === 1 ? 'program' : 'programs'}. ${matches.length} of ${programs.length} places to apply.`;
+  count.textContent = `${familyCards.length} ${familyCards.length === 1 ? 'program' : 'programs'}. ${matches.length ? `${matches.length} of ${programs.length} places to apply.` : ''}`.trim();
   const context = document.getElementById('directory-context');
   if (jurisdiction) context.dataset.jurisdiction = jurisdiction;
   else delete context.dataset.jurisdiction;
