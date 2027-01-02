@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.va_medicaid_work_req_4001"
   ],
-  "title": "Virginia Medicaid community-engagement requirement (effective January 1, 2027)",
-  "statement": "From January 1, 2027, this rule treats the requirement as met when the person is outside the covered group, is exempt, or meets a pathway in 42 CFR 435.552: 80 hours of work, community service, or work-program participation; enrollment at least half-time in a covered education program; an allowed combination totaling 80 hours (education hours count only when enrolled less than half-time); monthly MAGI-based income at least 80 times the applicable FLSA section 6 minimum wage; or, for a seasonal worker, average monthly income at that threshold over the preceding six months.",
+  "title": "Virginia Medicaid community-engagement requirement (from March 1, 2027)",
+  "statement": "Virginia starts the requirement March 1, 2027, so it does not apply from January 1 through February 28, 2027. From March 1, 2027, this rule treats the requirement as met when the person is outside the covered group, is exempt, or meets a pathway in 42 CFR 435.552: 80 hours of work, community service, or work-program participation; enrollment at least half-time in a covered education program; an allowed combination totaling 80 hours (education hours count only when enrolled less than half-time); monthly MAGI-based income at least 80 times the applicable FLSA section 6 minimum wage; or, for a seasonal worker, average monthly income at that threshold over the preceding six months.",
   "program": "medicaid",
   "jurisdiction": "VA",
   "kind": "test",
@@ -70,7 +70,35 @@
   "versions": [
     {
       "effective": {
-        "from": "2027-01-01"
+        "from": "2027-01-01",
+        "to": "2027-02-28"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "Virginia DMAS, Federal Work Requirements",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/news-updates/new-federal-requirements/federal-work-requirements",
+          "quote": "The work requirement will be phased-in beginning March 1, 2027.",
+          "quote_sha256": "0e8e6d31f2cda5a49e24413f5dc9799cd049a516d47e16eefbba529b0fb15d99",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "Virginia starts the requirement March 1, 2027, so the rule treats it as met before then."
+      },
+      "notes": "True means the requirement is met for these dates because Virginia has not started it. The separate hold-harmless rule covers denials through June 30, 2027."
+    },
+    {
+      "effective": {
+        "from": "2027-03-01"
       },
       "status": "active",
       "logic": {
@@ -121,7 +149,7 @@
       },
       "legal_basis": [
         {
-          "citation": "Social Security Act \u00a71902(xx)(1), added by Pub. L. 119-21 \u00a771119; 91 Fed. Reg. 33348, 33351 (June 3, 2026)",
+          "citation": "Social Security Act §1902(xx)(1), added by Pub. L. 119-21 §71119; 91 Fed. Reg. 33348, 33351 (June 3, 2026)",
           "role": "sets",
           "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
           "quote": "States that provide Medicaid coverage to applicable individuals as defined in section 1902(xx) of the Act generally must comply with the community engagement requirement no later than January 1, 2027; States may implement the community engagement requirement earlier, provided that certain conditions are met.",
@@ -131,7 +159,7 @@
           "citation": "Virginia Department of Medical Assistance Services, Overview of New Federal Medicaid Eligibility Requirements",
           "role": "implements",
           "url": "https://dmas.virginia.gov/media/hbgpcybw/hr1_legislator_factsheet_v8.pdf",
-          "quote": "Federal Work Requirements \u2014 Effective Date: January 1, 2027.",
+          "quote": "Federal Work Requirements — Effective Date: January 1, 2027.",
           "quote_sha256": "a488263cdd50fb775ca9299afd3b80513e8e08ac6eca46c3fa4c30a1607423ec"
         },
         {
@@ -151,14 +179,14 @@
         "at": "2026-12-21",
         "reason": "Delegated community engagement compliance check to medicaid-community-engagement-qualifying-activities so all seven 42 CFR 435.552(a) pathways (work, community service, work program, half-time education, combined hours, monthly income, and seasonal-worker income) are evaluated."
       },
-      "title": "Virginia Medicaid community-engagement requirement (effective January 1, 2027)",
-      "notes": "Virginia Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 under H.R. 1 \u00a771119. Decides: medicaid_va_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The imported source row gave no start date; October 1, 2025 was copied from unrelated FY2026 rows and was unsupported. Virginia DMAS confirms January 1, 2027, the federal default. The federal provision is Social Security Act \u00a71902(xx), 42 U.S.C. \u00a71396a(xx), added by Pub. L. 119-21 \u00a771119."
+      "title": "Virginia Medicaid community-engagement requirement (from March 1, 2027)",
+      "notes": "Virginia Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities from March 1, 2027 under H.R. 1 §71119. Decides: medicaid_va_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The imported source row gave no start date; October 1, 2025 was copied from unrelated FY2026 rows and was unsupported. Virginia DMAS starts it March 1, 2027, after the federal default of January 1, 2027. The federal provision is Social Security Act §1902(xx), 42 U.S.C. §1396a(xx), added by Pub. L. 119-21 §71119."
     }
   ],
   "tests": [
     {
-      "name": "Virginia work requirement applies on its first effective day",
-      "on": "2027-01-01",
+      "name": "Virginia's work requirement does not apply on February 28, 2027",
+      "on": "2027-02-28",
       "facts": {
         "age": 30,
         "medicaid_va_work_req_exempt": false,
@@ -171,13 +199,46 @@
         "education_activity_hours_monthly": 0,
         "magi_income": 0,
         "is_seasonal_worker": false,
-        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+        "magi_income_monthly_history_cents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expect": true
+    },
+    {
+      "name": "Virginia work requirement applies on its first effective day",
+      "on": "2027-03-01",
+      "facts": {
+        "age": 30,
+        "medicaid_va_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "expect": false
     },
     {
       "name": "Virginia work requirement is met with 80 hours on its first effective day",
-      "on": "2027-01-01",
+      "on": "2027-03-01",
       "facts": {
         "age": 30,
         "medicaid_va_work_req_exempt": false,
@@ -190,13 +251,20 @@
         "education_activity_hours_monthly": 0,
         "magi_income": 0,
         "is_seasonal_worker": false,
-        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+        "magi_income_monthly_history_cents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "expect": true
     },
     {
       "name": "Virginia community engagement is met by half-time educational enrollment with zero work hours",
-      "on": "2027-01-01",
+      "on": "2027-03-01",
       "facts": {
         "age": 30,
         "medicaid_va_work_req_exempt": false,
@@ -209,13 +277,20 @@
         "education_activity_hours_monthly": 0,
         "magi_income": 0,
         "is_seasonal_worker": false,
-        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+        "magi_income_monthly_history_cents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "expect": true
     },
     {
       "name": "Virginia community engagement is met by qualifying monthly income ($580.00)",
-      "on": "2027-01-01",
+      "on": "2027-03-01",
       "facts": {
         "age": 30,
         "medicaid_va_work_req_exempt": false,
@@ -228,7 +303,14 @@
         "education_activity_hours_monthly": 0,
         "magi_income": 58000,
         "is_seasonal_worker": false,
-        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+        "magi_income_monthly_history_cents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "expect": true
     }

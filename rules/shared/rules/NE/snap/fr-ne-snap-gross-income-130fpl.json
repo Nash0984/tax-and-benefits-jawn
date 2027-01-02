@@ -103,6 +103,26 @@
       "notes": "Countable assets up to $25,000 in liquid resources. Workbook source file: ne.rules.ts. Before this the limit was 130 percent. The law passed on May 26, 2021 with an emergency clause, and USDA reports the change as effective July 2021. The 165 percent limit is for households with $25,000 or less in cash and bank accounts. A household with more is tested under the regular rules: 130 percent of poverty, and $3,000 or $4,750 in resources."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 165*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 165000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 165*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 165001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

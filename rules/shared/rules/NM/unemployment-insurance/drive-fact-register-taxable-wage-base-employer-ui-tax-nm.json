@@ -71,7 +71,37 @@
         "reason": "The agency was checked again for a 2027 base and none was found."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "The base applies to wages paid in the calendar year. No official 2027 figure was found on December 26, 2026. A payroll company lists $36,000 without a source. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.33% 5.40%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The base applies to wages paid in the calendar year. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.33% 5.40%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 3600000,
+      "legal_basis": [
+        {
+          "citation": "New Mexico Department of Workforce Solutions, Unemployment Insurance Tax Information",
+          "role": "sets",
+          "url": "https://www.dws.state.nm.us/UI-Tax-Information",
+          "locator": "Taxable Wage Base",
+          "quote": "The taxable wage base for wages paid during calendar year 2027 is $36,000.00",
+          "quote_sha256": "a1952d9301ab8198e503d43f81bffc9b085785c9e99c82746aec9136225b5521",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "The agency's own page now states the 2027 base."
+      },
+      "title": "Taxable wage base (employer UI tax)",
+      "notes": "The base applies to wages paid in calendar year 2027. Federal FUTA base is $7,000."
     }
   ],
   "tests": [
@@ -86,6 +116,12 @@
       "on": "2026-01-01",
       "facts": {},
       "expect": 3480000
+    },
+    {
+      "name": "From 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": 3600000
     }
   ],
   "origin": [

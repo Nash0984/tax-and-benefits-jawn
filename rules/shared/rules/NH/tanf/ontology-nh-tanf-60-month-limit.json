@@ -83,6 +83,35 @@
       "notes": "New Hampshire Family Assistance TANF conforms to the federal 60-month lifetime limit; New Hampshire does not impose a shorter state time limit. Decides: tanf_nh_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Months count from October 1, 1996."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (nhFamilyAssistCountableMonths > 60) and tanf_nh_time_limit_met is true",
+      "on": "2026-12-15",
+      "facts": {
+        "nhFamilyAssistCountableMonths": 61,
+        "tanf_nh_time_limit_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (nhFamilyAssistCountableMonths > 60) and tanf_nh_time_limit_met is false",
+      "on": "2026-12-15",
+      "facts": {
+        "nhFamilyAssistCountableMonths": 61,
+        "tanf_nh_time_limit_met": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (nhFamilyAssistCountableMonths > 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "nhFamilyAssistCountableMonths": 60,
+        "tanf_nh_time_limit_met": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -102,6 +102,26 @@
       "notes": "District of Columbia Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 DC State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); DC has adopted the 60% SMI alternative per D.C. Code Sec. 8-1771.01 and the DC DHCD LIHEAP State Plan CY2025. DC SMI is the highest of all JAWN-configured jurisdictions - approximately 85% above the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_DC). The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by October 1, 2006; the true start is not shown and may be earlier. The FY 2006 table gives 150 percent of the poverty guideline."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 60000,
+        "smi_monthly": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 60001,
+        "smi_monthly": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

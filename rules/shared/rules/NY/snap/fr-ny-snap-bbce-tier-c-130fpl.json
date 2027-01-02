@@ -83,6 +83,26 @@
       "notes": "Use this test for a household with no elderly or disabled member, no dependent care costs and no earned income, and for a household with a sanctioned or disqualified member and no elderly or disabled member. The federal 130 percent test applied before 2008. Workbook source file: ny.rules.ts."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 130*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 130000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 130*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 130001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

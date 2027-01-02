@@ -75,6 +75,26 @@
       "notes": "The allotment used is the one in effect at initial certification; updating at recertification is required, earlier at State option. Attendant costs that fit both medical and dependent care are deducted once, under either, not both."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.has_attendant_medical_cost": true,
+        "hh.furnishes_majority_of_attendant_meals": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when hh.has_attendant_medical_cost does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.has_attendant_medical_cost": false,
+        "hh.furnishes_majority_of_attendant_meals": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

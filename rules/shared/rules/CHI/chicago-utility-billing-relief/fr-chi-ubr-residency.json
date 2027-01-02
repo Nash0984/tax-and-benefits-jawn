@@ -66,6 +66,24 @@
       "notes": "Chicago Utility Billing Relief (UBR): the applicant must be a current City of Chicago resident (isChicagoResident = true). Residency is verified against City of Chicago utility billing records and DWM account data. MCC Sec. 11-12-545(d)(1). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The applicant has had to live in the Chicago home since the program took effect on April 1, 2020."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (isChicagoResident == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isChicagoResident": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (isChicagoResident == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isChicagoResident": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

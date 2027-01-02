@@ -4,8 +4,8 @@
   "former_ids": [
     "drive.parameters_json.medicaid_community_engagement_start_date.va"
   ],
-  "title": "Start date",
-  "statement": "Start date",
+  "title": "Start date after Virginia's delay",
+  "statement": "Virginia phases in the Medicaid work and community engagement requirement from March 1, 2027; from then through June 30, 2027 its hold-harmless period keeps people from losing coverage for not meeting it.",
   "program": "medicaid",
   "jurisdiction": "VA",
   "kind": "parameter",
@@ -15,7 +15,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-07-31"
+        "from": "2026-07-31",
+        "to": "2026-12-31"
       },
       "status": "active",
       "value": {
@@ -42,6 +43,59 @@
       },
       "title": "Start date",
       "notes": "Unit in the source: date. Verification status in the source: verified."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "value": {
+        "start_no_later_than": "2027-01-01",
+        "good_faith_exemption_through": "2027-02-28",
+        "requirement_starts": "2027-03-01",
+        "exemption_ends_no_later_than": "2028-12-31"
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.559 and 435.560; CMS interim final rule, 91 FR 33348, 33351 (June 3, 2026)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.559",
+          "quote": "...as a condition of eligibility for medical assistance furnished on or after January 1, 2027. ... (c) Duration of exemption. An exemption granted under paragraph (a) of this section shall expire no later than December 31, 2028, and may not be renewed beyond such date.",
+          "quote_sha256": "0274614486717490db63d46a4d40d43ac6ae51b4233fb3a4552640d8ca7023d0"
+        },
+        {
+          "citation": "Virginia DMAS, Federal Work Requirements",
+          "role": "implements",
+          "url": "https://www.dmas.virginia.gov/news-updates/new-federal-requirements/federal-work-requirements",
+          "quote": "The work requirement will be phased-in beginning March 1, 2027.",
+          "quote_sha256": "0e8e6d31f2cda5a49e24413f5dc9799cd049a516d47e16eefbba529b0fb15d99",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "Virginia starts the requirement March 1, 2027, not January 1."
+      },
+      "title": "Start date",
+      "notes": "DMAS states the March 1, 2027 start. A CMS approval letter for Virginia was not read; good_faith_exemption_through is the day before that start."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Virginia start on January 1, 2027",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
+        "start_no_later_than": "2027-01-01",
+        "good_faith_exemption_through": "2027-02-28",
+        "requirement_starts": "2027-03-01",
+        "exemption_ends_no_later_than": "2028-12-31"
+      }
     }
   ],
   "origin": [

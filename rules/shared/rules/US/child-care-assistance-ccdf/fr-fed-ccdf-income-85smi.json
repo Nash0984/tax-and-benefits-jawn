@@ -92,6 +92,26 @@
       "notes": "Child Care and Development Fund: household income must not exceed 85% of the state median income for the family size. All families receiving CCDF subsidies must meet work, training, or education requirements. 45 CFR 98.20 sets the federal ceiling; states may set lower eligibility thresholds. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). A jurisdiction may set a lower limit."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 85*stateMedianIncome)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 85000,
+        "stateMedianIncome": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 85*stateMedianIncome)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 85001,
+        "stateMedianIncome": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

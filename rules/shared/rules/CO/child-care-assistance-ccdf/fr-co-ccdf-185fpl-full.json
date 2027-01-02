@@ -92,6 +92,26 @@
       "notes": "Colorado Child Care Assistance Program (CCAP/CCDF): household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size. Source-verified against 9 CCR 2503-9 and the CO CDHS CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). CO CDHS administers; county departments handle local intake. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_co_ccdf_185fpl) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). This is the lowest entry limit a county may have. Some counties use 225 or 265 percent."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 185*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 185000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 185*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 185001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

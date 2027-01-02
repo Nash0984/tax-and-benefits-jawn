@@ -74,6 +74,24 @@
       "notes": "Washington WorkFirst (TANF) conforms to the federal 60-month lifetime limit. Washington does not impose a shorter state time limit; RCW 74.08A.010 mirrors 42 USC 608(a)(7). Countable WorkFirst months are tracked in ACES (WA DSHS eligibility system). SSP supplement of $88/month (WAC 388-835-0030) is available in addition to basic grant. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Months count from August 1, 1997."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (workFirstCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "workFirstCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (workFirstCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "workFirstCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

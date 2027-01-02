@@ -167,6 +167,56 @@
       "notes": "Workbook source file: federal-baseline.rules.ts. $6,000 for two or more qualifying persons again after the one year increase for 2021."
     }
   ],
+  "tests": [
+    {
+      "name": "CDCC Qualifying Expense Cap (IRC Sec. 21): met on 2003-01-01",
+      "on": "2003-01-01",
+      "facts": {
+        "qualifyingExpenses": 600000
+      },
+      "expect": true
+    },
+    {
+      "name": "CDCC Qualifying Expense Cap (IRC Sec. 21): not met on 2003-01-01",
+      "on": "2003-01-01",
+      "facts": {
+        "qualifyingExpenses": 600001
+      },
+      "expect": false
+    },
+    {
+      "name": "CDCC Qualifying Expense Cap (IRC Sec. 21): met on 2021-01-01",
+      "on": "2021-01-01",
+      "facts": {
+        "qualifyingExpenses": 1600000
+      },
+      "expect": true
+    },
+    {
+      "name": "CDCC Qualifying Expense Cap (IRC Sec. 21): not met on 2021-01-01",
+      "on": "2021-01-01",
+      "facts": {
+        "qualifyingExpenses": 1600001
+      },
+      "expect": false
+    },
+    {
+      "name": "CDCC Qualifying Expense Cap (IRC Sec. 21): met on 2022-01-01",
+      "on": "2022-01-01",
+      "facts": {
+        "qualifyingExpenses": 600000
+      },
+      "expect": true
+    },
+    {
+      "name": "CDCC Qualifying Expense Cap (IRC Sec. 21): not met on 2022-01-01",
+      "on": "2022-01-01",
+      "facts": {
+        "qualifyingExpenses": 600001
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

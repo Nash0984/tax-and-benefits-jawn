@@ -89,6 +89,24 @@
       "notes": "Florida Temporary Cash Assistance (TCA) imposes a 48-month cumulative time limit on state-funded cash assistance, which is shorter than the federal 60-month lifetime limit. The federal ceiling (42 USC 608(a)(7)) applies separately as an additional constraint. Cumulative months are counted across all prior periods of FL TCA receipt. Workbook source file: fl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Florida had the 48 month lifetime limit from the first day of its program."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (tcaCountableMonths <= 48)",
+      "on": "2026-12-15",
+      "facts": {
+        "tcaCountableMonths": 48
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (tcaCountableMonths <= 48)",
+      "on": "2026-12-15",
+      "facts": {
+        "tcaCountableMonths": 49
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

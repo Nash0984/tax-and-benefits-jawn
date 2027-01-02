@@ -82,6 +82,28 @@
       "notes": "Value is true when the variance is excluded from the error analysis. Without conclusive documentation (a list of attempts and why they failed) nothing is excluded."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.income_source_refused_verification": true,
+        "v.no_other_verification_source": true,
+        "v.conclusive_documentation_of_attempts": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.income_source_refused_verification does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.income_source_refused_verification": false,
+        "v.no_other_verification_source": true,
+        "v.conclusive_documentation_of_attempts": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

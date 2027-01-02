@@ -68,6 +68,24 @@
       "notes": "True means deductible. The non-reimbursable part of a medical expense is deductible. Dependent care paid by JOBS or Transitional Child Care is not deductible."
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when exp.covered_by_excluded_payment is false",
+      "on": "2026-12-15",
+      "facts": {
+        "exp.covered_by_excluded_payment": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when exp.covered_by_excluded_payment is true",
+      "on": "2026-12-15",
+      "facts": {
+        "exp.covered_by_excluded_payment": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

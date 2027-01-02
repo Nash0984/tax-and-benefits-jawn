@@ -68,6 +68,24 @@
       "notes": "True means the income may be counted. Only the portion that can be anticipated with reasonable certainty counts."
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when inc.amount_or_timing_uncertain is false",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.amount_or_timing_uncertain": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when inc.amount_or_timing_uncertain is true",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.amount_or_timing_uncertain": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

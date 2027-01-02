@@ -75,6 +75,24 @@
       "notes": "Cook County Senior Freeze Exemption: the applicant must have owned and occupied the property as a primary residence for at least one consecutive year (yearsAtResidence >= 1). First-year owners do not qualify. Integer-math: yearsAtResidence is a whole-number count. 35 ILCS 200/15-172(c). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The applicant must have owned and lived in the home on January 1 of both the taxable year and the year before, which is one full year, since taxable year 1994."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (yearsAtResidence >= 1)",
+      "on": "2026-12-15",
+      "facts": {
+        "yearsAtResidence": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (yearsAtResidence >= 1)",
+      "on": "2026-12-15",
+      "facts": {
+        "yearsAtResidence": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

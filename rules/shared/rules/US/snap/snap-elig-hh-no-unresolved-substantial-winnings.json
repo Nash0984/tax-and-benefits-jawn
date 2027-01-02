@@ -68,6 +68,24 @@
       "notes": "The bar lasts until the household meets the resource and income tests again (2015(s)(2)). The Secretary defines 'substantial'; the fact is supplied by the State's determination."
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when hh.substantial_winnings_bar_active is false",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.substantial_winnings_bar_active": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when hh.substantial_winnings_bar_active is true",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.substantial_winnings_bar_active": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

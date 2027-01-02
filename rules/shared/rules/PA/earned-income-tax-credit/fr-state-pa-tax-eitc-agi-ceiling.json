@@ -183,6 +183,38 @@
         "adjusted_gross_income": 6297400
       },
       "expect": false
+    },
+    {
+      "name": "Pennsylvania Working Pennsylvanians Tax Credit - income limit, single filer with 3 or more: met on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {
+        "adjusted_gross_income": 6155499
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania Working Pennsylvanians Tax Credit - income limit, single filer with 3 or more: not met on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {
+        "adjusted_gross_income": 6155500
+      },
+      "expect": false
+    },
+    {
+      "name": "Pennsylvania Working Pennsylvanians Tax Credit - income limit, single filer with 3 or more: met on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {
+        "adjusted_gross_income": 6500199
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania Working Pennsylvanians Tax Credit - income limit, single filer with 3 or more: not met on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {
+        "adjusted_gross_income": 6500200
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -1,0 +1,62 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.preparer-refund-misappropriation-min-penalty.us",
+  "title": "Preparer refund misappropriation minimum penalty",
+  "description": "Minimum statutory penalty per payment under 26 U.S.C. 6695(i)(2)(A) for a tax return preparer who misappropriates a taxpayer refund.",
+  "statement": "Starting December 28, 2026, a tax return preparer who misappropriates a tax payment issued to a taxpayer faces a penalty equal to the greater of $1,000 (minimum statutory base) or the full amount of the payment.",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-28"
+      },
+      "status": "active",
+      "value": 100000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6695(i)(2)(A), as added by H.R. 11373, sec. 2503(b)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle E, sec. 2503(b)(1)",
+          "quote": "The amount of the penalty determined under this paragraph shall, with respect to each payment described in paragraph (1), be equal to the greater of-- ``(A) $1,000, or ``(B) the full amount of such payment.",
+          "quote_sha256": "d3763a672aa2f8dcd132fa6570a7df5ccdc540ef4eddbd4f9e146cba09ee7498",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Minimum misappropriation penalty ($1,000 base)",
+      "notes": "Minimum statutory penalty per misappropriated payment; actual penalty is the greater of $1,000 (indexed under 26 U.S.C. 6695(j)(1)) or the full amount of the payment. Sec. 2503 specifies no delayed effective date and takes effect on enactment (2026-12-28)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Minimum penalty is $1,000 on 2026-12-28",
+      "on": "2026-12-28",
+      "facts": {},
+      "expect": 100000
+    },
+    {
+      "name": "Minimum penalty is $1,000 on 2026-12-29",
+      "on": "2026-12-29",
+      "facts": {},
+      "expect": 100000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-preparer-refund-misappropriation-min-penalty-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2503(b)"
+    }
+  ]
+}

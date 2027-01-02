@@ -80,6 +80,26 @@
       "notes": "Earnings include monies paid under the Act and monies paid by the employer."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "ojt_earnings_wia_title_i": true,
+        "under_19_under_parental_control": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when ojt_earnings_wia_title_i does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "ojt_earnings_wia_title_i": false,
+        "under_19_under_parental_control": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

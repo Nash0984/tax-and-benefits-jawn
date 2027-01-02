@@ -68,6 +68,24 @@
       "notes": "Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Age 18 by the end of the year has been needed since the credit began with taxable year 2002."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (filer_age >= 18)",
+      "on": "2026-12-15",
+      "facts": {
+        "filer_age": 18
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (filer_age >= 18)",
+      "on": "2026-12-15",
+      "facts": {
+        "filer_age": 17
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

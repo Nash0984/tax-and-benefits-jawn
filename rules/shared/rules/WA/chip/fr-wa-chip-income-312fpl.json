@@ -111,6 +111,26 @@
       "notes": "Washington Apple Health for Kids (CHIP) covers children under 19 in households with income up to 312% of the Federal Poverty Level per the Washington CHIP State Plan. This is among the most generous CHIP ceilings nationally. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 312 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Limit for children under 19, with a premium above 210 percent. The percent does not include the 5 point disregard (317 percent with it)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 312*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 312000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 312*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 312001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

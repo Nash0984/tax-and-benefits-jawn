@@ -94,6 +94,26 @@
       "notes": "National School Lunch Program: households with annual income between 130% and 185% FPL qualify for REDUCED-PRICE meals (max $0.40/lunch, $0.30/breakfast). School Breakfast Program (SBP) uses identical income thresholds. 42 U.S.C. Sec. 1758(b)(1)(B). Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The 185 percent limit came with the 1981 law, effective August 13, 1981."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*annual_household_income <= 185*annual_federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "annual_household_income": 185000,
+        "annual_federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*annual_household_income <= 185*annual_federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "annual_household_income": 185001,
+        "annual_federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

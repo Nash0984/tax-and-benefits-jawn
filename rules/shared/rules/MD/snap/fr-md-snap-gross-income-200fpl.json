@@ -84,6 +84,26 @@
       "notes": "Maryland SNAP: under Broad-Based Categorical Eligibility (BBCE), gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. Maryland has elected BBCE per 7 CFR 273.2(j), raising the federal 130% FPL gross income limit to 200% FPL. Cross-multiplication: 100 * monthlyGrossIncome <= 200 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Resource test is waived for all BBCE-eligible households - no unconditional asset cap is encoded. Authority: COMAR 07.03.17.04; 7 CFR 273.2(j); 7 U.S.C. Sec. 2014(c). Workbook source file: md-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 200*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 200*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

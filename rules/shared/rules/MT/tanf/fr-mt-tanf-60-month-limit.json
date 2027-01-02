@@ -74,6 +74,24 @@
       "notes": "Montana TANF conforms to the federal 60-month lifetime limit. ARM 37.78.101 applies the federal ceiling (42 USC 608(a)(7)); Montana does not impose a shorter state time limit. Countable TANF months tracked in TEAMS (Montana eligibility system). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Months count from February 1, 1997."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (mtTanfCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "mtTanfCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (mtTanfCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "mtTanfCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

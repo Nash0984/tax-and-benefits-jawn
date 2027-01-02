@@ -92,6 +92,28 @@
       "notes": "Value is true when the variance is excluded from the error analysis. If the change was reported and the State did not act under 273.12(c) or 273.21(j), the variance is included."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.change_after_certification": true,
+        "v.was_reported": false,
+        "v.required_to_be_reported_by_review_date": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.change_after_certification does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.change_after_certification": false,
+        "v.was_reported": false,
+        "v.required_to_be_reported_by_review_date": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

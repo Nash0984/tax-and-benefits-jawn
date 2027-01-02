@@ -1,0 +1,205 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.ctc.other-dependent-credit-fallback-count",
+  "title": "Count of dependents qualifying for the $500 Credit for Other Dependents (including CTC SSN-ineligible children)",
+  "description": "Counts non-child dependents plus qualifying children under 17 who fail the 26 U.S.C. 24(h)(7) SSN test and therefore fall back to the $500 Credit for Other Dependents under 26 U.S.C. 24(h)(4)(C).",
+  "statement": "A qualifying child under 17 disallowed the Child Tax Credit under 26 U.S.C. 24(h)(7) (either because the child lacks a valid SSN or because neither filer has a valid SSN) is treated as an other dependent for the $500 nonrefundable Credit for Other Dependents under 26 U.S.C. 24(h)(4)(A) and (C).",
+  "program": "child-tax-credit-and-credit-for-other-dependents",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "count",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    },
+    {
+      "fact": "taxpayer_has_valid_ssn",
+      "unit": "bool"
+    },
+    {
+      "fact": "spouse_has_valid_ssn",
+      "unit": "bool"
+    },
+    {
+      "fact": "children_under_17_with_valid_ssn",
+      "unit": "count"
+    },
+    {
+      "fact": "children_under_17_without_valid_ssn",
+      "unit": "count"
+    },
+    {
+      "fact": "other_nonchild_dependents",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "fact": "other_nonchild_dependents"
+            },
+            {
+              "fact": "children_under_17_without_valid_ssn"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "taxpayer_has_valid_ssn"
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "filing_status"
+                            },
+                            "married_filing_jointly"
+                          ]
+                        },
+                        {
+                          "fact": "spouse_has_valid_ssn"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                0,
+                {
+                  "fact": "children_under_17_with_valid_ssn"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(h)(4)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
+          "locator": "24(h)(4)(A)",
+          "quote": "The credit determined under subsection (a) (after the application of paragraph (2)) shall be increased by $500 for each dependent of the taxpayer (as defined in section 152) other than a qualifying child described in subsection (c).",
+          "quote_sha256": "ac66a183dc387fd42e1541333d94254ed2f079c05435523f5c20ca544041a9d6",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(4)(C)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
+          "locator": "24(h)(4)(C)",
+          "quote": "In the case of any qualifying child with respect to whom a credit is not allowed under this section by reason of paragraph (7), such child shall be treated as a dependent to whom subparagraph (A) applies.",
+          "quote_sha256": "9fa800cfec33388fad5ae2f413f27da2da402368c6b189e24436346db1c66e51",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 CFR 1.24-1(a)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.24-1",
+          "locator": "1.24-1(a)",
+          "quote": "(a) In general. For purposes of section 24(h)(4)(A), a taxpayer may be eligible to increase the credit determined under section 24(a) by $500 for a dependent of the taxpayer, as defined in section 152, other than a qualifying child described in section 24(c).",
+          "quote_sha256": "2c655de335a677caab03c03b0c66898b161d574c5ebd6414cde0e40399eac7de",
+          "document_type": "regulation",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "IRS Schedule 8812 Instructions (2026)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/i1040s8.pdf",
+          "locator": "2026 Instructions for Schedule 8812",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added verified federal immigration-tax, SSN/ITIN eligibility, ODC fallback, ITIN expiry, and tax residency rules from official primary sources."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "ITIN-only child under 17 falls back to ODC",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "single",
+        "taxpayer_has_valid_ssn": true,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 0,
+        "children_under_17_without_valid_ssn": 1,
+        "other_nonchild_dependents": 0
+      },
+      "expect": 1
+    },
+    {
+      "name": "one SSN child and one ITIN child under 17",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "single",
+        "taxpayer_has_valid_ssn": true,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 1,
+        "children_under_17_without_valid_ssn": 1,
+        "other_nonchild_dependents": 0
+      },
+      "expect": 1
+    },
+    {
+      "name": "single ITIN filer with two SSN children under 17",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "head_of_household",
+        "taxpayer_has_valid_ssn": false,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 2,
+        "children_under_17_without_valid_ssn": 0,
+        "other_nonchild_dependents": 0
+      },
+      "expect": 2
+    },
+    {
+      "name": "MFJ with one SSN spouse and one SSN child",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "married_filing_jointly",
+        "taxpayer_has_valid_ssn": true,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 1,
+        "children_under_17_without_valid_ssn": 0,
+        "other_nonchild_dependents": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/child-tax-credit-and-credit-for-other-dependents/federal-ctc-other-dependent-credit-fallback-count.json",
+      "locator": "authored 2027-01-01 from 26 U.S.C. 24(h)(4) and 26 CFR 1.24-1"
+    }
+  ]
+}

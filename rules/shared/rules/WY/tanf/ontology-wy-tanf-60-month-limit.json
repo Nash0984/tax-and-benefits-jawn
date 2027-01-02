@@ -101,6 +101,35 @@
       "notes": "Wyoming TANF conforms to the federal 60-month lifetime limit; Wyoming does not impose a shorter state time limit. Decides: tanf_wy_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Five years equals 60 months. Families already on aid for three years or more on January 1, 1997 got two more years."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (wyTanfCountableMonths > 60) and tanf_wy_time_limit_met is true",
+      "on": "2026-12-15",
+      "facts": {
+        "wyTanfCountableMonths": 61,
+        "tanf_wy_time_limit_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (wyTanfCountableMonths > 60) and tanf_wy_time_limit_met is false",
+      "on": "2026-12-15",
+      "facts": {
+        "wyTanfCountableMonths": 61,
+        "tanf_wy_time_limit_met": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (wyTanfCountableMonths > 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "wyTanfCountableMonths": 60,
+        "tanf_wy_time_limit_met": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

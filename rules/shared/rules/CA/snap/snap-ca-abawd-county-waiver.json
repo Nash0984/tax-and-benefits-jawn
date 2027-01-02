@@ -27,13 +27,69 @@
         "expr": {
           "op": "or",
           "args": [
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06003"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06011"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06025"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06047"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06053"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06063"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06107"] }
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06003"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06011"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06025"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06047"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06053"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06063"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06107"
+              ]
+            }
           ]
         }
       },
@@ -70,13 +126,69 @@
         "expr": {
           "op": "or",
           "args": [
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06011"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06025"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06031"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06047"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06053"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06063"] },
-            { "op": "eq", "args": [{ "fact": "m.county_fips" }, "06107"] }
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06011"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06025"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06031"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06047"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06053"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06063"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "m.county_fips"
+                },
+                "06107"
+              ]
+            }
           ]
         }
       },
@@ -102,6 +214,40 @@
         "reason": "Represent the approved California county waiver coverage for November 2026 through October 2027."
       },
       "notes": "The approved counties are Colusa (06011), Imperial (06025), Kings (06031), Merced (06047), Monterey (06053), Plumas (06063), and Tulare (06107). Alpine County is no longer covered after October 31, 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "California county has an active ABAWD time-limit waiver: met on 2025-11-01",
+      "on": "2025-11-01",
+      "facts": {
+        "m.county_fips": "06003"
+      },
+      "expect": true
+    },
+    {
+      "name": "California county has an active ABAWD time-limit waiver: not met on 2025-11-01",
+      "on": "2025-11-01",
+      "facts": {
+        "m.county_fips": "other"
+      },
+      "expect": false
+    },
+    {
+      "name": "California county has an active ABAWD time-limit waiver: met on 2026-11-01",
+      "on": "2026-11-01",
+      "facts": {
+        "m.county_fips": "06011"
+      },
+      "expect": true
+    },
+    {
+      "name": "California county has an active ABAWD time-limit waiver: not met on 2026-11-01",
+      "on": "2026-11-01",
+      "facts": {
+        "m.county_fips": "other"
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -103,6 +103,26 @@
       "notes": "Summer Electronic Benefits Transfer: household gross income must not exceed 185% FPL OR household participates in SNAP, Medicaid, or TANF (categorical eligibility). Benefit: $40/child per summer month (June-August). Eligibility includes school-age children ages 6-18 enrolled in NSLP-participating schools. Pub. L. 117-328 Sec. 502(c) (Consolidated Appropriations Act, 2023) made SEBT permanent; 42 U.S.C. Sec. 1762. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit is the reduced price school meal limit, 185 percent of poverty; the program's rule took effect December 29, 2023."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 185*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 185000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 185*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 185001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

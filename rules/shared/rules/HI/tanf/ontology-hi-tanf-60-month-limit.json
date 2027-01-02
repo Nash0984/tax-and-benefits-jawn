@@ -83,6 +83,35 @@
       "notes": "Hawaii FAM TANF conforms to the federal 60-month lifetime limit; Hawaii does not impose a shorter state time limit. Decides: tanf_hi_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Months count from December 1, 1996."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (hiFamCountableMonths > 60) and tanf_hi_time_limit_met is true",
+      "on": "2026-12-15",
+      "facts": {
+        "hiFamCountableMonths": 61,
+        "tanf_hi_time_limit_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (hiFamCountableMonths > 60) and tanf_hi_time_limit_met is false",
+      "on": "2026-12-15",
+      "facts": {
+        "hiFamCountableMonths": 61,
+        "tanf_hi_time_limit_met": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (hiFamCountableMonths > 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "hiFamCountableMonths": 60,
+        "tanf_hi_time_limit_met": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

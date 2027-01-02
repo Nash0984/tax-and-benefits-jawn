@@ -80,6 +80,26 @@
       "notes": "Also excluded: a one-time weatherization or emergency furnace repair payment applied for on an as-needed basis (a down payment plus final payment counts as one)."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.is_federal_energy_assistance": true,
+        "inc.is_tanf": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when inc.is_federal_energy_assistance does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.is_federal_energy_assistance": false,
+        "inc.is_tanf": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

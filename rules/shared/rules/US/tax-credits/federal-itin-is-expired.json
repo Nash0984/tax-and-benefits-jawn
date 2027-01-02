@@ -1,0 +1,182 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.itin.is-expired",
+  "title": "ITIN expiration and Form W-7 renewal check (26 U.S.C. 6109(i)(3))",
+  "description": "Tests whether an Individual Taxpayer Identification Number (ITIN) has expired due to 3 consecutive tax years of non-use on a federal tax return or pre-2013 scheduled expiration dates (2017–2020) without renewal.",
+  "statement": "An ITIN expires if the individual does not file a federal tax return (or is not included as a dependent on another taxpayer's return) for 3 consecutive taxable years, or if it was issued before January 1, 2013 and has not been renewed after its scheduled expiration date (January 1, 2017 through January 1, 2020). Renew an expired ITIN with Form W-7 before filing.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "itin_issued_year",
+      "unit": "count"
+    },
+    {
+      "fact": "itin_renewed_since_expiration",
+      "unit": "bool"
+    },
+    {
+      "fact": "consecutive_tax_years_not_on_federal_return",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2020-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "consecutive_tax_years_not_on_federal_return"
+                },
+                3
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "itin_issued_year"
+                    },
+                    2012
+                  ]
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "itin_renewed_since_expiration"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6109(i)(3)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6109/",
+          "locator": "6109(i)(3)(A)",
+          "quote": "An individual taxpayer identification number issued after December 31, 2012, shall remain in effect unless the individual to whom such number is issued does not file a return of tax (or is not included as a dependent on the return of tax of another taxpayer) for 3 consecutive taxable years ending after the issuance of such number. In the case of an individual described in the preceding sentence, such number shall expire on the day after the due date for the return of tax for such third consecutive taxable year.",
+          "quote_sha256": "e8c971d626bac9fa57c6e5de2c27cbf26f10d09c1db2cb4b428d317e09c1e868",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 6109(i)(3)(B)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6109/",
+          "locator": "6109(i)(3)(B)",
+          "quote": "In the case of an individual with respect to whom an individual taxpayer identification number was issued before January 1, 2013, such number shall remain in effect until the earlier of⁠— (i) the applicable date, or (ii) if the individual does not file a return of tax (or is not included as a dependent on the return of tax of another taxpayer) for 3 consecutive taxable years at least one of which ends after December 18, 2015, the due date for the return of tax for such third consecutive taxable year.",
+          "quote_sha256": "2815fc9f550da1dc0d045b195bd5252cf60003dca1629db3a3a32c6e89b739d1",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 6109(i)(3)(C)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6109/",
+          "locator": "6109(i)(3)(C)",
+          "quote": "For purposes of subparagraph (B), the term “applicable date” means⁠— (i) January 1, 2017, in the case of an individual taxpayer identification number issued before January 1, 2008, (ii) January 1, 2018, in the case of an individual taxpayer identification number issued in 2008, (iii) January 1, 2019, in the case of an individual taxpayer identification number issued in 2009 or 2010, and (iv) January 1, 2020, in the case of an individual taxpayer identification number issued in 2011 or 2012.",
+          "quote_sha256": "f3f634fd9fa098f1db4d65711998f8e5240a115263f0a963136302aad27c801f",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "IRS: How to renew an ITIN",
+          "role": "explains",
+          "url": "https://www.irs.gov/tin/itin/how-to-renew-an-itin",
+          "locator": "When an ITIN expires",
+          "quote": "If an ITIN isn't used on a U.S. federal tax return for any 3 consecutive tax years, it expires on December 31 after the third tax year of non-use.",
+          "quote_sha256": "41279bda6bad6ddf289c54956d0200216f191f8637d3c066f5ab50b7dc699c9f",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "IRS: About Form W-7",
+          "role": "explains",
+          "url": "https://www.irs.gov/forms-pubs/about-form-w-7",
+          "locator": "Form W-7",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added verified federal immigration-tax, SSN/ITIN eligibility, ODC fallback, ITIN expiry, and tax residency rules from official primary sources."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "2021 ITIN used recently (0 unused years)",
+      "on": "2026-12-31",
+      "facts": {
+        "itin_issued_year": 2021,
+        "itin_renewed_since_expiration": false,
+        "consecutive_tax_years_not_on_federal_return": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "2021 ITIN unused for 3 consecutive tax years",
+      "on": "2026-12-31",
+      "facts": {
+        "itin_issued_year": 2021,
+        "itin_renewed_since_expiration": false,
+        "consecutive_tax_years_not_on_federal_return": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "2012 ITIN never renewed",
+      "on": "2026-12-31",
+      "facts": {
+        "itin_issued_year": 2012,
+        "itin_renewed_since_expiration": false,
+        "consecutive_tax_years_not_on_federal_return": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "2012 ITIN renewed and unused for 2 years",
+      "on": "2026-12-31",
+      "facts": {
+        "itin_issued_year": 2012,
+        "itin_renewed_since_expiration": true,
+        "consecutive_tax_years_not_on_federal_return": 2
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/tax-credits/federal-itin-is-expired.json",
+      "locator": "authored 2027-01-01 from 26 U.S.C. 6109(i)(3)"
+    }
+  ]
+}

@@ -98,6 +98,38 @@
       "notes": "Countable income must be less than the federal benefit rate to receive SSI Decides: ssi_income_eligible. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27)."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (countable_income < federal_benefit_rate) and ssi_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_income": 99999,
+        "federal_benefit_rate": 100000,
+        "ssi_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (countable_income < federal_benefit_rate) and ssi_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_income": 99999,
+        "federal_benefit_rate": 100000,
+        "ssi_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (countable_income < federal_benefit_rate)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_income": 100000,
+        "federal_benefit_rate": 100000,
+        "ssi_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

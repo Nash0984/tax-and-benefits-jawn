@@ -84,6 +84,24 @@
       "notes": "New York SNAP BBCE policy waives the standard SNAP resource test for all households covered by the NY statewide BBCE waiver (all 62 counties; OTDA 16-ADM-06). No liquid resource or asset test applies to Tier A, Tier B, or Tier C households. The Z3 assertion is trivially satisfied (resource = 0 is always <= unlimited). Encoded as a formal axiom for audit completeness and due-process-trace generation. Integer-math pattern maintained per ADR-006. Workbook source file: ny.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 999999999
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 1000000000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -1,0 +1,137 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.tax-court-small-case-eligible.us",
+  "title": "Tax Court small-case procedure eligible",
+  "description": "Checks whether a disputed amount fits within the U.S. Tax Court small-case limit under 26 U.S.C. 7463.",
+  "statement": "A Tax Court petition qualifies on amount for small-case procedures when the disputed amount is at least $0 and does not exceed the active 26 U.S.C. 7463 small-case limit ($50,000 through December 28, 2026; $100,000 base starting December 29, 2026).",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tax_court_disputed_amount",
+      "unit": "cents",
+      "description": "Amount of deficiency placed in dispute or claimed overpayment for a taxable year or period, in cents."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "tax_court_disputed_amount"
+                },
+                0
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "tax_court_disputed_amount"
+                },
+                {
+                  "ref": "vita.tax-court-small-case-limit.us"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7463(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7463/",
+          "locator": "26 U.S.C. 7463(a)"
+        },
+        {
+          "citation": "26 U.S.C. 7463(a), (f), as amended by H.R. 11373, sec. 2312(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle C, sec. 2312(a)(1)",
+          "quote": "Section 7463, as amended by this Act, is amended-- (1) by striking ``$50,000'' each place it appears in subsections (a) and (f) and inserting ``$100,000''",
+          "quote_sha256": "b651b55cb65525eabc57b985dd1e4f66b3eb729094c01c37606f7ecc8a3b1858",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2312(d)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle C, sec. 2312(d)",
+          "quote": "The amendments made by this section shall apply to proceedings commencing after the date of the enactment of this Act.",
+          "quote_sha256": "d5bfe5d65e834735248a5ed5eef6c92f8b27af6e15cfe1c12efabea9708e267e",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "notes": "Evaluates the amount threshold only. Taxpayer election and Tax Court concurrence are separate procedural requirements under 26 U.S.C. 7463(a)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "$50,000 eligible on 2026-12-27",
+      "on": "2026-12-27",
+      "facts": {
+        "tax_court_disputed_amount": 5000000
+      },
+      "expect": true
+    },
+    {
+      "name": "$75,000 ineligible on 2026-12-27",
+      "on": "2026-12-27",
+      "facts": {
+        "tax_court_disputed_amount": 7500000
+      },
+      "expect": false
+    },
+    {
+      "name": "$75,000 ineligible on 2026-12-28",
+      "on": "2026-12-28",
+      "facts": {
+        "tax_court_disputed_amount": 7500000
+      },
+      "expect": false
+    },
+    {
+      "name": "$75,000 eligible on 2026-12-29",
+      "on": "2026-12-29",
+      "facts": {
+        "tax_court_disputed_amount": 7500000
+      },
+      "expect": true
+    },
+    {
+      "name": "$100,000.01 ineligible on 2026-12-29",
+      "on": "2026-12-29",
+      "facts": {
+        "tax_court_disputed_amount": 10000001
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-tax-court-small-case-eligible-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2312"
+    }
+  ]
+}

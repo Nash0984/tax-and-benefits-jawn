@@ -86,6 +86,26 @@
       "notes": "Washington Basic Food (SNAP) gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Washington eliminated the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: wa.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Before this the limit was 130 percent. The words come from the USDA chart. The imported record cited WAC 388-489-0001; 7 CFR 273.10(e)(1)(i) for them."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 200*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 200*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

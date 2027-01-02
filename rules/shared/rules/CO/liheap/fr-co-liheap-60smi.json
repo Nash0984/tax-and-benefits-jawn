@@ -112,6 +112,26 @@
       "notes": "Colorado Low Income Energy Assistance Program (LEAP/LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Colorado State Median Income (SMI) for the household size. Colorado CDHS adopted the 60% SMI alternative per CO LEAP Program Guidelines FY2026 and C.R.S. Sec. 26-1-110, consistent with 42 U.S.C. Sec. 8624(b)(2). Energy Outreach Colorado administers on behalf of CDHS. Both heating and cooling components available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit was 165 percent of the poverty guideline before this rule."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 60000,
+        "smi_monthly": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 60001,
+        "smi_monthly": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

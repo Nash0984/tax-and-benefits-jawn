@@ -58,6 +58,24 @@
       "notes": "Able-bodied adults without dependents (ABAWDs) aged 18-64 who do not meet a work requirement (80 hours/month, workfare, or E&T participation) are limited to 3 countable months of SNAP benefits in any 36-month period. Age ceiling extended from 54 to 64 by H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 Sec. 10102), effective July 4, 2025. Exempt populations and areas with ABAWD waivers are not subject to this limit. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (abawdCountableMonths <= 3)",
+      "on": "2026-12-15",
+      "facts": {
+        "abawdCountableMonths": 3
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (abawdCountableMonths <= 3)",
+      "on": "2026-12-15",
+      "facts": {
+        "abawdCountableMonths": 4
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

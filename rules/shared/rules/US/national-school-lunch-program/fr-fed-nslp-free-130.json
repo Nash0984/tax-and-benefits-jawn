@@ -94,6 +94,26 @@
       "notes": "National School Lunch Program: households with annual income at or below 130% FPL qualify for FREE meals. Categorical eligibility: households receiving SNAP, TANF, or FDPIR are automatically eligible for free meals. Directly certified for all children in foster care, Head Start, homeless, migrant, or runaway programs. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The 130 percent limit came with the 1981 law, effective August 13, 1981."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*annual_household_income <= 130*annual_federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "annual_household_income": 130000,
+        "annual_federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*annual_household_income <= 130*annual_federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "annual_household_income": 130001,
+        "annual_federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

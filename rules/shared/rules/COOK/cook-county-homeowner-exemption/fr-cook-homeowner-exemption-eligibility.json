@@ -82,6 +82,26 @@
       "notes": "Cook County Homeowner Exemption reduces the equalized assessed value (EAV) of an owner-occupied primary residence by $10,000, lowering the property tax bill. Eligibility requires both: (1) applicant is the homeowner of record, and Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by January 1, 1980; the true start is not shown and may be earlier. The owner has had to live in the home under a 1979 law; the exemption itself began with tax year 1978."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "isHomeowner": true,
+        "is_primary_residence": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when isHomeowner does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "isHomeowner": false,
+        "is_primary_residence": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

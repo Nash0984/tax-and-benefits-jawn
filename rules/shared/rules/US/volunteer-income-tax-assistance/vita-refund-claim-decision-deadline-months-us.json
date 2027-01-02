@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.refund-claim-decision-deadline-months.us",
+  "title": "IRS refund claim decision deadline",
+  "description": "Number of months after receipt for the IRS to review and determine a claim for refund under 26 U.S.C. 6402(l).",
+  "statement": "For claims for refund received after December 28, 2027, the IRS must review the claim, make a determination, and send a detailed written explanation for any disallowance within 12 months of receipt (or another agreed date).",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "months",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-12-29"
+      },
+      "status": "active",
+      "value": 12,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6402(l)(1), (5)(A), as amended by H.R. 11373, sec. 2603(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle F, sec. 2603(a)",
+          "quote": "term `applicable date' means, with respect to any claim for refund-- ``(A) the date which is 12 months after the date of receipt of such claim by the Secretary",
+          "quote_sha256": "a1a47af4caba94a1d66cc2d338bb2c46da591f35c6ade6c59d3159d25babe8ab",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2603(b)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle F, sec. 2603(b)",
+          "quote": "The amendment made by this section shall apply to any claim for refund received after the date which is 12 months after the date of enactment of this Act.",
+          "quote_sha256": "64e6b52e8e14dcd9eb27dd042c3064974cf9d45257a96a08f0cab83790c16ccf",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "12-month refund claim decision deadline",
+      "notes": "Applies to any claim for refund received after 2027-12-28 (12 months after enactment on 2026-12-28). Late determinations trigger a 1 percentage point increase in overpayment interest capped at $500 (indexed after 2026), and taxpayers may elect deemed disallowance to appeal."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Deadline is 12 months on 2027-12-29",
+      "on": "2027-12-29",
+      "facts": {},
+      "expect": 12
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-refund-claim-decision-deadline-months-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2603"
+    }
+  ]
+}

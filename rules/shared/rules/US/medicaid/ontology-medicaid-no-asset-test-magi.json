@@ -87,6 +87,35 @@
       "notes": "No asset or resource test shall be applied to individuals whose eligibility is determined using MAGI-based methods Decides: medicaid_asset_test_exempt. Modality: prohibition; domain: resources. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Groups based on age 65, blindness or disability are outside this rule."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (magi_based_group) and medicaid_asset_test_exempt is true",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_based_group": true,
+        "medicaid_asset_test_exempt": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (magi_based_group) and medicaid_asset_test_exempt is false",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_based_group": true,
+        "medicaid_asset_test_exempt": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (magi_based_group)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_based_group": false,
+        "medicaid_asset_test_exempt": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

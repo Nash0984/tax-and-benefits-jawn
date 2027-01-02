@@ -84,6 +84,24 @@
       "notes": "NYC SNAP BBCE policy waives the standard SNAP resource test for all NYC households. NYC HRA applies the NY statewide BBCE waiver (OTDA 16-ADM-06) at 200% FPL universally. No liquid resource or asset test applies to any NYC SNAP household covered by the BBCE waiver. The Z3 assertion is trivially satisfied (resource = 0 is always <= 999999999). Encoded as a formal axiom for audit completeness and due-process-trace generation per FNS 310 requirements. Integer-math pattern maintained per ADR-006. Workbook source file: nyc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 999999999
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 1000000000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

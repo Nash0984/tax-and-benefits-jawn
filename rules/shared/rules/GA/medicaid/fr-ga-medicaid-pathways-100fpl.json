@@ -85,6 +85,26 @@
       "notes": "Georgia Pathways to Coverage (partial Medicaid expansion, CMS SPA GA-23-0002, effective July 1 2023): adults 19-64 are eligible at <=100% FPL MAGI with a community engagement / work requirement (80 hours/month). Children and pregnant women are covered at higher FPL thresholds via separate PeachCare and standard Medicaid categories. This axiom encodes the adult Pathways income ceiling. Integer cross-multiply per ADR-006: 100 x magiIncome <= 100 x federalPovertyLevel. Workbook source file: ga.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for Georgia Pathways. The 100 percent includes the 5 point disregard."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 100*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 100000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 100*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 100001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -75,6 +75,26 @@
       "notes": "Payments a court order or binding agreement directs to a third party rather than the household are excluded."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.legally_payable_to_household": true,
+        "inc.diverted_to_third_party": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when inc.legally_payable_to_household does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.legally_payable_to_household": false,
+        "inc.diverted_to_third_party": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

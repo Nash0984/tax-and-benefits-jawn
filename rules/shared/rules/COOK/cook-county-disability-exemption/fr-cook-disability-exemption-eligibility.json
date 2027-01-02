@@ -73,6 +73,26 @@
       "notes": "Cook County Person with Disabilities Exemption reduces the EAV of a primary residence by $2,000 for homeowners with a qualifying disability as defined under 35 ILCS 200/15-168. Eligibility requires both: (1) applicant has a qualifying disability (documented via SSA disability award letter, VA disability rating, or physician certification per 35 ILCS 200/15-168), and (2) the property is the Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The disability and primary residence tests have applied since the exemption began with taxable year 2007."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "hasQualifyingDisability": true,
+        "is_primary_residence": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when hasQualifyingDisability does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "hasQualifyingDisability": false,
+        "is_primary_residence": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

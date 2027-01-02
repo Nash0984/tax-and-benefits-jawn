@@ -80,6 +80,26 @@
       "notes": "Value is true when the variance is excluded from the error analysis. If the household later gives the verification and the State does not redetermine benefits under 273.12(c), the variance is included."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.deduction_not_provided_for_questionable_expense": true,
+        "v.verification_later_provided_state_did_not_redetermine": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.deduction_not_provided_for_questionable_expense does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.deduction_not_provided_for_questionable_expense": false,
+        "v.verification_later_provided_state_did_not_redetermine": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

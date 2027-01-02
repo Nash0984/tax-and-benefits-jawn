@@ -66,6 +66,24 @@
       "notes": "Cook County Senior Freeze Exemption: the applicant must be age 65 or older as of January 1 of the assessment year (age >= 65). The Freeze locks the EAV at the prior Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Age 65 during the taxable year has been needed since the freeze began with taxable year 1994."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (age >= 65)",
+      "on": "2026-12-15",
+      "facts": {
+        "age": 65
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (age >= 65)",
+      "on": "2026-12-15",
+      "facts": {
+        "age": 64
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

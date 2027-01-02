@@ -103,6 +103,26 @@
       "notes": "Texas Comprehensive Energy Assistance Program (CEAP/LIHEAP): household gross monthly income must not exceed 150% of the Federal Poverty Income Guidelines (FPIG) for the household size. Texas uses the federal-ceiling approach (150% FPIG = 150% FPL per 42 U.S.C. Sec. 8624(b)(2)) rather than 60% SMI. FPIG is the Texas-regulatory term for the HHS Federal Poverty Level for the 48 contiguous states + DC (same numeric value). County-level Community Action Agencies administer CEAP on behalf of TDHCA. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 150 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider using the HHS poverty guideline table effective for the program year. Promoted from L1 -> FULL by Task #6231. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The two plan years before allowed the greater of 150 percent of the poverty guideline or 60 percent of State median income."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 150*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 150000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 150*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 150001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

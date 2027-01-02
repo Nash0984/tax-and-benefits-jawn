@@ -74,6 +74,24 @@
       "notes": "Hawaii Financial Assistance (FAM/TANF) conforms to the federal 60-month lifetime limit. HRS Sec. 346-53 applies the federal ceiling (42 USC 608(a)(7)). Hawaii does not impose a shorter state time limit. Countable FAM months tracked in Hawaii DHS HAWI system. Hawaii FPL thresholds are higher than continental U.S. per 48 U.S.C. Sec. 1469a. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Source link is now the 2023 certified plan; the 2025 plan file is gone. Same statement. Months count from December 1, 1996."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (hiFamCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "hiFamCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (hiFamCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "hiFamCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

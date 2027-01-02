@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "pregnancy.coverage-beyond-medicaid.ri",
   "title": "Coverage for pregnant people whom regular Medicaid leaves out, Rhode Island",
-  "statement": "The programs in Rhode Island that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: RIte Care for pregnant people (CHIP) and RIte Care for pregnant people (unborn child basis). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
+  "statement": "The programs in Rhode Island that cover a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status: RIte Care for pregnant people (CHIP), RIte Care for pregnant people (CHIP, lawfully present) and RIte Care for pregnant people (unborn child basis). For each, the income limits, the immigration status rule, the rule on other insurance, the cost, how long coverage lasts after the pregnancy and where to apply. A null means that no source read says. The expected baby counts in the family size.",
   "program": "chip",
   "jurisdiction": "RI",
   "kind": "parameter",
@@ -24,8 +24,22 @@
             "income_up_to_percent_of_poverty": 253,
             "five_point_disregard_applies": true,
             "income_up_to_percent_with_disregard": 258,
-            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "immigration_status_rule": "federal_medicaid_status_rules",
             "other_insurance_rule": "Must have no other insurance; people under 253 percent who do have insurance and meet Medicaid's immigration rules get Medicaid instead.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "HealthSource RI",
+            "takes_applications_only_before_the_birth": null
+          },
+          {
+            "program_name": "RIte Care for pregnant people (CHIP, lawfully present)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 253,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 258,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must have no other insurance.",
             "cost": "Free.",
             "months_covered_after_the_pregnancy": 12,
             "apply_at": "HealthSource RI",
@@ -119,18 +133,26 @@
           "quote": "CHIP medical coverage for those pregnant people who do not meet Medicaid or CHIP requirements for citizenship/immigration status (see § 1.7 of this Part) is based on the eligibility status of the unborn child.",
           "quote_sha256": "671d83402c6cab9e0632844c6bc1fe675e9b29b06c4adda5d3ebcd1f675e888f",
           "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "210-RICR-30-00-1.6(A)(2)(b)(2), final text effective August 17, 2025",
+          "role": "sets",
+          "url": "https://risos-apa-production-public.s3.amazonaws.com/EOHHS/REG_13314_20250728104245127.pdf",
+          "quote": "Meet requirements under CHIPRA 214 for lawful presence but do not meet Medicaid's citizenship and immigration requirements (see § 1.7 of this Part) have income under 253% FPL, and do not have third party liability insurance.",
+          "quote_sha256": "d8967bde69a5add6affcf724fb6d04ecbe7995af32360947095aab58bfcc961f",
+          "retrieved_at": "2027-01-01"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-26"
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
-        "at": "2026-12-26",
-        "reason": "First version. The website found that the shared rules did not hold the programs for pregnant people whom regular Medicaid leaves out."
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "The CHIP group for pregnant people who are lawfully present under CHIPRA 214 but left out by Medicaid was only in the notes; it is now its own entry, from 0 to 253 percent."
       },
-      "notes": "RIte Care for pregnant people (CHIP): Meets Medicaid citizenship and immigration rules (190 to 253 percent), or lawfully present under CHIPRA 214 (0 to 253 percent). No page read gives its first day. RIte Care for pregnant people (unborn child basis): Eligibility rests on the unborn child, who is treated as a citizen and resident. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
+      "notes": "RIte Care for pregnant people (CHIP): meets Medicaid citizenship and immigration rules, 190 to 253 percent. RIte Care for pregnant people (CHIP, lawfully present): lawfully present under CHIPRA 214 but left out by Medicaid's immigration rules, under 253 percent. No page read gives its first day. RIte Care for pregnant people (unborn child basis): Eligibility rests on the unborn child, who is treated as a citizen and resident. No page read gives its first day. The limits were in effect by January 1, 2026; the true start of these terms may be earlier.",
       "title": "Coverage for pregnant people whom regular Medicaid leaves out, Rhode Island"
     }
   ],
@@ -148,8 +170,22 @@
             "income_up_to_percent_of_poverty": 253,
             "five_point_disregard_applies": true,
             "income_up_to_percent_with_disregard": 258,
-            "immigration_status_rule": "citizen_or_lawfully_residing",
+            "immigration_status_rule": "federal_medicaid_status_rules",
             "other_insurance_rule": "Must have no other insurance; people under 253 percent who do have insurance and meet Medicaid's immigration rules get Medicaid instead.",
+            "cost": "Free.",
+            "months_covered_after_the_pregnancy": 12,
+            "apply_at": "HealthSource RI",
+            "takes_applications_only_before_the_birth": null
+          },
+          {
+            "program_name": "RIte Care for pregnant people (CHIP, lawfully present)",
+            "kind": "chip_for_pregnant_people",
+            "income_above_percent_of_poverty": 0,
+            "income_up_to_percent_of_poverty": 253,
+            "five_point_disregard_applies": true,
+            "income_up_to_percent_with_disregard": 258,
+            "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+            "other_insurance_rule": "Must have no other insurance.",
             "cost": "Free.",
             "months_covered_after_the_pregnancy": 12,
             "apply_at": "HealthSource RI",

@@ -75,6 +75,26 @@
       "notes": "Destitute households get expedited service and are budgeted using only income received between the first of the month and the date of application (273.10(e)(3)(iv)). Applies at initial application and recertification, first month only."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.migrant_or_seasonal_farmworker": true,
+        "hh.only_income_before_application_from_terminated_source": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when hh.migrant_or_seasonal_farmworker does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.migrant_or_seasonal_farmworker": false,
+        "hh.only_income_before_application_from_terminated_source": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

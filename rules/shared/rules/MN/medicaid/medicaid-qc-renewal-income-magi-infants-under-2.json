@@ -94,6 +94,24 @@
       "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (countable_income_fpl_percent <= 283)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_income_fpl_percent": 283
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (countable_income_fpl_percent <= 283)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_income_fpl_percent": 284
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

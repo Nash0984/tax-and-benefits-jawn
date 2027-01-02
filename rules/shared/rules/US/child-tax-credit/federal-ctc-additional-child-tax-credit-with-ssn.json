@@ -1,0 +1,449 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.ctc.additional-child-tax-credit-with-ssn",
+  "title": "Additional Child Tax Credit (refundable part) with SSN eligibility, tax years 2026 and 2027",
+  "description": "Refundable ACTC using only SSN-eligible qualifying children; the $500 Credit for Other Dependents fallback is strictly nonrefundable under 26 U.S.C. 24(h)(5).",
+  "statement": "The refundable Additional Child Tax Credit is capped at the refundable maximum per SSN-eligible qualifying child ($1,700 in 2026; $1,800 in 2027), unused credit after tax liability, and 15% of earned income over $2,500. Children falling back to the $500 Credit for Other Dependents produce $0 refundable ACTC.",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    },
+    {
+      "fact": "taxpayer_has_valid_ssn",
+      "unit": "bool"
+    },
+    {
+      "fact": "spouse_has_valid_ssn",
+      "unit": "bool"
+    },
+    {
+      "fact": "children_under_17_with_valid_ssn",
+      "unit": "count"
+    },
+    {
+      "fact": "children_under_17_without_valid_ssn",
+      "unit": "count"
+    },
+    {
+      "fact": "other_nonchild_dependents",
+      "unit": "count"
+    },
+    {
+      "fact": "modified_adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "income_tax_before_credits",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "min",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "federal.ctc.credit-before-tax-limit-with-ssn"
+                    },
+                    {
+                      "op": "min",
+                      "args": [
+                        {
+                          "ref": "federal.ctc.credit-before-tax-limit-with-ssn"
+                        },
+                        {
+                          "fact": "income_tax_before_credits"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "register.actc-refundable-cap-cents.default.us"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "fact": "taxpayer_has_valid_ssn"
+                            },
+                            {
+                              "op": "and",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "filing_status"
+                                    },
+                                    "married_filing_jointly"
+                                  ]
+                                },
+                                {
+                                  "fact": "spouse_has_valid_ssn"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "children_under_17_with_valid_ssn"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "fact": "earned_income"
+                          },
+                          {
+                            "ref": "register.actc-earned-income-floor-cents.default.us"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": {
+                    "ref": "register.actc-phase-in-bps.default.us"
+                  },
+                  "mode": "half-up",
+                  "step": 100
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(h)(5)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
+          "locator": "24(h)(5)",
+          "quote": "The amount determined under subsection (d)(1)(A) with respect to any qualifying child shall not exceed $1,400, and such subsection shall be applied without regard to paragraph (4) of this subsection.",
+          "quote_sha256": "b3735bcff937c171c269959b12604805b8dce57d6c06bfc2fce025ca31681d05",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(7)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
+          "locator": "24(h)(7)(A)",
+          "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+          "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "IRS Schedule 8812 Instructions (2026)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/i1040s8.pdf",
+          "locator": "2026 Instructions for Schedule 8812",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added verified federal immigration-tax, SSN/ITIN eligibility, ODC fallback, ITIN expiry, and tax residency rules from official primary sources."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "min",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "federal.ctc.credit-before-tax-limit-with-ssn"
+                    },
+                    {
+                      "op": "min",
+                      "args": [
+                        {
+                          "ref": "federal.ctc.credit-before-tax-limit-with-ssn"
+                        },
+                        {
+                          "fact": "income_tax_before_credits"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "register.actc-refundable-cap-cents.default.us"
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "fact": "taxpayer_has_valid_ssn"
+                            },
+                            {
+                              "op": "and",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "filing_status"
+                                    },
+                                    "married_filing_jointly"
+                                  ]
+                                },
+                                {
+                                  "fact": "spouse_has_valid_ssn"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "children_under_17_with_valid_ssn"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "pct",
+                  "of": {
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "fact": "earned_income"
+                          },
+                          {
+                            "ref": "register.actc-earned-income-floor-cents.default.us"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": {
+                    "ref": "register.actc-phase-in-bps.default.us"
+                  },
+                  "mode": "half-up",
+                  "step": 100
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(h)(5)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
+          "locator": "24(h)(5)",
+          "quote": "The amount determined under subsection (d)(1)(A) with respect to any qualifying child shall not exceed $1,400, and such subsection shall be applied without regard to paragraph (4) of this subsection.",
+          "quote_sha256": "b3735bcff937c171c269959b12604805b8dce57d6c06bfc2fce025ca31681d05",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(7)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
+          "locator": "24(h)(7)(A)",
+          "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+          "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "IRS Schedule 8812 Instructions (2026)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/i1040s8.pdf",
+          "locator": "2026 Instructions for Schedule 8812",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added verified federal immigration-tax, SSN/ITIN eligibility, ODC fallback, ITIN expiry, and tax residency rules from official primary sources."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "2026: ITIN-only child gets $0 refundable ACTC",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "head_of_household",
+        "taxpayer_has_valid_ssn": true,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 0,
+        "children_under_17_without_valid_ssn": 1,
+        "other_nonchild_dependents": 0,
+        "modified_adjusted_gross_income": 2000000,
+        "earned_income": 2000000,
+        "income_tax_before_credits": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "2026: SSN child with $20,000 wages and $0 tax gets $1,700 ACTC",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "head_of_household",
+        "taxpayer_has_valid_ssn": true,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 1,
+        "children_under_17_without_valid_ssn": 0,
+        "other_nonchild_dependents": 0,
+        "modified_adjusted_gross_income": 2000000,
+        "earned_income": 2000000,
+        "income_tax_before_credits": 0
+      },
+      "expect": 170000
+    },
+    {
+      "name": "2026: MFJ with one SSN spouse and one SSN child gets $1,700 ACTC",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "married_filing_jointly",
+        "taxpayer_has_valid_ssn": true,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 1,
+        "children_under_17_without_valid_ssn": 0,
+        "other_nonchild_dependents": 0,
+        "modified_adjusted_gross_income": 2000000,
+        "earned_income": 2000000,
+        "income_tax_before_credits": 0
+      },
+      "expect": 170000
+    },
+    {
+      "name": "2026: single ITIN filer gets $0 refundable ACTC",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "single",
+        "taxpayer_has_valid_ssn": false,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 1,
+        "children_under_17_without_valid_ssn": 0,
+        "other_nonchild_dependents": 0,
+        "modified_adjusted_gross_income": 2000000,
+        "earned_income": 2000000,
+        "income_tax_before_credits": 0
+      },
+      "expect": 0
+    },
+    {
+      "name": "2027: SSN child with $20,000 wages and $0 tax gets $1,800 ACTC",
+      "on": "2027-12-31",
+      "facts": {
+        "filing_status": "head_of_household",
+        "taxpayer_has_valid_ssn": true,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 1,
+        "children_under_17_without_valid_ssn": 0,
+        "other_nonchild_dependents": 0,
+        "modified_adjusted_gross_income": 2000000,
+        "earned_income": 2000000,
+        "income_tax_before_credits": 0
+      },
+      "expect": 180000
+    },
+    {
+      "name": "2027: ITIN-only child gets $0 refundable ACTC",
+      "on": "2027-12-31",
+      "facts": {
+        "filing_status": "single",
+        "taxpayer_has_valid_ssn": true,
+        "spouse_has_valid_ssn": false,
+        "children_under_17_with_valid_ssn": 0,
+        "children_under_17_without_valid_ssn": 1,
+        "other_nonchild_dependents": 0,
+        "modified_adjusted_gross_income": 2000000,
+        "earned_income": 2000000,
+        "income_tax_before_credits": 0
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/child-tax-credit/federal-ctc-additional-child-tax-credit-with-ssn.json",
+      "locator": "authored 2027-01-01 from 26 U.S.C. 24(h)(5) and (h)(7)"
+    }
+  ]
+}

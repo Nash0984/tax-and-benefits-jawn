@@ -74,6 +74,24 @@
       "notes": "Florida Temporary Cash Assistance imposes a countable-asset limit of $2,000 (200,000 cents) for every household; the statute has no higher limit for an older or disabled member. Countable assets include liquid resources (checking, savings) and non-exempt vehicles above the first $8,500 FMV. ADR-006 integer mandate: asset values stored in cents; limit encoded as 200,000. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Vehicles needed for work, up to $8,500 in all, do not count."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (countable_assets <= 200000)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_assets": 200000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (countable_assets <= 200000)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_assets": 200001
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

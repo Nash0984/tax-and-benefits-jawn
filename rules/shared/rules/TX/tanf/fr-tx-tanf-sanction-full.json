@@ -85,6 +85,26 @@
       "notes": "Texas applies a full-family sanction when any adult member fails to comply with work-participation requirements without good cause - the entire household loses TANF-funded cash assistance. Z3 encodes: tanfSanctionApplied = 1 -> tanfGrantCents must be 0. When tanfSanctionApplied = 0 the grant may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Matches first branch (tanfSanctionApplied = 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanfSanctionApplied": 0,
+        "tanfGrantCents": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Matches neither branch",
+      "on": "2026-12-15",
+      "facts": {
+        "tanfSanctionApplied": 1,
+        "tanfGrantCents": 1
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

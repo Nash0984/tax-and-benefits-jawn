@@ -111,6 +111,26 @@
       "notes": "Indiana Energy Assistance Program (EAP): household gross income must not exceed 60% of the CY2025 State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); Indiana has set a 60% SMI threshold per 470 IAC 1-1-1. The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Benefit amounts are tiered by household income as a percentage of SMI. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). From October 1, 2018 to September 30, 2021 the same limit applied, except that the largest households used 150 percent of the poverty guideline."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 60000,
+        "smi_monthly": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 60001,
+        "smi_monthly": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

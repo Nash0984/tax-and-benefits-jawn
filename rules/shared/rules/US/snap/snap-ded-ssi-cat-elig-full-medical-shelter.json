@@ -75,6 +75,26 @@
       "notes": "Applies if the household incurs the expenses. Restored benefits use the earlier of the SSI payment start, original application date or 1985-12-23 (later of those)."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.has_disabled_ssi_recipient": true,
+        "hh.categorically_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when hh.has_disabled_ssi_recipient does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.has_disabled_ssi_recipient": false,
+        "hh.categorically_eligible": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

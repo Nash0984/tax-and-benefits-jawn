@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.paid-preparer-due-diligence-base-penalty.us",
+  "title": "Paid preparer due diligence base statutory penalty",
+  "description": "Unindexed statutory base penalty per failure under 26 U.S.C. 6695(g) for tax return preparer due diligence violations.",
+  "statement": "The statutory base penalty for each failure by a paid tax return preparer to satisfy due diligence requirements for head of household, CTC, AOTC, or EITC claims increases from $500 to $1,000 on December 28, 2026, before annual inflation adjustments.",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2026-12-27"
+      },
+      "status": "active",
+      "value": 50000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6695(g)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6695/",
+          "locator": "26 U.S.C. 6695(g)"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Due diligence base penalty ($500)",
+      "notes": "Unindexed statutory base amount under 26 U.S.C. 6695(g) prior to H.R. 11373 enactment. See drive.fact-register.preparer-due-diligence-penalty-per-failure-26-u-s-c-6695-g.us for inflation-adjusted filing-year figures."
+    },
+    {
+      "effective": {
+        "from": "2026-12-28"
+      },
+      "status": "active",
+      "value": 100000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6695(g), as amended by H.R. 11373, sec. 2503(a)(6)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle E, sec. 2503(a)(6)",
+          "quote": "(6) in subsection (g), by striking ``$500'' and inserting ``$1,000''",
+          "quote_sha256": "2e2ddf297790f41b1893071581dd30dbe18123d9cb3402414d0df0cfde54128c",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Due diligence base penalty ($1,000)",
+      "notes": "Statutory base penalty before annual cost-of-living adjustments under 26 U.S.C. 6695(j)(1) (formerly 6695(h)/(i); H.R. 11373 sec. 2503(a)(7) updates the base year to calendar year 2024 for returns filed after 2025). Sec. 2503 specifies no delayed effective date and takes effect on enactment (2026-12-28)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Base penalty is $500 on 2026-12-27",
+      "on": "2026-12-27",
+      "facts": {},
+      "expect": 50000
+    },
+    {
+      "name": "Base penalty is $1,000 on 2026-12-28",
+      "on": "2026-12-28",
+      "facts": {},
+      "expect": 100000
+    },
+    {
+      "name": "Base penalty is $1,000 on 2026-12-29",
+      "on": "2026-12-29",
+      "facts": {},
+      "expect": 100000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-paid-preparer-due-diligence-base-penalty-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2503(a)(6)"
+    }
+  ]
+}

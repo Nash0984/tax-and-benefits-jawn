@@ -112,6 +112,38 @@
       "notes": "Alaska SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test. Alaska FPL thresholds are higher than continental U.S. (48 U.S.C. Sec. 1469a). Decides: snap_ak_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Alaska had no broad-based categorical eligibility before this. The words come from the USDA chart. The imported record cited 7 AAC 45.010; 7 CFR 273.2(j) for them."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (100*gross_monthly_income <= 200*federal_poverty_level) and snap_ak_gross_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000,
+        "snap_ak_gross_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (100*gross_monthly_income <= 200*federal_poverty_level) and snap_ak_gross_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000,
+        "snap_ak_gross_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (100*gross_monthly_income <= 200*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200001,
+        "federal_poverty_level": 100000,
+        "snap_ak_gross_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

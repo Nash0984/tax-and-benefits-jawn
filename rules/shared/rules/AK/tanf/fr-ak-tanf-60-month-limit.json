@@ -74,6 +74,24 @@
       "notes": "Alaska Adult Public Assistance (ATAP/TANF) conforms to the federal 60-month lifetime limit. AS 47.27.005 applies the federal ceiling (42 USC 608(a)(7)). Alaska does not impose a shorter state time limit. Countable ATAP months tracked in ARIES (Alaska eligibility system). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The program and its 60 month limit began July 1, 1997."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (akAtapCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "akAtapCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (akAtapCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "akAtapCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

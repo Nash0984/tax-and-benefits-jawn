@@ -66,6 +66,24 @@
       "notes": "Maryland Earned Income Credit: 50% of the federal EITC amount, fully refundable. Filer must have at least $1 of earned income qualifying under IRC Sec. 32 and must be eligible for the federal EITC. State credit computation follows Md. Tax-Gen. Sec. 10-704; this rule anchors the independent state verification path. Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The state credit has followed the federal earned income credit, which needs earned income, since tax year 1987."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

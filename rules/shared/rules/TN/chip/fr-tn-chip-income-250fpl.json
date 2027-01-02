@@ -85,6 +85,26 @@
       "notes": "Tennessee CoverKids (CHIP) covers children under 19 in households with income up to 250% of the Federal Poverty Level per the Tennessee CHIP State Plan. TN has not expanded Medicaid; CoverKids fills the gap for children above 195% FPL. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 250 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Highest income limit for children under 19, through CHIP. The percent does not include the 5 point disregard (255 percent with it)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 250*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 250000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 250*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 250001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

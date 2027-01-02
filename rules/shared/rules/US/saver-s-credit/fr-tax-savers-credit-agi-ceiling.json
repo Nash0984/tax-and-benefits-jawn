@@ -149,6 +149,56 @@
       "notes": "Workbook source file: federal-baseline.rules.ts. Joint return limit for tax year 2027. From 2027 the credit covers only contributions to ABLE accounts; retirement savings get the Saver's Match instead."
     }
   ],
+  "tests": [
+    {
+      "name": "Saver's Credit income limit, joint return: met on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {
+        "adjusted_gross_income": 7900000
+      },
+      "expect": true
+    },
+    {
+      "name": "Saver's Credit income limit, joint return: not met on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {
+        "adjusted_gross_income": 7900001
+      },
+      "expect": false
+    },
+    {
+      "name": "Saver's Credit income limit, joint return: met on 2026-01-01",
+      "on": "2026-01-01",
+      "facts": {
+        "adjusted_gross_income": 8050000
+      },
+      "expect": true
+    },
+    {
+      "name": "Saver's Credit income limit, joint return: not met on 2026-01-01",
+      "on": "2026-01-01",
+      "facts": {
+        "adjusted_gross_income": 8050001
+      },
+      "expect": false
+    },
+    {
+      "name": "Saver's Credit income limit, joint return: met on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {
+        "adjusted_gross_income": 8300000
+      },
+      "expect": true
+    },
+    {
+      "name": "Saver's Credit income limit, joint return: not met on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {
+        "adjusted_gross_income": 8300001
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

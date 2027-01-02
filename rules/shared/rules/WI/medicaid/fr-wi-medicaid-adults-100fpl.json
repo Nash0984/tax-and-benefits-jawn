@@ -84,6 +84,26 @@
       "notes": "Wisconsin BadgerCare Plus (Medicaid) covers adults 19-64 at up to 100% FPL under a Section 1115 waiver - Wisconsin has NOT adopted full ACA Medicaid expansion at 138% FPL. MAGI must not exceed 100% of the Federal Poverty Level for adult coverage. Integer cross-multiply per ADR-006: 100 x magiIncome <= 100 x federalPovertyLevel. Workbook source file: wi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The 100 percent already includes the 5 point disregard."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 100*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 100000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 100*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 100001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

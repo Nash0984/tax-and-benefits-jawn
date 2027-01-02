@@ -75,6 +75,26 @@
       "notes": "Dividends the household may take as income or reinvest count in the month they become available."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "trust_is_excluded_resource": true,
+        "withdrawal_or_dividend_received": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when trust_is_excluded_resource does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "trust_is_excluded_resource": false,
+        "withdrawal_or_dividend_received": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

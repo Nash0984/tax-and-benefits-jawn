@@ -79,6 +79,35 @@
       "notes": "Michigan eliminates the asset test for all SNAP households through BBCE; no resource limit applies regardless of household composition Decides: snap_mi_asset_exempt. Modality: permission; domain: assets. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). A $15,000 asset limit applied before this. A USDA report gives July 2023, when the law was signed; the agency bulletin applies the change from March 1, 2024. Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test. The words come from the USDA chart. The imported record cited Mich Admin Code R 400.3101(4); 7 CFR 273.2(j)(2) for them."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (bbce_eligible) and snap_mi_asset_exempt is true",
+      "on": "2026-12-15",
+      "facts": {
+        "bbce_eligible": true,
+        "snap_mi_asset_exempt": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (bbce_eligible) and snap_mi_asset_exempt is false",
+      "on": "2026-12-15",
+      "facts": {
+        "bbce_eligible": true,
+        "snap_mi_asset_exempt": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (bbce_eligible)",
+      "on": "2026-12-15",
+      "facts": {
+        "bbce_eligible": false,
+        "snap_mi_asset_exempt": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

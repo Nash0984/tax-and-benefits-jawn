@@ -68,6 +68,24 @@
       "notes": "Counts liquid assets only. Workbook source file: ne.rules.ts. The November 2026 chart says it counts liquid assets."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (countable_resources <= 2500000)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 2500000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (countable_resources <= 2500000)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 2500001
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

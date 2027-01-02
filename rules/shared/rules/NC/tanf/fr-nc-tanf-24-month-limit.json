@@ -74,6 +74,24 @@
       "notes": "North Carolina Work First Family Assistance (TANF) imposes a 24-month state time limit on receipt of TANF-funded assistance within any 60-month period. Federal 60-month lifetime limit (42 USC 608(a)(7)) also applies. Countable Work First months tracked in NC FAST (NC DHHS eligibility system). NC expanded Medicaid under ACA effective October 2023. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). It applies to families in the employment program, and a family may come back after 36 months off."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (workFirstNcCountableMonths <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "workFirstNcCountableMonths": 24
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (workFirstNcCountableMonths <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "workFirstNcCountableMonths": 25
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

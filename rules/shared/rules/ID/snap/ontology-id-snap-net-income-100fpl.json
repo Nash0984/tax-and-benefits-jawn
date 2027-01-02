@@ -96,6 +96,38 @@
       "notes": "Idaho SNAP net monthly income (after all deductions) must not exceed 100% of the Federal Poverty Level. Decides: snap_id_net_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Categorically eligible households do not have to meet this test. A net test also existed before October 1981."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (net_monthly_income <= federal_poverty_level) and snap_id_net_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "net_monthly_income": 100000,
+        "federal_poverty_level": 100000,
+        "snap_id_net_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (net_monthly_income <= federal_poverty_level) and snap_id_net_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "net_monthly_income": 100000,
+        "federal_poverty_level": 100000,
+        "snap_id_net_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (net_monthly_income <= federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "net_monthly_income": 100001,
+        "federal_poverty_level": 100000,
+        "snap_id_net_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

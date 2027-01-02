@@ -75,6 +75,26 @@
       "notes": "When the payment covers household and nonhousehold beneficiaries and the portion is not identifiable, it is prorated evenly and the exclusion is the lesser of the pro rata share or the amount actually used."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.for_nonhousehold_beneficiary": true,
+        "inc.used_for_beneficiary": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when inc.for_nonhousehold_beneficiary does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.for_nonhousehold_beneficiary": false,
+        "inc.used_for_beneficiary": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

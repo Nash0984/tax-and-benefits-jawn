@@ -89,6 +89,35 @@
       "notes": "Vermont Reach Up TANF conforms to the federal 60-month lifetime limit; Vermont does not impose a shorter state time limit. Decides: tanf_vt_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Vermont had no time limit before May 1, 2014. A family past 60 months may stay on if the adult takes part in work activities."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (vtReachUpCountableMonths > 60) and tanf_vt_time_limit_met is true",
+      "on": "2026-12-15",
+      "facts": {
+        "vtReachUpCountableMonths": 61,
+        "tanf_vt_time_limit_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (vtReachUpCountableMonths > 60) and tanf_vt_time_limit_met is false",
+      "on": "2026-12-15",
+      "facts": {
+        "vtReachUpCountableMonths": 61,
+        "tanf_vt_time_limit_met": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (vtReachUpCountableMonths > 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "vtReachUpCountableMonths": 60,
+        "tanf_vt_time_limit_met": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

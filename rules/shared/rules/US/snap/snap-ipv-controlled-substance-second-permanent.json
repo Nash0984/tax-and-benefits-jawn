@@ -69,6 +69,24 @@
       "notes": "First occasion: 24 months (snap.ipv.controlled_substance_sale_first_months). The penalties also apply to deferred adjudication when the court finds the conduct (273.16(b)(6)); periods apply to findings made on or after 1994-09-01 regardless of conduct date ((b)(9))."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (controlled_substance_sale_findings >= 2)",
+      "on": "2026-12-15",
+      "facts": {
+        "controlled_substance_sale_findings": 2
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (controlled_substance_sale_findings >= 2)",
+      "on": "2026-12-15",
+      "facts": {
+        "controlled_substance_sale_findings": 1
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

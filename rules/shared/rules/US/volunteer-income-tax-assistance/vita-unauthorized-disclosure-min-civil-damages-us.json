@@ -1,0 +1,109 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.unauthorized-disclosure-min-civil-damages.us",
+  "title": "Unauthorized tax disclosure minimum civil damages",
+  "description": "Statutory minimum civil damages per act of unauthorized inspection or disclosure of returns or return information under 26 U.S.C. 7431(c)(1)(A).",
+  "statement": "For unauthorized inspections or disclosures made through December 28, 2026, minimum statutory civil damages are $1,000 per act. For inspections or disclosures made after December 28, 2026, H.R. 11373 section 2906(b) increases the statutory minimum to $5,000 per act.",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2026-12-28"
+      },
+      "status": "active",
+      "value": 100000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7431(c)(1)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7431/",
+          "locator": "26 U.S.C. 7431(c)(1)(A)"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2906(c)(2)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle I, sec. 2906(c)(2)",
+          "quote": "The amendment made by subsection (b) shall apply to disclosures or inspections made after the date of the enactment of this Act.",
+          "quote_sha256": "3516c407ef466a30a4e86afbcd88efb9660a6dabcaeb849339cad39fc2f200fa",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Minimum civil damages ($1,000 per act)",
+      "notes": "Applies to disclosures or inspections made on or before enactment on 2026-12-28."
+    },
+    {
+      "effective": {
+        "from": "2026-12-29"
+      },
+      "status": "active",
+      "value": 500000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7431(c)(1)(A), as amended by H.R. 11373, sec. 2906(b)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle I, sec. 2906(b)",
+          "quote": "Section 7431(c)(1)(A) is amended by striking ``$1,000'' and inserting ``$5,000''.",
+          "quote_sha256": "d6e8fd01045405788823ca8032ce2c76b0b7ef4f7167fa0cef5648e95bac54fb",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2906(c)(2)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle I, sec. 2906(c)(2)",
+          "quote": "The amendment made by subsection (b) shall apply to disclosures or inspections made after the date of the enactment of this Act.",
+          "quote_sha256": "3516c407ef466a30a4e86afbcd88efb9660a6dabcaeb849339cad39fc2f200fa",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Minimum civil damages ($5,000 per act)",
+      "notes": "H.R. 11373 sec. 2906(c)(2) specifies that the amendment applies to disclosures or inspections made after the date of enactment (2026-12-28), so the $5,000 minimum takes effect on 2026-12-29."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Minimum damages $1,000 on 2026-12-27",
+      "on": "2026-12-27",
+      "facts": {},
+      "expect": 100000
+    },
+    {
+      "name": "Minimum damages $1,000 on 2026-12-28",
+      "on": "2026-12-28",
+      "facts": {},
+      "expect": 100000
+    },
+    {
+      "name": "Minimum damages $5,000 on 2026-12-29",
+      "on": "2026-12-29",
+      "facts": {},
+      "expect": 500000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-unauthorized-disclosure-min-civil-damages-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2906(b)"
+    }
+  ]
+}

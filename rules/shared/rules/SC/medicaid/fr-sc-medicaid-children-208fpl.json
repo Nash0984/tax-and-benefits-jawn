@@ -85,6 +85,26 @@
       "notes": "South Carolina Healthy Connections (Medicaid) for children: MAGI must not exceed 208% of the Federal Poverty Level. South Carolina has NOT adopted ACA Medicaid expansion. Non-disabled adults without children are generally NOT eligible for SC Medicaid. This axiom covers the children category (CHIP / Healthy Connections Kids). Integer cross-multiply per ADR-006: 100 x magiIncome <= 208 x federalPovertyLevel. Workbook source file: sc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for children under 19. The percent does not include the 5 point disregard (213 percent with it)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 208*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 208000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 208*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 208001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

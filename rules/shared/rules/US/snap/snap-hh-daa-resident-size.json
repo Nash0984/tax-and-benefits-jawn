@@ -68,6 +68,24 @@
       "notes": "True means the one-person rule applies. Application is through an authorized representative employed and designated by the center; the State may require designating the center as AR for receiving and using the allotment. Before certifying residents the State verifies the center is FNS-authorized as a retailer or falls under Part B of title XIX of the Public Health Service Act."
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when daa_children_living_with_resident is false",
+      "on": "2026-12-15",
+      "facts": {
+        "daa_children_living_with_resident": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when daa_children_living_with_resident is true",
+      "on": "2026-12-15",
+      "facts": {
+        "daa_children_living_with_resident": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

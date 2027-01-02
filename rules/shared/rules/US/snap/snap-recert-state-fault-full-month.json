@@ -82,6 +82,28 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "filed_before_cert_end": true,
+        "processing_delayed_beyond_30_days": true,
+        "delay_is_state_fault": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when filed_before_cert_end does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "filed_before_cert_end": false,
+        "processing_delayed_beyond_30_days": true,
+        "delay_is_state_fault": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

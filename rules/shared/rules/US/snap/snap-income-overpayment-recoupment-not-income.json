@@ -92,6 +92,28 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "amount_withheld_to_repay_prior_overpayment_same_source": true,
+        "prior_overpayment_was_excludable": false,
+        "withheld_under_273_11_k": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when amount_withheld_to_repay_prior_overpayment_same_source does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "amount_withheld_to_repay_prior_overpayment_same_source": false,
+        "prior_overpayment_was_excludable": false,
+        "withheld_under_273_11_k": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",
