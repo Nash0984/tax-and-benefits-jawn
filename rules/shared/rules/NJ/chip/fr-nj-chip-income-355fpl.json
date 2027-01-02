@@ -102,6 +102,26 @@
       "notes": "New Jersey FamilyCare (combined Medicaid/CHIP) covers children under 19 in households with income up to 355% of the Federal Poverty Level per the NJ CHIP State Plan. NJ FamilyCare is a joint Medicaid/CHIP program administered by NJ DMAHS. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 355 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Limit for children under 19 in CHIP. The percent includes the 5 point disregard; the standard itself is 350 percent."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 355*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 355000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 355*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 355001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

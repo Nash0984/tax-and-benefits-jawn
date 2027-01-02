@@ -67,6 +67,24 @@
       "notes": "Louisiana FITAP (TANF) state-funded time limit is 24 months within a 60-month period. La. R.S. Sec. 46:231 and La. Admin. Code tit. 67 Sec. 3365 set the 24-month state limit for FITAP benefits (within the federal 60-month ceiling at 45 CFR 264.0(b)(1)). Workbook source file: la.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit is 24 months out of any 60."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (tanf_countable_months <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 24
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (tanf_countable_months <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 25
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

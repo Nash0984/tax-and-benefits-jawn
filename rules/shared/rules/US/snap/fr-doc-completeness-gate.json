@@ -58,6 +58,24 @@
       "notes": "All required proof documents (income verification, identity, residence, citizenship, utility expense) must be present and within their staleness windows before a formal eligibility determination may be auto-approved. Stale or missing required documents require supervisor review under 7 CFR 273.2(f)(1)-(4) before the determination takes effect. The Hybrid Gateway enforces this gate before the Z3 solve step; this axiom provides the formal legal anchor. The boolean predicate Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (docCompletenessVerified == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "docCompletenessVerified": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (docCompletenessVerified == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "docCompletenessVerified": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

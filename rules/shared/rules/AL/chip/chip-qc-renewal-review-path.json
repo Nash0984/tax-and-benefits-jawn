@@ -72,6 +72,24 @@
       "notes": "Applies to separate CHIP only, not CHIP-funded Medicaid."
     }
   ],
+  "tests": [
+    {
+      "name": "Separate CHIP review process selected in the state plan: met on 2025-06-03",
+      "on": "2025-06-03",
+      "facts": {
+        "chip_review_path": "program_specific"
+      },
+      "expect": true
+    },
+    {
+      "name": "Separate CHIP review process selected in the state plan: not met on 2025-06-03",
+      "on": "2025-06-03",
+      "facts": {
+        "chip_review_path": "other"
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

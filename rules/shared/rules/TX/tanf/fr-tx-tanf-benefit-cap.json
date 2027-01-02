@@ -73,6 +73,26 @@
       "notes": "Texas TANF monthly cash benefit (tanfMonthlyCents) must not exceed the maximum payment standard for the household size (tanfMaxBenefitCents). The payment standard is derived from the FY1996-frozen HHSC schedule. Z3 encodes: tanfMonthlyCents <= tanfMaxBenefitCents. Values stored in cents per ADR-006. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2000; the true start is not shown and may be earlier. The maximum grant itself changes each October."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (tanfMonthlyCents <= tanfMaxBenefitCents)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanfMonthlyCents": 100000,
+        "tanfMaxBenefitCents": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (tanfMonthlyCents <= tanfMaxBenefitCents)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanfMonthlyCents": 100001,
+        "tanfMaxBenefitCents": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -102,6 +102,26 @@
       "notes": "NYC Medicaid adult ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults aged 19-64. NYC HRA administers Medicaid enrollment, renewals, and case management for NYC residents under the NY state Medicaid plan (42 U.S.C. Sec. 1396a). New York adopted full ACA Medicaid expansion in 2014. The MAGI income thresholds are identical to NY state: 138% FPL for adults (the 5% income disregard is folded into the 138% threshold per 42 CFR 435.603(d)(4)). Higher thresholds apply for children (154% FPL) and pregnant women (223% FPL) under the NY state plan (NYS DOH GIS 24 MA/01) - those categories are handled by separate program rules. NYC HRA processes approximately 3.2 million Medicaid cases (approximately 40% of total NY state Medicaid enrollment). Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: nyc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

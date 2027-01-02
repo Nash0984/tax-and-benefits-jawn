@@ -57,6 +57,24 @@
       "notes": "Bounds check ensuring MAGI annual income (in integer cents) is non-negative. Prevents division-by-zero and negative-income anomalies in the routing computation. Statutory anchor: 42 CFR Sec. 435.603(b) (MAGI computation rules). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     }
   ],
+  "tests": [
+    {
+      "name": "CROSS_ENROLLMENT: MagiAnnualCents - MAGI Income in Annual Cents: met on 2025-10-01",
+      "on": "2025-10-01",
+      "facts": {
+        "annual_magi": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "CROSS_ENROLLMENT: MagiAnnualCents - MAGI Income in Annual Cents: not met on 2025-10-01",
+      "on": "2025-10-01",
+      "facts": {
+        "annual_magi": -1
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

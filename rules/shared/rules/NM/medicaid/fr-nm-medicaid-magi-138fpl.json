@@ -105,6 +105,26 @@
       "notes": "Other Adults, ages 19 to 64. The February 1, 2020 date in the section history is a later amendment."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -1,0 +1,226 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.tax-residency.substantial-presence-test",
+  "title": "Substantial presence test (26 U.S.C. 7701(b)(3))",
+  "description": "Evaluates the 31-day and weighted 183-day substantial presence test using exact integer arithmetic (6*current + 2*prior + second_prior >= 1098) and the closer-connection exception when present fewer than 183 days in the current year.",
+  "statement": "An individual meets the substantial presence test for a calendar year if present on non-exempt days for at least 31 days in the current year and weighted days (1x current year + 1/3x prior year + 1/6x second prior year) are at least 183, unless present fewer than 183 days in the current year and establishing a tax home and closer connection to a foreign country. Exempt days (e.g., certain diplomats, teachers, trainees, students, and qualifying athletes) are excluded before input.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "us_nonexempt_days_current_year",
+      "unit": "days"
+    },
+    {
+      "fact": "us_nonexempt_days_prior_year",
+      "unit": "days"
+    },
+    {
+      "fact": "us_nonexempt_days_second_prior_year",
+      "unit": "days"
+    },
+    {
+      "fact": "closer_connection_to_foreign_country",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2018-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "us_nonexempt_days_current_year"
+                },
+                31
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        6,
+                        {
+                          "fact": "us_nonexempt_days_current_year"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        2,
+                        {
+                          "fact": "us_nonexempt_days_prior_year"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "us_nonexempt_days_second_prior_year"
+                    }
+                  ]
+                },
+                1098
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "us_nonexempt_days_current_year"
+                        },
+                        183
+                      ]
+                    },
+                    {
+                      "fact": "closer_connection_to_foreign_country"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7701(b)(3)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7701/",
+          "locator": "7701(b)(3)(A)",
+          "quote": "Except as otherwise provided in this paragraph, an individual meets the substantial presence test of this paragraph with respect to any calendar year (hereinafter in this subsection referred to as the “current year”) if⁠— (i) such individual was present in the United States on at least 31 days during the calendar year, and (ii) the sum of the number of days on which such individual was present in the United States during the current year and the 2 preceding calendar years (when multiplied by the applicable multiplier determined under the following table) equals or exceeds 183 days: In the case of days in:The applicable multiplier is: Current year1 1st preceding year⅓ 2nd preceding year⅙",
+          "quote_sha256": "d1a46a81e42e8c7611b0652caf177c19b6cb65b2eb6f7247b5ec99c9501a2a4d",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 7701(b)(3)(B)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7701/",
+          "locator": "7701(b)(3)(B)",
+          "quote": "An individual shall not be treated as meeting the substantial presence test of this paragraph with respect to any current year if⁠— (i) such individual is present in the United States on fewer than 183 days during the current year, and (ii) it is established that for the current year such individual has a tax home (as defined in section 911(d)(3) without regard to the second sentence thereof) in a foreign country and has a closer connection to such foreign country than to the United States.",
+          "quote_sha256": "e00211af296a32f60e6366ea250e19ea71a92091cd97c7c44824a204ae6b8fa2",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 7701(b)(5)(A)",
+          "role": "explains",
+          "url": "https://uscode.house.gov/us/usc/t26/s7701/",
+          "locator": "7701(b)(5)(A)",
+          "quote": "An individual is an exempt individual for any day if, for such day, such individual is⁠— (i) a foreign government-related individual, (ii) a teacher or trainee, (iii) a student, or (iv) a professional athlete who is temporarily in the United States to compete in a sports event⁠— (I) which is organized for the primary purpose of benefiting an organization which is described in section 501(c)(3) and exempt from tax under section 501(a), (II) all of the net proceeds of which are contributed to such organization, and,3 (III) which utilizes volunteers for substantially all of the work performed in carrying out such event.",
+          "quote_sha256": "54da3cb3213752e1a88900bce2ddf69948cc12e7474f73c2ab460fa26eec1089",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added verified federal immigration-tax, SSN/ITIN eligibility, ODC fallback, ITIN expiry, and tax residency rules from official primary sources."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "183 days in current year meets SPT",
+      "on": "2026-12-31",
+      "facts": {
+        "us_nonexempt_days_current_year": 183,
+        "us_nonexempt_days_prior_year": 0,
+        "us_nonexempt_days_second_prior_year": 0,
+        "closer_connection_to_foreign_country": false
+      },
+      "expect": true
+    },
+    {
+      "name": "30 days in current year fails 31-day minimum",
+      "on": "2026-12-31",
+      "facts": {
+        "us_nonexempt_days_current_year": 30,
+        "us_nonexempt_days_prior_year": 365,
+        "us_nonexempt_days_second_prior_year": 365,
+        "closer_connection_to_foreign_country": false
+      },
+      "expect": false
+    },
+    {
+      "name": "122/122/122 equals exact 183 weighted days and meets SPT",
+      "on": "2026-12-31",
+      "facts": {
+        "us_nonexempt_days_current_year": 122,
+        "us_nonexempt_days_prior_year": 122,
+        "us_nonexempt_days_second_prior_year": 122,
+        "closer_connection_to_foreign_country": false
+      },
+      "expect": true
+    },
+    {
+      "name": "120/120/120 equals 180 weighted days and fails SPT",
+      "on": "2026-12-31",
+      "facts": {
+        "us_nonexempt_days_current_year": 120,
+        "us_nonexempt_days_prior_year": 120,
+        "us_nonexempt_days_second_prior_year": 120,
+        "closer_connection_to_foreign_country": false
+      },
+      "expect": false
+    },
+    {
+      "name": "150/150/0 with closer connection to foreign country fails SPT",
+      "on": "2026-12-31",
+      "facts": {
+        "us_nonexempt_days_current_year": 150,
+        "us_nonexempt_days_prior_year": 150,
+        "us_nonexempt_days_second_prior_year": 0,
+        "closer_connection_to_foreign_country": true
+      },
+      "expect": false
+    },
+    {
+      "name": "183/0/0 with closer connection still meets SPT",
+      "on": "2026-12-31",
+      "facts": {
+        "us_nonexempt_days_current_year": 183,
+        "us_nonexempt_days_prior_year": 0,
+        "us_nonexempt_days_second_prior_year": 0,
+        "closer_connection_to_foreign_country": true
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/tax-credits/federal-tax-residency-substantial-presence-test.json",
+      "locator": "authored 2027-01-01 from 26 U.S.C. 7701(b)(3) and (5)"
+    }
+  ]
+}

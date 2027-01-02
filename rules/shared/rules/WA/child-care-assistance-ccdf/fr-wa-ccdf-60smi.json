@@ -92,6 +92,26 @@
       "notes": "Washington Working Connections Child Care (CCDF): household gross monthly income estimated at not exceeding 60% of the CY2025 Washington State Median Income (SMI) for the household size. @needs-research - verify against direct WA DCYF CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 60 x stateMedianIncome (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit is 65 percent at reapplication, and higher for some child care workers and apprentices."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 60*stateMedianIncome)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 60000,
+        "stateMedianIncome": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 60*stateMedianIncome)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 60001,
+        "stateMedianIncome": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

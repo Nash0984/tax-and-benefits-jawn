@@ -75,6 +75,26 @@
       "notes": "Certified on own income, resources and responsible expenses without the former household's; jointly held resources are inaccessible (273.8); room payments to the shelter are shelter expenses. The State documents that the shelter meets the 271.2 definition; shelters FNS-authorized to redeem at wholesalers are treated as meeting it."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "shelter_meets_271_2_definition": true,
+        "former_household_contains_abuser": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when shelter_meets_271_2_definition does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "shelter_meets_271_2_definition": false,
+        "former_household_contains_abuser": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

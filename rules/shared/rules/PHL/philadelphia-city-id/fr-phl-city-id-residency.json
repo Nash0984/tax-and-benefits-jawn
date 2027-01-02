@@ -75,6 +75,24 @@
       "notes": "Philadelphia Municipal Identification Card (City ID): the sole eligibility requirement is current Philadelphia residency (isPhiladelphiaResident = true). No income test. No immigration or citizenship documentation may be required or collected per Philadelphia Code Sec. 9-3201(3). This Z3 axiom encodes the boolean residency pre-condition. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Philadelphia residency has been needed since the card launched on April 4, 2019. An applicant must also be 13 or older and prove identity."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (isPhiladelphiaResident == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isPhiladelphiaResident": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (isPhiladelphiaResident == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isPhiladelphiaResident": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

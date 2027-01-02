@@ -84,6 +84,35 @@
       "notes": "Michigan has obtained statewide or county-level ABAWD waivers for qualifying areas with high unemployment; waived counties exempt ABAWDs from the 3-month time limit Decides: snap_mi_abawd_waiver. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by October 1, 2017; the true start is not shown and may be earlier. The counties and cities covered change with each waiver."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (county_abawd_waived) and snap_mi_abawd_time_limit_waived is true",
+      "on": "2026-12-15",
+      "facts": {
+        "county_abawd_waived": true,
+        "snap_mi_abawd_time_limit_waived": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (county_abawd_waived) and snap_mi_abawd_time_limit_waived is false",
+      "on": "2026-12-15",
+      "facts": {
+        "county_abawd_waived": true,
+        "snap_mi_abawd_time_limit_waived": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (county_abawd_waived)",
+      "on": "2026-12-15",
+      "facts": {
+        "county_abawd_waived": false,
+        "snap_mi_abawd_time_limit_waived": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

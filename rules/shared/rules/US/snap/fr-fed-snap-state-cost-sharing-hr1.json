@@ -58,6 +58,24 @@
       "notes": "H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 Sec. 10106, eff. Oct. 1, 2026) increases the required state share of SNAP administrative costs. Federal financial participation (FFP) for state administrative costs is reduced; the maximum state cost-share is capped at 75% of total allowable SNAP administrative expenditures under 7 CFR 277.4. Expressed in basis points: state administrative cost share must not exceed 7500 bps (75%). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (stateAdminCostShareBps <= 7500)",
+      "on": "2026-12-15",
+      "facts": {
+        "stateAdminCostShareBps": 7500
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (stateAdminCostShareBps <= 7500)",
+      "on": "2026-12-15",
+      "facts": {
+        "stateAdminCostShareBps": 7501
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

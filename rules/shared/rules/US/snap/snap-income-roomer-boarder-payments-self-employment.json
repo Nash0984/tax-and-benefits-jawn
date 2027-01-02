@@ -80,6 +80,26 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "payer_is_roomer_or_boarder": true,
+        "payer_is_foster_care_boarder": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when payer_is_roomer_or_boarder does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "payer_is_roomer_or_boarder": false,
+        "payer_is_foster_care_boarder": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

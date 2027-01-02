@@ -75,6 +75,24 @@
       "notes": "Ohio Works First (OWF) imposes a 36-month lifetime limit on cash assistance - shorter than the federal 60-month lifetime limit. The federal ceiling (42 USC 608(a)(7)) also applies. Countable OWF months are tracked via CRIS-E (Ohio ODJFS eligibility system). Workbook source file: oh.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Months count from October 1, 1997. A group may come back after 24 months off with good cause."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (owfCountableMonths <= 36)",
+      "on": "2026-12-15",
+      "facts": {
+        "owfCountableMonths": 36
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (owfCountableMonths <= 36)",
+      "on": "2026-12-15",
+      "facts": {
+        "owfCountableMonths": 37
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

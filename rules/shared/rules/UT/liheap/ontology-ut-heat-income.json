@@ -125,6 +125,38 @@
       "notes": "Utah HEAT program income limit is 150% of Federal Poverty Level Decides: liheap_ut_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by October 1, 2008; the true start is not shown and may be earlier. The FY 2008 table gives 125 percent. The Utah statute has named 150 percent as the most allowed since before that."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (gross_income <= fpl_150_percent) and liheap_ut_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 100000,
+        "fpl_150_percent": 100000,
+        "liheap_ut_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (gross_income <= fpl_150_percent) and liheap_ut_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 100000,
+        "fpl_150_percent": 100000,
+        "liheap_ut_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (gross_income <= fpl_150_percent)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 100001,
+        "fpl_150_percent": 100000,
+        "liheap_ut_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

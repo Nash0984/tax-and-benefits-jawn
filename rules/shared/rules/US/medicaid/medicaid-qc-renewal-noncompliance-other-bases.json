@@ -86,7 +86,40 @@
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
       "title": "Consider all other bases of eligibility before a work requirement denial",
-      "notes": "Passes when the application was not denied and coverage was not ended for noncompliance, or when the agency considered all other bases first. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approval by the owner is pending."
+      "notes": "Passes when the application was not denied and coverage was not ended for noncompliance, or when the agency considered all other bases first. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approval by the owner is pending.",
+      "evidence": {
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (denied_for_noncompliance) and other_bases_considered is true",
+      "on": "2027-01-01",
+      "facts": {
+        "denied_for_noncompliance": true,
+        "other_bases_considered": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (denied_for_noncompliance) and other_bases_considered is false",
+      "on": "2027-01-01",
+      "facts": {
+        "denied_for_noncompliance": true,
+        "other_bases_considered": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (denied_for_noncompliance)",
+      "on": "2027-01-01",
+      "facts": {
+        "denied_for_noncompliance": false,
+        "other_bases_considered": false
+      },
+      "expect": true
     }
   ],
   "origin": [

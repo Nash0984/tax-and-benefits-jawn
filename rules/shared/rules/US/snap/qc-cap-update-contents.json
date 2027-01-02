@@ -82,6 +82,28 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.update_new_deficiencies": true,
+        "v.update_removal_documentation": true,
+        "v.update_action_changes": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.update_new_deficiencies does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.update_new_deficiencies": false,
+        "v.update_removal_documentation": true,
+        "v.update_action_changes": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

@@ -111,6 +111,38 @@
       "notes": "New Jersey SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 185% FPL gross income limit, eliminating the asset test for qualifying households. Decides: snap_nj_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). It has applied since this date. The words come from the USDA chart. The imported record cited N.J.A.C. 10:87-5.3(b); 7 CFR 273.2(j) for them. The section was adopted on January 19, 2010. USDA's report says at or under 185 percent; the regulation says less than, and it governs."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (100*gross_monthly_income < 185*federal_poverty_level) and snap_nj_gross_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 184999,
+        "federal_poverty_level": 100000,
+        "snap_nj_gross_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (100*gross_monthly_income < 185*federal_poverty_level) and snap_nj_gross_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 184999,
+        "federal_poverty_level": 100000,
+        "snap_nj_gross_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (100*gross_monthly_income < 185*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 185000,
+        "federal_poverty_level": 100000,
+        "snap_nj_gross_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -96,6 +96,38 @@
       "notes": "Michigan SNAP net income must be at or below 100% FPL after allowable deductions for non-categorically-eligible households Decides: snap_mi_net_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Categorically eligible households do not have to meet this test. A net test also existed before October 1981."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (net_income <= fpl_100_percent) and snap_mi_net_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "net_income": 100000,
+        "fpl_100_percent": 100000,
+        "snap_mi_net_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (net_income <= fpl_100_percent) and snap_mi_net_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "net_income": 100000,
+        "fpl_100_percent": 100000,
+        "snap_mi_net_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (net_income <= fpl_100_percent)",
+      "on": "2026-12-15",
+      "facts": {
+        "net_income": 100001,
+        "fpl_100_percent": 100000,
+        "snap_mi_net_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

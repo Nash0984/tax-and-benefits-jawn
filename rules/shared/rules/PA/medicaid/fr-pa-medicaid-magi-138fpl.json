@@ -102,6 +102,26 @@
       "notes": "Pennsylvania Medical Assistance (Medicaid expansion): Modified Adjusted Gross Income (MAGI) must not exceed 138% of the Federal Poverty Level for non-elderly, non-pregnant adults ages 19-64. Pennsylvania implemented ACA Medicaid expansion (42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)) effective January 1, 2015. Cross-multiplication: 100 * magiIncome <= 138 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Policy authority: 55 Pa. Code Sec. 141 Subch. C; 42 CFR Sec. 435.119; PA DHS Medical Assistance Bulletin. Workbook source file: pa-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 138*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 138001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

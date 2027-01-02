@@ -75,6 +75,24 @@
       "notes": "Cook County Senior Exemption: the applicant must be age 65 or older as of January 1 of the assessment year (age >= 65). This exemption reduces the EAV by $8,000. Surviving spouses under 65 are not eligible for the Senior Exemption; they may qualify for the Surviving Spouse Exemption (35 ILCS 200/15-175). 35 ILCS 200/15-170(a). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Age 65 has been needed since assessment year 1972, the first year the exemption was valid. A person who turns 65 during the year can apply for that year."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (age >= 65)",
+      "on": "2026-12-15",
+      "facts": {
+        "age": 65
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (age >= 65)",
+      "on": "2026-12-15",
+      "facts": {
+        "age": 64
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

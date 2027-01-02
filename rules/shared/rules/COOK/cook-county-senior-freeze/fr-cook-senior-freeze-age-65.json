@@ -67,6 +67,24 @@
       "notes": "Cook County Senior Freeze Exemption freezes the EAV of a primary residence to prevent property tax increases for qualifying low-income seniors. Age requirement: applicant must be at least 65 years old as of January 1 of the tax year. Both this age axiom (fr_cook_senior_freeze_age_65) and the income cap axiom (fr_cook_senior_freeze_income_cap) must be simultaneously satisfied (SAT). Additional requirements (primary residency, minimum one-year ownership) are verified at the application layer before Z3 invocation. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Age 65 during the taxable year has been needed since the freeze began with taxable year 1994."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (age >= 65)",
+      "on": "2026-12-15",
+      "facts": {
+        "age": 65
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (age >= 65)",
+      "on": "2026-12-15",
+      "facts": {
+        "age": 64
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

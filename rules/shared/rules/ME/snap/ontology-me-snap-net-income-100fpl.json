@@ -97,6 +97,38 @@
       "notes": "The value was checked again on 2026-12-25 and is right. A categorically eligible household does not have to meet the net limit (7 CFR 273.9(a)). Workbook source file: stateRules.ts. Categorically eligible households do not have to meet this test. A net test also existed before October 1981."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (net_monthly_income <= federal_poverty_level) and snap_me_net_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "net_monthly_income": 100000,
+        "federal_poverty_level": 100000,
+        "snap_me_net_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (net_monthly_income <= federal_poverty_level) and snap_me_net_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "net_monthly_income": 100000,
+        "federal_poverty_level": 100000,
+        "snap_me_net_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (net_monthly_income <= federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "net_monthly_income": 100001,
+        "federal_poverty_level": 100000,
+        "snap_me_net_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "snap.categorical-eligibility-limits.ga",
   "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Georgia",
-  "statement": "The gross income and asset limits a household in Georgia must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "statement": "The gross income and asset limits a household in Georgia must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules. From a household of 3, a household that is categorically eligible still has to pass the net income test to get a payment; households of 1 or 2 over the net limit get the minimum benefit (net_income_test_household_size_from).",
   "program": "snap",
   "agency": "Georgia SNAP agency",
   "jurisdiction": "GA",
@@ -43,7 +43,8 @@
         ],
         "asset_limit_cents": null,
         "asset_limit_with_an_elderly_or_disabled_member_cents": null,
-        "net_income_test_applies": false
+        "net_income_test_applies": true,
+        "net_income_test_household_size_from": 3
       },
       "legal_basis": [
         {
@@ -77,18 +78,36 @@
           "quote": "TCOS categorically eligible AUs must meet the non-financial eligibility criteria but are not subject to gross or net income limits.",
           "quote_sha256": "915fcf0a598a5999ebd87fa19a8795cf60922f363b9d78c698b9b17d046e3456",
           "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Georgia DFCS, SNAP Policy Manual 3210, Categorical Eligibility (effective January 2025)",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/snap/3210",
+          "locator": "Benefit Allotment Levels TANF/SSI and TCOS",
+          "quote": "Categorically eligible AUs of three or more individuals whose income is above the net income limit will not receive benefits.",
+          "quote_sha256": "456b4354b2cfb659c138c2a3129f8cdc4eda7d087576242d2847586429a7a822",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "Georgia DFCS, SNAP Policy Manual 3210, Categorical Eligibility (effective January 2025)",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/snap/3210",
+          "locator": "Basic Considerations",
+          "quote": "Categorically eligible one and two member AUs will receive the minimum benefit allotment even if their income is over the net income limit.",
+          "quote_sha256": "e0a0786bcc450c02eda58e60eb5ac9baa1933a3ee1a55eb4503194aa304275b8",
+          "retrieved_at": "2027-01-01"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-26"
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
-        "at": "2026-12-26",
-        "reason": "First version. The website found that the shared rules did not hold this."
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "The net income test for categorically eligible households of 3 or more, and the minimum benefit for households of 1 or 2, are now in the figures, where a tool can read them."
       },
-      "notes": "Not categorically eligible: a member disqualified for an intentional program violation (gross and net limits apply, resources excluded), a work-sanctioned head of household, a resource transfer made to qualify, or first return after lottery or gambling winnings. Those over 200% (all adults elderly or disabled) or over 130% (some elderly or disabled) face the regular liquid asset limit. The agency prints no dollar table for the 200 percent group.",
+      "notes": "Not categorically eligible: a member disqualified for an intentional program violation (gross and net limits apply, resources excluded), a work-sanctioned head of household, a resource transfer made to qualify, or first return after lottery or gambling winnings. Those over 200% (all adults elderly or disabled) or over 130% (some elderly or disabled) face the regular liquid asset limit. The agency prints no dollar table for the 200 percent group. The same manual section that says TCOS households are not held to gross or net limits also says households of three or more over the net limit get no benefits, and households of one or two get the minimum benefit.",
       "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Georgia"
     }
   ],
@@ -123,7 +142,8 @@
         ],
         "asset_limit_cents": null,
         "asset_limit_with_an_elderly_or_disabled_member_cents": null,
-        "net_income_test_applies": false
+        "net_income_test_applies": true,
+        "net_income_test_household_size_from": 3
       }
     }
   ],

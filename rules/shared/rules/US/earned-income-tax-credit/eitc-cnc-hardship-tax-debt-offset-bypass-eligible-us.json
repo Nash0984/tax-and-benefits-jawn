@@ -1,0 +1,193 @@
+{
+  "format": "rule-record/1",
+  "id": "eitc.cnc-hardship-tax-debt-offset-bypass-eligible.us",
+  "title": "CNC hardship EITC refund offset bypass eligible",
+  "description": "Checks whether a taxpayer qualifies for automated bypass of federal tax-debt offset up to the allowed EITC amount under 26 U.S.C. 6402(a)(2)-(3).",
+  "statement": "For offsets made after December 28, 2027, an overpayment must be refunded up to the allowed EITC amount without offsetting federal tax debt if the taxpayer was classified as currently not collectible due to economic hardship under 26 U.S.C. 6343(e) prior to the refund request, the allowed EITC is greater than zero, and no mandatory non-tax offset debt under 26 U.S.C. 6402(c)-(f) applies.",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "classified_cnc_hardship_prior_to_refund_request",
+      "unit": "bool",
+      "description": "True when the IRS classified the taxpayer as currently not collectible due to economic hardship under 26 U.S.C. 6343(e) prior to the date the refund was requested."
+    },
+    {
+      "fact": "federal_eitc",
+      "unit": "cents",
+      "description": "Federal earned income tax credit allowed under 26 U.S.C. 32 for the taxable year, in cents."
+    },
+    {
+      "fact": "has_section_6402_c_through_f_offset_debt",
+      "unit": "bool",
+      "description": "True when the taxpayer has a mandatory non-tax offset debt under 26 U.S.C. 6402(c)-(f) for past-due child support, federal agency non-tax debt, state income tax obligation, or covered unemployment compensation debt."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2027-12-28"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6402(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6402/",
+          "locator": "26 U.S.C. 6402(a)"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2106(b)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2106(b)",
+          "quote": "The amendments made by this section shall apply to offsets made after the date which is 12 months after the date of enactment of this Act.",
+          "quote_sha256": "b7a76b2bd5bc9804e85a0536f14f99937badfe605e50fa94f01e908cdefc80c4",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Before sec. 2106 automated offset bypass effective date",
+      "notes": "Prior 26 U.S.C. 6402(a) had no statutory automatic offset bypass for EITC overpayments owed to CNC hardship taxpayers. H.R. 11373 sec. 2106 applies to offsets made after 2027-12-28."
+    },
+    {
+      "effective": {
+        "from": "2027-12-29"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "classified_cnc_hardship_prior_to_refund_request"
+            },
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "federal_eitc"
+                },
+                0
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "has_section_6402_c_through_f_offset_debt"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6402(a)(2)-(3), as added by H.R. 11373, sec. 2106(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2106(a)",
+          "quote": "In the case of an overpayment with respect to any taxable year for which a credit is allowed to an applicable taxpayer under section 32, the Secretary shall, subject to subsections (c), (d), (e), and (f), refund such overpayment in an amount not to exceed the amount of the credit allowed under such section for such taxable year.",
+          "quote_sha256": "6ddab426ca83c424279c77d275d28474bbe176723480b94f38f31510eb25bb81",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 6402(a)(3), as added by H.R. 11373, sec. 2106(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2106(a)",
+          "quote": "the term `applicable taxpayer' means a taxpayer who was classified by the Secretary as currently not collectible (within the meaning of section 6343(e)) due to economic hardship prior to the date on which the refund was requested by the taxpayer.",
+          "quote_sha256": "f9608f5bd401bffd60ff6d177473e55fb9b1e5abed84357e74b280b1aad948be",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2106(b)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2106(b)",
+          "quote": "The amendments made by this section shall apply to offsets made after the date which is 12 months after the date of enactment of this Act.",
+          "quote_sha256": "b7a76b2bd5bc9804e85a0536f14f99937badfe605e50fa94f01e908cdefc80c4",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Automated EITC offset bypass active",
+      "notes": "The bypass remains subject to mandatory offsets under 26 U.S.C. 6402(c), (d), (e), and (f). Applies to offsets made after 2027-12-28."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Not eligible on 2027-12-28 before effective date",
+      "on": "2027-12-28",
+      "facts": {
+        "classified_cnc_hardship_prior_to_refund_request": true,
+        "federal_eitc": 300000,
+        "has_section_6402_c_through_f_offset_debt": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Eligible on 2027-12-29 with prior CNC hardship, positive EITC, and no 6402(c)-(f) debt",
+      "on": "2027-12-29",
+      "facts": {
+        "classified_cnc_hardship_prior_to_refund_request": true,
+        "federal_eitc": 300000,
+        "has_section_6402_c_through_f_offset_debt": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Ineligible on 2027-12-29 when mandatory 6402(c)-(f) offset debt exists",
+      "on": "2027-12-29",
+      "facts": {
+        "classified_cnc_hardship_prior_to_refund_request": true,
+        "federal_eitc": 300000,
+        "has_section_6402_c_through_f_offset_debt": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Ineligible on 2027-12-29 without prior CNC hardship classification",
+      "on": "2027-12-29",
+      "facts": {
+        "classified_cnc_hardship_prior_to_refund_request": false,
+        "federal_eitc": 300000,
+        "has_section_6402_c_through_f_offset_debt": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Ineligible on 2027-12-29 when allowed EITC is zero",
+      "on": "2027-12-29",
+      "facts": {
+        "classified_cnc_hardship_prior_to_refund_request": true,
+        "federal_eitc": 0,
+        "has_section_6402_c_through_f_offset_debt": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/earned-income-tax-credit/eitc-cnc-hardship-tax-debt-offset-bypass-eligible-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2106"
+    }
+  ]
+}

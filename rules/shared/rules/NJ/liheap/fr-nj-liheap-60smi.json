@@ -103,6 +103,26 @@
       "notes": "New Jersey Universal Service Fund / LIHEAP: household gross monthly income must not exceed 60% of the CY2025 New Jersey State Median Income (SMI) for the household size. NJ DCA adopted the 60% SMI alternative per NJ DCA LIHEAP State Plan CY2025 and N.J.A.C. 5:71, consistent with 42 U.S.C. Sec. 8624(b)(2). Note: NJ also operates the Universal Service Fund (USF) for utility assistance at 175% FPL as a parallel state-funded program. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The filed plan for the year before lists 200 percent of the poverty guideline beside 60 percent of State median income."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 60000,
+        "smi_monthly": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 60001,
+        "smi_monthly": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -84,6 +84,35 @@
       "notes": "Michigan excludes all vehicles from SNAP asset calculations under BBCE, regardless of number or value of vehicles owned by the household Decides: snap_mi_vehicle_exclusion. Modality: permission; domain: assets. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27)."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (bbce_eligible) and snap_mi_all_vehicles_excluded is true",
+      "on": "2026-12-15",
+      "facts": {
+        "bbce_eligible": true,
+        "snap_mi_all_vehicles_excluded": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (bbce_eligible) and snap_mi_all_vehicles_excluded is false",
+      "on": "2026-12-15",
+      "facts": {
+        "bbce_eligible": true,
+        "snap_mi_all_vehicles_excluded": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (bbce_eligible)",
+      "on": "2026-12-15",
+      "facts": {
+        "bbce_eligible": false,
+        "snap_mi_all_vehicles_excluded": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

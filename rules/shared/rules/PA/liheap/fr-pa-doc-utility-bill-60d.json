@@ -74,6 +74,24 @@
       "notes": "Pennsylvania and Philadelphia LIHEAP program requires utility bills to be no more than 60 calendar days old at time of application. This stricter window overrides the 90-day federal fallback (fr_fed_doc_utility_bill_90d) for PA/PHL jurisdictions. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The rule says 2 months, which this test counts as 60 days. Bills for delivered fuel may go back to January of the last heating season. Two calendar months run from 59 to 62 days, so a bill 59 to 62 days old needs its date compared with the application date."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (documentAgeDays <= 62)",
+      "on": "2026-12-15",
+      "facts": {
+        "documentAgeDays": 62
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (documentAgeDays <= 62)",
+      "on": "2026-12-15",
+      "facts": {
+        "documentAgeDays": 63
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

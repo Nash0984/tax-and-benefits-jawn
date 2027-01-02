@@ -188,6 +188,72 @@
       "notes": "Workbook source file: chi-supplemental.rules.ts. $79,000 of household income in the year before, for taxable year 2028 and after."
     }
   ],
+  "tests": [
+    {
+      "name": "Cook County Senior Freeze: household income limit by taxable year (35 ILCS 200/15-172): met on 2017-01-01",
+      "on": "2017-01-01",
+      "facts": {
+        "gross_annual_income": 6500000
+      },
+      "expect": true
+    },
+    {
+      "name": "Cook County Senior Freeze: household income limit by taxable year (35 ILCS 200/15-172): not met on 2017-01-01",
+      "on": "2017-01-01",
+      "facts": {
+        "gross_annual_income": 6500001
+      },
+      "expect": false
+    },
+    {
+      "name": "Cook County Senior Freeze: household income limit by taxable year (35 ILCS 200/15-172): met on 2026-01-01",
+      "on": "2026-01-01",
+      "facts": {
+        "gross_annual_income": 7500000
+      },
+      "expect": true
+    },
+    {
+      "name": "Cook County Senior Freeze: household income limit by taxable year (35 ILCS 200/15-172): not met on 2026-01-01",
+      "on": "2026-01-01",
+      "facts": {
+        "gross_annual_income": 7500001
+      },
+      "expect": false
+    },
+    {
+      "name": "Cook County Senior Freeze: household income limit by taxable year (35 ILCS 200/15-172): met on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {
+        "gross_annual_income": 7700000
+      },
+      "expect": true
+    },
+    {
+      "name": "Cook County Senior Freeze: household income limit by taxable year (35 ILCS 200/15-172): not met on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {
+        "gross_annual_income": 7700001
+      },
+      "expect": false
+    },
+    {
+      "name": "Cook County Senior Freeze: household income limit by taxable year (35 ILCS 200/15-172): met on 2028-01-01",
+      "on": "2028-01-01",
+      "facts": {
+        "gross_annual_income": 7900000
+      },
+      "expect": true
+    },
+    {
+      "name": "Cook County Senior Freeze: household income limit by taxable year (35 ILCS 200/15-172): not met on 2028-01-01",
+      "on": "2028-01-01",
+      "facts": {
+        "gross_annual_income": 7900001
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

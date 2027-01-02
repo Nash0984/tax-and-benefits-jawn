@@ -80,6 +80,26 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "abawd_regained_eligibility": true,
+        "abawd_received_additional_months_in_36": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when abawd_regained_eligibility does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "abawd_regained_eligibility": false,
+        "abawd_received_additional_months_in_36": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

@@ -65,6 +65,24 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation. Does not apply to households receiving transitional benefits."
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when hh.refuses_to_cooperate is false",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.refuses_to_cooperate": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when hh.refuses_to_cooperate is true",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.refuses_to_cooperate": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

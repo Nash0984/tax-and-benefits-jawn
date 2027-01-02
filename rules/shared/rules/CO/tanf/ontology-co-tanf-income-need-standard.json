@@ -90,6 +90,38 @@
       "notes": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL). Decides: tanf_co_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by July 1, 2000; the true start is not shown and may be earlier."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (gross_monthly_income <= tanfPaymentStandard) and tanf_co_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 100000,
+        "tanfPaymentStandard": 100000,
+        "tanf_co_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (gross_monthly_income <= tanfPaymentStandard) and tanf_co_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 100000,
+        "tanfPaymentStandard": 100000,
+        "tanf_co_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (gross_monthly_income <= tanfPaymentStandard)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 100001,
+        "tanfPaymentStandard": 100000,
+        "tanf_co_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

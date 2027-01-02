@@ -82,6 +82,28 @@
       "notes": "Exclusion continues through semester and vacation breaks if enrollment will resume. If the child's earnings cannot be separated, total earnings are prorated equally among working members."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "m.age_under_18": true,
+        "m.elementary_or_secondary_student": true,
+        "m.lives_with_parent_or_under_parental_control": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when m.age_under_18 does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "m.age_under_18": false,
+        "m.elementary_or_secondary_student": true,
+        "m.lives_with_parent_or_under_parental_control": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

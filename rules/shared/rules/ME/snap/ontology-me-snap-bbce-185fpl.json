@@ -111,6 +111,38 @@
       "notes": "Workbook source file: stateRules.ts. Before this the limit was 185 percent."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (100*gross_monthly_income <= 200*federal_poverty_level) and snap_me_gross_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000,
+        "snap_me_gross_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (100*gross_monthly_income <= 200*federal_poverty_level) and snap_me_gross_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000,
+        "snap_me_gross_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (100*gross_monthly_income <= 200*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200001,
+        "federal_poverty_level": 100000,
+        "snap_me_gross_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

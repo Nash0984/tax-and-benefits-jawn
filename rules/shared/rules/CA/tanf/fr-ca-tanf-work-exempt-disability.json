@@ -85,6 +85,26 @@
       "notes": "California CalWORKs exempts an adult recipient from Welfare-to-Work (WTW) participation requirements when the individual has a certified incapacity or disability verified by a licensed medical professional (Welf. & Inst. Code Sec. 11320.3(b)(1)). Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0 the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2019; the true start is not shown and may be earlier."
     }
   ],
+  "tests": [
+    {
+      "name": "Matches first branch (hasCertifiedDisability = 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "hasCertifiedDisability": 0,
+        "workParticipationExempt": 2
+      },
+      "expect": true
+    },
+    {
+      "name": "Matches neither branch",
+      "on": "2026-12-15",
+      "facts": {
+        "hasCertifiedDisability": 1,
+        "workParticipationExempt": 2
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

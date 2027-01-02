@@ -102,6 +102,26 @@
       "notes": "California Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 California State Median Income (SMI) for the household size. The CA Department of Community Services and Development (CSD) LIHEAP Income Eligibility page (csd.ca.gov, 2026 program year) confirms income limits at 60% SMI, cross-referenced against the HHS ACF FFY2026 CA 60% SMI table. California has adopted the 60% SMI alternative per Cal. Health & Safety Code Sec. 50710 and the CA CSD LIHEAP State Plan CY2025, consistent with 42 U.S.C. Sec. 8624(b)(2). California SMI runs approximately 26% above the national CCDF baseline (HH4 100% SMI: $10,679/month; see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_CA). Cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by October 1, 2010; the true start is not shown and may be earlier. The FY 2010 table gives 75 percent for heating, which federal law allowed only for a time. The tables for FY 2004 to FY 2009 also give 60 percent."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 60000,
+        "smi_monthly": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_income <= 60*smi_monthly)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_income": 60001,
+        "smi_monthly": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

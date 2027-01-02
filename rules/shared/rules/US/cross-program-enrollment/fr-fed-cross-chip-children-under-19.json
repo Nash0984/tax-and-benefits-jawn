@@ -57,6 +57,24 @@
       "notes": "CHIP boundary: count of household members who are children under age 19 and therefore potentially CHIP-eligible. A non-zero count is a necessary condition for CHIP referral. Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(A) (Title XXI eligibility - children <19). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     }
   ],
+  "tests": [
+    {
+      "name": "CROSS_ENROLLMENT_CHIP: ChildrenUnder19 - CHIP-Eligible Household Members: met on 2025-10-01",
+      "on": "2025-10-01",
+      "facts": {
+        "childrenUnder19": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "CROSS_ENROLLMENT_CHIP: ChildrenUnder19 - CHIP-Eligible Household Members: not met on 2025-10-01",
+      "on": "2025-10-01",
+      "facts": {
+        "childrenUnder19": -1
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

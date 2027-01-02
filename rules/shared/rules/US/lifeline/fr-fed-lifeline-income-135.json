@@ -85,6 +85,26 @@
       "notes": "Lifeline broadband/phone subsidy ($9.25/month): household income must not exceed 135% of the federal poverty level. Adjunct eligibility: households already receiving SNAP, Medicaid, SSI, Federal Public Housing Assistance, Veterans Pension, or Survivors Benefit are automatically eligible regardless of income. ACP (Affordable Connectivity Program) ended June 1, 2024; Lifeline continues. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The present 135 percent test took effect nationwide on June 1, 2012."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*annual_household_income <= 135*annual_federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "annual_household_income": 135000,
+        "annual_federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*annual_household_income <= 135*annual_federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "annual_household_income": 135001,
+        "annual_federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

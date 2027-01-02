@@ -77,6 +77,24 @@
       "notes": "California CalFresh (SNAP) BBCE eliminates the standard SNAP resource test ($2,750 / $4,250 elderly-or-disabled per 7 CFR 273.8(b)) for qualifying households. Authority: CDSS ACL 20-119; 7 CFR 273.2(j). Z3 encodes waiver as a trivially-satisfied upper bound (<= 999999999 cents) so the solver never fires a resource-denial constraint for BBCE-eligible households. Workbook source file: ca.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). From July 1, 2009 it covered only households with a child under 18. Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test. The words come from the USDA chart. The imported record cited 7 CFR 273.2(j); 7 CFR 273.8(b); MPP Sec. 63-402.212; CDSS ACL 20-119 for them."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 999999999
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 1000000000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

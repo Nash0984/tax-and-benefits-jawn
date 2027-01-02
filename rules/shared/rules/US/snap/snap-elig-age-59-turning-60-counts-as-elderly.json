@@ -75,6 +75,26 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "m.age_59_on_application": true,
+        "m.turns_60_in_application_month": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when m.age_59_on_application does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "m.age_59_on_application": false,
+        "m.turns_60_in_application_month": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

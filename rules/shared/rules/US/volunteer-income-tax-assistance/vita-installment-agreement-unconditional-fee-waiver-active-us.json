@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "vita.installment-agreement-unconditional-fee-waiver-active.us",
+  "title": "Unconditional installment agreement fee waiver active",
+  "description": "Whether the IRS installment agreement fee waiver applies without requiring direct-debit electronic payments.",
+  "statement": "Through December 28, 2027, an upfront installment agreement fee waiver requires electronic payment through a debit instrument. Beginning December 29, 2027, H.R. 11373 section 2107 removes that requirement for taxpayers at or below 250 percent of the federal poverty level.",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2027-12-28"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6159(f)(2)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6159/",
+          "locator": "26 U.S.C. 6159(f)(2)(A)"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2107(b)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2107(b)",
+          "quote": "The amendment made by this section shall apply to installment agreements entered into after the date which is 12 months after the date of enactment of this Act.",
+          "quote_sha256": "9dbba41a8296fd6a4880f1c6de181962045e32aaa6c7dafc0461b5f2b7e89907",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Electronic debit required for upfront fee waiver",
+      "notes": "Prior law requires agreement to make payments by electronic payment through a debit instrument for the upfront waiver under 26 U.S.C. 6159(f)(2)(A)."
+    },
+    {
+      "effective": {
+        "from": "2027-12-29"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6159(f)(2), as amended by H.R. 11373, sec. 2107(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2107(a)",
+          "quote": "No fee shall be imposed on an installment agreement under this section in the case of any taxpayer with an adjusted gross income, as determined for the most recent year for which such information is available, which does not exceed 250 percent of the applicable poverty level (as determined by the Secretary).",
+          "quote_sha256": "0bed657a09de598084863749c41d55a31da54729512c85b84d9c98526edb9434",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2107(b)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2107(b)",
+          "quote": "The amendment made by this section shall apply to installment agreements entered into after the date which is 12 months after the date of enactment of this Act.",
+          "quote_sha256": "9dbba41a8296fd6a4880f1c6de181962045e32aaa6c7dafc0461b5f2b7e89907",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Unconditional fee waiver active",
+      "notes": "Applies to installment agreements entered into after 2027-12-28 (12 months after enactment on 2026-12-28)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Direct debit still required on 2027-12-28",
+      "on": "2027-12-28",
+      "facts": {},
+      "expect": false
+    },
+    {
+      "name": "Unconditional waiver active on 2027-12-29",
+      "on": "2027-12-29",
+      "facts": {},
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/volunteer-income-tax-assistance/vita-installment-agreement-unconditional-fee-waiver-active-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2107"
+    }
+  ]
+}

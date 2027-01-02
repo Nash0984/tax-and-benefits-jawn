@@ -73,6 +73,26 @@
       "notes": "Illinois TANF monthly cash benefit (tanfMonthlyCents) must not exceed the IDHS payment standard for the assistance unit size (tanfMaxBenefitCents). tanfMaxBenefitCents is loaded from tanf_income_limits (jurisdictionCode=IL) at runtime; verified amounts per IDHS MR #25.39 (35% of 2025 FPL, eff. Oct 1, 2025): HH-1=$456, HH-2=$617, HH-3=$777, HH-4=$938, HH-5=$1,098, HH-6=$1,259, HH-7=$1,419, HH-8=$1,580. Z3 encodes: tanfMonthlyCents <= tanfMaxBenefitCents. Values stored in cents per ADR-006. @verified 2026-07-24. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2000; the true start is not shown and may be earlier. The payment levels themselves change each October."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (tanfMonthlyCents <= tanfMaxBenefitCents)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanfMonthlyCents": 100000,
+        "tanfMaxBenefitCents": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (tanfMonthlyCents <= tanfMaxBenefitCents)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanfMonthlyCents": 100001,
+        "tanfMaxBenefitCents": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -1,0 +1,340 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.eitc.credit-amount-with-ssn-eligibility",
+  "title": "Federal Earned Income Tax Credit amount gated by filer residency and SSN eligibility, tax years 2026 and 2027",
+  "description": "Applies the section 32(c)(1)(D), (c)(1)(E), and (m) residency and qualifying SSN gate before returning the federal EIC Table credit amount. Callers pass only qualifying children who meet section 32(c)(3)(D) and (m) in eitc_qualifying_children.",
+  "statement": "If the filer (and spouse when married) fails the residency or qualifying Social Security number requirement under 26 U.S.C. 32(c)(1)(D), (c)(1)(E), and (m), the EITC is zero. Otherwise, the credit is the federal EIC Table amount for the number of qualifying children who each have a qualifying SSN.",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "earned_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    },
+    {
+      "fact": "eitc_qualifying_children",
+      "unit": "count",
+      "description": "Count of qualifying children meeting 26 U.S.C. 32(c)(3)(D) and (m) (including a qualifying SSN)."
+    },
+    {
+      "fact": "married",
+      "unit": "bool"
+    },
+    {
+      "fact": "nonresident_alien_for_any_portion_of_taxable_year",
+      "unit": "bool"
+    },
+    {
+      "fact": "taxpayer_has_ssn_meeting_section_32_m_on_return",
+      "unit": "bool"
+    },
+    {
+      "fact": "spouse_has_ssn_meeting_section_32_m_on_return",
+      "unit": "bool"
+    },
+    {
+      "fact": "treated_as_resident_by_section_6013_g_or_h_election",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "ref": "eitc.immigration-status.filer-residency-and-ssn"
+            },
+            {
+              "ref": "federal.eitc.credit-amount"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 32(c)(1)(D)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "locator": "32(c)(1)(D)",
+          "quote": "The term “eligible individual” shall not include any individual who is a nonresident alien individual for any portion of the taxable year unless such individual is treated for such taxable year as a resident of the United States for purposes of this chapter by reason of an election under subsection (g) or (h) of section 6013.",
+          "quote_sha256": "9f8d899a90a82d9926ea917871b34bb6a281f0bb085acc3c43a4e6b40e4bd1a8",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 32(c)(1)(E)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "locator": "32(c)(1)(E)",
+          "quote": "No credit shall be allowed under this section to an eligible individual who does not include on the return of tax for the taxable year⁠— (i) such individual’s taxpayer identification number, and (ii) if the individual is married, the taxpayer identification number of such individual’s spouse.",
+          "quote_sha256": "4e21788e5371ebfd4b6e52a49d1577ac58e39c8516babda03b782360be8b10c7",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 32(c)(3)(D)(i)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "locator": "32(c)(3)(D)(i)",
+          "quote": "A qualifying child shall not be taken into account under subsection (b) unless the taxpayer includes the name, age, and TIN of the qualifying child on the return of tax for the taxable year.",
+          "quote_sha256": "42a202dcfa6dd0aff2e4958f6c56a2aa562faf82d03cfa42536b4a13f4fcc703",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 32(m)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "locator": "32(m)",
+          "quote": "Solely for purposes of subsections (c)(1)(E) and (c)(3)(D), a taxpayer identification number means a social security number issued to an individual by the Social Security Administration (other than a social security number issued pursuant to clause (II) (or that portion of clause (III) that relates to clause (II)) of section 205(c)(2)(B)(i) of the Social Security Act) on or before the due date for filing the return for the taxable year.",
+          "quote_sha256": "565ebd974883c85adacde350051ce6639ce74d3cd6ac4ba3e4bce3c1f92cdda2",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 CFR 1.32-2(b)(2)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.32-2",
+          "locator": "1.32-2(b)(2)",
+          "quote": "(b) Limitations. (1) [Reserved]\n(2) Married individuals. No credit is allowed by section 32 in the case of an eligible individual who is married (within the meaning of section 7703 and the regulations thereunder) unless the individual and spouse file a single return jointly (a joint return) for the taxable year (see section 6013 and the regulations thereunder relating to joint returns of income tax by husband and wife).",
+          "quote_sha256": "48bf4cfc051c0e844ae9f24854681434f5e39ae4691d7391fa2da06c4da17b5e",
+          "document_type": "regulation",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added verified federal immigration-tax, SSN/ITIN eligibility, ODC fallback, ITIN expiry, and tax residency rules from official primary sources."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "ref": "eitc.immigration-status.filer-residency-and-ssn"
+            },
+            {
+              "ref": "federal.eitc.credit-amount"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 32(c)(1)(D)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "locator": "32(c)(1)(D)",
+          "quote": "The term “eligible individual” shall not include any individual who is a nonresident alien individual for any portion of the taxable year unless such individual is treated for such taxable year as a resident of the United States for purposes of this chapter by reason of an election under subsection (g) or (h) of section 6013.",
+          "quote_sha256": "9f8d899a90a82d9926ea917871b34bb6a281f0bb085acc3c43a4e6b40e4bd1a8",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 32(c)(1)(E)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "locator": "32(c)(1)(E)",
+          "quote": "No credit shall be allowed under this section to an eligible individual who does not include on the return of tax for the taxable year⁠— (i) such individual’s taxpayer identification number, and (ii) if the individual is married, the taxpayer identification number of such individual’s spouse.",
+          "quote_sha256": "4e21788e5371ebfd4b6e52a49d1577ac58e39c8516babda03b782360be8b10c7",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 32(c)(3)(D)(i)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "locator": "32(c)(3)(D)(i)",
+          "quote": "A qualifying child shall not be taken into account under subsection (b) unless the taxpayer includes the name, age, and TIN of the qualifying child on the return of tax for the taxable year.",
+          "quote_sha256": "42a202dcfa6dd0aff2e4958f6c56a2aa562faf82d03cfa42536b4a13f4fcc703",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 32(m)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
+          "locator": "32(m)",
+          "quote": "Solely for purposes of subsections (c)(1)(E) and (c)(3)(D), a taxpayer identification number means a social security number issued to an individual by the Social Security Administration (other than a social security number issued pursuant to clause (II) (or that portion of clause (III) that relates to clause (II)) of section 205(c)(2)(B)(i) of the Social Security Act) on or before the due date for filing the return for the taxable year.",
+          "quote_sha256": "565ebd974883c85adacde350051ce6639ce74d3cd6ac4ba3e4bce3c1f92cdda2",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 CFR 1.32-2(b)(2)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.32-2",
+          "locator": "1.32-2(b)(2)",
+          "quote": "(b) Limitations. (1) [Reserved]\n(2) Married individuals. No credit is allowed by section 32 in the case of an eligible individual who is married (within the meaning of section 7703 and the regulations thereunder) unless the individual and spouse file a single return jointly (a joint return) for the taxable year (see section 6013 and the regulations thereunder relating to joint returns of income tax by husband and wife).",
+          "quote_sha256": "48bf4cfc051c0e844ae9f24854681434f5e39ae4691d7391fa2da06c4da17b5e",
+          "document_type": "regulation",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added verified federal immigration-tax, SSN/ITIN eligibility, ODC fallback, ITIN expiry, and tax residency rules from official primary sources."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "2026: eligible HoH filer with 1 SSN child at $18,000",
+      "on": "2026-12-31",
+      "facts": {
+        "earned_income": 1800000,
+        "adjusted_gross_income": 1800000,
+        "filing_status": "head_of_household",
+        "eitc_qualifying_children": 1,
+        "married": false,
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
+      },
+      "expect": 442700
+    },
+    {
+      "name": "2026: MFJ where one spouse lacks a qualifying SSN gets $0",
+      "on": "2026-12-31",
+      "facts": {
+        "earned_income": 3000000,
+        "adjusted_gross_income": 3000000,
+        "filing_status": "married_filing_jointly",
+        "eitc_qualifying_children": 3,
+        "married": true,
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
+      },
+      "expect": 0
+    },
+    {
+      "name": "2026: single ITIN filer lacks a qualifying SSN and gets $0",
+      "on": "2026-12-31",
+      "facts": {
+        "earned_income": 1800000,
+        "adjusted_gross_income": 1800000,
+        "filing_status": "head_of_household",
+        "eitc_qualifying_children": 1,
+        "married": false,
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": false,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
+      },
+      "expect": 0
+    },
+    {
+      "name": "2026: SSN filer whose only child has an ITIN gets childless EITC",
+      "on": "2026-12-31",
+      "facts": {
+        "earned_income": 1200000,
+        "adjusted_gross_income": 1200000,
+        "filing_status": "single",
+        "eitc_qualifying_children": 0,
+        "married": false,
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
+      },
+      "expect": 57500
+    },
+    {
+      "name": "2027: eligible single filer with 1 SSN child, $20,000 wages, $25,000 AGI",
+      "on": "2027-12-31",
+      "facts": {
+        "earned_income": 2000000,
+        "adjusted_gross_income": 2500000,
+        "filing_status": "single",
+        "eitc_qualifying_children": 1,
+        "married": false,
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
+      },
+      "expect": 451500
+    },
+    {
+      "name": "2027: single SSN filer whose only child has an ITIN gets childless EITC",
+      "on": "2027-12-31",
+      "facts": {
+        "earned_income": 1200000,
+        "adjusted_gross_income": 1200000,
+        "filing_status": "single",
+        "eitc_qualifying_children": 0,
+        "married": false,
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
+      },
+      "expect": 62300
+    },
+    {
+      "name": "2027: MFJ where one spouse lacks a qualifying SSN gets $0",
+      "on": "2027-12-31",
+      "facts": {
+        "earned_income": 900000,
+        "adjusted_gross_income": 900000,
+        "filing_status": "married_filing_jointly",
+        "eitc_qualifying_children": 3,
+        "married": true,
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
+      },
+      "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/earned-income-tax-credit/federal-eitc-credit-amount-with-ssn-eligibility.json",
+      "locator": "authored 2027-01-01 from 26 U.S.C. 32 and 26 CFR 1.32-2"
+    }
+  ]
+}

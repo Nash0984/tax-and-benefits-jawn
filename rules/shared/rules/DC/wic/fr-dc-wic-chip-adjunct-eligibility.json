@@ -95,6 +95,35 @@
       "notes": "DC WIC State Plan and DCMR Title 29 Sec. 6200 extend adjunct WIC income eligibility to households with an active DC Healthy Families enrollment. DC Healthy Families is Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). CHIP in DC is a Medicaid expansion, so a child on CHIP has Medicaid and meets the WIC income test that way."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (chipEnrolled) and wicIncomeEligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "chipEnrolled": true,
+        "wicIncomeEligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (chipEnrolled) and wicIncomeEligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "chipEnrolled": true,
+        "wicIncomeEligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (chipEnrolled)",
+      "on": "2026-12-15",
+      "facts": {
+        "chipEnrolled": false,
+        "wicIncomeEligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

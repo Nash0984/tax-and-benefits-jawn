@@ -75,6 +75,24 @@
       "notes": "Federal floor CHIP FPL threshold constant: 200%. States may adopt higher thresholds; this encodes the statutory minimum. A household with percentOfFpl <= 200 and childrenUnder19 >= 1 must be referred to CHIP. Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(B)(i) (minimum CHIP income level). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). This is the federal definition of a low income child. It is not a floor. Many jurisdictions cover children at higher incomes and some use lower limits, so check the jurisdiction's own CHIP limit before telling a family no."
     }
   ],
+  "tests": [
+    {
+      "name": "CROSS_ENROLLMENT: ChipFplThresholdPct - CHIP Income Ceiling (200% FPL): met on 1997-10-01",
+      "on": "1997-10-01",
+      "facts": {
+        "chipFplThresholdPct": 200
+      },
+      "expect": true
+    },
+    {
+      "name": "CROSS_ENROLLMENT: ChipFplThresholdPct - CHIP Income Ceiling (200% FPL): not met on 1997-10-01",
+      "on": "1997-10-01",
+      "facts": {
+        "chipFplThresholdPct": 201
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

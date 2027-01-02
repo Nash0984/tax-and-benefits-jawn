@@ -80,6 +80,26 @@
       "notes": "Individual hearing rules still apply; each household may present its own case or have a representative do so."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "individual_facts_disputed": false,
+        "only_law_or_policy_issues": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when individual_facts_disputed does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "individual_facts_disputed": true,
+        "only_law_or_policy_issues": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

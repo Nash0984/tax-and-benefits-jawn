@@ -84,6 +84,26 @@
       "notes": "Illinois TANF exempts a single caretaker from work-participation requirements when caring for a child under 12 months of age. Illinois IDHS tracks infant age in whole months. Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 1997; the true start is not shown and may be earlier."
     }
   ],
+  "tests": [
+    {
+      "name": "Illinois TANF - Work Exemption: Caretaker of Child Under 12 Months (89 Ill. Adm. Code Sec.: met on 1997-07-01",
+      "on": "1997-07-01",
+      "facts": {
+        "infantAgeMonths": 11,
+        "workParticipationExempt": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Illinois TANF - Work Exemption: Caretaker of Child Under 12 Months (89 Ill. Adm. Code Sec.: not met on 1997-07-01",
+      "on": "1997-07-01",
+      "facts": {
+        "infantAgeMonths": 11,
+        "workParticipationExempt": 2
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

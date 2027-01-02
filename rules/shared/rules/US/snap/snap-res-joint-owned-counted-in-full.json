@@ -80,6 +80,26 @@
       "notes": "If only a portion is accessible, that portion counts. Inaccessible when it cannot practically be subdivided and access depends on a refusing joint owner. Battered-women shelter residents: inaccessible when jointly owned with former household members."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "res.jointly_owned_with_other_household": true,
+        "res.shown_inaccessible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when res.jointly_owned_with_other_household does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "res.jointly_owned_with_other_household": false,
+        "res.shown_inaccessible": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

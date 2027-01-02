@@ -1,0 +1,240 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.tax-residency.resident-alien-status",
+  "title": "U.S. tax resident status (26 U.S.C. 7701(b)(1) and 6013(g)/(h))",
+  "description": "Determines whether an individual is treated as a U.S. citizen or resident alien for federal income tax purposes, accounting for the green card test, substantial presence test, first-year election, treaty tie-breaker, and section 6013(g)/(h) joint elections.",
+  "statement": "An individual is a U.S. citizen or tax resident if they are a U.S. citizen, make a section 6013(g) or (h) election, or (without claiming a treaty tie-breaker nonresident position) hold lawful permanent resident status at any time in the year, meet the substantial presence test, or make the first-year residency election.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "entity": "person",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "us_citizen",
+      "unit": "bool"
+    },
+    {
+      "fact": "lawful_permanent_resident_any_time_in_year",
+      "unit": "bool"
+    },
+    {
+      "fact": "first_year_residency_election_made",
+      "unit": "bool"
+    },
+    {
+      "fact": "section_6013_g_or_h_election_in_effect",
+      "unit": "bool"
+    },
+    {
+      "fact": "treaty_tiebreaker_nonresident_claimed",
+      "unit": "bool"
+    },
+    {
+      "fact": "us_nonexempt_days_current_year",
+      "unit": "days"
+    },
+    {
+      "fact": "us_nonexempt_days_prior_year",
+      "unit": "days"
+    },
+    {
+      "fact": "us_nonexempt_days_second_prior_year",
+      "unit": "days"
+    },
+    {
+      "fact": "closer_connection_to_foreign_country",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2018-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "us_citizen"
+            },
+            {
+              "fact": "section_6013_g_or_h_election_in_effect"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "treaty_tiebreaker_nonresident_claimed"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "lawful_permanent_resident_any_time_in_year"
+                    },
+                    {
+                      "ref": "federal.tax-residency.substantial-presence-test"
+                    },
+                    {
+                      "fact": "first_year_residency_election_made"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 7701(b)(1)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7701/",
+          "locator": "7701(b)(1)(A)",
+          "quote": "An alien individual shall be treated as a resident of the United States with respect to any calendar year if (and only if) such individual meets the requirements of clause (i), (ii), or (iii): (i) Lawfully admitted for permanent residence Such individual is a lawful permanent resident of the United States at any time during such calendar year. (ii) Substantial presence test Such individual meets the substantial presence test of paragraph (3). (iii) First year election Such individual makes the election provided in paragraph (4).",
+          "quote_sha256": "8a316ac983edbc792bca313f63fe2d816ebafcfa32881ff7e67db658d94c178c",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 7701(b)(1)(B)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s7701/",
+          "locator": "7701(b)(1)(B)",
+          "quote": "An individual is a nonresident alien if such individual is neither a citizen of the United States nor a resident of the United States (within the meaning of subparagraph (A)).",
+          "quote_sha256": "83da46177b5175f256552ec108de951d5c1dc5d1d81d2d317f41cf5b686aa65e",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 6013(g)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6013/",
+          "locator": "6013(g)(1)",
+          "quote": "A nonresident alien individual with respect to whom this subsection is in effect for the taxable year shall be treated as a resident of the United States⁠— (A) for purposes of chapter 1 for all of such taxable year, and (B) for purposes of chapter 24 (relating to wage withholding) for payments of wages made during such taxable year.",
+          "quote_sha256": "dce512419169d605eaffa525e743dc3b125bcfa964434ac307a8990ce28d4927",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 6013(h)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6013/",
+          "locator": "6013(h)(1)",
+          "quote": "(1) In general If⁠— (A) any individual is a nonresident alien individual at the beginning of any taxable year but is a resident of the United States at the close of such taxable year, (B) at the close of such taxable year, such individual is married to a citizen or resident of the United States, and (C) both individuals elect the benefits of this subsection at the time and in the manner prescribed by the Secretary by regulation, then the individual referred to in subparagraph (A) shall be treated as a resident of the United States for purposes of chapter 1 for all of such taxable year, and for purposes of chapter 24 (relating to wage withholding) for payments of wages made during such taxable year.",
+          "quote_sha256": "7857c77f24c7e453975222f07254c5a33b5d21ce3244e6332d0758d2fe1415ec",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added verified federal immigration-tax, SSN/ITIN eligibility, ODC fallback, ITIN expiry, and tax residency rules from official primary sources."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "lawful permanent resident without treaty tie-breaker is resident",
+      "on": "2026-12-31",
+      "facts": {
+        "us_citizen": false,
+        "lawful_permanent_resident_any_time_in_year": true,
+        "first_year_residency_election_made": false,
+        "section_6013_g_or_h_election_in_effect": false,
+        "treaty_tiebreaker_nonresident_claimed": false,
+        "us_nonexempt_days_current_year": 0,
+        "us_nonexempt_days_prior_year": 0,
+        "us_nonexempt_days_second_prior_year": 0,
+        "closer_connection_to_foreign_country": false
+      },
+      "expect": true
+    },
+    {
+      "name": "noncitizen meeting substantial presence test is resident",
+      "on": "2026-12-31",
+      "facts": {
+        "us_citizen": false,
+        "lawful_permanent_resident_any_time_in_year": false,
+        "first_year_residency_election_made": false,
+        "section_6013_g_or_h_election_in_effect": false,
+        "treaty_tiebreaker_nonresident_claimed": false,
+        "us_nonexempt_days_current_year": 200,
+        "us_nonexempt_days_prior_year": 0,
+        "us_nonexempt_days_second_prior_year": 0,
+        "closer_connection_to_foreign_country": false
+      },
+      "expect": true
+    },
+    {
+      "name": "nonresident spouse making section 6013(g) election is treated as resident",
+      "on": "2026-12-31",
+      "facts": {
+        "us_citizen": false,
+        "lawful_permanent_resident_any_time_in_year": false,
+        "first_year_residency_election_made": false,
+        "section_6013_g_or_h_election_in_effect": true,
+        "treaty_tiebreaker_nonresident_claimed": false,
+        "us_nonexempt_days_current_year": 0,
+        "us_nonexempt_days_prior_year": 0,
+        "us_nonexempt_days_second_prior_year": 0,
+        "closer_connection_to_foreign_country": false
+      },
+      "expect": true
+    },
+    {
+      "name": "LPR claiming treaty tie-breaker nonresident position is nonresident",
+      "on": "2026-12-31",
+      "facts": {
+        "us_citizen": false,
+        "lawful_permanent_resident_any_time_in_year": true,
+        "first_year_residency_election_made": false,
+        "section_6013_g_or_h_election_in_effect": false,
+        "treaty_tiebreaker_nonresident_claimed": true,
+        "us_nonexempt_days_current_year": 100,
+        "us_nonexempt_days_prior_year": 0,
+        "us_nonexempt_days_second_prior_year": 0,
+        "closer_connection_to_foreign_country": false
+      },
+      "expect": false
+    },
+    {
+      "name": "nonresident alien present 20 days with no election",
+      "on": "2026-12-31",
+      "facts": {
+        "us_citizen": false,
+        "lawful_permanent_resident_any_time_in_year": false,
+        "first_year_residency_election_made": false,
+        "section_6013_g_or_h_election_in_effect": false,
+        "treaty_tiebreaker_nonresident_claimed": false,
+        "us_nonexempt_days_current_year": 20,
+        "us_nonexempt_days_prior_year": 0,
+        "us_nonexempt_days_second_prior_year": 0,
+        "closer_connection_to_foreign_country": false
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/tax-credits/federal-tax-residency-resident-alien-status.json",
+      "locator": "authored 2027-01-01 from 26 U.S.C. 7701(b)(1) and 6013(g)/(h)"
+    }
+  ]
+}

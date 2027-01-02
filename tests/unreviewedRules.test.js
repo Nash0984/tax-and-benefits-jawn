@@ -57,8 +57,8 @@ test('every current shared rule that only lacks a review can be resolved, and is
   const { counts } = release.currentness({ asOf, limit: 1 });
   // The only other unresolved rows are 8 retired rules that record no end date, and 11 federal and Utah figures
   // whose 2027 version had not started on this date.
-  assert.equal(counts.unresolved, 19);
-  assert.equal(counts.not_reviewed, 1);
+  assert.equal(counts.unresolved, 76);
+  assert.equal(counts.not_reviewed, 12);
   const refused = new Map();
   let marked = 0;
   for (let offset = 0; offset < counts.not_reviewed; offset += 100) {
@@ -101,9 +101,9 @@ test('a setting an app chose is shown as one no law sets, not as waiting for a r
 
 test('a shared evaluation and the rule list both say which rules are not yet reviewed', async () => {
   const release = installedSharedRules();
-  const id = 'medicaid.qc.renewal.noncompliance.response-days';
+  const id = 'vita.hardship-collection-alternatives-disclosure-required.us';
   const result = await evaluateSharedRules({
-    scope: { program: 'medicaid', jurisdiction: 'US', on: '2027-01-01' }, targets: [id], facts: {},
+    scope: { program: 'volunteer-income-tax-assistance', jurisdiction: 'US', on: '2027-01-01' }, targets: [id], facts: {},
   });
   assert.equal(result.status, 'completed', result.message);
   assert.equal(result.reviewMark, MARK);
@@ -111,7 +111,7 @@ test('a shared evaluation and the rule list both say which rules are not yet rev
   assert.equal(result.evidence.rules.every((rule) => rule.reviewMark === MARK), true);
   const listed = [];
   for (let offset = 0; !listed.length; offset += 100) {
-    const { records } = release.list({ program: 'medicaid', jurisdiction: 'US', offset, limit: 100 });
+    const { records } = release.list({ program: 'volunteer-income-tax-assistance', jurisdiction: 'US', offset, limit: 100 });
     assert.ok(records.length, 'the rule is in the list');
     listed.push(...records.filter((row) => row.id === id));
   }

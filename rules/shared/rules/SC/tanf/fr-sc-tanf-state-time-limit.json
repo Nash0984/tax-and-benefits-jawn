@@ -75,6 +75,24 @@
       "notes": "South Carolina Family Independence (TANF) state-funded time limit is 24 months within any 10-year period. S.C. Code Ann. Sec. 43-5-380 sets the 24-month state limit (within the federal 60-month ceiling at 45 CFR 264.0(b)(1)). Workbook source file: sc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The limit is 24 months out of any 120."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (tanf_countable_months <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 24
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (tanf_countable_months <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 25
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

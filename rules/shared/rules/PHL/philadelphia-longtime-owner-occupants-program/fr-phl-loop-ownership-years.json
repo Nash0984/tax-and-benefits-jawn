@@ -75,6 +75,24 @@
       "notes": "Longtime Owner Occupants Program (LOOP): the applicant must have owned and occupied the property as a primary residence for at least 10 consecutive years (yearsOwned >= 10). Philadelphia Code Sec. 19-1303.8(2)(a)(i). Integer-math: yearsOwned is a whole-number count; no monetary comparison in this axiom. This is the duration pre-condition for LOOP; assessment-increase, primary-residence, and value-cap tests are separate axioms. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Ten years as owner and occupant has been needed since the program's first tax year, 2014. Five years is enough for a buyer who got help from a government or nonprofit housing program; this rule does not test that."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (years_owned >= 10)",
+      "on": "2026-12-15",
+      "facts": {
+        "years_owned": 10
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (years_owned >= 10)",
+      "on": "2026-12-15",
+      "facts": {
+        "years_owned": 9
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

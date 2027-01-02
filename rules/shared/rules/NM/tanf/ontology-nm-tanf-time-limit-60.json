@@ -83,6 +83,35 @@
       "notes": "New Mexico follows the federal 60-month lifetime limit for NMW cash assistance; the state does not impose a shorter state-level time limit Decides: tanf_nm_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Months count from July 1, 1997."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (total_tanf_months < 60) and tanf_nm_time_limit_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "total_tanf_months": 59,
+        "tanf_nm_time_limit_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (total_tanf_months < 60) and tanf_nm_time_limit_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "total_tanf_months": 59,
+        "tanf_nm_time_limit_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (total_tanf_months < 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "total_tanf_months": 60,
+        "tanf_nm_time_limit_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

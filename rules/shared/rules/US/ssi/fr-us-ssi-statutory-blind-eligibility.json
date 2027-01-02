@@ -74,6 +74,24 @@
       "notes": "Federal SSI statutory blindness criterion: an individual is blind if they have central visual acuity of 20/200 or less in the better eye with the use of a correcting lens, or a visual field limitation such that the widest diameter of the visual field subtends an angle of no greater than 20 degrees (20 CFR Sec. 416.981; 42 U.S.C. Sec. 1382c(a)(2)). Statutory blindness is a categorical basis for SSI eligibility independent of the SGA work disability test. The boolean predicate statutoryBlindnessMet is pre-computed by the Hybrid Gateway from ophthalmological records or SSA determination. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (statutoryBlindnessMet == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "statutoryBlindnessMet": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (statutoryBlindnessMet == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "statutoryBlindnessMet": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "eitc.credit-ban-supervisory-approval-required.us",
+  "title": "Supervisory approval required for multi-year credit bans",
+  "description": "Whether 26 U.S.C. 6751(b) requires written supervisory approval before an appealable notice imposing a CTC, AOTC, or EITC disallowance period.",
+  "statement": "For appealable notices sent after December 28, 2027, no multi-year disallowance period under section 24(g)(1), 25A(b)(4)(A), or 32(k)(1) takes effect unless individually reviewed and approved in writing by a supervisor on or before the notice date, including automatically calculated disallowance periods.",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2027-12-28"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6751(b)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s6751/",
+          "locator": "26 U.S.C. 6751(b)"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2112(c)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2112(c)",
+          "quote": "The amendments made by this section shall apply to notices sent after the date which is 12 months after the date of the enactment of this Act.",
+          "quote_sha256": "b87e32d69dacea4e1824df34372a1be87b91dcce64647a3041639339d43d9797",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Before sec. 2112 effective date",
+      "notes": "Prior 26 U.S.C. 6751(b) applied to penalty assessments and did not explicitly cover multi-year credit disallowance periods. H.R. 11373 sec. 2112 applies to notices sent after 2027-12-28."
+    },
+    {
+      "effective": {
+        "from": "2027-12-29"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 6751(b)(1), as amended by H.R. 11373, sec. 2112(a)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2112(a)(1)",
+          "quote": "No penalty under this title shall be assessed, and no disallowance period shall take effect, unless--",
+          "quote_sha256": "98a079da3626020fd358b3170728382811c4344a532b3d47bf26b06b87eeccf0",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 6751(d), as added by H.R. 11373, sec. 2112(b)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2112(b)",
+          "quote": "With respect to the application of any disallowance period, subsection (b)(2)(B) shall not apply.",
+          "quote_sha256": "b6748358ea0217e0add1efc22c244cf49a7cc4e5bab71e39a113b0909ed45515",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "H.R. 11373, sec. 2112(c)",
+          "role": "changes",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+          "locator": "Title II, Subtitle A, sec. 2112(c)",
+          "quote": "The amendments made by this section shall apply to notices sent after the date which is 12 months after the date of the enactment of this Act.",
+          "quote_sha256": "b87e32d69dacea4e1824df34372a1be87b91dcce64647a3041639339d43d9797",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn contributor (H.R. 11373 enactment update)",
+        "at": "2027-01-01",
+        "reason": "Added rule for enacted H.R. 11373 (Taxpayer Assistance and Service Act, signed 2026-12-28)."
+      },
+      "title": "Supervisory approval required for credit disallowance periods",
+      "notes": "Under 26 U.S.C. 6751(d)(2), the electronic-calculation exception in section 6751(b)(2)(B) does not apply to disallowance periods. Applies to notices sent after 2027-12-28."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Not required on 2027-12-28 before effective date",
+      "on": "2027-12-28",
+      "facts": {},
+      "expect": false
+    },
+    {
+      "name": "Required on 2027-12-29 for notices sent after 12 months",
+      "on": "2027-12-29",
+      "facts": {},
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/earned-income-tax-credit/eitc-credit-ban-supervisory-approval-required-us.json",
+      "locator": "H.R. 11373 (119th Cong., enacted 2026-12-28), sec. 2112"
+    }
+  ]
+}

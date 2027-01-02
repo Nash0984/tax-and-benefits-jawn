@@ -73,6 +73,26 @@
       "notes": "Ohio Works First monthly cash benefit (owfMonthlyCents) must not exceed the ODJFS OWF payment standard for the assistance group size (owfMaxBenefitCents). Z3 encodes: owfMonthlyCents <= owfMaxBenefitCents. Values stored in cents per ADR-006. @source-cited, pending-fy2026-verification - ODJFS publishes updated schedules annually. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2000; the true start is not shown and may be earlier. The payment standard itself changes each January."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (owfMonthlyCents <= owfMaxBenefitCents)",
+      "on": "2026-12-15",
+      "facts": {
+        "owfMonthlyCents": 100000,
+        "owfMaxBenefitCents": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (owfMonthlyCents <= owfMaxBenefitCents)",
+      "on": "2026-12-15",
+      "facts": {
+        "owfMonthlyCents": 100001,
+        "owfMaxBenefitCents": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

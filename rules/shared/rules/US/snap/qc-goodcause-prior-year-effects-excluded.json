@@ -80,6 +80,26 @@
       "notes": "True means the event is not considered. Same limit for strikes ((f)(2)(iii)) and caseload growth ((f)(3)(ii))."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.event_ended_before_prior_year_second_half": true,
+        "v.direct_uncontrollable_impact_shown": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.event_ended_before_prior_year_second_half does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.event_ended_before_prior_year_second_half": false,
+        "v.direct_uncontrollable_impact_shown": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

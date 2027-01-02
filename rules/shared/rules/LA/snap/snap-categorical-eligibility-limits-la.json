@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "snap.categorical-eligibility-limits.la",
   "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Louisiana",
-  "statement": "The gross income and asset limits a household in Louisiana must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules.",
+  "statement": "The gross income and asset limits a household in Louisiana must be under to get SNAP through broad-based categorical eligibility (7 CFR 273.2(j)(2)), by household type and size. A null asset limit means no asset test. A household over them can still qualify under the regular SNAP rules. From a household of 3, a household that is categorically eligible still has to pass the net income test to get a payment; households of 1 or 2 over the net limit get the minimum benefit (net_income_test_household_size_from).",
   "program": "snap",
   "agency": "Louisiana SNAP agency",
   "jurisdiction": "LA",
@@ -37,7 +37,8 @@
         ],
         "asset_limit_cents": 300000,
         "asset_limit_with_an_elderly_or_disabled_member_cents": 475000,
-        "net_income_test_applies": true
+        "net_income_test_applies": true,
+        "net_income_test_household_size_from": 3
       },
       "legal_basis": [
         {
@@ -63,16 +64,24 @@
           "quote": "All households must pass the net income test. EXCEPTION: Traditional categorically eligible household.",
           "quote_sha256": "8582905474136ea75470a3ec703e6ef8f6e8e9970ddcf9fcfc9a29cf5577e41d",
           "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "7 CFR 273.10(e)(2)(ii)(C)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.10",
+          "quote": "Except during an initial month, all eligible one-person and two-person households shall receive minimum monthly allotments equal to the minimum benefit.",
+          "quote_sha256": "4301935b4e6cd45d2d899927b6be51841beddaa21d326186ae2a31a4fdf15360",
+          "retrieved_at": "2027-01-01"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-26"
+        "verified_by": "Claude Code session, 2027-01-01, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2027-01-01"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
-        "at": "2026-12-26",
-        "reason": "First version. The website found that the shared rules did not hold this."
+        "by": "Claude Code session, 2027-01-01, for Graham O'Neill",
+        "at": "2027-01-01",
+        "reason": "The net income test for categorically eligible households of 3 or more, and the minimum benefit for households of 1 or 2, are now in the figures, where a tool can read them."
       },
       "notes": "$3,000 for most households; $4,750 with a member 60 or older or disabled. Resources of broad-based households are counted: 'the household’s resources reported must *** be counted' (B-1020, effective October 1, 2026, https://public.powerdms.com/LADCFS/documents/398825). One and two person broad-based households over the net limit still get the minimum benefit; three or more are not eligible (B-640, E-280). E-280 (effective November 15, 2026) still says $24 for that minimum. The Louisiana Department of Health FAQ (https://ldh.la.gov/page/snap-faqs) is out of date and still says assets are not counted for these households; an outdated page also shows $4,500. Over 200%: 'the household is no longer eligible for BBCE and also no longer eligible for SNAP' (E-280); B-640 separately exempts households with an elderly or disabled member from the gross limit, so those are tested on net income and assets.",
       "title": "SNAP income and asset limits for households made eligible through a TANF-funded service, Louisiana"
@@ -103,7 +112,8 @@
         ],
         "asset_limit_cents": 300000,
         "asset_limit_with_an_elderly_or_disabled_member_cents": 475000,
-        "net_income_test_applies": true
+        "net_income_test_applies": true,
+        "net_income_test_household_size_from": 3
       }
     }
   ],

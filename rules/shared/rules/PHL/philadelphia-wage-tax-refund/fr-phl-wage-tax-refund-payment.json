@@ -59,6 +59,24 @@
       "notes": "Philadelphia Wage Tax Low-Income Refund: claimant must have paid Philadelphia Wage Tax during the calendar year (wageTaxPaidCents > 0). No refund arises without a prior payment. This axiom is a simple positive-amount pre-condition (integer cents, ADR-006). Philadelphia Code Sec. 19-509(3)(b). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The refund is of tax paid above the low income rate, so some tax must have been paid; the present section covers tax from calendar year 2015."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (wage_tax_paid_cents > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "wage_tax_paid_cents": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (wage_tax_paid_cents > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "wage_tax_paid_cents": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

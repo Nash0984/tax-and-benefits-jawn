@@ -99,6 +99,26 @@
       "notes": "Standard request only. Use the actual decision date from the immediately preceding stage and the request date specified in the source. Does not rule on exceptions, expedited review, the merits, or whether coverage must continue."
     }
   ],
+  "tests": [
+    {
+      "name": "Informal review requested within 60 days of the original decision: met on 2025-06-03",
+      "on": "2025-06-03",
+      "facts": {
+        "chip_review_path": "program_specific",
+        "days_since_prior_decision": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "Informal review requested within 60 days of the original decision: not met on 2025-06-03",
+      "on": "2025-06-03",
+      "facts": {
+        "chip_review_path": "program_specific",
+        "days_since_prior_decision": -1
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

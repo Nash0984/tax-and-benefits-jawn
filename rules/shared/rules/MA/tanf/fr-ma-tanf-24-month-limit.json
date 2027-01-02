@@ -74,6 +74,24 @@
       "notes": "Massachusetts Transitional Aid to Families with Dependent Children (TAFDC) imposes a 24-month cumulative time limit within any 60-month period - significantly shorter than the federal 60-month lifetime limit (42 USC 608(a)(7)). Countable months are tracked by MA DTA. After 24 months, adults may be eligible for Extended TAFDC under certain hardship exemptions. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The count began December 1, 1996."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (tafdcCountableMonths <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "tafdcCountableMonths": 24
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (tafdcCountableMonths <= 24)",
+      "on": "2026-12-15",
+      "facts": {
+        "tafdcCountableMonths": 25
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -80,6 +80,26 @@
       "notes": "True means the month counts."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "abawd_received_benefits_erroneously": true,
+        "abawd_repaid_in_full": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when abawd_received_benefits_erroneously does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "abawd_received_benefits_erroneously": false,
+        "abawd_repaid_in_full": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

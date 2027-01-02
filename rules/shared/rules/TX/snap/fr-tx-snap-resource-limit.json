@@ -76,6 +76,24 @@
       "notes": "One vehicle worth up to $22,000 is not counted. Workbook source file: tx.rules.ts. The federal asset test applied before this. The part of one vehicle left out was $15,000 in 2002 and is $22,000 now."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (countable_resources <= 500000)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 500000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (countable_resources <= 500000)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 500001
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

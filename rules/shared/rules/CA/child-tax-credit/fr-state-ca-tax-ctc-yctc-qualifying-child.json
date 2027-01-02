@@ -75,6 +75,24 @@
       "notes": "California Young Child Tax Credit (CalYCTC): filer must have at least one qualifying child under age 6 at the end of the tax year who qualifies for the CalEITC. Credit amount: $1,117 per qualifying young child (TY${JURISDICTION_EITC_TAX_YEAR}), fully refundable. Filer must also be eligible for CalEITC (earned income > 0, AGI <= $${(CA_YCTC_AGI_CEILING_CENTS / 100).toLocaleString()}). Independent state credit - NOT derived from or linked to the federal CTC (IRC Sec. 24). Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The credit has needed at least one child under six since it began with taxable year 2019. The count used here must be of children under six."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (numberOfQualifyingChildren > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "numberOfQualifyingChildren": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (numberOfQualifyingChildren > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "numberOfQualifyingChildren": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

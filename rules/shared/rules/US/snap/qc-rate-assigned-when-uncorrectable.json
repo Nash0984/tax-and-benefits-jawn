@@ -80,6 +80,26 @@
       "notes": "Assigned rate is used in liability after consultation; State may appeal under Part 283."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.state_sampling_or_estimation_deficient": true,
+        "v.fns_can_correct_accurately": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.state_sampling_or_estimation_deficient does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.state_sampling_or_estimation_deficient": false,
+        "v.fns_can_correct_accurately": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

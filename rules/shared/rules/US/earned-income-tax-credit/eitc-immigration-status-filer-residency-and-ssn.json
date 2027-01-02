@@ -38,7 +38,7 @@
       "effective": {
         "from": "2021-01-01"
       },
-      "status": "draft",
+      "status": "active",
       "logic": {
         "expr": {
           "op": "and",
@@ -151,17 +151,13 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Sonnet 5.5 (AI), each quote read on the official page fetched on 2026-12-11; not yet approved by a named person",
-        "verified_at": "2026-12-11"
+        "verified_by": "Antigravity (for Graham O'Neill): quotes re-verified against OLRC uscode.house.gov 26 U.S.C. § 32 (current through Pub. L. 119-162 except 119-155) on 2027-01-01; promoted from draft to active for PR review",
+        "verified_at": "2027-01-01"
       },
       "change": {
-        "by": "Claude Sonnet 5.5 (AI draft)",
-        "at": "2026-12-11",
-        "reason": "Federal immigration-status rule for the earned income tax credit, from the Applied Policy Systems benefits-by-immigration-status crosswalk (program eitc), drafted from the official text of 26 U.S.C. 32.",
-        "ai_drafted": {
-          "model": "claude-sonnet-5-5",
-          "instructions_sha256": "00802240a47fec294b6d21f2ab205549d469a245c9e709817ccfdfbded1945de"
-        }
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Re-verified verbatim 26 U.S.C. § 32 quotes and promoted rule from draft to active for PR review."
       },
       "notes": "A nonresident alien for any part of the year is not an eligible individual unless treated as a resident by an election under section 6013(g) or (h). The taxpayer, and the spouse if married, must put a Social Security number on the return that was issued by the Social Security Administration on or before the return due date and that is not one issued under clause (II) of section 205(c)(2)(B)(i) of the Social Security Act, which is the kind issued for non-work reasons. The start date is the first taxable year to which the latest amendment of paragraph (1)(E) applies; the text of paragraph (1)(D) and subsection (m) was unchanged on that date, and earlier wording is not recorded in this version. Qualifying children are in the rule eitc.immigration-status.qualifying-child-ssn. The crosswalk also cites IRS pages, which were not read for this rule. Text read from uscode.house.gov, current through Public Law 119-154 (2026-12-02)."
     }
@@ -202,6 +198,30 @@
         "treated_as_resident_by_section_6013_g_or_h_election": false
       },
       "expect": false
+    },
+    {
+      "name": "nonresident alien with section 6013(g) or (h) election and qualifying SSN",
+      "on": "2026-12-31",
+      "facts": {
+        "married": true,
+        "nonresident_alien_for_any_portion_of_taxable_year": true,
+        "spouse_has_ssn_meeting_section_32_m_on_return": true,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "treated_as_resident_by_section_6013_g_or_h_election": true
+      },
+      "expect": true
+    },
+    {
+      "name": "married resident filers where both spouses have qualifying SSNs",
+      "on": "2026-12-31",
+      "facts": {
+        "married": true,
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "spouse_has_ssn_meeting_section_32_m_on_return": true,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
+      },
+      "expect": true
     }
   ],
   "origin": [

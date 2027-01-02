@@ -80,6 +80,26 @@
       "notes": "Linked to snap.opt.child_support_deduction_instead_of_exclusion. The excluded earnings still count in gross earned income for the 20 percent earned income deduction."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.child_support_paid_legally_obligated": true,
+        "opt.child_support_deduction": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when inc.child_support_paid_legally_obligated does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.child_support_paid_legally_obligated": false,
+        "opt.child_support_deduction": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

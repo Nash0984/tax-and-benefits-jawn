@@ -85,6 +85,26 @@
       "notes": "Kansas has NOT adopted ACA Medicaid expansion (42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)). KanCare (managed care Medicaid) covers parents with dependent children at approximately 33% of the Federal Poverty Level MAGI - one of the lowest parent thresholds nationally. Childless adults are generally ineligible for full Medicaid benefits absent a disability. Children are covered at higher thresholds via KanCare CHIP (<=206% FPL under K.S.A. Sec. 38-2001 and 42 U.S.C. Sec. 1397bb(b)(1)). This axiom encodes the binding adult-parent income ceiling; confirmed by seedProgramParameters Medicaid state parameters (KS: 33% FPL). Integer cross-multiply per ADR-006: 100 x magiIncome <= 33 x federalPovertyLevel. Workbook source file: ks.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Income limit for parents and caretaker relatives. Kansas has no expansion group. The percent does not include the 5 point disregard (38 percent with it)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 33*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 33000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 33*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 33001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

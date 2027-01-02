@@ -74,6 +74,24 @@
       "notes": "ABAWD work verification documents must confirm at least 80 hours of qualifying work, workfare, or E&T participation in the benefit month. Applies to ABAWDs aged 18-${ABAWD_MAX_AGE} per H.R. 1 (P.L. 119-21 Sec. 10102, eff. July 4, 2025). Combined work/workfare/E&T hours are summed per 7 CFR 273.24(a)(1) and OBBBA Sec. 3101. Documents that verify fewer than 80 hours fail this check and require caseworker review. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The law was signed August 22, 1996 and the three year count began no later than November 22, 1996."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (verifiedHours >= 80)",
+      "on": "2026-12-15",
+      "facts": {
+        "verifiedHours": 80
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (verifiedHours >= 80)",
+      "on": "2026-12-15",
+      "facts": {
+        "verifiedHours": 79
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

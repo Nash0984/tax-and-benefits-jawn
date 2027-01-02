@@ -85,6 +85,26 @@
       "notes": "Texas TANF exempts a single caretaker from work-participation requirements when the youngest child in the household is under 12 months of age (infantAgeMonths <= 11). Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by July 1, 2006; the true start is not shown and may be earlier. The age was higher in July 2000."
     }
   ],
+  "tests": [
+    {
+      "name": "Texas TANF - Work Exemption: Caretaker of Child Under 12 Months (1 Tex. Admin. Code Sec. 3: met on 2006-07-01",
+      "on": "2006-07-01",
+      "facts": {
+        "infantAgeMonths": 11,
+        "workParticipationExempt": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Texas TANF - Work Exemption: Caretaker of Child Under 12 Months (1 Tex. Admin. Code Sec. 3: not met on 2006-07-01",
+      "on": "2006-07-01",
+      "facts": {
+        "infantAgeMonths": 11,
+        "workParticipationExempt": 2
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

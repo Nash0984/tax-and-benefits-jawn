@@ -68,6 +68,24 @@
       "notes": "The State must offer a conference to households contesting an expedited service denial."
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when conference_delays_or_replaces_hearing is false",
+      "on": "2026-12-15",
+      "facts": {
+        "conference_delays_or_replaces_hearing": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when conference_delays_or_replaces_hearing is true",
+      "on": "2026-12-15",
+      "facts": {
+        "conference_delays_or_replaces_hearing": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

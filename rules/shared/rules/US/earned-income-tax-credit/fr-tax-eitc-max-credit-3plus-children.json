@@ -136,6 +136,56 @@
       "notes": "Tax year 2027: $8,496. Workbook source file: federal-baseline.rules.ts."
     }
   ],
+  "tests": [
+    {
+      "name": "EITC maximum credit with 3 or more children (IRC Sec. 32(b)): met on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {
+        "computedEitcCents": 804600
+      },
+      "expect": true
+    },
+    {
+      "name": "EITC maximum credit with 3 or more children (IRC Sec. 32(b)): not met on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {
+        "computedEitcCents": 804601
+      },
+      "expect": false
+    },
+    {
+      "name": "EITC maximum credit with 3 or more children (IRC Sec. 32(b)): met on 2026-01-01",
+      "on": "2026-01-01",
+      "facts": {
+        "computedEitcCents": 823100
+      },
+      "expect": true
+    },
+    {
+      "name": "EITC maximum credit with 3 or more children (IRC Sec. 32(b)): not met on 2026-01-01",
+      "on": "2026-01-01",
+      "facts": {
+        "computedEitcCents": 823101
+      },
+      "expect": false
+    },
+    {
+      "name": "EITC maximum credit with 3 or more children (IRC Sec. 32(b)): met on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {
+        "computedEitcCents": 849600
+      },
+      "expect": true
+    },
+    {
+      "name": "EITC maximum credit with 3 or more children (IRC Sec. 32(b)): not met on 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {
+        "computedEitcCents": 849601
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

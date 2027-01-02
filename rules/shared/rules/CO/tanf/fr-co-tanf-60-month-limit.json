@@ -91,6 +91,24 @@
       "notes": "Colorado Works (TANF) conforms to the federal 60-month lifetime limit. C.R.S. Sec. 26-2-706 imposes the federal ceiling (42 USC 608(a)(7)); county human services departments may impose shorter county-level limits under local discretion. Countable months tracked in CBMS (Colorado Benefits Management System). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Colorado Works began July 1, 1997 with the 60 month lifetime maximum. A county may extend it for good cause."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (coWorksCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "coWorksCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (coWorksCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "coWorksCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

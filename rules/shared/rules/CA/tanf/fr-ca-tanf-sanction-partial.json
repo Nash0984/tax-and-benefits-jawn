@@ -93,6 +93,26 @@
       "notes": "California CalWORKs applies a partial sanction when an adult fails to comply with Welfare-to-Work requirements without good cause. A first-offense sanction reduces the adult's share of the CalWORKs grant - the non-compliant adult is removed from the AU while children continue to receive assistance (Sec. 11327.5(b)(1)). Z3 encodes: calWorksSanctionApplied = 1 -> calWorksAdultShareCents must be 0. When calWorksSanctionApplied = 0 the adult share may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). In effect by January 1, 1998; the true start is not shown and may be earlier."
     }
   ],
+  "tests": [
+    {
+      "name": "Matches first branch (calWorksSanctionApplied = 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "calWorksSanctionApplied": 0,
+        "calWorksAdultShareCents": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Matches neither branch",
+      "on": "2026-12-15",
+      "facts": {
+        "calWorksSanctionApplied": 1,
+        "calWorksAdultShareCents": 1
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -83,6 +83,35 @@
       "notes": "Washington WorkFirst TANF conforms to the federal 60-month lifetime limit; Washington does not impose a shorter state time limit. Decides: tanf_wa_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Months count from August 1, 1997."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (workFirstCountableMonths > 60) and tanf_wa_time_limit_met is true",
+      "on": "2026-12-15",
+      "facts": {
+        "workFirstCountableMonths": 61,
+        "tanf_wa_time_limit_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (workFirstCountableMonths > 60) and tanf_wa_time_limit_met is false",
+      "on": "2026-12-15",
+      "facts": {
+        "workFirstCountableMonths": 61,
+        "tanf_wa_time_limit_met": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (workFirstCountableMonths > 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "workFirstCountableMonths": 60,
+        "tanf_wa_time_limit_met": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

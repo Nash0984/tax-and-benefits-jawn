@@ -42,7 +42,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2018-01-01"
+        "from": "2018-01-01",
+        "to": "2024-12-31"
       },
       "status": "active",
       "logic": {
@@ -138,6 +139,137 @@
       },
       "title": "The Child Tax Credit qualifying child must be under age 17 at end of tax year, a U.S. citizen or resident alien, claimed as a dependent, and have a valid SSN",
       "notes": "The Child Tax Credit qualifying child must be under age 17 at end of tax year, a U.S. citizen or resident alien, claimed as a dependent, and have a valid SSN Decides: ctc_qualifying_child_met. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). All four tests together apply to taxable years beginning after December 31, 2017, when the Social Security number test was added; the age and citizenship tests are older."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "child_age"
+                        },
+                        17
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "fact": "child_us_citizen"
+                        },
+                        {
+                          "fact": "child_resident_alien"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "dependent_claimed"
+                    },
+                    {
+                      "fact": "child_ssn_valid"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "ctc_qualifying_child_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(h)(7)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
+          "locator": "24(h)(7)(A)",
+          "quote": "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+          "quote_sha256": "5c03772bc0f39c6e2484df5c19dad2fed12bc7380ddeb949bd3f5436d468de1a",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 24(h)(7)(B)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
+          "locator": "24(h)(7)(B)",
+          "quote": "(B) Social security number For purposes of this paragraph, the term “social security number” means a social security number issued to an individual by the Social Security Administration, but only if the social security number is issued⁠— (i) to a citizen of the United States or pursuant to subclause (I) (or that portion of subclause (III) that relates to subclause (I)) of section 205(c)(2)(B)(i) of the Social Security Act, and (ii) before the due date for such return.",
+          "quote_sha256": "8620f582102c5c0b5dea0f785ceb8869a353014d1d6210270add86f0c027d66d",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "26 U.S.C. 24(c)(1)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24/",
+          "locator": "24(c)(1)",
+          "quote": "The term “qualifying child” means a qualifying child of the taxpayer (as defined in section 152(c)) who has not attained age 17.",
+          "quote_sha256": "edbfb6218323eb92a5d2419f4e4f9a7f64608ce472cf6815d71c5873fff7b201",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-01"
+        },
+        {
+          "citation": "IRS Schedule 8812 Instructions (2026)",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/i1040s8.pdf",
+          "locator": "2026 Instructions for Schedule 8812",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-01"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML, eCFR (via Passim 2026-12-18), and IRS pages fetched on 2027-01-01",
+        "verified_at": "2027-01-01"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-01",
+        "reason": "Added 2025-01-01 version citing current OLRC 26 U.S.C. 24(h)(7) (requiring filer/one joint spouse and child SSN) and 2026 Schedule 8812 instructions while preserving the 2018–2024 historical version."
+      },
+      "title": "The Child Tax Credit qualifying child must be under age 17 at end of tax year, a U.S. citizen or resident alien, claimed as a dependent, and have a valid SSN",
+      "notes": "The Child Tax Credit qualifying child must be under age 17 at end of tax year, a U.S. citizen or resident alien, claimed as a dependent, and have a valid SSN Decides: ctc_qualifying_child_met. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). All four tests together apply to taxable years beginning after December 31, 2017, when the Social Security number test was added; the age and citizenship tests are older."
+    }
+  ],
+  "tests": [
+    {
+      "name": "child under 17, citizen, claimed, valid SSN",
+      "on": "2026-12-31",
+      "facts": {
+        "child_age": 10,
+        "child_us_citizen": true,
+        "child_resident_alien": false,
+        "dependent_claimed": true,
+        "child_ssn_valid": true,
+        "ctc_qualifying_child_met": true
+      },
+      "expect": true
+    },
+    {
+      "name": "child under 17, citizen, claimed, valid SSN, but ctc_qualifying_child_met false violates rule",
+      "on": "2026-12-31",
+      "facts": {
+        "child_age": 10,
+        "child_us_citizen": true,
+        "child_resident_alien": false,
+        "dependent_claimed": true,
+        "child_ssn_valid": true,
+        "ctc_qualifying_child_met": false
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -84,6 +84,26 @@
       "notes": "Use this test only for a household with an elderly or disabled member or with dependent care costs, and no sanctioned or disqualified member. A household with a sanctioned or disqualified member uses fr-ny-snap-bbce-tier-c-130fpl, or no gross test when a member is elderly or disabled. Workbook source file: ny.rules.ts."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*gross_monthly_income <= 200*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*gross_monthly_income <= 200*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 200001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

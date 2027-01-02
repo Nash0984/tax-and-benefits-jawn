@@ -101,6 +101,38 @@
       "notes": "Wyoming SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Wyoming has not elected Broad-Based Categorical Eligibility. Decides: snap_wy_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Applies to households without an elderly or disabled member. Agencies had to use this test from October 1, 1981."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (100*gross_monthly_income <= 130*federal_poverty_level) and snap_wy_gross_income_eligible is true",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 130000,
+        "federal_poverty_level": 100000,
+        "snap_wy_gross_income_eligible": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (100*gross_monthly_income <= 130*federal_poverty_level) and snap_wy_gross_income_eligible is false",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 130000,
+        "federal_poverty_level": 100000,
+        "snap_wy_gross_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (100*gross_monthly_income <= 130*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "gross_monthly_income": 130001,
+        "federal_poverty_level": 100000,
+        "snap_wy_gross_income_eligible": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

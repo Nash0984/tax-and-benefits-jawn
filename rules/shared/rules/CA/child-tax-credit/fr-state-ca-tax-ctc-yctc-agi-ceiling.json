@@ -96,6 +96,40 @@
       "notes": "Version for tax year 2025: $32,900, the FTB maximum income shared by CalEITC, YCTC and FYTC. The workbook row named the limit with unfilled template text and held $31,137 for tax year 2024. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06)."
     }
   ],
+  "tests": [
+    {
+      "name": "California Young Child Tax Credit - AGI Ceiling $32,900, tax year 2025 (Cal. Rev. & Tax. C: met on 2024-01-01",
+      "on": "2024-01-01",
+      "facts": {
+        "adjusted_gross_income": 3195000
+      },
+      "expect": true
+    },
+    {
+      "name": "California Young Child Tax Credit - AGI Ceiling $32,900, tax year 2025 (Cal. Rev. & Tax. C: not met on 2024-01-01",
+      "on": "2024-01-01",
+      "facts": {
+        "adjusted_gross_income": 3195001
+      },
+      "expect": false
+    },
+    {
+      "name": "California Young Child Tax Credit - AGI Ceiling $32,900, tax year 2025 (Cal. Rev. & Tax. C: met on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {
+        "adjusted_gross_income": 3290000
+      },
+      "expect": true
+    },
+    {
+      "name": "California Young Child Tax Credit - AGI Ceiling $32,900, tax year 2025 (Cal. Rev. & Tax. C: not met on 2025-01-01",
+      "on": "2025-01-01",
+      "facts": {
+        "adjusted_gross_income": 3290001
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

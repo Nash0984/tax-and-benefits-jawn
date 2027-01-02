@@ -49,7 +49,7 @@
         {
           "citation": "26 U.S.C. 32(a)(1)",
           "role": "sets",
-          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/",
           "locator": "(a)(1)",
           "quote": "In the case of an eligible individual, there shall be allowed as a credit against the tax imposed by this subtitle for the taxable year an amount equal to the credit percentage of so much of the taxpayer's earned income for the taxable year as does not exceed the earned income amount.",
           "quote_sha256": "1dcc1273ce0e1752c75b3cc875be95b8c99b65759a1f2ca13700fe6cdb7fb313",
@@ -67,6 +67,24 @@
       },
       "title": "EITC Positive Earned Income Requirement (IRC Sec. 32(a)(1))",
       "notes": "Earned Income Tax Credit: the filer must have at least $1 of earned income. Earned income includes wages, salaries, tips, and net self-employment income. Investment income alone does not qualify. Threshold is in integer cents (1 cent = minimum). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The credit has been a percent of earned income since taxable year 1975, so a filer with none gets no credit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Meets condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 0
+      },
+      "expect": false
     }
   ],
   "origin": [

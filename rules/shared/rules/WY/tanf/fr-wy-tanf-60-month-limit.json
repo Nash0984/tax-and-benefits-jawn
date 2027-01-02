@@ -85,6 +85,24 @@
       "notes": "Wyoming TANF conforms to the federal 60-month lifetime limit. W.S. Sec. 42-2-103 applies the federal ceiling (42 USC 608(a)(7)); Wyoming does not impose a shorter state time limit. Countable months tracked via Wyoming DFS case management system. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Five years equals 60 months."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (wyTanfCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "wyTanfCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (wyTanfCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "wyTanfCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

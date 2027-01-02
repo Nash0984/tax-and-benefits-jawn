@@ -68,6 +68,24 @@
       "notes": "DFSS Emergency Assistance: the applicant must be a current City of Chicago resident (isChicagoResident = true). Emergency funds are city-appropriated and restricted to Chicago residents experiencing an acute crisis. Administered under the Commissioner Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by August 22, 2016. The true start is not shown and may be earlier. The city calls the program the Rental Assistance Program now."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (isChicagoResident == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isChicagoResident": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (isChicagoResident == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "isChicagoResident": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

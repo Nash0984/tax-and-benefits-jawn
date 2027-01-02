@@ -80,6 +80,26 @@
       "notes": "Due within 30 days of the final billing (see qc.liability.at_risk_payment_days) or, where the subsequent liability is appealed, within 30 days of the appeal decision. Payment is held in abeyance during the appeal. Collection by letter-of-credit offset (277.16(c)), direct bill or Debt Collection Improvement Act mechanisms."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.subsequent_year_liability_established": true,
+        "v.subsequent_liability_reduced_to_zero": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.subsequent_year_liability_established does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.subsequent_year_liability_established": false,
+        "v.subsequent_liability_reduced_to_zero": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

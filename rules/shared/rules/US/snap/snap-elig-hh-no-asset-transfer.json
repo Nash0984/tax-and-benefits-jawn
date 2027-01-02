@@ -68,6 +68,24 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation. "
     }
   ],
+  "tests": [
+    {
+      "name": "Passes when hh.in_asset_transfer_period is false",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.in_asset_transfer_period": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when hh.in_asset_transfer_period is true",
+      "on": "2026-12-15",
+      "facts": {
+        "hh.in_asset_transfer_period": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

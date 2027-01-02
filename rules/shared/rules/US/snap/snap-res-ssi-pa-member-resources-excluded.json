@@ -80,6 +80,26 @@
       "notes": "Recipient includes benefits authorized but not received, suspended, recouped, or unpaid because below a minimum. Medicaid-only individuals are not recipients."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "m.receives_ssi_or_pa": true,
+        "m.medicaid_only": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when m.receives_ssi_or_pa does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "m.receives_ssi_or_pa": false,
+        "m.medicaid_only": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

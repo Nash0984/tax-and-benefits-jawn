@@ -80,6 +80,26 @@
       "notes": "Many overdue cases can lead FNS to find the QC system inefficient or ineffective and suspend or disallow federal administrative funds under 7 CFR 276.4."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.pending_past_disposal_deadline": true,
+        "v.fns_accepts_pending_report": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.pending_past_disposal_deadline does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.pending_past_disposal_deadline": false,
+        "v.fns_accepts_pending_report": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

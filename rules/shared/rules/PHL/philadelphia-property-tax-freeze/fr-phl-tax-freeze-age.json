@@ -75,6 +75,24 @@
       "notes": "Philadelphia Senior Citizen Real Estate Tax Freeze: applicant must be age 65 or older (age >= 65). Surviving spouses aged 50+ previously enrolled are a special case handled by administrative review; this Z3 axiom encodes the standard age floor. Philadelphia Code Sec. 19-1306(2)(a). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Age 65 has met the test since tax year 1996. A person under 65 also qualifies with a spouse aged 65 or over at home, or as an unmarried widow or widower aged 50 or over of someone who was 65; this rule tests only the first way."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (age >= 65)",
+      "on": "2026-12-15",
+      "facts": {
+        "age": 65
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (age >= 65)",
+      "on": "2026-12-15",
+      "facts": {
+        "age": 64
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

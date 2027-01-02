@@ -67,6 +67,24 @@
       "notes": "Iowa Family Investment Program (FIP) countable months of TANF-funded assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)). Iowa Code Sec. 239B.2 governs FIP eligibility and work requirements. Iowa does not impose a shorter state-specific time limit beyond the federal 60-month ceiling. Months of safety-net-only assistance (e.g., child-only grants) may not count toward the federal limit under state policy. Workbook source file: ia.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). In effect by October 1, 1999; the true start is not shown and may be earlier."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (tanf_countable_months <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (tanf_countable_months <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "tanf_countable_months": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

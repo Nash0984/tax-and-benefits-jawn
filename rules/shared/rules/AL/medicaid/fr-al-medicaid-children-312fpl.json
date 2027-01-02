@@ -85,6 +85,26 @@
       "notes": "Alabama ALL Kids (Medicaid / CHIP) for children: MAGI must not exceed 312% of the Federal Poverty Level. Alabama has NOT adopted ACA Medicaid expansion. Non-disabled adults without children are generally NOT eligible for Alabama Medicaid. This axiom covers the children category under ALL Kids / CHIP. Integer cross-multiply per ADR-006: 100 x magiIncome <= 312 x federalPovertyLevel. Workbook source file: al.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Highest income limit for children under 19, through CHIP. The percent does not include the 5 point disregard (317 percent with it)."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (100*magi_income <= 312*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 312000,
+        "federal_poverty_level": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (100*magi_income <= 312*federal_poverty_level)",
+      "on": "2026-12-15",
+      "facts": {
+        "magi_income": 312001,
+        "federal_poverty_level": 100000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

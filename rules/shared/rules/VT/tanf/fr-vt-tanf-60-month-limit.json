@@ -74,6 +74,24 @@
       "notes": "Vermont Reach Up (TANF) conforms to the federal 60-month lifetime limit. 33 V.S.A. Sec. 1124 applies the federal ceiling (42 USC 608(a)(7)). Vermont does not impose a shorter state time limit. Countable Reach Up months tracked in BEACON. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Vermont had no time limit before May 1, 2014."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (vtReachUpCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "vtReachUpCountableMonths": 60
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (vtReachUpCountableMonths <= 60)",
+      "on": "2026-12-15",
+      "facts": {
+        "vtReachUpCountableMonths": 61
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

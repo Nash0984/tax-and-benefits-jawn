@@ -75,6 +75,26 @@
       "notes": "Value is true when the variance is excluded from the error analysis. Written Federal policy includes regulations, notices, handbooks, category three and four Policy Interpretation Response System memoranda, regional memoranda issued under them, and FNS letters commenting on the State manual."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "v.from_incorrect_written_federal_policy": true,
+        "v.state_applied_it_correctly": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when v.from_incorrect_written_federal_policy does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "v.from_incorrect_written_federal_policy": false,
+        "v.state_applied_it_correctly": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

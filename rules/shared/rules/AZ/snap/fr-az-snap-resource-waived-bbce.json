@@ -77,6 +77,24 @@
       "notes": "Workbook source file: az.rules.ts. Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 999999999
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 1000000000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

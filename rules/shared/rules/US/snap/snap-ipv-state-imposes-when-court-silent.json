@@ -92,6 +92,28 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "court_found_ipv": true,
+        "court_imposed_period": false,
+        "penalty_contrary_to_court_order": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when court_found_ipv does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "court_found_ipv": false,
+        "court_imposed_period": false,
+        "penalty_contrary_to_court_order": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

@@ -77,6 +77,24 @@
       "notes": "New Jersey SNAP BBCE policy waives the standard resource test for households with income at or below 185% FPL. Encoded as a formal axiom for audit completeness. Workbook source file: nj.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test. The words come from the USDA chart. The imported record cited N.J.A.C. 10:87-3; 7 CFR 273.2(j)(2)(i) for them."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 999999999
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (countable_resources <= 999999999)",
+      "on": "2026-12-15",
+      "facts": {
+        "countable_resources": 1000000000
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -82,6 +82,28 @@
       "notes": "Value is true when the reimbursement is excludable (up to actual expense). Reimbursements for rent, mortgage, personal clothing or food eaten at home are a gain or benefit."
     }
   ],
+  "tests": [
+    {
+      "name": "All required conditions are satisfied",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.is_reimbursement": true,
+        "inc.for_identified_nonliving_expense": true,
+        "inc.used_for_purpose": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails when inc.is_reimbursement does not satisfy condition",
+      "on": "2026-12-15",
+      "facts": {
+        "inc.is_reimbursement": false,
+        "inc.for_identified_nonliving_expense": true,
+        "inc.used_for_purpose": true
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

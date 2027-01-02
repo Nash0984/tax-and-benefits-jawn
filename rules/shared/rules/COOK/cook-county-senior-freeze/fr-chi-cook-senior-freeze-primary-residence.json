@@ -66,6 +66,24 @@
       "notes": "Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The home has had to be the applicant's residence since the freeze began with taxable year 1994."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (is_primary_residence == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "is_primary_residence": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (is_primary_residence == True)",
+      "on": "2026-12-15",
+      "facts": {
+        "is_primary_residence": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",
