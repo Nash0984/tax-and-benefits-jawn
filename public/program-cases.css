@@ -20,6 +20,18 @@
 .pc-rail-head p, .pc-muted { color: var(--ink-soft); font-size: 15px; }
 .pc-rail-filter { margin: 8px 0; }
 .pc-rail-filter .input { width: 100%; min-width: 0; }
+.pc-rail-filters { margin-top: 4px; }
+.pc-rail-filters summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary-dark); font-weight: 700; cursor: pointer; }
+.pc-rail-filters summary::before { content: "+"; width: 18px; }
+.pc-rail-filters[open] summary::before { content: "−"; }
+/* The sign-in form stands alone: there is no list of cases to choose from yet. */
+.pc-signed-out .pc-rail, .pc-signed-out .queue-toggle { display: none; }
+.pc-signed-out .pc-workspace { grid-template-columns: minmax(0, 620px); }
+/* The parts of a case are numbered in the order staff work through them. */
+.case-steps .folds { counter-reset: step; }
+.case-steps .folds > * { counter-increment: step; }
+.case-steps .folds > * > details > summary .fold-title::before, .case-steps .folds > details > summary .fold-title::before { content: counter(step) ". "; }
+.pc-next + .button { margin-top: 14px; }
 .pc-case-list { display: flex; flex-direction: column; }
 .pc-case-item { text-align: left; width: 100%; padding: 13px 16px; border: 0; border-top: 1px solid var(--line); background: var(--paper); cursor: pointer; overflow-wrap: anywhere; }
 .pc-case-item:hover, .pc-case-item[aria-current="true"] { background: var(--primary-tint); }

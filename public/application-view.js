@@ -100,7 +100,7 @@ export function programOptions(settings, draft) {
     checkbox.checked = (draft.programs ?? []).includes(program.code);
     const copy = element('span', undefined, 'application-program-copy');
     copy.append(element('strong', program.name));
-    const runBy = program.authority?.name || (program.jurisdictionCode ? `For ${program.jurisdictionCode}` : '');
+    const runBy = program.authority?.name;
     if (runBy) copy.append(element('span', runBy, 'application-program-boundary'));
     label.append(checkbox, copy);
     section.append(label);
@@ -125,30 +125,42 @@ export function unavailablePrograms(settings) {
   return notice;
 }
 
-export function reviewPanel(settings, draft, signing = {}) {
+/** Every answer under the step it came from, with a way back to that step. */
+export function reviewPanel(settings, draft, signing = {}, { change, disabled = false } = {}) {
   const panel = element('section', undefined, 'application-review');
   panel.setAttribute('aria-labelledby', 'application-review-heading');
   const heading = element('h3', 'Check your answers');
   heading.id = 'application-review-heading';
   panel.append(heading);
-  const list = element('dl');
+  const group = (step, rows) => {
+    const section = element('section', undefined, 'application-review-step');
+    const head = element('div', undefined, 'application-review-head');
+    head.append(element('h4', settings.steps[step]));
+    if (change) {
+      const button = element('button', 'Change', 'application-change');
+      button.type = 'button';
+      button.disabled = disabled;
+      button.setAttribute('aria-label', `Change ${settings.steps[step]}`);
+      button.addEventListener('click', () => change(step));
+      head.append(button);
+    }
+    const list = element('dl');
+    for (const [label, value] of rows) list.append(element('dt', label), element('dd', value));
+    section.append(head, list);
+    panel.append(section);
+  };
   const selected = (settings.availablePrograms ?? []).filter(({ code }) => (draft.programs ?? []).includes(code));
-  list.append(element('dt', 'Programs'));
-  const boundaries = selected.map((program) => {
-    return program.jurisdictionCode ? `${program.name} (${program.jurisdictionCode})` : program.name;
-  }).join(', ');
-  list.append(element('dd', boundaries || 'No programs selected'));
-  for (const field of (settings.fields ?? []).filter((item) => fieldApplies(item, draft.programs ?? [], draft.answers ?? {})
-    && Object.hasOwn(draft.answers ?? {}, item.key)
-    && draft.answers[item.key] !== ''
-    && draft.answers[item.key] !== null
-    && draft.answers[item.key] !== undefined)) {
-    const labelText = field.source?.jurisdictionCode
-      ? `${field.label} (${field.source.jurisdictionCode})`
-      : field.label;
-    list.append(element('dt', labelText), element('dd', draft.answers[field.key]));
+  const answers = draft.answers ?? {};
+  const answered = (settings.fields ?? []).filter((item) => fieldApplies(item, draft.programs ?? [], answers)
+    && ![undefined, null, ''].includes(answers[item.key]));
+  for (let step = 0; step < settings.steps.length - 1; step += 1) {
+    const rows = answered.filter((field) => field.step === step).map((field) => [field.label, answers[field.key]]);
+    if (step === settings.programSelectionStep) {
+      rows.unshift(['Programs', selected.map((program) => (program.jurisdictionCode
+        ? `${program.name} (${program.jurisdictionCode.toUpperCase()})` : program.name)).join(', ') || 'No programs selected']);
+    }
+    if (rows.length) group(step, rows);
   }
-  panel.append(list);
 
   const signature = fieldControl({
     key: 'typedSignature',
@@ -190,12 +202,21 @@ export function showReceipt(root, receipt, onStart, focusHeading) {
     list.append(row);
   }
   panel.append(list);
-  panel.append(element('p', 'Print this or write down the number. To see your case later, ask agency staff for a code.'));
+  panel.append(element('h3', 'What happens next'));
+  const next = element('ol');
+  for (const text of ['Keep your case number. Print this page or write it down.', 'The agency may ask you for proof. Answer by the date in its letter.',
+    'Ask agency staff for an access code to check your case here.']) next.append(element('li', text));
+  panel.append(next);
+  const check = element('p');
+  const link = element('a', 'Check your case');
+  link.href = '/program-cases.html?applicant=1';
+  check.append(link);
+  panel.append(check);
   const actions = element('div', undefined, 'application-actions');
   const print = element('button', 'Print receipt');
   print.type = 'button';
   print.addEventListener('click', () => window.print());
-  const start = element('button', 'Start another application');
+  const start = element('button', 'Start another application', 'secondary');
   start.type = 'button';
   start.addEventListener('click', onStart);
   actions.append(print, start);

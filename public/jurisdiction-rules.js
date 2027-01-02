@@ -5,7 +5,13 @@ import { api, applyAgencyBranding, dollars, h } from './shared.js';
 const date = document.getElementById('application-date');
 const context = document.getElementById('rule-context');
 const result = document.getElementById('screen-result');
-const errorNotice = (error) => h('p', { class: 'message message-error', role: 'alert' }, error.message);
+const errorNotice = (error) => {
+  if (error.code !== 'jurisdiction_sources_not_configured') return h('p', { class: 'message message-error', role: 'alert' }, error.message);
+  // Nothing here can work without a table of limits, so the page says so once and points to one that can.
+  document.getElementById('date-form').hidden = true;
+  document.getElementById('screen-form').closest('section').hidden = true;
+  return h('p', { class: 'message message-info', role: 'status' }, error.message, ' ', h('a', { href: '/programs/' }, 'Find programs'));
+};
 
 function renderContext(data) {
   if (!data.snapshot) {

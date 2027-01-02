@@ -40,22 +40,25 @@
         <div class="pc-rail-head">
           <h2 id="case-rail-heading">Cases</h2>
           <p id="case-rail-status" role="status"></p>
-          <div class="field pc-rail-filter" id="case-policy-review-filter" hidden>
-            <label for="case-policy-review">Policy</label>
-            <select class="input" id="case-policy-review">
-              <option value="all">All cases</option>
-              <option value="needs_review">Needs policy review</option>
-              <option value="replacement_available">Replacement available</option>
-              <option value="coverage_lost">Coverage unavailable</option>
-            </select>
-          </div>
-          <div class="field pc-rail-filter" id="case-evidence-review-filter" hidden>
-            <label for="case-evidence-review">Evidence</label>
-            <select class="input" id="case-evidence-review">
-              <option value="all">All cases</option>
-              <option value="pending">Awaiting staff review</option>
-            </select>
-          </div>
+          <details class="pc-rail-filters" id="case-filters" hidden>
+            <summary>Filter cases</summary>
+            <div class="field pc-rail-filter">
+              <label for="case-policy-review">Rules used</label>
+              <select class="input" id="case-policy-review">
+                <option value="all">Any</option>
+                <option value="needs_review">Needs a check</option>
+                <option value="replacement_available">Newer version available</option>
+                <option value="coverage_lost">No longer available</option>
+              </select>
+            </div>
+            <div class="field pc-rail-filter">
+              <label for="case-evidence-review">Evidence</label>
+              <select class="input" id="case-evidence-review">
+                <option value="all">Any</option>
+                <option value="pending">Waiting for staff</option>
+              </select>
+            </div>
+          </details>
         </div>
         <div class="pc-case-list" id="case-rail-list"></div>
       </aside>

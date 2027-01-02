@@ -1,6 +1,6 @@
-import { counted } from './program-names.js';
+import { caseName, caseState, counted, factWords } from './program-names.js';
 import { residentFactLabel } from './residentFactWords.js';
-import { foldList, foldSection } from './folds.js';
+import { foldList, foldRow, foldSection, reveal } from './folds.js';
 import { h } from './shared.js';
 import { programCaseQcEvidence } from './qc-correction-evidence.js';
 import { policyBindingPanel } from './program-case-policy.js';
@@ -21,11 +21,6 @@ const sourceLine = (source = {}) => [source.repository, source.revision, source.
 const evidenceText = (value) => value === undefined || value === null ? 'Not supplied' :
   typeof value === 'string' ? value : JSON.stringify(value, null, 2);
 
-function factLabel(name) {
-  const words = name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_.-]+/g, ' ').replace(/\s+/g, ' ').trim();
-  return words ? words.charAt(0).toUpperCase() + words.slice(1) : name;
-}
-
 function factControl(fact, value, applicant, policyParameter = false) {
   const id = `fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   const editable = !policyParameter && (!applicant || fact.editableByApplicant === true);
@@ -36,13 +31,13 @@ function factControl(fact, value, applicant, policyParameter = false) {
   }
   if (fact.type === 'Bool' && !editable) {
     return h('input', { class: 'input input-wide', id, name: fact.name, type: 'text', readonly: true,
-      'aria-readonly': 'true', value: value === true ? 'True' : value === false ? 'False' : '' });
+      'aria-readonly': 'true', value: value === true ? 'Yes' : value === false ? 'No' : '' });
   }
   if (fact.type === 'Bool') {
     return h('select', { class: 'input input-wide', id, name: fact.name, required: true },
-      h('option', { value: '', selected: value !== true && value !== false }, 'Choose true or false'),
-      h('option', { value: 'true', selected: value === true }, 'True'),
-      h('option', { value: 'false', selected: value === false }, 'False'));
+      h('option', { value: '', selected: value !== true && value !== false }, 'Choose yes or no'),
+      h('option', { value: 'true', selected: value === true }, 'Yes'),
+      h('option', { value: 'false', selected: value === false }, 'No'));
   }
   const props = { class: 'input input-wide', id, name: fact.name, required: editable,
     readonly: !editable, 'aria-readonly': !editable ? 'true' : undefined,
@@ -60,13 +55,13 @@ function factControl(fact, value, applicant, policyParameter = false) {
   return h('input', props);
 }
 
-function caseHeader(view) {
+function caseHeader(view, applicant) {
   return h('div', { class: 'pc-panel pc-case-heading' },
     h('div', { class: 'pc-panel-head' },
-      h('div', {}, h('h2', {}, `${view.programCode}, ${String(view.jurisdictionCode).toUpperCase()}`),
-        h('p', { class: 'pc-case-reference' }, view.reference || 'Program case')),
-      h('span', { class: 'pc-pill' }, String(view.workflowState || view.state || 'in progress').replaceAll('_', ' '))),
-    h('p', { class: 'pc-meta' }, `Policy date ${day(view.policyDate)}`));
+      h('div', {}, h('h2', {}, caseName(view, applicant)),
+        h('p', { class: 'pc-case-reference' }, `Case ${view.reference || 'number not recorded'}`)),
+      h('span', { class: 'pc-pill' }, caseState(view, applicant))),
+    applicant ? null : h('p', { class: 'pc-meta' }, `Rules as of ${day(view.policyDate)}`));
 }
 
 function residentInterviewPanel(interview) {
@@ -121,7 +116,7 @@ function factsPanel(view, applicant, actions, status) {
     const missingOrigin = applicant && !editable && (value === undefined || value === null || value === '');
     const control = factControl(fact, value, applicant, policyParameter);
     const label = view.intakePolicy && fact.name === 'monthlyGrossIncome'
-      ? 'Reported gross income per month (whole dollars)' : applicant ? residentFactLabel(fact) : fact.label || factLabel(fact.name);
+      ? 'Reported gross income per month (whole dollars)' : applicant ? residentFactLabel(fact) : fact.label || factWords(fact.name);
     return h('div', { class: 'pc-fact' }, field(`fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
       `${label}${originLabel}`, control,
       missingOrigin ? 'Staff will fill this in.' : roleHint));
@@ -129,7 +124,8 @@ function factsPanel(view, applicant, actions, status) {
   const formStatus = h('div', { class: 'pc-fact-status', 'aria-live': 'polite' });
   const form = h('form', { class: 'pc-form' },
     h('div', { class: 'pc-field-grid' }, controls.length ? controls : h('p', { class: 'pc-empty' }, 'This package lists no required facts.')),
-    h('div', { class: 'pc-actions' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Save facts')),
+    applicant && !definitions.some((fact) => fact.editableByApplicant === true) ? null
+      : h('div', { class: 'pc-actions' }, h('button', { class: 'button button-secondary', type: 'submit' }, applicant ? 'Save your information' : 'Save facts')),
     formStatus);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -162,7 +158,7 @@ function factsPanel(view, applicant, actions, status) {
     }
     await actions.saveFacts({ version: view.version, facts }, form);
   });
-  return h('section', { class: 'pc-panel' }, h('h3', {}, applicant ? 'Your facts' : 'Facts'),
+  return h('section', { class: 'pc-panel' }, h('h3', {}, applicant ? 'Your information' : 'Facts'),
     form);
 }
 
@@ -350,46 +346,81 @@ function closingSections(view, applicant, actions, status) {
 }
 
 const many = (count, word) => (count ? `${count} ${word}${count === 1 ? '' : 's'}` : 'None yet');
-const factsMissing = (view) => (view.package?.requiredFacts ?? []).filter(({ name }) => [undefined, null, ''].includes(view.facts?.[name])).length;
+const factsMissing = (view, applicant) => (view.package?.requiredFacts ?? [])
+  .filter((fact) => (!applicant || fact.editableByApplicant === true) && [undefined, null, ''].includes(view.facts?.[fact.name])).length;
 
 /** The one part of a case that needs work now. It starts open, and everything else waits on its own line. */
 function partToOpen(view, applicant) {
   if ((view.informationRequests ?? []).some(({ status }) => status === 'open')) return '';
-  if (applicant) return ['draft', 'provided'].includes(view.state) ? 'facts' : '';
+  if (applicant) return ['draft', 'provided'].includes(view.state)
+    && view.package?.requiredFacts?.some((fact) => fact.editableByApplicant === true) ? 'facts' : '';
   if (hasPendingCaseEvidence(view)) return 'evidence';
   if (factsMissing(view)) return 'facts';
   return view.decision ? '' : 'decision';
+}
+
+const STEP_BUTTONS = { facts: 'Go to the facts', evidence: 'Go to the evidence', decision: 'Go to the decision' };
+
+/** A button that opens the part of the case the next step is about. */
+function goToPart(name, parts) {
+  const button = h('button', { type: 'button', class: 'button', id: 'next-step-button' }, STEP_BUTTONS[name]);
+  button.addEventListener('click', () => {
+    const row = parts[name].querySelector('details');
+    row.open = true;
+    const target = row.querySelector('.fold-body input:not([readonly]), .fold-body select, .fold-body textarea, .fold-body button') ?? row.querySelector('summary');
+    reveal(target).focus({ preventScroll: true });
+    row.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  return button;
 }
 
 export function renderCase(view, { applicant = false, actions, status } = {}) {
   const snapWorkflow = view.package?.caseWorkflow === 'snap-benefit';
   const full = !view.intakePolicy || snapWorkflow;
   const now = partToOpen(view, applicant);
-  const missing = factsMissing(view);
-  const part = (section, value, name) => (section ? foldSection(section, { value, open: Boolean(name) && name === now }) : null);
+  const missing = factsMissing(view, applicant);
+  const canEdit = !applicant || (view.package?.requiredFacts ?? []).some((fact) => fact.editableByApplicant === true);
+  const parts = {};
+  const part = (section, value, name) => {
+    if (!section) return null;
+    const row = foldSection(section, { value, open: Boolean(name) && name === now });
+    if (name) parts[name] = row;
+    return row;
+  };
   const evidenceWaiting = (view.evidence ?? []).filter(({ status: state }) => state === 'pending').length;
   const [notices, appeals] = full ? noticeAppealPanels(view, applicant, actions) : [];
   const closing = full ? closingSections(view, applicant, actions, status) : {};
   const policy = part(snapWorkflow ? snapBenefitPolicyPanel(view, applicant, actions, status)
     : policyBindingPanel(view, applicant, actions, status));
   const onFile = !applicant && view.informationOnFile ? view.informationOnFile : null;
-  return [caseHeader(view),
+  const steps = foldList(applicant ? 'Your case' : 'Work on this case', [
+    view.residentInterview ? part(residentInterviewPanel(view.residentInterview), 'Filed') : null,
+    onFile ? part(informationOnFilePanel(view, actions), onFile.counts.missing ? `${onFile.counts.missing} missing` : 'Complete') : null,
+    part(factsPanel(view, applicant, actions, status), missing ? `${missing} to fill in` : canEdit ? 'Filled in' : 'Staff fill this in', 'facts'),
+    part(renderCaseEvidence(view, { applicant, actions }), evidenceWaiting ? `${evidenceWaiting} waiting` : many(view.evidence?.length, 'item'), 'evidence'),
+    !applicant && full ? part(staffActions(view, actions, status), view.decision?.decision ? 'Recorded' : 'Not decided', 'decision') : null,
+  ], applicant ? 'case-work' : 'case-work case-steps');
+  const progress = caseLifecyclePanel(view, applicant, actions);
+  if (!applicant && parts[now]) progress.querySelector('.pc-next')?.after(goToPart(now, parts));
+  // A new notice or an open request is why a person came, so letters go above the rest for them.
+  const letters = foldList(applicant ? 'Letters, reviews and changes' : 'Notices and changes', [
+    part(notices, many(view.notices?.length, 'notice')),
+    part(appeals, many(view.appeals?.length, 'request')),
+  ], 'case-letters');
+  const rules = [snapWorkflow ? null : policy,
+    Array.isArray(view.history) || !applicant ? part(historyPanel(view.history, !applicant, applicant ? undefined : view.legalStatuses), many(view.history?.length, 'check')) : null,
+    full ? packagePanel(view.package, view.legalStatuses) : null].filter(Boolean);
+  return [caseHeader(view, applicant),
     ...(!applicant && view.qcCorrections?.length ? [programCaseQcEvidence(view.qcCorrections)] : []),
     ...(applicant ? [] : staffNoteBoxes(view.staffNotes)), ...reviewMarkNote(view).filter(Boolean),
-    caseLifecyclePanel(view, applicant, actions),
-    foldList('', [
-      view.residentInterview ? part(residentInterviewPanel(view.residentInterview), 'Filed') : null,
-      onFile ? part(informationOnFilePanel(view, actions), onFile.counts.missing ? `${onFile.counts.missing} missing` : 'Complete') : null,
-      part(factsPanel(view, applicant, actions, status), missing ? `${missing} to fill in` : 'Filled in', 'facts'),
-      part(renderCaseEvidence(view, { applicant, actions }), evidenceWaiting ? `${evidenceWaiting} waiting` : many(view.evidence?.length, 'item'), 'evidence'),
-      !applicant && full ? part(staffActions(view, actions, status), view.decision?.decision ? 'Recorded' : 'Not decided', 'decision') : null,
-      part(notices, many(view.notices?.length, 'notice')),
-      part(appeals, many(view.appeals?.length, 'request')),
-    ], 'case-work'),
-    foldList(applicant ? 'Record' : 'Record and rules', [
-      part(closing.decision), part(closing.decisionHistory), snapWorkflow ? null : policy,
-      Array.isArray(view.history) || !applicant ? part(historyPanel(view.history, !applicant, applicant ? undefined : view.legalStatuses), many(view.history?.length, 'check')) : null,
-      full ? packagePanel(view.package, view.legalStatuses) : null,
+    progress,
+    ...(applicant ? [letters, steps] : [steps, letters]),
+    applicant ? foldList('Record', [
+      part(closing.decision), part(closing.decisionHistory),
+      part(closing.submissions, many(view.submissions?.length, 'test')),
+      foldRow('Rules used for your case', {}, h('div', { class: 'folds' }, rules)),
+    ], 'case-record') : foldList('Record and rules', [
+      part(closing.decision), part(closing.decisionHistory), ...rules,
       part(closing.submissions, many(view.submissions?.length, 'test')), part(closing.access),
     ], 'case-record'),
     ...(snapWorkflow ? [foldList('SNAP review', [policy])] : [])].filter(Boolean);

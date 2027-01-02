@@ -446,11 +446,11 @@ export function renderProgramLifecycleQueue({ openCase, setStatus, selection = {
     .map(([value, label]) => h('option', { value }, label)));
   const sort = h('select', { id: 'lifecycle-queue-sort', class: 'input',
     'aria-label': 'Sort renewal and change reports' },
-  [['due_asc', 'Captured due date · soonest first'], ['due_desc', 'Captured due date · latest first'],
+  [['due_asc', 'Due soonest first'], ['due_desc', 'Due latest first'],
     ['status', 'Status, then due date']]
     .map(([value, label]) => h('option', { value }, label)));
   const due = h('select', { id: 'lifecycle-queue-due', class: 'input' },
-    [['all', 'All captured dates'], ['missing', 'No captured due date'], ['past', 'Past captured due date'],
+    [['all', 'Any'], ['missing', 'No due date'], ['past', 'Past due'],
       ['current', 'Due today or later']].map(([value, label]) => h('option', { value }, label)));
   const dueFrom = h('input', { id: 'lifecycle-queue-from', class: 'input', type: 'date' });
   const dueTo = h('input', { id: 'lifecycle-queue-to', class: 'input', type: 'date' });
@@ -465,13 +465,13 @@ export function renderProgramLifecycleQueue({ openCase, setStatus, selection = {
   const status = h('p', { role: 'status', class: 'pc-muted', 'aria-live': 'polite' }, 'Loading renewal and change reports…');
   const list = h('div', { class: 'pc-lifecycle-queue-list' });
   const panel = h('section', { class: 'pc-panel pc-lifecycle-queue' },
-    h('div', {}, h('h2', {}, 'Renewal and change queue')),
+    h('div', {}, h('h2', {}, 'Renewals and changes')),
     h('div', { class: 'pc-lifecycle-queue-controls' },
-      field('lifecycle-queue-status', 'Filter by status', statusFilter),
-      field('lifecycle-queue-due', 'Captured due date', due),
-      field('lifecycle-queue-from', 'Due on or after (optional)', dueFrom),
-      field('lifecycle-queue-to', 'Due on or before (optional)', dueTo),
-      field('lifecycle-queue-sort', 'Sort queue', sort)),
+      field('lifecycle-queue-status', 'Status', statusFilter),
+      field('lifecycle-queue-due', 'Due date', due),
+      field('lifecycle-queue-from', 'Due from', dueFrom),
+      field('lifecycle-queue-to', 'Due by', dueTo),
+      field('lifecycle-queue-sort', 'Order', sort)),
     status, list);
   let requestVersion = 0;
   const load = async () => {
@@ -489,8 +489,7 @@ export function renderProgramLifecycleQueue({ openCase, setStatus, selection = {
       status.textContent = `${events.length} ${events.length === 1 ? 'report' : 'reports'} in this view.`;
       list.replaceChildren(...(events.length ? events.map((item) => {
         const pastDue = item.dueOn && item.dueOn < result.asOf;
-        const dueText = !item.dueOn ? 'No captured due date'
-          : `${pastDue ? 'Past captured due date' : 'Captured due date'} · ${dateLabel(item.dueOn)}`;
+        const dueText = !item.dueOn ? 'No due date' : `${pastDue ? 'Was due' : 'Due'} ${dateLabel(item.dueOn)}`;
         const button = h('button', { type: 'button', class: 'pc-lifecycle-queue-row',
           'data-case-id': item.case.id, 'data-event-id': item.id,
           'aria-label': `Open ${pretty(item.eventType)} for case ${item.case.reference}, ${pretty(item.status)}` },
@@ -498,8 +497,6 @@ export function renderProgramLifecycleQueue({ openCase, setStatus, selection = {
         h('span', {}, `${item.case.reference} · ${item.case.programCode} · ${item.case.jurisdictionCode}`),
         item.exParteSummary ? h('span', { class: 'pc-lifecycle-queue-meta' },
           `${item.exParteSummary.pathway === 'non_magi' ? 'Non-MAGI' : 'MAGI'} · ${pretty(item.exParteSummary.reviewOutcome)} · ${pretty(item.exParteSummary.routingReason)} · Next: ${pretty(item.exParteSummary.nextResponsibleRole)}`) : null,
-        h('span', { class: 'pc-lifecycle-queue-meta' }, `Person ${item.case.personId} · Program package ${item.case.packageId}`),
-        h('span', { class: 'pc-lifecycle-queue-meta' }, `Case ${item.case.id} · Agency ${item.agencyId}`),
         h('span', { class: 'pc-lifecycle-queue-meta' }, dueText),
         item.dueDateChanges?.length ? h('span', { class: 'pc-lifecycle-queue-meta' },
           `Moved from ${dateLabel(item.dueDateChanges.at(-1).previousDueOn)} by ${item.dueDateChanges.at(-1).order.title}`) : null,
